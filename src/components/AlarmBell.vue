@@ -47,7 +47,7 @@
         </div>
       </div>
 
-      <p v-if="!items.length" class="alarm-bell__empty">No alarms yet. New attack alerts will queue here.</p>
+      <p v-if="!items.length" class="alarm-bell__empty">No alarms yet. Attack alerts and order updates will appear here.</p>
 
       <ul v-else class="alarm-bell__list">
         <li
@@ -64,14 +64,20 @@
                 class="alarm-bell__layer"
                 :class="layerTone(item)"
               >{{ layerLabel(item) }}</span>
+              <span
+                v-else-if="item.kind === 'order'"
+                class="alarm-bell__layer alarm-bell__layer--order"
+              >Order</span>
               {{ kindLabel(item) }}
               <span v-if="item.status === 'ongoing'" class="alarm-bell__live-tag">Live</span>
               <span v-else-if="item.status === 'ended'" class="alarm-bell__ended-tag">Ended</span>
+              <span v-else-if="item.kind === 'order' && item.status === 'active'" class="alarm-bell__ended-tag">Done</span>
             </span>
             <strong>{{ item.title }}</strong>
             <span v-if="item.body" class="alarm-bell__item-body">{{ item.body }}</span>
             <span class="alarm-bell__item-meta">
               <span v-if="item.serverName">{{ item.serverName }}</span>
+              <span v-else-if="item.kind === 'order' && item.reqId">Order #{{ item.reqId }}</span>
               <span>{{ formatWhen(item.at) }}</span>
             </span>
           </button>
@@ -93,12 +99,15 @@
 
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { useRouter } from 'vue-router'
 import { openAttackConsole } from '@/stores/attackAlert'
 import { useAlarms } from '@/stores/alarms'
 
 const alarms = useAlarms()
+const router = useRouter()
 const rootRef = ref(null)
 const isOpen = ref(false)
+let pollTimer = 0
 
 const items = computed(() => alarms.state.items)
 const unreadCount = computed(() => alarms.unreadCount.value)
@@ -118,6 +127,13 @@ const layerLabel = (item) => {
 const layerTone = (item) => (layerLabel(item) === 'L7' ? 'l7' : 'l4')
 const kindLabel = (item) => {
   if (item.kind === 'attack') return `${layerLabel(item)} attack`
+  if (item.kind === 'order') {
+    const status = String(item.status || '')
+    if (status === 'active') return 'Order completed'
+    if (status === 'cancelled') return 'Order update'
+    if (status === 'awaiting_setup' || status === 'provisioning') return 'Order in progress'
+    return 'Order update'
+  }
   return item.kind || 'Alarm'
 }
 
@@ -133,6 +149,7 @@ const formatWhen = (value) => {
 
 const toggle = () => {
   isOpen.value = !isOpen.value
+  if (isOpen.value) void alarms.load()
 }
 
 const close = () => {
@@ -143,6 +160,11 @@ const openItem = (item) => {
   void alarms.markRead(item.id)
   if (item.kind === 'attack' && item.reqId) {
     openAttackConsole(item.reqId)
+  } else if (item.kind === 'order' && item.reqId) {
+    const id = Number(item.reqId)
+    if (Number.isFinite(id) && id > 0) {
+      void router.push({ name: 'order-detail', params: { id: String(id) } })
+    }
   }
   close()
 }
@@ -159,14 +181,23 @@ const onKey = (event) => {
   if (event.key === 'Escape') close()
 }
 
+const refreshAlarms = () => {
+  if (document.visibilityState === 'hidden') return
+  void alarms.load()
+}
+
 onMounted(() => {
   void alarms.load()
+  pollTimer = window.setInterval(refreshAlarms, 12_000)
   document.addEventListener('click', onDocumentClick)
   document.addEventListener('keydown', onKey)
+  document.addEventListener('visibilitychange', refreshAlarms)
 })
 
 onBeforeUnmount(() => {
+  if (pollTimer) window.clearInterval(pollTimer)
   document.removeEventListener('click', onDocumentClick)
   document.removeEventListener('keydown', onKey)
+  document.removeEventListener('visibilitychange', refreshAlarms)
 })
 </script>

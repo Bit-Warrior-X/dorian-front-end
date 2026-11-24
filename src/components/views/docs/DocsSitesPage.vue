@@ -48,8 +48,11 @@
               </td>
             </tr>
             <tr>
-              <td>WAF</td>
-              <td>Site-level WAF editor; fork a predefined pack to customize for this site</td>
+              <td>Protect</td>
+              <td>
+                Protection profiles (Off / Essential / Standard / Strict), quick tuning, and Advanced
+                WAF rules; customizing a shared profile forks a site-only pack
+              </td>
             </tr>
             <tr>
               <td>Traffic</td>
@@ -79,7 +82,7 @@
         <li>Site attached to at least one healthy edge</li>
         <li>Upstream origin responds from the edge network</li>
         <li>SSL issued or manual cert uploaded</li>
-        <li>WAF pack assigned (or intentionally left open for testing)</li>
+        <li>Protection profile set (new sites default to Standard)</li>
         <li>DNS A/AAAA (or CNAME) pointed at the edge public IP</li>
         <li>Confirm hits in Live access and L7 Traffic</li>
       </ul>

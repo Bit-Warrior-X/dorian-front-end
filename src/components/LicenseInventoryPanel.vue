@@ -1,15 +1,20 @@
 <template>
   <div class="lic">
     <div v-if="licenses.length" class="lic-summary">
-      <div class="lic-stat">
-        <span class="lic-stat__label">Active licenses</span>
-        <strong class="lic-stat__value">{{ counts.active + counts.past_due }}</strong>
-        <span class="lic-stat__hint">{{ scopeCounts.server }} edge{{ scopeCounts.server === 1 ? '' : 's' }} · {{ scopeCounts.site }} site{{ scopeCounts.site === 1 ? '' : 's' }}</span>
+      <div class="lic-stat lic-stat--edge">
+        <span class="lic-stat__label">Edge licenses</span>
+        <strong class="lic-stat__value">{{ scopeCounts.server }}</strong>
+        <span class="lic-stat__hint">{{ edgeAttention ? `${edgeAttention} need attention` : 'servers you protect' }}</span>
+      </div>
+      <div class="lic-stat lic-stat--site">
+        <span class="lic-stat__label">Site licenses</span>
+        <strong class="lic-stat__value">{{ scopeCounts.site }}</strong>
+        <span class="lic-stat__hint">{{ siteAttention ? `${siteAttention} need attention` : 'domains you protect' }}</span>
       </div>
       <div class="lic-stat">
         <span class="lic-stat__label">Next renewal</span>
         <strong class="lic-stat__value">{{ nextRenewal ? formatDate(nextRenewal.date) : '—' }}</strong>
-        <span class="lic-stat__hint" :title="nextRenewal ? `${nextRenewal.count} license(s) · ${money(nextRenewal.amount)} · ${relDays(nextRenewal.date)}` : ''">
+        <span class="lic-stat__hint">
           <template v-if="nextRenewal">
             {{ nextRenewal.count }} license{{ nextRenewal.count === 1 ? '' : 's' }}
             <template v-if="nextRenewal.amount"> · {{ money(nextRenewal.amount) }}</template>
@@ -17,11 +22,6 @@
           </template>
           <template v-else>nothing renews</template>
         </span>
-      </div>
-      <div class="lic-stat">
-        <span class="lic-stat__label">Recurring cost</span>
-        <strong class="lic-stat__value">{{ money(yearlyCost) }}<small> / year</small></strong>
-        <span class="lic-stat__hint">at current catalog prices</span>
       </div>
       <button
         type="button"
@@ -34,175 +34,226 @@
       </button>
     </div>
 
-    <section class="dash-panel lic-panel" aria-label="Licenses">
-      <div v-if="licenses.length" class="lic-toolbar">
-        <div class="lic-chips" role="tablist" aria-label="Status">
-          <button
-            v-for="chip in statusChips"
-            :key="chip.id"
-            type="button"
-            role="tab"
-            :aria-selected="statusFilter === chip.id"
-            :class="['lic-chip', `tone-${chip.tone}`, { active: statusFilter === chip.id }]"
-            @click="statusFilter = chip.id"
-          >
-            {{ chip.label }}
-            <span>{{ chip.count }}</span>
-          </button>
-        </div>
-        <div class="lic-toolbar__right">
-          <div class="ord-segment">
-            <button type="button" :class="{ active: scopeFilter === '' }" @click="scopeFilter = ''">All</button>
-            <button type="button" :class="{ active: scopeFilter === 'server' }" @click="scopeFilter = 'server'">Edges</button>
-            <button type="button" :class="{ active: scopeFilter === 'site' }" @click="scopeFilter = 'site'">Sites</button>
-          </div>
-          <select v-if="isAdmin && customerOptions.length > 1" v-model.number="customerFilter" class="ord-select ord-input--sm lic-customer" aria-label="Customer">
-            <option :value="0">All customers</option>
-            <option v-for="c in customerOptions" :key="c.id" :value="c.id">{{ c.name }}</option>
-          </select>
-          <input v-model.trim="search" class="ord-input ord-input--sm lic-search" type="search" :placeholder="isAdmin ? 'Search name or customer' : 'Search edge or site'" />
-        </div>
+    <div v-if="licenses.length" class="lic-toolbar dash-panel">
+      <div class="lic-chips" role="tablist" aria-label="Status">
+        <button
+          v-for="chip in statusChips"
+          :key="chip.id"
+          type="button"
+          role="tab"
+          :aria-selected="statusFilter === chip.id"
+          :class="['lic-chip', `tone-${chip.tone}`, { active: statusFilter === chip.id }]"
+          @click="statusFilter = chip.id"
+        >
+          {{ chip.label }}
+          <span>{{ chip.count }}</span>
+        </button>
       </div>
+      <div class="lic-toolbar__right">
+        <select
+          v-if="isAdmin && customerOptions.length > 1"
+          v-model.number="customerFilter"
+          class="ord-select ord-input--sm lic-customer"
+          aria-label="Customer"
+        >
+          <option :value="0">All customers</option>
+          <option v-for="c in customerOptions" :key="c.id" :value="c.id">{{ c.name }}</option>
+        </select>
+        <input
+          v-model.trim="search"
+          class="ord-input ord-input--sm lic-search"
+          type="search"
+          :placeholder="isAdmin ? 'Search name or customer' : 'Search edge or site'"
+        />
+      </div>
+    </div>
 
-      <div v-if="loading" class="ord-empty"><span class="dash-spinner" /></div>
-      <div v-else-if="loadError" class="ord-error">{{ loadError }}</div>
-      <div v-else-if="!licenses.length" class="lic-empty">
-        <span class="lic-empty__icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8.5-8 9-4.5-.5-8-4-8-9V7l8-4z" /></svg>
-        </span>
-        <h3>No licenses yet</h3>
-        <p>Licenses are issued when an order is paid and set up.</p>
-        <router-link class="primary-btn" :to="{ name: 'order-new' }">Order protection</router-link>
-      </div>
-      <div v-else-if="!visible.length" class="lic-empty lic-empty--small">
-        <p>No licenses match these filters.</p>
-        <button type="button" class="ghost-btn" @click="resetFilters">Clear filters</button>
-      </div>
-      <div v-else class="ord-table-wrap">
-        <table class="ord-table lic-table">
-          <thead>
-            <tr>
-              <th class="lic-check-col">
-                <input
-                  type="checkbox"
-                  :checked="allVisibleSelected"
-                  :indeterminate.prop="someVisibleSelected"
-                  :disabled="!selectableVisible.length"
-                  aria-label="Select all renewable licenses"
-                  @change="toggleAll"
-                />
-              </th>
-              <th><button type="button" class="lic-sort" @click="sortBy('name')">Protected <span>{{ sortMark('name') }}</span></button></th>
-              <th v-if="isAdmin">Customer</th>
-              <th>Status</th>
-              <th><button type="button" class="lic-sort" @click="sortBy('end')">Current period <span>{{ sortMark('end') }}</span></button></th>
-              <th class="num"><button type="button" class="lic-sort" @click="sortBy('price')">Renews at <span>{{ sortMark('price') }}</span></button></th>
-              <th class="lic-actions-col"><span class="sr-only">Actions</span></th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr v-for="license in visible" :key="license.id" :class="{ 'is-selected': selected.includes(license.id) }">
-              <td class="lic-check-col">
-                <input
-                  v-model="selected"
-                  type="checkbox"
-                  :value="license.id"
-                  :disabled="!canSelect(license)"
-                  :title="selectTitle(license)"
-                  :aria-label="`Select ${license.targetName}`"
-                />
-              </td>
-              <td>
-                <div class="lic-target">
-                  <span :class="['lic-target__icon', license.scope === 'site' ? 'is-site' : 'is-edge']" aria-hidden="true">
-                    <svg v-if="license.scope === 'site'" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="6" /><path d="M2 8h12M8 2a9 9 0 0 1 0 12M8 2a9 9 0 0 0 0 12" /></svg>
-                    <svg v-else viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="2" y="2.5" width="12" height="4.5" rx="1.2" /><rect x="2" y="9" width="12" height="4.5" rx="1.2" /><path d="M4.5 4.75h.01M4.5 11.25h.01" /></svg>
-                  </span>
-                  <span class="lic-target__text">
-                    <router-link :to="targetRoute(license)" class="lic-target__name">{{ targetLabel(license) }}</router-link>
-                    <span class="ord-sub">{{ LICENSE_KIND_LABEL[license.kind] || license.kind }} · {{ periodLabel(license.period) }}</span>
-                  </span>
-                </div>
-              </td>
-              <td v-if="isAdmin" class="lic-customer-cell">{{ license.userName || `User #${license.userId}` }}</td>
-              <td>
-                <span class="ord-chip" :class="`tone-${statusMeta(license).tone}`">{{ statusMeta(license).label }}</span>
-                <router-link
-                  v-if="license.renewalOrderId"
-                  class="ord-sub lic-renewal-link"
-                  :to="{ name: 'order-detail', params: { id: license.renewalOrderId } }"
-                >Renewal #{{ license.renewalOrderId }} awaiting payment</router-link>
-                <span v-else-if="license.cancelAtPeriodEnd && license.status !== 'cancelled'" class="ord-sub lic-tone-warn">Won't renew</span>
-              </td>
-              <td>
-                <div class="lic-period">
-                  <span class="lic-period__dates">
-                    {{ formatDate(license.currentPeriodEnd) }}
-                    <span :class="['lic-period__rel', endsTone(license)]">{{ relDays(license.currentPeriodEnd) }}</span>
-                  </span>
-                  <span class="lic-period__bar" aria-hidden="true">
-                    <span :class="endsTone(license)" :style="{ width: `${periodProgress(license)}%` }" />
-                  </span>
-                </div>
-              </td>
-              <td class="num">
-                <template v-if="renewalPrice(license)">
-                  <span class="lic-price">{{ money(renewalPrice(license)) }}</span>
-                  <span class="ord-sub">{{ license.period === 'month' ? 'per month' : 'per year' }}</span>
-                </template>
-                <span v-else class="ord-muted">—</span>
-              </td>
-              <td class="lic-actions-col">
-                <div class="lic-actions">
-                  <button
-                    v-if="canRenew(license)"
-                    type="button"
-                    class="secondary-btn lic-renew"
-                    :disabled="renewing"
-                    @click="renew([license.id], license.period)"
-                  >Renew</button>
+    <div v-if="loading" class="dash-panel ord-empty"><span class="dash-spinner" /></div>
+    <div v-else-if="loadError" class="dash-panel ord-error">{{ loadError }}</div>
+    <div v-else-if="!licenses.length" class="dash-panel lic-empty">
+      <span class="lic-empty__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8.5-8 9-4.5-.5-8-4-8-9V7l8-4z" /></svg>
+      </span>
+      <h3>No licenses yet</h3>
+      <p>Licenses are issued when an order is paid and set up.</p>
+      <router-link class="primary-btn" :to="{ name: 'order-new' }">Order protection</router-link>
+    </div>
+
+    <template v-else>
+      <section
+        v-for="group in licenseGroups"
+        :key="group.id"
+        class="dash-panel lic-panel"
+        :aria-label="group.title"
+      >
+        <header class="lic-section-head">
+          <div class="lic-section-head__title">
+            <span :class="['lic-section-icon', group.id === 'site' ? 'is-site' : 'is-edge']" aria-hidden="true">
+              <svg v-if="group.id === 'site'" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="6" /><path d="M2 8h12M8 2a9 9 0 0 1 0 12M8 2a9 9 0 0 0 0 12" /></svg>
+              <svg v-else viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="2" y="2.5" width="12" height="4.5" rx="1.2" /><rect x="2" y="9" width="12" height="4.5" rx="1.2" /><path d="M4.5 4.75h.01M4.5 11.25h.01" /></svg>
+            </span>
+            <div>
+              <h3>{{ group.title }}</h3>
+              <p>{{ group.hint }}</p>
+            </div>
+          </div>
+          <div class="lic-section-head__meta">
+            <span v-if="group.attention" class="lic-chip tone-warn active">{{ group.attention }} attention</span>
+            <span class="dash-count-tag">{{ group.rows.length }}</span>
+          </div>
+        </header>
+
+        <div v-if="!group.rows.length" class="lic-empty lic-empty--small">
+          <p>{{ group.empty }}</p>
+          <button v-if="statusFilter || search || customerFilter" type="button" class="ghost-btn" @click="resetFilters">Clear filters</button>
+        </div>
+
+        <div v-else class="ord-table-wrap">
+          <table class="ord-table lic-table">
+            <thead>
+              <tr>
+                <th class="lic-check-col">
+                  <input
+                    type="checkbox"
+                    :checked="groupAllSelected(group)"
+                    :indeterminate.prop="groupSomeSelected(group)"
+                    :disabled="!groupSelectable(group).length"
+                    :aria-label="`Select all renewable ${group.id === 'site' ? 'sites' : 'edges'}`"
+                    @change="toggleGroup(group)"
+                  />
+                </th>
+                <th>
+                  <button type="button" class="lic-sort" @click="sortBy('name')">
+                    {{ group.id === 'site' ? 'Site' : 'Edge' }}
+                    <span>{{ sortMark('name') }}</span>
+                  </button>
+                </th>
+                <th v-if="isAdmin">Customer</th>
+                <th>Plan</th>
+                <th>Status</th>
+                <th>
+                  <button type="button" class="lic-sort" @click="sortBy('end')">
+                    Period ends <span>{{ sortMark('end') }}</span>
+                  </button>
+                </th>
+                <th class="num">
+                  <button type="button" class="lic-sort" @click="sortBy('price')">
+                    Renews at <span>{{ sortMark('price') }}</span>
+                  </button>
+                </th>
+                <th class="lic-actions-col"><span class="sr-only">Actions</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr
+                v-for="license in group.rows"
+                :key="license.id"
+                :class="{ 'is-selected': selected.includes(license.id) }"
+                @click="openHistory(license)"
+              >
+                <td class="lic-check-col" @click.stop>
+                  <input
+                    v-model="selected"
+                    type="checkbox"
+                    :value="license.id"
+                    :disabled="!canSelect(license)"
+                    :title="selectTitle(license)"
+                    :aria-label="`Select ${license.targetName}`"
+                  />
+                </td>
+                <td>
+                  <div class="lic-target">
+                    <span class="lic-target__text">
+                      <router-link :to="targetRoute(license)" class="lic-target__name" @click.stop>{{ targetLabel(license) }}</router-link>
+                      <span class="ord-sub">{{ periodLabel(license.period) }} billing</span>
+                    </span>
+                  </div>
+                </td>
+                <td v-if="isAdmin" class="lic-customer-cell">{{ license.userName || `User #${license.userId}` }}</td>
+                <td>
+                  <span class="lic-plan">{{ LICENSE_KIND_LABEL[license.kind] || license.kind }}</span>
+                </td>
+                <td>
+                  <span class="ord-chip" :class="`tone-${statusMeta(license).tone}`">{{ statusMeta(license).label }}</span>
                   <router-link
-                    v-else-if="license.renewalOrderId"
-                    class="primary-btn lic-renew"
+                    v-if="license.renewalOrderId"
+                    class="ord-sub lic-renewal-link"
                     :to="{ name: 'order-detail', params: { id: license.renewalOrderId } }"
-                  >Pay</router-link>
-                  <div class="lic-menu" :class="{ open: menuFor === license.id }">
+                    @click.stop
+                  >Renewal #{{ license.renewalOrderId }} awaiting payment</router-link>
+                  <span v-else-if="license.cancelAtPeriodEnd && license.status !== 'cancelled'" class="ord-sub lic-tone-warn">Won't renew</span>
+                </td>
+                <td>
+                  <div class="lic-period">
+                    <span class="lic-period__dates">
+                      {{ formatDate(license.currentPeriodEnd) }}
+                      <span :class="['lic-period__rel', endsTone(license)]">{{ relDays(license.currentPeriodEnd) }}</span>
+                    </span>
+                    <span class="lic-period__bar" aria-hidden="true">
+                      <span :class="endsTone(license)" :style="{ width: `${periodProgress(license)}%` }" />
+                    </span>
+                  </div>
+                </td>
+                <td class="num">
+                  <template v-if="renewalPrice(license)">
+                    <span class="lic-price">{{ money(renewalPrice(license)) }}</span>
+                    <span class="ord-sub">{{ license.period === 'month' ? 'per month' : 'per year' }}</span>
+                  </template>
+                  <span v-else class="ord-muted">—</span>
+                </td>
+                <td class="lic-actions-col" @click.stop>
+                  <div class="lic-actions">
                     <button
+                      v-if="canRenew(license)"
                       type="button"
-                      class="icon-btn lic-menu__btn"
-                      :aria-expanded="menuFor === license.id"
-                      aria-haspopup="menu"
-                      :aria-label="`More actions for ${targetLabel(license)}`"
-                      @click.stop="toggleMenu(license.id, $event)"
-                    >
-                      <svg viewBox="0 0 16 16" fill="currentColor"><circle cx="3.5" cy="8" r="1.3" /><circle cx="8" cy="8" r="1.3" /><circle cx="12.5" cy="8" r="1.3" /></svg>
-                    </button>
-                    <div v-if="menuFor === license.id" class="lic-menu__pop" role="menu" :style="menuStyle" @click.stop>
-                      <router-link role="menuitem" :to="targetRoute(license)">Open {{ license.scope === 'site' ? 'site' : 'edge' }} settings</router-link>
-                      <router-link
-                        v-if="license.kind === 'L7' && license.scope === 'server' && license.status === 'active'"
-                        role="menuitem"
-                        :to="addL4Route(license)"
-                      >Add L4 protection</router-link>
-                      <router-link v-if="license.orderId" role="menuitem" :to="{ name: 'order-detail', params: { id: license.orderId } }">
-                        View original order #{{ license.orderId }}
-                      </router-link>
-                      <span v-else class="lic-menu__note">Migrated from the tier model</span>
-                      <hr v-if="license.status !== 'cancelled'" />
-                      <button v-if="license.cancelAtPeriodEnd && license.status !== 'cancelled'" type="button" role="menuitem" :disabled="busyId === license.id" @click="resume(license)">
-                        Keep renewing
+                      class="secondary-btn lic-renew"
+                      :disabled="renewing"
+                      @click="renew([license.id], license.period)"
+                    >Renew</button>
+                    <router-link
+                      v-else-if="license.renewalOrderId"
+                      class="primary-btn lic-renew"
+                      :to="{ name: 'order-detail', params: { id: license.renewalOrderId } }"
+                    >Pay</router-link>
+                    <div class="lic-menu" :class="{ open: menuFor === license.id }">
+                      <button
+                        type="button"
+                        class="icon-btn lic-menu__btn"
+                        :aria-expanded="menuFor === license.id"
+                        aria-haspopup="menu"
+                        :aria-label="`More actions for ${targetLabel(license)}`"
+                        @click.stop="toggleMenu(license.id, $event)"
+                      >
+                        <svg viewBox="0 0 16 16" fill="currentColor"><circle cx="3.5" cy="8" r="1.3" /><circle cx="8" cy="8" r="1.3" /><circle cx="12.5" cy="8" r="1.3" /></svg>
                       </button>
-                      <button v-else-if="license.status !== 'cancelled'" type="button" role="menuitem" class="is-danger" @click="openCancel(license)">
-                        Cancel license…
-                      </button>
+                      <div v-if="menuFor === license.id" class="lic-menu__pop" role="menu" :style="menuStyle" @click.stop>
+                        <router-link role="menuitem" :to="targetRoute(license)">Open {{ license.scope === 'site' ? 'site' : 'edge' }} settings</router-link>
+                        <router-link
+                          v-if="license.kind === 'L7' && license.scope === 'server' && license.status === 'active'"
+                          role="menuitem"
+                          :to="addL4Route(license)"
+                        >Add L4 protection</router-link>
+                        <router-link role="menuitem" :to="{ name: 'license-history', params: { id: license.id } }">View license history</router-link>
+                        <router-link v-if="license.orderId" role="menuitem" :to="{ name: 'order-detail', params: { id: license.orderId } }">
+                          View original order #{{ license.orderId }}
+                        </router-link>
+                        <span v-else class="lic-menu__note">Migrated from the tier model</span>
+                        <hr v-if="license.status !== 'cancelled'" />
+                        <button v-if="license.cancelAtPeriodEnd && license.status !== 'cancelled'" type="button" role="menuitem" :disabled="busyId === license.id" @click="resume(license)">
+                          Keep renewing
+                        </button>
+                        <button v-else-if="license.status !== 'cancelled'" type="button" role="menuitem" class="is-danger" @click="openCancel(license)">
+                          Cancel license…
+                        </button>
+                      </div>
                     </div>
                   </div>
-                </div>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
 
       <transition name="lic-bulk">
         <div v-if="selected.length" class="lic-bulk" role="region" aria-label="Bulk renewal">
@@ -223,7 +274,7 @@
           </button>
         </div>
       </transition>
-    </section>
+    </template>
 
     <div v-if="cancelOpen" class="ord-dialog-backdrop" @click.self="cancelOpen = null">
       <div class="ord-dialog" role="dialog" aria-modal="true">
@@ -257,7 +308,14 @@ import { useRouter } from 'vue-router'
 import { useAuth } from '@/stores/auth'
 import { cancelLicense, fetchLicenses, fetchOrderCatalog, renewLicenses, resumeLicense } from '@/api/orders'
 import { notifyError, notifySuccess } from '@/utils/notify'
-import { LICENSE_KIND_LABEL, LICENSE_STATUS, daysUntil, formatDate, formatMoney, periodLabel } from '@/utils/orders'
+import {
+  LICENSE_KIND_LABEL,
+  LICENSE_STATUS,
+  daysUntil,
+  formatDate,
+  formatMoney,
+  periodLabel,
+} from '@/utils/orders'
 
 const SOON_DAYS = 14
 const KIND_CODES = {
@@ -277,7 +335,6 @@ const catalog = ref([])
 const loading = ref(true)
 const loadError = ref('')
 const statusFilter = ref('')
-const scopeFilter = ref('')
 const customerFilter = ref(0)
 const search = ref('')
 const sortKey = ref('end')
@@ -289,6 +346,11 @@ const busyId = ref(0)
 const menuFor = ref(0)
 const cancelOpen = ref(null)
 const cancelImmediate = ref(false)
+
+const openHistory = (license) => {
+  menuFor.value = 0
+  router.push({ name: 'license-history', params: { id: license.id } })
+}
 
 const money = (value) => formatMoney(value)
 
@@ -314,12 +376,8 @@ const unitPrice = (code, period) => {
 const priceFor = (license, period) => (KIND_CODES[license.kind] || []).reduce((sum, code) => sum + unitPrice(code, period), 0)
 const renewalPrice = (license) => priceFor(license, license.period)
 
-const inScope = (license) => {
-  if (scopeFilter.value && license.scope !== scopeFilter.value) return false
-  if (customerFilter.value && license.userId !== customerFilter.value) return false
-  return true
-}
-const scoped = computed(() => licenses.value.filter(inScope))
+const inCustomer = (license) => !customerFilter.value || license.userId === customerFilter.value
+const scoped = computed(() => licenses.value.filter(inCustomer))
 
 const counts = computed(() => {
   const out = { active: 0, soon: 0, past_due: 0, expired: 0, cancelled: 0, ending: 0, attention: 0 }
@@ -341,6 +399,9 @@ const scopeCounts = computed(() => {
   return out
 })
 
+const edgeAttention = computed(() => scoped.value.filter((l) => l.scope === 'server' && needsAttention(l)).length)
+const siteAttention = computed(() => scoped.value.filter((l) => l.scope === 'site' && needsAttention(l)).length)
+
 const statusChips = computed(() => [
   { id: '', label: 'All', count: scoped.value.length, tone: 'neutral' },
   { id: 'active', label: 'Active', count: counts.value.active, tone: 'ok' },
@@ -361,12 +422,6 @@ const nextRenewal = computed(() => {
   const same = upcoming.filter((l) => new Date(l.currentPeriodEnd).toDateString() === day)
   return { date: first.currentPeriodEnd, count: same.length, amount: same.reduce((sum, l) => sum + renewalPrice(l), 0) }
 })
-
-const yearlyCost = computed(() =>
-  scoped.value
-    .filter((l) => renewing_(l) && l.status !== 'expired')
-    .reduce((sum, l) => sum + (l.period === 'month' ? renewalPrice(l) * 12 : renewalPrice(l)), 0),
-)
 
 const customerOptions = computed(() => {
   const map = new Map()
@@ -393,20 +448,74 @@ const matchesStatus = (l) => {
   }
 }
 
-const visible = computed(() => {
-  const needle = search.value.toLowerCase()
-  const rows = scoped.value.filter((l) => {
-    if (!matchesStatus(l)) return false
-    if (!needle) return true
-    return [l.targetName, l.userName, `#${l.targetId}`].filter(Boolean).join(' ').toLowerCase().includes(needle)
-  })
+const sortedRows = (rows) => {
   const dir = sortDir.value
   const key = sortKey.value
-  return rows.sort((a, b) => {
+  return [...rows].sort((a, b) => {
     if (key === 'name') return dir * targetLabel(a).localeCompare(targetLabel(b))
     if (key === 'price') return dir * (renewalPrice(a) - renewalPrice(b))
     return dir * (Date.parse(a.currentPeriodEnd) - Date.parse(b.currentPeriodEnd))
   })
+}
+
+const filteredOf = (scope) => {
+  const needle = search.value.toLowerCase()
+  return sortedRows(
+    scoped.value.filter((l) => {
+      if (l.scope !== scope) return false
+      if (!matchesStatus(l)) return false
+      if (!needle) return true
+      return [l.targetName, l.userName, `#${l.targetId}`].filter(Boolean).join(' ').toLowerCase().includes(needle)
+    }),
+  )
+}
+
+const hasScope = (scope) => licenses.value.some((l) => l.scope === scope && inCustomer(l))
+
+const licenseGroups = computed(() => {
+  const groups = []
+  if (hasScope('server') || !licenses.value.length) {
+    const rows = filteredOf('server')
+    groups.push({
+      id: 'server',
+      title: 'Edges',
+      hint: 'L4 / L7 / Unified protection on your servers',
+      rows,
+      attention: rows.filter(needsAttention).length,
+      empty: statusFilter.value || search.value || customerFilter.value
+        ? 'No edge licenses match these filters.'
+        : 'No edge licenses yet.',
+    })
+  }
+  if (hasScope('site') || !licenses.value.length) {
+    const rows = filteredOf('site')
+    groups.push({
+      id: 'site',
+      title: 'Sites',
+      hint: 'One license per domain on your edges or the platform',
+      rows,
+      attention: rows.filter(needsAttention).length,
+      empty: statusFilter.value || search.value || customerFilter.value
+        ? 'No site licenses match these filters.'
+        : 'No site licenses yet.',
+    })
+  }
+  // Always show both sections when there is any inventory, even if one scope is empty.
+  if (licenses.value.length && groups.length === 1) {
+    const missing = groups[0].id === 'server' ? 'site' : 'server'
+    const rows = filteredOf(missing)
+    groups.splice(missing === 'server' ? 0 : 1, 0, {
+      id: missing,
+      title: missing === 'site' ? 'Sites' : 'Edges',
+      hint: missing === 'site'
+        ? 'One license per domain on your edges or the platform'
+        : 'L4 / L7 / Unified protection on your servers',
+      rows,
+      attention: rows.filter(needsAttention).length,
+      empty: missing === 'site' ? 'No site licenses yet.' : 'No edge licenses yet.',
+    })
+  }
+  return groups
 })
 
 const sortBy = (key) => {
@@ -420,7 +529,6 @@ const sortMark = (key) => (sortKey.value === key ? (sortDir.value > 0 ? '↑' : 
 
 const resetFilters = () => {
   statusFilter.value = ''
-  scopeFilter.value = ''
   customerFilter.value = 0
   search.value = ''
 }
@@ -465,24 +573,36 @@ const selectTitle = (license) => {
   return ''
 }
 
-const selectableVisible = computed(() => {
-  const owner = selectedOwner.value ?? visible.value.find(canRenew)?.userId
-  return visible.value.filter((l) => canRenew(l) && l.userId === owner)
-})
-const allVisibleSelected = computed(
-  () => selectableVisible.value.length > 0 && selectableVisible.value.every((l) => selected.value.includes(l.id)),
-)
-const someVisibleSelected = computed(() => selected.value.length > 0 && !allVisibleSelected.value)
-const toggleAll = () => {
-  selected.value = allVisibleSelected.value ? [] : selectableVisible.value.map((l) => l.id)
+const groupSelectable = (group) => {
+  const owner = selectedOwner.value ?? group.rows.find(canRenew)?.userId
+  return group.rows.filter((l) => canRenew(l) && l.userId === owner)
+}
+const groupAllSelected = (group) => {
+  const rows = groupSelectable(group)
+  return rows.length > 0 && rows.every((l) => selected.value.includes(l.id))
+}
+const groupSomeSelected = (group) => {
+  const rows = groupSelectable(group)
+  const n = rows.filter((l) => selected.value.includes(l.id)).length
+  return n > 0 && n < rows.length
+}
+const toggleGroup = (group) => {
+  const rows = groupSelectable(group)
+  const ids = new Set(rows.map((l) => l.id))
+  if (groupAllSelected(group)) {
+    selected.value = selected.value.filter((id) => !ids.has(id))
+  } else {
+    const keep = selected.value.filter((id) => !ids.has(id))
+    selected.value = [...keep, ...rows.map((l) => l.id)]
+  }
 }
 
 const selectedTotal = computed(() =>
   licenses.value.filter((l) => selected.value.includes(l.id)).reduce((sum, l) => sum + priceFor(l, renewPeriod.value), 0),
 )
 
-watch([scopeFilter, customerFilter], () => {
-  selected.value = selected.value.filter((id) => visible.value.some((l) => l.id === id))
+watch(customerFilter, () => {
+  selected.value = selected.value.filter((id) => licenses.value.some((l) => l.id === id && inCustomer(l)))
 })
 
 const addL4Route = (license) => {
@@ -603,12 +723,13 @@ onBeforeUnmount(() => {
   --lic-accent: var(--dorian-viper-400, var(--app-accent, #3fbd85));
   --lic-warn: var(--dorian-warn, #e0a83f);
   --lic-danger: var(--dorian-danger, #e15241);
+  --lic-edge: var(--dorian-l4, #6b9fd4);
+  --lic-site: var(--dorian-l7, #8fa3b8);
   display: flex;
   flex-direction: column;
   gap: 14px;
 }
 
-/* summary */
 .lic-summary {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -631,6 +752,22 @@ onBeforeUnmount(() => {
   min-width: 0;
 }
 
+.lic-stat--edge { --stat-tone: var(--lic-edge); }
+.lic-stat--site { --stat-tone: var(--lic-site); }
+
+.lic-stat--edge::before,
+.lic-stat--site::before,
+.lic-stat--attention::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 12px;
+  bottom: 12px;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--stat-tone);
+}
+
 .lic-stat__label {
   font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
   font-size: 10px;
@@ -650,12 +787,6 @@ onBeforeUnmount(() => {
   text-overflow: ellipsis;
 }
 
-.lic-stat__value small {
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--app-text-muted);
-}
-
 .lic-stat__hint {
   font-size: 11.5px;
   color: var(--app-text-muted);
@@ -670,34 +801,13 @@ onBeforeUnmount(() => {
   transition: border-color 0.15s ease, background 0.15s ease;
 }
 
-.lic-stat--attention::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 12px;
-  bottom: 12px;
-  width: 2px;
-  border-radius: 2px;
-  background: var(--stat-tone);
-}
-
-.lic-stat--attention.is-bad {
-  --stat-tone: var(--lic-warn);
-}
-
-.lic-stat--attention.is-bad .lic-stat__value {
-  color: var(--lic-warn);
-}
+.lic-stat--attention.is-bad { --stat-tone: var(--lic-warn); }
+.lic-stat--attention.is-bad .lic-stat__value { color: var(--lic-warn); }
 
 .lic-stat--attention:hover,
 .lic-stat--attention.active {
   border-color: color-mix(in srgb, var(--stat-tone) 50%, var(--app-border));
   background: color-mix(in srgb, var(--stat-tone) 6%, var(--app-surface));
-}
-
-/* toolbar */
-.lic-panel {
-  gap: 14px;
 }
 
 .lic-toolbar {
@@ -706,6 +816,7 @@ onBeforeUnmount(() => {
   justify-content: space-between;
   gap: 10px;
   flex-wrap: wrap;
+  padding: 12px 14px;
 }
 
 .lic-toolbar__right {
@@ -753,10 +864,9 @@ onBeforeUnmount(() => {
 .lic-chip.tone-warn { --chip-tone: var(--lic-warn); }
 .lic-chip.tone-danger { --chip-tone: var(--lic-danger); }
 .lic-chip.tone-neutral { --chip-tone: var(--app-text); }
+.lic-chip.tone-muted { --chip-tone: var(--app-text-muted); }
 
-.lic-chip:hover {
-  color: var(--app-text);
-}
+.lic-chip:hover { color: var(--app-text); }
 
 .lic-chip.active {
   color: var(--app-heading);
@@ -764,18 +874,65 @@ onBeforeUnmount(() => {
   background: color-mix(in srgb, var(--chip-tone) 10%, transparent);
 }
 
-.lic-search {
-  width: 220px;
+.lic-search { width: 220px; }
+.lic-customer { width: 180px; }
+
+.lic-panel { gap: 0; padding-bottom: 0; overflow: hidden; }
+
+.lic-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border-bottom: 0.5px solid var(--app-border);
+  background: color-mix(in srgb, var(--app-surface-muted) 55%, var(--app-surface));
 }
 
-.lic-customer {
-  width: 180px;
+.lic-section-head__title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
 }
 
-/* table */
-.lic-table th {
-  white-space: nowrap;
+.lic-section-head__title h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 650;
+  color: var(--app-heading);
 }
+
+.lic-section-head__title p {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--app-text-muted);
+}
+
+.lic-section-head__meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.lic-section-icon {
+  --icon-tone: var(--lic-edge);
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  color: var(--icon-tone);
+  background: color-mix(in srgb, var(--icon-tone) 14%, transparent);
+}
+
+.lic-section-icon.is-site { --icon-tone: var(--lic-site); }
+.lic-section-icon svg { width: 16px; height: 16px; }
+
+.lic-table { margin: 0; }
+.lic-table th { white-space: nowrap; }
 
 .lic-sort {
   padding: 0;
@@ -794,13 +951,8 @@ onBeforeUnmount(() => {
   color: var(--lic-accent);
 }
 
-.lic-check-col {
-  width: 34px;
-}
-
-.lic-check-col input {
-  accent-color: var(--lic-accent);
-}
+.lic-check-col { width: 34px; }
+.lic-check-col input { accent-color: var(--lic-accent); }
 
 .lic-table tbody tr.is-selected {
   background: color-mix(in srgb, var(--lic-accent) 6%, transparent);
@@ -811,27 +963,6 @@ onBeforeUnmount(() => {
   align-items: center;
   gap: 10px;
   min-width: 0;
-}
-
-.lic-target__icon {
-  --icon-tone: var(--dorian-l7, #8fa3b8);
-  flex: none;
-  width: 30px;
-  height: 30px;
-  border-radius: 8px;
-  display: grid;
-  place-items: center;
-  color: var(--icon-tone);
-  background: color-mix(in srgb, var(--icon-tone) 13%, transparent);
-}
-
-.lic-target__icon.is-edge {
-  --icon-tone: var(--dorian-l4, #6b9fd4);
-}
-
-.lic-target__icon svg {
-  width: 15px;
-  height: 15px;
 }
 
 .lic-target__text {
@@ -855,19 +986,26 @@ onBeforeUnmount(() => {
   text-decoration: underline;
 }
 
+.lic-plan {
+  font-size: 12.5px;
+  font-weight: 550;
+  color: var(--app-text);
+  white-space: nowrap;
+}
+
 .lic-customer-cell {
   color: var(--app-text-muted);
   white-space: nowrap;
 }
 
 .lic-renewal-link {
+  display: block;
+  margin-top: 3px;
   color: var(--lic-warn);
   text-decoration: none;
 }
 
-.lic-renewal-link:hover {
-  text-decoration: underline;
-}
+.lic-renewal-link:hover { text-decoration: underline; }
 
 .lic-period {
   display: flex;
@@ -876,9 +1014,7 @@ onBeforeUnmount(() => {
   min-width: 150px;
 }
 
-.lic-period__dates {
-  white-space: nowrap;
-}
+.lic-period__dates { white-space: nowrap; }
 
 .lic-period__rel {
   margin-left: 6px;
@@ -931,19 +1067,9 @@ onBeforeUnmount(() => {
   text-decoration: none;
 }
 
-.lic-menu {
-  position: relative;
-}
-
-.lic-menu__btn {
-  width: 30px;
-  height: 30px;
-}
-
-.lic-menu__btn svg {
-  width: 15px;
-  height: 15px;
-}
+.lic-menu { position: relative; }
+.lic-menu__btn { width: 30px; height: 30px; }
+.lic-menu__btn svg { width: 15px; height: 15px; }
 
 .lic-menu.open .lic-menu__btn {
   color: var(--app-heading);
@@ -986,9 +1112,7 @@ onBeforeUnmount(() => {
   color: var(--app-heading);
 }
 
-.lic-menu__pop button.is-danger {
-  color: var(--lic-danger);
-}
+.lic-menu__pop button.is-danger { color: var(--lic-danger); }
 
 .lic-menu__pop hr {
   margin: 4px 2px;
@@ -1002,7 +1126,6 @@ onBeforeUnmount(() => {
   color: var(--app-text-muted);
 }
 
-/* bulk bar */
 .lic-bulk {
   position: sticky;
   bottom: 12px;
@@ -1018,25 +1141,15 @@ onBeforeUnmount(() => {
   box-shadow: 0 12px 30px -16px rgb(0 0 0 / 60%);
 }
 
-.lic-bulk__count {
-  font-size: 13px;
-  color: var(--app-text);
-}
-
-.lic-bulk__count strong {
-  color: var(--app-heading);
-}
-
+.lic-bulk__count { font-size: 13px; color: var(--app-text); }
+.lic-bulk__count strong { color: var(--app-heading); }
 .lic-bulk__total {
   font-size: 15px;
   font-weight: 700;
   color: var(--app-heading);
   font-variant-numeric: tabular-nums;
 }
-
-.lic-bulk__spacer {
-  flex: 1;
-}
+.lic-bulk__spacer { flex: 1; }
 
 .lic-bulk-enter-active,
 .lic-bulk-leave-active {
@@ -1049,7 +1162,6 @@ onBeforeUnmount(() => {
   transform: translateY(6px);
 }
 
-/* empty */
 .lic-empty {
   display: flex;
   flex-direction: column;
@@ -1076,9 +1188,7 @@ onBeforeUnmount(() => {
   text-decoration: none;
 }
 
-.lic-empty--small {
-  padding: 24px 20px;
-}
+.lic-empty--small { padding: 28px 20px; }
 
 .lic-empty__icon {
   width: 44px;
@@ -1090,10 +1200,7 @@ onBeforeUnmount(() => {
   background: color-mix(in srgb, var(--lic-accent) 12%, transparent);
 }
 
-.lic-empty__icon svg {
-  width: 22px;
-  height: 22px;
-}
+.lic-empty__icon svg { width: 22px; height: 22px; }
 
 .sr-only {
   position: absolute;
@@ -1105,19 +1212,16 @@ onBeforeUnmount(() => {
 }
 
 @media (max-width: 1100px) {
-  .lic-summary {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+  .lic-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 640px) {
-  .lic-summary {
-    grid-template-columns: 1fr;
-  }
-
+  .lic-summary { grid-template-columns: 1fr; }
   .lic-search,
-  .lic-customer {
-    width: 100%;
-  }
+  .lic-customer { width: 100%; }
+}
+
+.lic-table tbody tr {
+  cursor: pointer;
 }
 </style>

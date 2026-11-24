@@ -134,7 +134,7 @@
               <span>Orders</span>
             </RouterLink>
           </li>
-          <li :class="['nav-item', isRouteActive('server-license') ? 'active' : '']">
+          <li :class="['nav-item', isLicenseRoute ? 'active' : '']">
             <RouterLink to="/app/license">
               <span class="nav-icon">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
@@ -293,6 +293,7 @@ const isDocsRoute = computed(
 
 const isRouteActive = (name) => route.name === name
 const isOrdersRoute = computed(() => ['orders', 'order-new', 'order-detail', 'order-edit'].includes(route.name))
+const isLicenseRoute = computed(() => ['server-license', 'license-history'].includes(route.name))
 /** Pages that render theme/user controls in their own dash-topbar. */
 const hideShellTopbar = computed(
   () =>

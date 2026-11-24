@@ -4,7 +4,7 @@
       <div class="dash-topbar__left">
         <p class="dash-kicker">Billing</p>
         <h2>Licensing</h2>
-        <p>Every protected edge and site, when it renews and what it costs. Renew before the period ends to keep changes unlocked.</p>
+        <p>Manage edge and site licenses separately — renewals, cancellations, and what each one costs.</p>
       </div>
       <div class="dash-topbar__right">
         <router-link class="ord-cta-btn license-head-btn" :to="{ name: 'order-new' }">

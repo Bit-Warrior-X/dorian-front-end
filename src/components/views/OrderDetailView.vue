@@ -56,7 +56,7 @@
       <div class="od-layout">
         <div class="od-main">
           <section class="dash-panel">
-            <div class="dash-panel-head"><h3>Charges</h3></div>
+            <div class="dash-panel-head"><h3>What was purchased</h3></div>
             <div class="ord-receipt">
               <div v-for="item in order.items" :key="item.code" class="ord-receipt__row">
                 <span>
@@ -72,9 +72,48 @@
                 <span>Total</span>
                 <strong>{{ formatMoney(order.total, order.currency) }}</strong>
               </div>
+              <p v-if="purchaseSummary" class="ord-muted od-foot">{{ purchaseSummary }}</p>
               <p v-if="order.details?.coTermEnd" class="ord-muted od-foot">
                 Prorated to end on {{ formatDate(order.details.coTermEnd) }} with your existing licenses.
               </p>
+            </div>
+          </section>
+
+          <section v-if="orderLicenses.length" class="dash-panel">
+            <div class="dash-panel-head">
+              <h3>Licenses <span class="dash-count-tag">{{ orderLicenses.length }}</span></h3>
+            </div>
+            <div class="ord-table-wrap">
+              <table class="ord-table">
+                <thead>
+                  <tr>
+                    <th>Protected</th>
+                    <th>Plan</th>
+                    <th>Status</th>
+                    <th>Valid until</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr v-for="license in orderLicenses" :key="license.id">
+                    <td>
+                      <router-link
+                        v-if="licenseTargetRoute(license)"
+                        :to="licenseTargetRoute(license)"
+                        class="ord-strong od-link"
+                      >{{ licenseTargetLabel(license) }}</router-link>
+                      <span v-else class="ord-strong">{{ licenseTargetLabel(license) }}</span>
+                      <span class="ord-sub">{{ license.scope === 'site' ? 'Site' : 'Edge' }} #{{ license.targetId }}</span>
+                    </td>
+                    <td>{{ LICENSE_KIND_LABEL[license.kind] || license.kind }}</td>
+                    <td>
+                      <span class="ord-chip" :class="`tone-${(LICENSE_STATUS[license.status] || {}).tone || 'muted'}`">
+                        {{ (LICENSE_STATUS[license.status] || {}).label || license.status }}
+                      </span>
+                    </td>
+                    <td>{{ formatDate(license.currentPeriodEnd) }}</td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
           </section>
 
@@ -82,18 +121,34 @@
             <div class="dash-panel-head"><h3>Edges <span class="dash-count-tag">{{ order.details.edges.length }}</span></h3></div>
             <div class="ord-table-wrap">
               <table class="ord-table">
-                <thead><tr><th>Name</th><th>IP</th><th>SSH</th><th>Layers</th><th>Setup</th></tr></thead>
+                <thead><tr><th>Edge</th><th>Type</th><th>Layers</th><th>Access</th><th>Result</th></tr></thead>
                 <tbody>
                   <tr v-for="(edge, index) in order.details.edges" :key="index">
-                    <td class="ord-strong">{{ edge.name }}</td>
-                    <td class="mono">{{ edge.ip }}</td>
-                    <td class="muted">{{ edge.sshUser || 'root' }}@:{{ edge.sshPort || 22 }} · {{ edge.sshAuthType === 'key' ? 'key' : 'password' }}</td>
-                    <td>{{ [edge.l4 && 'L4', edge.l7 && 'L7'].filter(Boolean).join(' + ') }}</td>
                     <td>
-                      <router-link v-if="edge.serverId" :to="{ name: 'server-settings', query: { server: String(edge.serverId) } }" class="ord-chip tone-ok">Edge #{{ edge.serverId }}</router-link>
+                      <span class="ord-strong">{{ edge.name || `Edge ${index + 1}` }}</span>
+                      <span v-if="edge.ip" class="ord-sub mono">{{ edge.ip }}</span>
+                    </td>
+                    <td>
+                      <span class="ord-chip" :class="isRegisteredEdge(edge) ? 'tone-info' : 'tone-muted'">
+                        {{ isRegisteredEdge(edge) ? 'Registered' : 'New install' }}
+                      </span>
+                    </td>
+                    <td>{{ edgeLayers(edge) }}</td>
+                    <td class="muted">{{ edgeAccessLabel(edge) }}</td>
+                    <td>
+                      <router-link
+                        v-if="edge.serverId && order.status === 'active'"
+                        :to="{ name: 'server-settings', query: { server: String(edge.serverId) } }"
+                        class="ord-chip tone-ok"
+                      >Edge #{{ edge.serverId }} · live</router-link>
+                      <router-link
+                        v-else-if="isRegisteredEdge(edge)"
+                        :to="{ name: 'server-settings', query: { server: String(edge.serverId) } }"
+                        class="ord-chip tone-info"
+                      >Edge #{{ edge.serverId }} · license only</router-link>
                       <span v-else-if="edge.error" class="ord-chip tone-danger" :title="edge.error">Failed</span>
-                      <span v-else class="ord-chip tone-muted">Pending</span>
-                      <span v-if="edge.error && !edge.serverId" class="ord-sub od-err">{{ edge.error }}</span>
+                      <span v-else class="ord-chip tone-muted">{{ edgePendingLabel }}</span>
+                      <span v-if="edge.error" class="ord-sub od-err">{{ edge.error }}</span>
                     </td>
                   </tr>
                 </tbody>
@@ -114,19 +169,38 @@
             <div class="dash-panel-head"><h3>Sites <span class="dash-count-tag">{{ order.details.sites.length }}</span></h3></div>
             <div class="ord-table-wrap">
               <table class="ord-table">
-                <thead><tr><th>Domain</th><th>Origins</th><th>Served by</th><th>Setup</th></tr></thead>
+                <thead><tr><th>Site</th><th>Type</th><th>Origins</th><th>Served by</th><th>Result</th></tr></thead>
                 <tbody>
                   <tr v-for="(site, index) in order.details.sites" :key="index">
-                    <td class="ord-strong">{{ site.domain }}</td>
-                    <td class="mono">
-                      <div v-for="origin in siteOrigins(site)" :key="`${origin.protocol}${origin.address}`">{{ origin.protocol }}://{{ origin.address }}</div>
-                    </td>
-                    <td class="muted">{{ site.placement === 'platform' ? 'Dorian platform edge' : site.serverIds?.length ? `Edge #${site.serverIds.join(', #')}` : 'Edge(s) in this order' }}</td>
+                    <td class="ord-strong">{{ site.domain || `Site ${index + 1}` }}</td>
                     <td>
-                      <router-link v-if="site.siteId" :to="{ name: 'site-settings', query: { siteId: String(site.siteId) } }" class="ord-chip tone-ok">Site #{{ site.siteId }}</router-link>
+                      <span class="ord-chip" :class="isRegisteredSite(site) ? 'tone-info' : 'tone-muted'">
+                        {{ isRegisteredSite(site) ? 'From Sites' : 'New site' }}
+                      </span>
+                    </td>
+                    <td class="mono">
+                      <template v-if="siteOrigins(site).length">
+                        <div v-for="origin in siteOrigins(site)" :key="`${origin.protocol}${origin.address}`">
+                          {{ origin.protocol }}://{{ origin.address }}
+                        </div>
+                      </template>
+                      <span v-else class="ord-muted">{{ isRegisteredSite(site) ? 'Already configured on the site' : '—' }}</span>
+                    </td>
+                    <td class="muted">{{ sitePlacementLabel(site) }}</td>
+                    <td>
+                      <router-link
+                        v-if="site.siteId && order.status === 'active'"
+                        :to="{ name: 'site-settings', query: { siteId: String(site.siteId) } }"
+                        class="ord-chip tone-ok"
+                      >Site #{{ site.siteId }} · live</router-link>
+                      <router-link
+                        v-else-if="isRegisteredSite(site)"
+                        :to="{ name: 'site-settings', query: { siteId: String(site.siteId) } }"
+                        class="ord-chip tone-info"
+                      >Site #{{ site.siteId }} · license only</router-link>
                       <span v-else-if="site.error" class="ord-chip tone-danger">Failed</span>
-                      <span v-else class="ord-chip tone-muted">Pending</span>
-                      <span v-if="site.error" class="ord-sub" :class="{ 'od-err': !site.siteId }">{{ site.error }}</span>
+                      <span v-else class="ord-chip tone-muted">{{ sitePendingLabel }}</span>
+                      <span v-if="site.error" class="ord-sub" :class="{ 'od-err': order.status !== 'active' }">{{ site.error }}</span>
                     </td>
                   </tr>
                 </tbody>
@@ -134,8 +208,20 @@
             </div>
           </section>
 
-          <section v-if="order.details?.renewLicenseIds?.length" class="dash-panel">
-            <div class="dash-panel-head"><h3>Licenses renewed</h3></div>
+          <section v-if="order.details?.platformServerIds?.length" class="dash-panel">
+            <div class="dash-panel-head"><h3>Platform edges used</h3></div>
+            <div class="od-upgrades">
+              <router-link
+                v-for="id in order.details.platformServerIds"
+                :key="id"
+                class="ord-chip tone-info"
+                :to="{ name: 'server-settings', query: { server: String(id) } }"
+              >Edge #{{ id }}</router-link>
+            </div>
+          </section>
+
+          <section v-if="order.details?.renewLicenseIds?.length && !orderLicenses.length" class="dash-panel">
+            <div class="dash-panel-head"><h3>Licenses to renew</h3></div>
             <div class="od-upgrades">
               <span v-for="id in order.details.renewLicenseIds" :key="id" class="ord-chip tone-info">License #{{ id }}</span>
             </div>
@@ -156,11 +242,18 @@
               <template v-if="isAdmin">
                 <dt>Customer</dt><dd>{{ order.userName || `User #${order.userId}` }}<span v-if="order.userEmail" class="ord-sub">{{ order.userEmail }}</span></dd>
               </template>
+              <dt>Status</dt>
+              <dd>
+                {{ statusMeta.label }}
+                <span v-if="statusMeta.hint" class="ord-sub">{{ statusMeta.hint }}</span>
+              </dd>
               <dt>Kind</dt><dd class="od-cap">{{ order.kind }}</dd>
+              <dt>Billing</dt><dd>{{ periodLabel(order.period) }}</dd>
               <template v-if="order.parentOrderId">
                 <dt>Adds to</dt>
                 <dd><router-link :to="{ name: 'order-detail', params: { id: order.parentOrderId } }">Order #{{ order.parentOrderId }}</router-link></dd>
               </template>
+              <dt>Contents</dt><dd>{{ contentsSummary }}</dd>
               <dt>Paid</dt><dd>{{ formatMoney(order.paidTotal, order.currency) }} of {{ formatMoney(order.total, order.currency) }}</dd>
               <template v-if="order.note">
                 <dt>Note</dt><dd class="od-note">{{ order.note }}</dd>
@@ -218,7 +311,11 @@
     <div v-if="approveOpen" class="ord-dialog-backdrop" @click.self="approveOpen = false">
       <form class="ord-dialog" @submit.prevent="doApprove">
         <h3>{{ order.error ? 'Retry setup' : 'Approve & set up' }}</h3>
-        <p>Edges are installed over SSH with the version you choose, then sites are created and licenses issued. Steps that already finished are skipped.</p>
+        <p>
+          New edges are installed over SSH with the version you choose. Registered edges and sites are licensed in place.
+          Steps that already finished are skipped.
+        </p>
+        <p v-if="!approveEdges.length && !needsPlatform" class="ord-note">All selected edges are already registered — setup will only issue licenses.</p>
         <div v-for="row in approveEdges" :key="row.index" class="ord-field">
           <span>{{ row.name }} · {{ row.ip }}</span>
           <select v-model="row.versionUuid" class="ord-select" required>
@@ -227,7 +324,8 @@
           </select>
         </div>
         <div v-if="needsPlatform" class="ord-field">
-          <span>Platform edges for the sites</span>
+          <span>Platform edge(s) for the sites</span>
+          <p class="ord-muted">Sites are assigned to the edges you select here. Pick at least one.</p>
           <p v-if="!platformEdges.length" class="ord-note ord-note--warn">
             No edges are marked as platform yet. Mark them under Orders → Platform edges first.
           </p>
@@ -275,6 +373,8 @@ import {
 } from '@/api/orders'
 import { notifyError, notifySuccess } from '@/utils/notify'
 import {
+  LICENSE_KIND_LABEL,
+  LICENSE_STATUS,
   formatDate,
   formatDateTime,
   formatMoney,
@@ -282,9 +382,11 @@ import {
   periodLabel,
   purposeTitle,
 } from '@/utils/orders'
+import { useAlarms } from '@/stores/alarms'
 
 const route = useRoute()
 const auth = useAuth()
+const alarms = useAlarms()
 const isAdmin = computed(() => String(auth.state.user?.role || '').toLowerCase() === 'admin')
 
 const orderId = computed(() => Number(route.params.id))
@@ -292,6 +394,8 @@ const order = ref(null)
 const loading = ref(true)
 const loadError = ref('')
 const busy = ref(false)
+const lastKnownStatus = ref('')
+const lastKnownError = ref('')
 
 const statusMeta = computed(() => orderStatusMeta(order.value))
 const isRunning = computed(() => order.value?.status === 'provisioning' && !order.value?.error)
@@ -319,19 +423,120 @@ const siteOrigins = (site) =>
 
 const upgradeDone = (id) => (order.value?.details?.upgradesDone || []).includes(id)
 
+// Registered edges are selected with serverId and never get a deploy versionUuid.
+// New installs receive versionUuid at approve time, then serverId after create.
+const isRegisteredEdge = (edge) => Boolean(edge?.serverId) && !edge?.versionUuid
+// Registered sites are ordered with siteId and no origins on the order row.
+const isRegisteredSite = (site) => Boolean(site?.siteId) && !siteOrigins(site).length
+const edgeLayers = (edge) => [edge.l4 && 'L4', edge.l7 && 'L7'].filter(Boolean).join(' + ') || '—'
+const edgeAccessLabel = (edge) => {
+  if (isRegisteredEdge(edge)) return 'Already installed · license only'
+  const auth = edge.sshAuthType === 'key' ? 'SSH key' : 'SSH password'
+  const ready = edge.hasSshKey || edge.hasSshPassword || edge.sshPassword || edge.sshPrivateKey
+  return `${edge.sshUser || 'root'}@${edge.ip || '—'}:${edge.sshPort || 22} · ${auth}${ready ? '' : ' · credentials missing'}`
+}
+const sitePlacementLabel = (site) => {
+  if (site.placement === 'platform') return 'Dorian platform edge'
+  if (site.serverIds?.length) return `Edge #${site.serverIds.join(', #')}`
+  if (isRegisteredSite(site)) return 'Edges already assigned on the site'
+  return 'Edge(s) in this order'
+}
+const edgePendingLabel = computed(() => {
+  const s = order.value?.status
+  if (s === 'draft') return 'Not submitted'
+  if (s === 'awaiting_payment') return 'After payment'
+  if (s === 'awaiting_setup') return 'Waiting for setup'
+  if (s === 'provisioning') return 'Installing…'
+  return 'Pending'
+})
+const sitePendingLabel = computed(() => {
+  const s = order.value?.status
+  if (s === 'draft') return 'Not submitted'
+  if (s === 'awaiting_payment') return 'After payment'
+  if (s === 'awaiting_setup') return 'Waiting for setup'
+  if (s === 'provisioning') return 'Creating…'
+  return 'Pending'
+})
+const orderLicenses = computed(() => (Array.isArray(order.value?.licenses) ? order.value.licenses : []))
+
+const contentsSummary = computed(() => {
+  const d = order.value?.details
+  if (!d) return '—'
+  const parts = []
+  if (d.edges?.length) parts.push(`${d.edges.length} edge${d.edges.length === 1 ? '' : 's'}`)
+  if (d.sites?.length) parts.push(`${d.sites.length} site${d.sites.length === 1 ? '' : 's'}`)
+  if (d.upgradeServerIds?.length) parts.push(`${d.upgradeServerIds.length} L4 upgrade${d.upgradeServerIds.length === 1 ? '' : 's'}`)
+  if (d.renewLicenseIds?.length) parts.push(`${d.renewLicenseIds.length} renewal${d.renewLicenseIds.length === 1 ? '' : 's'}`)
+  if (orderLicenses.value.length) parts.push(`${orderLicenses.value.length} license${orderLicenses.value.length === 1 ? '' : 's'}`)
+  return parts.join(' · ') || '—'
+})
+
+const purchaseSummary = computed(() => {
+  const d = order.value?.details
+  if (!d) return ''
+  const parts = []
+  if (orderLicenses.value.length) {
+    for (const license of orderLicenses.value) {
+      parts.push(`${licenseTargetLabel(license)} · ${LICENSE_KIND_LABEL[license.kind] || license.kind}`)
+    }
+  } else {
+    for (const edge of d.edges || []) {
+      const name = edge.name || edge.ip || (edge.serverId ? `Edge #${edge.serverId}` : 'Edge')
+      const layers = [edge.l4 && 'L4', edge.l7 && 'L7'].filter(Boolean).join('+') || 'license'
+      parts.push(`${name} (${layers})`)
+    }
+    for (const id of d.upgradeServerIds || []) parts.push(`L4 upgrade on edge #${id}`)
+    for (const site of d.sites || []) {
+      const domain = site.domain || (site.siteId ? `Site #${site.siteId}` : 'Site')
+      parts.push(site.placement === 'platform' ? `${domain} on platform` : domain)
+    }
+    if (d.renewLicenseIds?.length) {
+      parts.push(`${d.renewLicenseIds.length} license renewal${d.renewLicenseIds.length === 1 ? '' : 's'}`)
+    }
+  }
+  return parts.length ? `Covers: ${parts.join(' · ')}` : ''
+})
+
+const licenseTargetLabel = (license) =>
+  license?.targetName || `${license?.scope === 'site' ? 'Site' : 'Edge'} #${license?.targetId || '?'}`
+
+const licenseTargetRoute = (license) => {
+  if (!license?.targetId) return null
+  if (license.scope === 'site') return { name: 'site-settings', query: { siteId: String(license.targetId) } }
+  return { name: 'server-settings', query: { server: String(license.targetId) } }
+}
+
+const announceCompletion = (next) => {
+  if (!next) return
+  const summary = purchaseSummary.value || contentsSummary.value
+  if (next.status === 'active') {
+    const title = next.kind === 'renewal' ? `Renewal #${next.id} completed` : `Order #${next.id} completed`
+    const body = next.kind === 'renewal'
+      ? `Licenses extended. ${summary}`
+      : `Setup finished — protection is licensed and live. ${summary}`
+    notifySuccess(title, body)
+    void alarms.load()
+    return
+  }
+  if (next.status === 'provisioning' && next.error) {
+    notifyError(`Order #${next.id} setup did not finish`, next.error)
+    void alarms.load()
+  }
+}
+
 const nextStepTitle = computed(() => {
   const o = order.value
   switch (o?.status) {
     case 'draft':
       return 'Draft — not submitted'
     case 'awaiting_payment':
-      return isAdmin.value ? 'Waiting for the customer’s payment' : 'Waiting for your payment'
+      return isAdmin.value ? 'In progress · waiting for payment' : 'In progress · waiting for your payment'
     case 'awaiting_setup':
-      return isAdmin.value ? 'Paid — ready for setup' : 'Payment received'
+      return isAdmin.value ? 'In progress · paid, ready for setup' : 'In progress · payment received'
     case 'provisioning':
-      return o.error ? 'Setup needs attention' : 'Setting up'
+      return o.error ? 'In progress · setup needs attention' : 'In progress · setting up'
     case 'active':
-      return 'Active'
+      return 'Completed — licenses are live'
     case 'cancelled':
       return 'Cancelled'
     default:
@@ -343,15 +548,17 @@ const nextStepHint = computed(() => {
   const o = order.value
   switch (o?.status) {
     case 'draft':
-      return 'Edit it any time. Submit to lock the price and get an invoice.'
+      return 'Edit any time. Submit to lock the price and get an invoice.'
     case 'awaiting_payment':
       return isAdmin.value ? 'Record the bank transfer when it arrives.' : `Pay invoice ${o.invoiceNo}; we confirm transfers manually.`
     case 'awaiting_setup':
-      return isAdmin.value ? 'Choose versions and start setup.' : 'An operator will set up your protection shortly.'
+      return isAdmin.value ? 'Choose versions for new edges and start setup. Registered edges/sites are licensed only.' : 'An operator will finish setup shortly.'
     case 'provisioning':
-      return o.error ? (isAdmin.value ? 'Fix the cause and retry; finished steps are kept.' : 'Our team is looking into it.') : 'Installing edges and creating sites. This page refreshes on its own.'
+      return o.error
+        ? (isAdmin.value ? 'Fix the cause and retry; finished steps are kept.' : 'Our team is looking into it.')
+        : 'Installing new edges/sites and licensing registered ones. This page refreshes on its own.'
     case 'active':
-      return 'Licenses are running. Use an add-on order to extend this setup.'
+      return 'Setup finished. Renew from Licensing, or place an add-on order to extend this setup.'
     case 'cancelled':
       return 'No further action.'
     default:
@@ -369,7 +576,7 @@ const timeline = computed(() => {
   ]
   if (o.kind !== 'renewal') {
     events.push({ label: 'Approved', at: o.approvedAt })
-    events.push({ label: 'Active', at: o.activatedAt, current: isRunning.value })
+    events.push({ label: 'Completed', at: o.activatedAt, current: isRunning.value })
   } else {
     events.push({ label: 'Licenses extended', at: o.activatedAt })
   }
@@ -378,10 +585,24 @@ const timeline = computed(() => {
 })
 
 let pollTimer = null
+
+const trackOrderSnapshot = (next, { announce = false } = {}) => {
+  if (!next) return
+  const prevStatus = lastKnownStatus.value
+  const prevError = lastKnownError.value
+  if (announce && prevStatus && (prevStatus !== next.status || (!prevError && next.error))) {
+    announceCompletion(next)
+  }
+  lastKnownStatus.value = next.status || ''
+  lastKnownError.value = next.error || ''
+}
+
 const load = async ({ quiet = false } = {}) => {
   if (!quiet) loading.value = true
   try {
-    order.value = await fetchOrder(orderId.value)
+    const next = await fetchOrder(orderId.value)
+    order.value = next
+    trackOrderSnapshot(next, { announce: quiet })
     loadError.value = ''
   } catch (e) {
     if (!quiet) loadError.value = e?.message || 'Could not load the order.'
@@ -395,13 +616,26 @@ watch(isRunning, (running) => {
   pollTimer = running ? setInterval(() => load({ quiet: true }), 4000) : null
 })
 
-watch(orderId, () => load())
+watch(orderId, () => {
+  lastKnownStatus.value = ''
+  lastKnownError.value = ''
+  load()
+})
 
 const run = async (fn, successTitle, successBody) => {
   busy.value = true
   try {
-    order.value = await fn()
-    if (successTitle) notifySuccess(successTitle, successBody)
+    const next = await fn()
+    order.value = next
+    const completed = next?.status === 'active'
+    const failed = next?.status === 'provisioning' && next?.error
+    if (completed || failed) {
+      announceCompletion(next)
+    } else if (successTitle) {
+      notifySuccess(successTitle, successBody)
+    }
+    trackOrderSnapshot(next)
+    void alarms.load()
     return true
   } catch (e) {
     notifyError('Action failed', e?.message || 'Request failed')
@@ -429,6 +663,7 @@ const doRecordPayment = async () => {
   const ok = await run(
     () => recordOrderPayment(orderId.value, { amount: Number(payment.amount), reference: payment.reference, paidOn: payment.paidOn }),
     'Payment recorded',
+    'Waiting for setup or license renewal to finish.',
   )
   if (ok) paymentOpen.value = false
 }
@@ -438,9 +673,18 @@ const versions = ref([])
 const platformEdges = ref([])
 const approveEdges = ref([])
 const approvePlatformIds = ref([])
-const needsPlatform = computed(() =>
-  (order.value?.details?.sites || []).some((s) => s.placement === 'platform' && !s.siteId),
-)
+const needsPlatform = computed(() => {
+  const sites = order.value?.details?.sites || []
+  const platformSites = sites.filter((s) => s.placement === 'platform')
+  if (!platformSites.length) return false
+  // New platform sites always need an edge pick.
+  if (platformSites.some((s) => !s.siteId)) return true
+  // Wizard already chose edges — show so the operator can confirm or change.
+  if (order.value?.details?.platformServerIds?.length) return true
+  // Retry after a failed place-on-platform attempt.
+  const err = String(order.value?.error || '').toLowerCase()
+  return err.includes('no edge') || err.includes('platform edge')
+})
 const openApprove = async () => {
   approveEdges.value = (order.value.details?.edges || [])
     .map((edge, index) => ({ index, name: edge.name, ip: edge.ip, versionUuid: edge.versionUuid || '', serverId: edge.serverId }))
@@ -457,7 +701,7 @@ const openApprove = async () => {
     if (versions.value.length) {
       for (const row of approveEdges.value) if (!row.versionUuid) row.versionUuid = versions.value[0].uuid
     }
-    if (!approvePlatformIds.value.length) approvePlatformIds.value = platformEdges.value.map((s) => s.id)
+    // Prefill from the order when the wizard already chose edges; otherwise leave empty so the operator must pick.
   } catch (e) {
     notifyError('Could not load setup options', e?.message || '')
   }
@@ -563,6 +807,16 @@ onBeforeUnmount(() => clearInterval(pollTimer))
   color: var(--dorian-danger, #e15241);
   max-width: 380px;
   white-space: normal;
+}
+
+.od-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.od-link:hover {
+  color: var(--app-heading);
+  text-decoration: underline;
 }
 
 .ord-table a.ord-chip {

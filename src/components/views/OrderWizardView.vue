@@ -158,8 +158,8 @@
             <header class="co-item__head">
               <span class="co-item__index">{{ index + 1 }}</span>
               <div class="co-item__title">
-                <h3>{{ edge.name || `Edge ${index + 1}` }}</h3>
-                <p>{{ edge.ip || 'Your server that we set up and protect' }}</p>
+                <h3>{{ edgeTitle(edge, index) }}</h3>
+                <p>{{ edgeSubtitle(edge) }}</p>
               </div>
               <span class="co-item__tags">
                 <span v-if="edgeHasL4(edge)" class="co-tag tone-l4">L4</span>
@@ -169,61 +169,99 @@
             </header>
 
             <div class="co-block">
-              <p class="co-block__label">Server</p>
-              <div class="co-fields">
-                <label class="ord-field">
-                  <span>Name</span>
-                  <input v-model.trim="edge.name" :class="['ord-input', { invalid: err(`edge.${edge.key}.name`) }]" placeholder="edge-fra-1" />
-                  <small v-if="err(`edge.${edge.key}.name`)" class="co-err">{{ err(`edge.${edge.key}.name`) }}</small>
-                </label>
-                <label class="ord-field">
-                  <span>Public IP</span>
-                  <input v-model.trim="edge.ip" :class="['ord-input mono', { invalid: err(`edge.${edge.key}.ip`) }]" placeholder="203.0.113.10" />
-                  <small v-if="err(`edge.${edge.key}.ip`)" class="co-err">{{ err(`edge.${edge.key}.ip`) }}</small>
-                </label>
+              <p class="co-block__label">How to add this edge</p>
+              <div class="ord-segment">
+                <button type="button" :class="{ active: edge.source !== 'existing' }" @click="setEdgeSource(edge, 'new')">Define new</button>
+                <button
+                  type="button"
+                  :class="{ active: edge.source === 'existing' }"
+                  :disabled="!selectableEdgesFor(edge).length"
+                  @click="setEdgeSource(edge, 'existing')"
+                >
+                  Select from Edges
+                </button>
               </div>
+              <small v-if="!selectableEdgesFor(edge).length" class="ord-muted">No unlicensed edges in Edges for this customer.</small>
             </div>
 
-            <div class="co-block">
-              <p class="co-block__label">SSH access <span>used once by our team to install the edge</span></p>
-              <div class="co-fields co-fields--ssh">
-                <label class="ord-field"><span>User</span><input v-model.trim="edge.sshUser" class="ord-input" placeholder="root" /></label>
-                <label class="ord-field"><span>Port</span><input v-model.trim="edge.sshPort" class="ord-input" placeholder="22" /></label>
-                <div class="ord-field">
-                  <span>Sign in with</span>
-                  <div class="ord-segment">
-                    <button type="button" :class="{ active: edge.sshAuthType !== 'key' }" @click="edge.sshAuthType = 'password'">Password</button>
-                    <button type="button" :class="{ active: edge.sshAuthType === 'key' }" @click="edge.sshAuthType = 'key'">Private key</button>
-                  </div>
+            <template v-if="edge.source === 'existing'">
+              <div class="co-block">
+                <label class="ord-field">
+                  <span>Edge</span>
+                  <select
+                    v-model.number="edge.serverId"
+                    :class="['ord-select', { invalid: err(`edge.${edge.key}.serverId`) }]"
+                    @change="applyExistingEdge(edge)"
+                  >
+                    <option :value="0" disabled>Choose a registered edge</option>
+                    <option v-for="server in selectableEdgesFor(edge)" :key="server.id" :value="server.id">
+                      {{ server.name || `Edge #${server.id}` }} · {{ server.ip }}
+                    </option>
+                  </select>
+                  <small v-if="err(`edge.${edge.key}.serverId`)" class="co-err">{{ err(`edge.${edge.key}.serverId`) }}</small>
+                </label>
+                <p v-if="edge.serverId" class="ord-muted">Already installed — this order only adds the protection license.</p>
+              </div>
+            </template>
+
+            <template v-else>
+              <div class="co-block">
+                <p class="co-block__label">Server</p>
+                <div class="co-fields">
+                  <label class="ord-field">
+                    <span>Name</span>
+                    <input v-model.trim="edge.name" :class="['ord-input', { invalid: err(`edge.${edge.key}.name`) }]" placeholder="edge-fra-1" />
+                    <small v-if="err(`edge.${edge.key}.name`)" class="co-err">{{ err(`edge.${edge.key}.name`) }}</small>
+                  </label>
+                  <label class="ord-field">
+                    <span>Public IP</span>
+                    <input v-model.trim="edge.ip" :class="['ord-input mono', { invalid: err(`edge.${edge.key}.ip`) }]" placeholder="203.0.113.10" />
+                    <small v-if="err(`edge.${edge.key}.ip`)" class="co-err">{{ err(`edge.${edge.key}.ip`) }}</small>
+                  </label>
                 </div>
               </div>
-              <label v-if="edge.sshAuthType !== 'key'" class="ord-field">
-                <span>Password</span>
-                <input
-                  v-model="edge.sshPassword"
-                  type="password"
-                  autocomplete="new-password"
-                  :class="['ord-input', { invalid: err(`edge.${edge.key}.auth`) }]"
-                  :placeholder="edge.hasSshPassword ? 'Stored · leave blank to keep' : ''"
-                />
-                <small v-if="err(`edge.${edge.key}.auth`)" class="co-err">{{ err(`edge.${edge.key}.auth`) }}</small>
-              </label>
-              <div v-else class="co-fields">
-                <label class="ord-field co-span">
-                  <span>Private key</span>
-                  <textarea
-                    v-model="edge.sshPrivateKey"
-                    :class="['ord-textarea', { invalid: err(`edge.${edge.key}.auth`) }]"
-                    :placeholder="edge.hasSshKey ? 'Stored · leave blank to keep' : '-----BEGIN OPENSSH PRIVATE KEY-----'"
+
+              <div class="co-block">
+                <p class="co-block__label">SSH access <span>used once by our team to install the edge</span></p>
+                <div class="co-fields co-fields--ssh">
+                  <label class="ord-field"><span>User</span><input v-model.trim="edge.sshUser" class="ord-input" placeholder="root" /></label>
+                  <label class="ord-field"><span>Port</span><input v-model.trim="edge.sshPort" class="ord-input" placeholder="22" /></label>
+                  <div class="ord-field">
+                    <span>Sign in with</span>
+                    <div class="ord-segment">
+                      <button type="button" :class="{ active: edge.sshAuthType !== 'key' }" @click="edge.sshAuthType = 'password'">Password</button>
+                      <button type="button" :class="{ active: edge.sshAuthType === 'key' }" @click="edge.sshAuthType = 'key'">Private key</button>
+                    </div>
+                  </div>
+                </div>
+                <label v-if="edge.sshAuthType !== 'key'" class="ord-field">
+                  <span>Password</span>
+                  <input
+                    v-model="edge.sshPassword"
+                    type="password"
+                    autocomplete="new-password"
+                    :class="['ord-input', { invalid: err(`edge.${edge.key}.auth`) }]"
+                    :placeholder="edge.hasSshPassword ? 'Stored · leave blank to keep' : ''"
                   />
                   <small v-if="err(`edge.${edge.key}.auth`)" class="co-err">{{ err(`edge.${edge.key}.auth`) }}</small>
                 </label>
-                <label class="ord-field">
-                  <span>Key passphrase <em>optional</em></span>
-                  <input v-model="edge.sshKeyPassphrase" type="password" autocomplete="new-password" class="ord-input" />
-                </label>
+                <div v-else class="co-fields">
+                  <label class="ord-field co-span">
+                    <span>Private key</span>
+                    <textarea
+                      v-model="edge.sshPrivateKey"
+                      :class="['ord-textarea', { invalid: err(`edge.${edge.key}.auth`) }]"
+                      :placeholder="edge.hasSshKey ? 'Stored · leave blank to keep' : '-----BEGIN OPENSSH PRIVATE KEY-----'"
+                    />
+                    <small v-if="err(`edge.${edge.key}.auth`)" class="co-err">{{ err(`edge.${edge.key}.auth`) }}</small>
+                  </label>
+                  <label class="ord-field">
+                    <span>Key passphrase <em>optional</em></span>
+                    <input v-model="edge.sshKeyPassphrase" type="password" autocomplete="new-password" class="ord-input" />
+                  </label>
+                </div>
               </div>
-            </div>
+            </template>
 
             <div v-if="form.purpose === 'site_own' || isAddon" class="co-block">
               <p class="co-block__label">Protection</p>
@@ -258,78 +296,143 @@
             <header class="co-item__head">
               <span class="co-item__index">{{ index + 1 }}</span>
               <div class="co-item__title">
-                <h3>{{ site.domain || `Site ${index + 1}` }}</h3>
-                <p>{{ sitePlacementLabel(site) }} · {{ site.origins.filter((o) => o.address).length || 'no' }} origin{{ site.origins.filter((o) => o.address).length === 1 ? '' : 's' }}</p>
+                <h3>{{ siteTitle(site, index) }}</h3>
+                <p>{{ siteSubtitle(site) }}</p>
               </div>
               <button v-if="canRemoveSite" type="button" class="ghost-btn co-item__remove" @click="form.sites.splice(index, 1)">Remove</button>
             </header>
 
             <div class="co-block">
-              <div class="co-fields">
-                <label class="ord-field">
-                  <span>Domain</span>
-                  <input
-                    v-model.trim="site.domain"
-                    :class="['ord-input', { invalid: err(`site.${site.key}.domain`) }]"
-                    placeholder="shop.example.com"
-                    @blur="site.domain = site.domain.toLowerCase()"
-                  />
-                  <small v-if="err(`site.${site.key}.domain`)" class="co-err">{{ err(`site.${site.key}.domain`) }}</small>
-                </label>
-                <label v-if="isAddon" class="ord-field">
-                  <span>Served by</span>
-                  <select v-model="site.target" :class="['ord-select', { invalid: err(`site.${site.key}.target`) }]">
-                    <option value="platform">Dorian platform edge</option>
-                    <option v-if="form.edges.some((e) => e.l7)" value="new">New edge(s) in this order</option>
-                    <option v-for="license in hostingEdges" :key="license.id" :value="`edge:${license.targetId}`">
-                      {{ license.targetName || `Edge #${license.targetId}` }}
-                    </option>
-                  </select>
-                  <small v-if="err(`site.${site.key}.target`)" class="co-err">{{ err(`site.${site.key}.target`) }}</small>
-                </label>
-              </div>
-            </div>
-
-            <div class="co-block">
-              <p class="co-block__label">
-                Origin servers
-                <span>where your site really runs · traffic is balanced across all of them</span>
-              </p>
-              <div class="co-origins">
-                <div v-for="(origin, oIndex) in site.origins" :key="origin.key" class="co-origin">
-                  <span class="co-origin__num">{{ oIndex + 1 }}</span>
-                  <select v-model="origin.protocol" class="ord-select co-origin__proto" aria-label="Protocol">
-                    <option value="http">http://</option>
-                    <option value="https">https://</option>
-                  </select>
-                  <input
-                    v-model.trim="origin.address"
-                    :class="['ord-input mono', { invalid: err(`origin.${origin.key}`) }]"
-                    placeholder="198.51.100.7:80 or origin.example.com"
-                    aria-label="Origin address"
-                    @paste="onOriginPaste($event, site, oIndex)"
-                  />
-                  <button
-                    type="button"
-                    class="icon-btn co-origin__remove"
-                    :disabled="site.origins.length === 1"
-                    aria-label="Remove origin"
-                    @click="site.origins.splice(oIndex, 1)"
-                  >×</button>
-                  <small v-if="err(`origin.${origin.key}`)" class="co-err co-origin__err">{{ err(`origin.${origin.key}`) }}</small>
-                </div>
-                <small v-if="err(`site.${site.key}.origins`)" class="co-err">{{ err(`site.${site.key}.origins`) }}</small>
-                <button v-if="site.origins.length < MAX_ORIGINS" type="button" class="ghost-btn co-origin__add" @click="site.origins.push(blankOrigin())">
-                  + Add origin
+              <p class="co-block__label">How to add this site</p>
+              <div class="ord-segment">
+                <button type="button" :class="{ active: site.source !== 'existing' }" @click="setSiteSource(site, 'new')">Define new</button>
+                <button
+                  type="button"
+                  :class="{ active: site.source === 'existing' }"
+                  :disabled="!selectableSitesFor(site).length"
+                  @click="setSiteSource(site, 'existing')"
+                >
+                  Select from Sites
                 </button>
               </div>
+              <small v-if="!selectableSitesFor(site).length" class="ord-muted">No unlicensed sites in Sites for this customer.</small>
             </div>
+
+            <template v-if="site.source === 'existing'">
+              <div class="co-block">
+                <label class="ord-field">
+                  <span>Site</span>
+                  <select
+                    v-model.number="site.siteId"
+                    :class="['ord-select', { invalid: err(`site.${site.key}.siteId`) }]"
+                    @change="applyExistingSite(site)"
+                  >
+                    <option :value="0" disabled>Choose a registered site</option>
+                    <option v-for="item in selectableSitesFor(site)" :key="item.id" :value="item.id">
+                      {{ item.domain }}{{ item.servers?.length ? ` · ${item.servers.join(', ')}` : '' }}
+                    </option>
+                  </select>
+                  <small v-if="err(`site.${site.key}.siteId`)" class="co-err">{{ err(`site.${site.key}.siteId`) }}</small>
+                </label>
+                <p v-if="site.siteId" class="ord-muted">Already on Sites — this order only adds the site license.</p>
+              </div>
+            </template>
+
+            <template v-else>
+              <div class="co-block">
+                <div class="co-fields">
+                  <label class="ord-field">
+                    <span>Domain</span>
+                    <input
+                      v-model.trim="site.domain"
+                      :class="['ord-input', { invalid: err(`site.${site.key}.domain`) }]"
+                      placeholder="shop.example.com"
+                      @blur="site.domain = site.domain.toLowerCase()"
+                    />
+                    <small v-if="err(`site.${site.key}.domain`)" class="co-err">{{ err(`site.${site.key}.domain`) }}</small>
+                  </label>
+                  <label v-if="isAddon" class="ord-field">
+                    <span>Served by</span>
+                    <select v-model="site.target" :class="['ord-select', { invalid: err(`site.${site.key}.target`) }]">
+                      <option value="platform">Dorian platform edge</option>
+                      <option v-if="form.edges.some((e) => e.l7 || e.source === 'existing')" value="new">New edge(s) in this order</option>
+                      <option v-for="license in hostingEdges" :key="license.id" :value="`edge:${license.targetId}`">
+                        {{ license.targetName || `Edge #${license.targetId}` }}
+                      </option>
+                    </select>
+                    <small v-if="err(`site.${site.key}.target`)" class="co-err">{{ err(`site.${site.key}.target`) }}</small>
+                  </label>
+                </div>
+              </div>
+
+              <div class="co-block">
+                <p class="co-block__label">
+                  Origin servers
+                  <span>where your site really runs · traffic is balanced across all of them</span>
+                </p>
+                <div class="co-origins">
+                  <div v-for="(origin, oIndex) in site.origins" :key="origin.key" class="co-origin">
+                    <span class="co-origin__num">{{ oIndex + 1 }}</span>
+                    <select v-model="origin.protocol" class="ord-select co-origin__proto" aria-label="Protocol">
+                      <option value="http">http://</option>
+                      <option value="https">https://</option>
+                    </select>
+                    <input
+                      v-model.trim="origin.address"
+                      :class="['ord-input mono', { invalid: err(`origin.${origin.key}`) }]"
+                      placeholder="198.51.100.7:80 or origin.example.com"
+                      aria-label="Origin address"
+                      @paste="onOriginPaste($event, site, oIndex)"
+                    />
+                    <button
+                      type="button"
+                      class="icon-btn co-origin__remove"
+                      :disabled="site.origins.length === 1"
+                      aria-label="Remove origin"
+                      @click="site.origins.splice(oIndex, 1)"
+                    >×</button>
+                    <small v-if="err(`origin.${origin.key}`)" class="co-err co-origin__err">{{ err(`origin.${origin.key}`) }}</small>
+                  </div>
+                  <small v-if="err(`site.${site.key}.origins`)" class="co-err">{{ err(`site.${site.key}.origins`) }}</small>
+                  <button v-if="site.origins.length < MAX_ORIGINS" type="button" class="ghost-btn co-origin__add" @click="site.origins.push(blankOrigin())">
+                    + Add origin
+                  </button>
+                </div>
+              </div>
+            </template>
           </section>
 
           <button type="button" class="co-add" @click="addSite">
             <span aria-hidden="true">+</span>
             {{ form.sites.length ? 'Add another site' : 'Add a site' }}
           </button>
+
+          <section v-if="needsPlatformEdgePick" class="dash-panel co-panel">
+            <div class="dash-panel-head">
+              <h3>Platform edge</h3>
+            </div>
+            <p class="ord-muted" style="margin: 0 0 12px">
+              Choose which Dorian platform edge(s) will serve these sites. Setup assigns the site to the selection and installs the site license there.
+            </p>
+            <p v-if="!isAdmin" class="ord-note">
+              An operator will pick the platform edge when approving setup.
+            </p>
+            <template v-else>
+              <p v-if="!platformEdges.length" class="ord-note ord-note--warn">
+                No edges are marked as platform yet. Mark them under Orders → Platform edges first.
+              </p>
+              <div v-else class="co-platform-list">
+                <label v-for="edge in platformEdges" :key="edge.id" class="ord-check">
+                  <input v-model="form.platformServerIds" type="checkbox" :value="edge.id" />
+                  <span>
+                    <strong>{{ edge.name }}</strong>
+                    <span class="ord-muted">{{ edge.ip }}</span>
+                  </span>
+                </label>
+              </div>
+              <small v-if="err('platform')" class="co-err">{{ err('platform') }}</small>
+            </template>
+          </section>
 
           <section class="dash-panel co-panel co-bulk">
             <button type="button" class="co-bulk__toggle" :aria-expanded="bulkOpen" @click="bulkOpen = !bulkOpen">
@@ -399,9 +502,10 @@
                 <button type="button" class="ghost-btn" @click="goToId('edges')">Edit</button>
               </div>
               <div v-for="edge in form.edges" :key="edge.key" class="co-review__row">
-                <strong>{{ edge.name || 'Unnamed edge' }}</strong>
-                <span class="mono">{{ edge.ip || 'no IP' }}</span>
-                <span class="co-item__tags">
+                <strong>{{ edgeTitle(edge) }}</strong>
+                <span class="mono">{{ edge.source === 'existing' ? edge.ip || 'registered' : edge.ip || 'no IP' }}</span>
+                <span v-if="edge.source === 'existing'" class="ord-muted">from Edges</span>
+                <span v-else class="co-item__tags">
                   <span v-if="edgeHasL4(edge)" class="co-tag tone-l4">L4</span>
                   <span v-if="edgeHasL7(edge)" class="co-tag tone-l7">L7</span>
                 </span>
@@ -418,11 +522,20 @@
                 <button type="button" class="ghost-btn" @click="goToId('sites')">Edit</button>
               </div>
               <div v-for="site in form.sites" :key="site.key" class="co-review__row co-review__row--site">
-                <strong>{{ site.domain || 'no domain' }}</strong>
-                <span class="co-review__origins">
-                  <span v-for="origin in site.origins.filter((o) => o.address)" :key="origin.key" class="mono">{{ origin.protocol }}://{{ origin.address }}</span>
-                </span>
-                <span class="ord-muted">{{ sitePlacementLabel(site) }}</span>
+                <strong>{{ siteTitle(site) }}</strong>
+                <template v-if="site.source === 'existing'">
+                  <span class="ord-muted">from Sites · license only</span>
+                </template>
+                <template v-else>
+                  <span class="co-review__origins">
+                    <span v-for="origin in site.origins.filter((o) => o.address)" :key="origin.key" class="mono">{{ origin.protocol }}://{{ origin.address }}</span>
+                  </span>
+                  <span class="ord-muted">{{ sitePlacementLabel(site) }}</span>
+                </template>
+              </div>
+              <div v-if="selectedPlatformEdges.length" class="co-review__row">
+                <strong>Platform edge{{ selectedPlatformEdges.length === 1 ? '' : 's' }}</strong>
+                <span>{{ selectedPlatformEdges.map((e) => e.name || `Edge #${e.id}`).join(', ') }}</span>
               </div>
             </div>
             <label class="ord-field">
@@ -441,7 +554,7 @@
             <ol class="co-flow">
               <li><strong>Place the order</strong><span>The price is locked and an invoice number is issued.</span></li>
               <li><strong>Pay the invoice</strong><span>Transfer the total and put the invoice number in the reference.</span></li>
-              <li><strong>We set everything up</strong><span>After we confirm the payment, our team installs your edges and sites; licenses start then.</span></li>
+              <li><strong>We set everything up</strong><span>After payment, we install new edges/sites and license anything you selected that is already registered.</span></li>
             </ol>
             <label :class="['co-terms', { invalid: termsError }]">
               <input v-model="termsAccepted" type="checkbox" />
@@ -535,7 +648,9 @@ import { useRoute, useRouter } from 'vue-router'
 import AppTopbarActions from '@/components/AppTopbarActions.vue'
 import { useAuth } from '@/stores/auth'
 import { fetchUsers } from '@/api/users'
-import { createOrder, fetchLicenses, fetchOrder, fetchOrderCatalog, quoteOrder, updateOrder } from '@/api/orders'
+import { createOrder, fetchLicenses, fetchOrder, fetchOrderCatalog, fetchServerKinds, quoteOrder, updateOrder } from '@/api/orders'
+import { fetchServers } from '@/api/servers'
+import { fetchSites } from '@/api/sites'
 import { notifySuccess } from '@/utils/notify'
 import { ORDER_PURPOSES, formatDate, formatMoney, purposeTitle } from '@/utils/orders'
 
@@ -563,11 +678,11 @@ const PLAN_META = {
       'Panel access for each site',
     ],
     youProvide: [
-      'Each domain name',
-      'Origin host or IP (port optional)',
+      'Each domain name, or pick sites already in the panel',
+      'Origin host or IP when defining a new site',
     ],
     afterPay: [
-      'We place each site on a platform edge',
+      'Sites are placed on the platform edge(s) chosen in this order',
       'License starts once setup is done',
     ],
   },
@@ -578,11 +693,11 @@ const PLAN_META = {
       'Optional Sparta L4 on that edge',
     ],
     youProvide: [
-      'Server IP and SSH access',
-      'Each domain and its origins',
+      'A new server (IP + SSH) or a registered edge',
+      'New domains and origins, or sites already registered',
     ],
     afterPay: [
-      'We install the edge over SSH',
+      'New edges are installed over SSH; registered ones are licensed only',
       'License starts once setup is done',
     ],
   },
@@ -592,10 +707,10 @@ const PLAN_META = {
       'L4 analytics in the panel',
     ],
     youProvide: [
-      'Server IP and SSH access',
+      'A new server (IP + SSH) or a registered edge',
     ],
     afterPay: [
-      'We install Sparta on each edge',
+      'New edges get Sparta installed; registered ones are licensed only',
       'License starts once setup is done',
     ],
   },
@@ -606,11 +721,11 @@ const PLAN_META = {
       'WAF and flood filtering together',
     ],
     youProvide: [
-      'Server IP and SSH access',
-      'Each domain and its origins',
+      'A new server (IP + SSH) or a registered edge',
+      'New domains and origins, or sites already registered',
     ],
     afterPay: [
-      'We install the full stack over SSH',
+      'New stacks are installed over SSH; registered edges/sites are licensed only',
       'License starts once setup is done',
     ],
   },
@@ -640,6 +755,7 @@ const form = reactive({
   edges: [],
   sites: [],
   upgradeServerIds: [],
+  platformServerIds: [],
 })
 
 const step = ref(0)
@@ -651,6 +767,9 @@ const errorMessage = ref('')
 const catalog = ref([])
 const licenses = ref([])
 const customers = ref([])
+const registeredServers = ref([])
+const registeredSites = ref([])
+const platformEdges = ref([])
 const quote = reactive({ items: [], total: 0, currency: 'USD', coTermEnd: null })
 const altQuoteTotal = ref(null)
 const bulkOpen = ref(false)
@@ -662,6 +781,18 @@ const fieldErrors = ref({})
 const isAddon = computed(() => form.purpose === 'addon')
 const showEdges = computed(() => ['edge', 'site_own', 'edge_site', 'addon'].includes(form.purpose))
 const showSites = computed(() => ['site_own', 'site_platform', 'edge_site', 'addon'].includes(form.purpose))
+const needsPlatformEdgePick = computed(() => {
+  if (form.purpose === 'site_platform') return true
+  if (!isAddon.value) return false
+  return form.sites.some((site) =>
+    site.source === 'existing'
+      ? !hostingEdges.value.length
+      : site.target === 'platform',
+  )
+})
+const selectedPlatformEdges = computed(() =>
+  platformEdges.value.filter((edge) => form.platformServerIds.includes(edge.id)),
+)
 
 const steps = computed(() => {
   const list = []
@@ -741,7 +872,7 @@ const buildPlan = (id) => {
   const extra = PLAN_META[id]
   const setup = unitPrice('SETUP_FEE')
   const per = perShort.value
-  const setupNote = setup > 0 ? ` One-time setup of ${moneyShort(setup)} per edge.` : ''
+  const setupNote = setup > 0 ? ` One-time setup of ${moneyShort(setup)} per new edge.` : ''
   let formula = ''
   let example = ''
   let units = []
@@ -818,6 +949,117 @@ const upgradeNames = computed(() =>
   form.upgradeServerIds.map((id) => upgradeableEdges.value.find((l) => l.targetId === id)?.targetName || `Edge #${id}`),
 )
 
+const coveredServerIds = computed(
+  () =>
+    new Set(
+      licenses.value
+        .filter((l) => l.scope === 'server' && ['active', 'past_due'].includes(l.status))
+        .map((l) => l.targetId),
+    ),
+)
+const coveredSiteIds = computed(
+  () =>
+    new Set(
+      licenses.value
+        .filter((l) => l.scope === 'site' && ['active', 'past_due'].includes(l.status))
+        .map((l) => l.targetId),
+    ),
+)
+
+const serverVisibleToCustomer = (server) => {
+  if (isAdmin.value && !form.userId) return true
+  const users = server.managedUserIds || []
+  if (!users.length) return isAdmin.value
+  return users.includes(customerId.value)
+}
+
+const availableRegisteredEdges = computed(() =>
+  registeredServers.value.filter((server) => !coveredServerIds.value.has(server.id) && serverVisibleToCustomer(server)),
+)
+
+const availableRegisteredSites = computed(() => {
+  const edgeIds = new Set(registeredServers.value.filter(serverVisibleToCustomer).map((s) => s.id))
+  return registeredSites.value.filter((site) => {
+    if (coveredSiteIds.value.has(site.id)) return false
+    if (isAdmin.value && !form.userId) return true
+    const ids = site.serverIds || []
+    if (!ids.length) return isAdmin.value
+    return ids.some((id) => edgeIds.has(id))
+  })
+})
+
+const selectableEdgesFor = (edge) =>
+  availableRegisteredEdges.value.filter(
+    (server) => server.id === edge.serverId || !form.edges.some((other) => other !== edge && other.source === 'existing' && other.serverId === server.id),
+  )
+
+const selectableSitesFor = (site) =>
+  availableRegisteredSites.value.filter(
+    (item) => item.id === site.siteId || !form.sites.some((other) => other !== site && other.source === 'existing' && other.siteId === item.id),
+  )
+
+const edgeTitle = (edge, index = 0) => {
+  if (edge.source === 'existing') {
+    const server = registeredServers.value.find((s) => s.id === edge.serverId)
+    return server?.name || edge.name || (edge.serverId ? `Edge #${edge.serverId}` : `Edge ${index + 1}`)
+  }
+  return edge.name || `Edge ${index + 1}`
+}
+const edgeSubtitle = (edge) => {
+  if (edge.source === 'existing') return edge.ip ? `${edge.ip} · from Edges` : 'Pick a registered edge'
+  return edge.ip || 'Your server that we set up and protect'
+}
+const siteTitle = (site, index = 0) => {
+  if (site.source === 'existing') {
+    const item = registeredSites.value.find((s) => s.id === site.siteId)
+    return item?.domain || site.domain || (site.siteId ? `Site #${site.siteId}` : `Site ${index + 1}`)
+  }
+  return site.domain || `Site ${index + 1}`
+}
+const siteSubtitle = (site) => {
+  if (site.source === 'existing') return 'Already on Sites · license only'
+  const origins = site.origins.filter((o) => o.address).length
+  return `${sitePlacementLabel(site)} · ${origins || 'no'} origin${origins === 1 ? '' : 's'}`
+}
+
+const setEdgeSource = (edge, source) => {
+  edge.source = source
+  if (source === 'existing') {
+    edge.sshPassword = ''
+    edge.sshPrivateKey = ''
+    edge.sshKeyPassphrase = ''
+    if (!edge.serverId && selectableEdgesFor(edge).length === 1) {
+      edge.serverId = selectableEdgesFor(edge)[0].id
+      applyExistingEdge(edge)
+    }
+  } else {
+    edge.serverId = 0
+  }
+}
+const applyExistingEdge = (edge) => {
+  const server = registeredServers.value.find((s) => s.id === edge.serverId)
+  if (!server) return
+  edge.name = server.name || ''
+  edge.ip = server.ip || ''
+}
+const setSiteSource = (site, source) => {
+  site.source = source
+  if (source === 'existing') {
+    site.origins = [blankOrigin()]
+    if (!site.siteId && selectableSitesFor(site).length === 1) {
+      site.siteId = selectableSitesFor(site)[0].id
+      applyExistingSite(site)
+    }
+  } else {
+    site.siteId = 0
+  }
+}
+const applyExistingSite = (site) => {
+  const item = registeredSites.value.find((s) => s.id === site.siteId)
+  if (!item) return
+  site.domain = item.domain || ''
+}
+
 const canRemoveEdge = computed(() => isAddon.value || form.edges.length > 1)
 const canRemoveSite = computed(() => isAddon.value || form.sites.length > 1)
 
@@ -856,6 +1098,8 @@ const sitePlacementLabel = (site) => {
 
 const blankEdge = () => ({
   key: nextKey(),
+  source: 'new',
+  serverId: 0,
   name: '',
   ip: '',
   sshUser: 'root',
@@ -880,6 +1124,8 @@ const parseOrigin = (raw) => {
 
 const blankSite = (domain = '', origins = []) => ({
   key: nextKey(),
+  source: 'new',
+  siteId: 0,
   domain,
   origins: origins.length ? origins : [blankOrigin()],
   target: isAddon.value ? (hostingEdges.value[0] ? `edge:${hostingEdges.value[0].targetId}` : 'platform') : 'own',
@@ -941,7 +1187,14 @@ const validateStep = (id) => {
   const errors = {}
   if (id === 'edges') {
     const seen = new Set()
+    const seenServerIds = new Set()
     for (const edge of form.edges) {
+      if (edge.source === 'existing') {
+        if (!edge.serverId) errors[`edge.${edge.key}.serverId`] = 'Choose an edge from Edges.'
+        else if (seenServerIds.has(edge.serverId)) errors[`edge.${edge.key}.serverId`] = 'This edge is listed twice.'
+        seenServerIds.add(edge.serverId)
+        continue
+      }
       if (!edge.name) errors[`edge.${edge.key}.name`] = 'Give the edge a name.'
       if (!validIP(edge.ip)) errors[`edge.${edge.key}.ip`] = 'Enter the public IP address.'
       else if (seen.has(edge.ip)) errors[`edge.${edge.key}.ip`] = 'This IP is listed twice.'
@@ -954,7 +1207,14 @@ const validateStep = (id) => {
   }
   if (id === 'sites') {
     const seen = new Set()
+    const seenSiteIds = new Set()
     for (const site of form.sites) {
+      if (site.source === 'existing') {
+        if (!site.siteId) errors[`site.${site.key}.siteId`] = 'Choose a site from Sites.'
+        else if (seenSiteIds.has(site.siteId)) errors[`site.${site.key}.siteId`] = 'This site is listed twice.'
+        seenSiteIds.add(site.siteId)
+        continue
+      }
       if (!DOMAIN_RE.test(site.domain)) errors[`site.${site.key}.domain`] = 'Enter a domain like shop.example.com.'
       else if (seen.has(site.domain)) errors[`site.${site.key}.domain`] = 'This domain is listed twice.'
       seen.add(site.domain)
@@ -963,11 +1223,18 @@ const validateStep = (id) => {
       for (const origin of filled) {
         if (!validOrigin(origin.address)) errors[`origin.${origin.key}`] = 'Use a host or IP, optionally with :port.'
       }
-      if (isAddon.value && site.target === 'new' && !form.edges.some((e) => e.l7)) {
+      if (
+        isAddon.value &&
+        site.target === 'new' &&
+        !form.edges.some((e) => e.source === 'existing' || e.l7)
+      ) {
         errors[`site.${site.key}.target`] = 'No new L7 edge in this order.'
       }
     }
     if (!isAddon.value && !form.sites.length) errors.form = 'Add at least one site.'
+    if (needsPlatformEdgePick.value && isAdmin.value && !form.platformServerIds.length) {
+      errors.platform = 'Select at least one platform edge for these sites.'
+    }
   }
   return errors
 }
@@ -1006,19 +1273,50 @@ const buildPayload = (submit, period = form.period) => ({
   note: form.note,
   submit,
   details: {
-    edges: form.edges.map((edge) => ({
-      name: edge.name,
-      ip: edge.ip,
-      sshUser: edge.sshUser,
-      sshPort: edge.sshPort,
-      sshAuthType: edge.sshAuthType,
-      sshPassword: edge.sshAuthType === 'key' ? '' : edge.sshPassword,
-      sshPrivateKey: edge.sshAuthType === 'key' ? edge.sshPrivateKey : '',
-      sshKeyPassphrase: edge.sshAuthType === 'key' ? edge.sshKeyPassphrase : '',
-      l4: edgeHasL4(edge),
-      l7: edgeHasL7(edge),
-    })),
+    edges: form.edges.map((edge) => {
+      if (edge.source === 'existing') {
+        return {
+          name: edge.name || `Edge #${edge.serverId}`,
+          ip: edge.ip || '',
+          serverId: edge.serverId,
+          sshUser: 'root',
+          sshPort: '22',
+          sshAuthType: 'password',
+          l4: edgeHasL4(edge),
+          l7: edgeHasL7(edge),
+        }
+      }
+      return {
+        name: edge.name,
+        ip: edge.ip,
+        sshUser: edge.sshUser,
+        sshPort: edge.sshPort,
+        sshAuthType: edge.sshAuthType,
+        sshPassword: edge.sshAuthType === 'key' ? '' : edge.sshPassword,
+        sshPrivateKey: edge.sshAuthType === 'key' ? edge.sshPrivateKey : '',
+        sshKeyPassphrase: edge.sshAuthType === 'key' ? edge.sshKeyPassphrase : '',
+        l4: edgeHasL4(edge),
+        l7: edgeHasL7(edge),
+      }
+    }),
     sites: form.sites.map((site) => {
+      if (site.source === 'existing') {
+        const out = {
+          siteId: site.siteId,
+          domain: site.domain || '',
+          origins: [],
+          placement: form.purpose === 'site_platform' ? 'platform' : 'own',
+        }
+        if (isAddon.value) {
+          if (hostingEdges.value[0]) {
+            out.placement = 'own'
+            out.serverIds = [hostingEdges.value[0].targetId]
+          } else {
+            out.placement = 'platform'
+          }
+        }
+        return out
+      }
       const out = {
         domain: site.domain,
         origins: site.origins.filter((o) => o.address).map((o) => ({ address: o.address, protocol: o.protocol })),
@@ -1029,6 +1327,7 @@ const buildPayload = (submit, period = form.period) => ({
       return out
     }),
     upgradeServerIds: isAddon.value ? form.upgradeServerIds : [],
+    platformServerIds: needsPlatformEdgePick.value ? [...form.platformServerIds] : [],
   },
 })
 
@@ -1070,8 +1369,8 @@ watch(
     form.purpose,
     form.period,
     form.userId,
-    form.edges.map((e) => [e.l4, e.l7]),
-    form.sites.map((s) => [s.target, Boolean(s.domain || s.origins.some((o) => o.address))]),
+    form.edges.map((e) => [e.source, e.serverId, e.l4, e.l7]),
+    form.sites.map((s) => [s.source, s.siteId, s.target, Boolean(s.domain || s.origins.some((o) => o.address))]),
     form.upgradeServerIds.length,
   ],
   refreshQuote,
@@ -1093,6 +1392,18 @@ watch(
 watch(termsAccepted, (value) => {
   if (value) termsError.value = false
 })
+
+watch(
+  () => form.userId,
+  () => {
+    for (const edge of form.edges) {
+      if (edge.source === 'existing') setEdgeSource(edge, 'new')
+    }
+    for (const site of form.sites) {
+      if (site.source === 'existing') setSiteSource(site, 'new')
+    }
+  },
+)
 
 const save = async (submit) => {
   errorMessage.value = ''
@@ -1142,6 +1453,8 @@ const hydrateFromOrder = (order) => {
   form.edges = (order.details?.edges || []).map((edge) => ({
     ...blankEdge(),
     ...edge,
+    source: edge.serverId ? 'existing' : 'new',
+    serverId: edge.serverId || 0,
     sshPassword: '',
     sshPrivateKey: '',
     sshKeyPassphrase: '',
@@ -1155,6 +1468,8 @@ const hydrateFromOrder = (order) => {
         : []
     return {
       ...blankSite(site.domain, origins),
+      source: site.siteId ? 'existing' : 'new',
+      siteId: site.siteId || 0,
       target:
         site.placement === 'platform'
           ? 'platform'
@@ -1166,6 +1481,7 @@ const hydrateFromOrder = (order) => {
     }
   })
   form.upgradeServerIds = [...(order.details?.upgradeServerIds || [])]
+  form.platformServerIds = [...(order.details?.platformServerIds || [])]
 }
 
 const startAt = (index) => {
@@ -1175,11 +1491,20 @@ const startAt = (index) => {
 
 onMounted(async () => {
   try {
-    const [cat, lic] = await Promise.all([fetchOrderCatalog(), fetchLicenses().catch(() => [])])
+    const [cat, lic, servers, sites] = await Promise.all([
+      fetchOrderCatalog(),
+      fetchLicenses().catch(() => []),
+      fetchServers().catch(() => []),
+      fetchSites().catch(() => []),
+    ])
     catalog.value = Array.isArray(cat) ? cat : []
     licenses.value = Array.isArray(lic) ? lic : []
+    registeredServers.value = Array.isArray(servers) ? servers : []
+    registeredSites.value = Array.isArray(sites) ? sites : []
     if (isAdmin.value) {
       customers.value = await fetchUsers().catch(() => [])
+      const kinds = await fetchServerKinds().catch(() => [])
+      platformEdges.value = (Array.isArray(kinds) ? kinds : []).filter((s) => s.kind === 'platform')
     }
     if (editingId.value) {
       const order = await fetchOrder(editingId.value)
@@ -1845,6 +2170,22 @@ onMounted(async () => {
 .co-tile__body small {
   font-size: 11.5px;
   color: var(--app-text-muted);
+}
+
+.co-platform-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.co-platform-list .ord-check {
+  align-items: flex-start;
+}
+
+.co-platform-list .ord-check span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
 }
 
 /* origins */

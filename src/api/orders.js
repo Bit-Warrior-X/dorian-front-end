@@ -34,6 +34,8 @@ export const rejectOrder = (id, note) => apiRequest(`/api/v1/orders/${id}/reject
 export const fetchLicenses = (scope) =>
   apiRequest(`/api/v1/licenses${scope ? `?scope=${encodeURIComponent(scope)}` : ''}`)
 
+export const fetchLicenseHistory = (id) => apiRequest(`/api/v1/licenses/${id}/history`)
+
 export const renewLicenses = (licenseIds, period) =>
   apiRequest('/api/v1/licenses/renew', json('POST', { licenseIds, period }))
 

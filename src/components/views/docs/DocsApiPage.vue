@@ -152,6 +152,7 @@ const API_GROUPS = [
     scope: 'waf:read / write',
     rows: [
       { methods: 'GET POST', path: '/waf-rules' },
+      { methods: 'GET', path: '/waf-rules/profiles', note: 'Built-in Off / Essential / Standard / Strict packs.' },
       { methods: 'GET PUT DELETE', path: '/waf-rules/{id}' },
       { methods: 'POST', path: '/waf-rules/{id}/duplicate' },
       { methods: 'GET POST PUT DELETE', path: '/waf-rules/{id}/waf/{type}' },

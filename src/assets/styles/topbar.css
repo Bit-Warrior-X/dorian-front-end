@@ -319,6 +319,11 @@
   background: color-mix(in srgb, var(--dorian-l7, #b08cf0) 16%, transparent);
 }
 
+.alarm-bell__layer--order {
+  color: var(--dorian-viper-400, var(--app-accent));
+  background: color-mix(in srgb, var(--dorian-viper-400, #3fbd85) 16%, transparent);
+}
+
 .alarm-bell__live-tag,
 .alarm-bell__ended-tag {
   padding: 0 5px;

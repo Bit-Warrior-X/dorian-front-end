@@ -5,6 +5,10 @@ export const fetchWafRules = async (role = 'predefined') => {
   return apiRequest(`/waf-rules${query}`)
 }
 
+/** Built-in Off / Essential / Standard / Strict protection packs. */
+export const fetchProtectionProfiles = async () =>
+  apiRequest('/waf-rules/profiles')
+
 export const fetchWafRule = async (wafRuleId) =>
   apiRequest(`/waf-rules/${wafRuleId}`)
 

@@ -17,23 +17,20 @@
       </div>
     </header>
 
-    <div class="dash-kpi-strip">
-      <div class="dash-kpi">
-        <span class="dash-kpi__label">Drafts</span>
-        <span class="dash-kpi__value">{{ counts.draft }}</span>
-      </div>
-      <div class="dash-kpi dash-kpi--warn">
-        <span class="dash-kpi__label">Awaiting payment</span>
-        <span class="dash-kpi__value">{{ counts.awaiting_payment }}</span>
-      </div>
-      <div class="dash-kpi dash-kpi--info">
-        <span class="dash-kpi__label">Awaiting setup</span>
-        <span class="dash-kpi__value">{{ counts.awaiting_setup + counts.provisioning }}</span>
-      </div>
-      <div class="dash-kpi dash-kpi--ok">
-        <span class="dash-kpi__label">Active</span>
-        <span class="dash-kpi__value">{{ counts.active }}</span>
-      </div>
+    <div class="dash-kpi-strip ov-stages" role="tablist" aria-label="Order stage">
+      <button
+        v-for="stage in stageCards"
+        :key="stage.id"
+        type="button"
+        role="tab"
+        :aria-selected="stageFilter === stage.id"
+        :class="['dash-kpi', stage.toneClass, { 'is-active': stageFilter === stage.id }]"
+        @click="toggleStage(stage.id)"
+      >
+        <span class="dash-kpi__label">{{ stage.label }}</span>
+        <span class="dash-kpi__value">{{ stage.count }}</span>
+        <span class="dash-kpi__hint">{{ stage.hint }}</span>
+      </button>
     </div>
 
     <nav v-if="isAdmin" class="dash-tabbar" role="tablist">
@@ -47,9 +44,9 @@
     <template v-if="tab === 'orders' || tab === 'queue'">
       <div class="dash-filterbar">
         <div class="dash-filter-field">
-          <label for="ord-status">Status</label>
+          <label for="ord-status">Exact status</label>
           <select id="ord-status" v-model="statusFilter" class="dash-select">
-            <option value="">{{ tab === 'queue' ? 'Needs action' : 'All statuses' }}</option>
+            <option value="">{{ tab === 'queue' ? 'Any in queue' : stageFilter ? 'Any in this stage' : 'All statuses' }}</option>
             <option v-for="(meta, key) in statusOptions" :key="key" :value="key">{{ meta.label }}</option>
           </select>
         </div>
@@ -57,6 +54,7 @@
           <label for="ord-search">Search</label>
           <input id="ord-search" v-model.trim="search" class="ord-input ord-input--sm" placeholder="Order #, invoice, domain, edge, customer" />
         </div>
+        <button v-if="stageFilter || statusFilter || search" type="button" class="ghost-btn" @click="clearFilters">Clear</button>
         <button type="button" class="secondary-btn ov-refresh" :disabled="loading" @click="load">Refresh</button>
       </div>
 
@@ -85,7 +83,7 @@
                 <th>Purpose</th>
                 <th>Contents</th>
                 <th class="num">Total</th>
-                <th>Status</th>
+                <th>Stage</th>
                 <th>Updated</th>
               </tr>
             </thead>
@@ -94,6 +92,7 @@
                 <td>
                   <span class="ord-strong">#{{ order.id }}</span>
                   <span v-if="order.invoiceNo" class="ord-sub">{{ order.invoiceNo }}</span>
+                  <span v-else-if="order.status === 'draft'" class="ord-sub">Not submitted</span>
                 </td>
                 <td v-if="isAdmin">
                   {{ order.userName || `User #${order.userId}` }}
@@ -105,7 +104,10 @@
                 </td>
                 <td class="muted">{{ orderSummary(order) }}</td>
                 <td class="num">{{ formatMoney(order.total, order.currency) }}</td>
-                <td><span class="ord-chip" :class="`tone-${orderStatusMeta(order).tone}`">{{ orderStatusMeta(order).label }}</span></td>
+                <td>
+                  <span class="ord-chip" :class="`tone-${orderStatusMeta(order).tone}`">{{ orderStatusMeta(order).label }}</span>
+                  <span v-if="orderStatusMeta(order).hint" class="ord-sub">{{ orderStatusMeta(order).hint }}</span>
+                </td>
                 <td class="muted">{{ formatDateTime(order.updatedAt) }}</td>
               </tr>
             </tbody>
@@ -177,6 +179,7 @@ import { useAuth } from '@/stores/auth'
 import { fetchOrderCatalog, fetchOrders, fetchServerKinds, setServerKind, updateCatalogPrice } from '@/api/orders'
 import { notifyError, notifySuccess } from '@/utils/notify'
 import {
+  ORDER_STAGES,
   ORDER_STATUS,
   formatDateTime,
   formatMoney,
@@ -204,6 +207,7 @@ const orders = ref([])
 const loading = ref(false)
 const loadError = ref('')
 const statusFilter = ref('')
+const stageFilter = ref('')
 const search = ref('')
 const catalog = ref([])
 const serverKinds = ref([])
@@ -211,12 +215,29 @@ const serverKinds = ref([])
 const setTab = (id) => {
   tab.value = id
   statusFilter.value = ''
+  if (id === 'queue') stageFilter.value = ''
   router.replace({ query: { ...route.query, tab: id } })
 }
 
+const toggleStage = (id) => {
+  if (tab.value === 'queue') setTab('orders')
+  stageFilter.value = stageFilter.value === id ? '' : id
+  statusFilter.value = ''
+}
+
+const clearFilters = () => {
+  stageFilter.value = ''
+  statusFilter.value = ''
+  search.value = ''
+}
+
 const statusOptions = computed(() => {
-  if (tab.value !== 'queue') return ORDER_STATUS
-  return Object.fromEntries(QUEUE_STATUSES.map((s) => [s, ORDER_STATUS[s]]))
+  if (tab.value === 'queue') return Object.fromEntries(QUEUE_STATUSES.map((s) => [s, ORDER_STATUS[s]]))
+  if (stageFilter.value) {
+    const stage = ORDER_STAGES.find((s) => s.id === stageFilter.value)
+    return Object.fromEntries((stage?.statuses || []).map((s) => [s, ORDER_STATUS[s]]))
+  }
+  return ORDER_STATUS
 })
 
 const counts = computed(() => {
@@ -224,6 +245,19 @@ const counts = computed(() => {
   for (const o of orders.value) out[o.status] = (out[o.status] || 0) + 1
   return out
 })
+
+const stageCards = computed(() => [
+  { id: 'draft', label: 'Drafts', count: counts.value.draft, hint: 'Not submitted', toneClass: '' },
+  {
+    id: 'progress',
+    label: 'In progress',
+    count: counts.value.awaiting_payment + counts.value.awaiting_setup + counts.value.provisioning,
+    hint: 'Payment or setup',
+    toneClass: 'dash-kpi--warn',
+  },
+  { id: 'done', label: 'Completed', count: counts.value.active, hint: 'Licenses live', toneClass: 'dash-kpi--ok' },
+  { id: 'cancelled', label: 'Cancelled', count: counts.value.cancelled, hint: 'Stopped', toneClass: '' },
+])
 
 const queue = computed(() => orders.value.filter((o) => QUEUE_STATUSES.includes(o.status)))
 
@@ -243,10 +277,21 @@ const matchesSearch = (order, needle) => {
   return haystack.includes(needle)
 }
 
+const matchesStage = (order) => {
+  if (!stageFilter.value) return true
+  const stage = ORDER_STAGES.find((s) => s.id === stageFilter.value)
+  return stage?.statuses.includes(order.status)
+}
+
 const visibleOrders = computed(() => {
   const base = tab.value === 'queue' ? queue.value : orders.value
   const needle = search.value.toLowerCase()
-  return base.filter((o) => (!statusFilter.value || o.status === statusFilter.value) && matchesSearch(o, needle))
+  return base.filter(
+    (o) =>
+      matchesStage(o) &&
+      (!statusFilter.value || o.status === statusFilter.value) &&
+      matchesSearch(o, needle),
+  )
 })
 
 const load = async () => {
@@ -318,8 +363,7 @@ const setKind = async (server, kind) => {
 }
 
 const openOrder = (order) => {
-  if (order.status === 'draft') router.push({ name: 'order-edit', params: { id: order.id } })
-  else router.push({ name: 'order-detail', params: { id: order.id } })
+  router.push({ name: 'order-detail', params: { id: order.id } })
 }
 
 watch(tab, (value) => {
@@ -341,6 +385,24 @@ onMounted(async () => {
   text-decoration: none;
 }
 
+.ov-stages .dash-kpi {
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  transition: border-color 0.12s ease, background 0.12s ease, box-shadow 0.12s ease;
+}
+
+.ov-stages .dash-kpi.is-active {
+  border-color: color-mix(in srgb, var(--app-accent, #3fbd85) 55%, var(--app-border));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--app-accent, #3fbd85) 35%, transparent);
+  background: color-mix(in srgb, var(--app-accent, #3fbd85) 8%, var(--app-surface));
+}
+
+.ov-stages .dash-kpi--muted .dash-kpi__value {
+  color: var(--app-text-muted);
+}
+
 .ov-search {
   flex: 1 1 260px;
 }
@@ -359,7 +421,8 @@ onMounted(async () => {
   text-align: right;
 }
 
-.ord-empty a.primary-btn {
+.ord-empty a.primary-btn,
+.ord-empty a.ord-cta-btn {
   text-decoration: none;
   margin-top: 6px;
 }

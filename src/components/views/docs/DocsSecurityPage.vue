@@ -3,9 +3,13 @@
     <div class="docs-article__head">
       <div>
         <h1 class="docs-article__title">Security</h1>
-        <p class="docs-article__lead">WAF packs, temporary blocks, and Layer-4 mitigation.</p>
+        <p class="docs-article__lead">
+          Protection profiles for sites, plus temporary blocks and Layer-4 mitigation.
+        </p>
       </div>
-      <RouterLink class="docs-panel-link" :to="{ name: 'waf-rules' }">Open WAF rules</RouterLink>
+      <RouterLink class="docs-panel-link" :to="{ name: 'site-settings', query: { tab: 'waf' } }">
+        Open Protect
+      </RouterLink>
     </div>
     <div class="docs-article__body">
       <h2 class="docs-subhead">When to use L4 vs L7</h2>
@@ -20,17 +24,64 @@
         <div class="docs-concept">
           <h3>Layer 7 (Athens / WAF)</h3>
           <p>
-            Protects HTTP applications — bots, rates, geo, headers, lists. Build packs under
-            <strong>WAF rules</strong>, assign per site.
+            Protects HTTP applications — floods, bots, geo, headers, and IP lists. On each site open
+            <strong>Protect</strong>, pick a profile, and optionally tune intents. Advanced rule tabs stay available for experts.
           </p>
         </div>
       </div>
 
-      <h2 id="waf-rule-types" class="docs-subhead docs-anchor">WAF rule types</h2>
+      <h2 id="protection-profiles" class="docs-subhead docs-anchor">Protection profiles</h2>
       <p class="docs-lead">
-        A WAF rule set is a named group of rules. Create one under <strong>WAF rules → New Rule</strong>, assign it to
-        sites, and every edge serving those sites applies it. Each rule matches a URL pattern (<code>/*</code> for all
-        paths) and can be switched on or off without deleting it.
+        New L7 sites get <strong>Standard</strong> by default. Profiles are shared predefined packs; changing a toggle or opening Advanced on a shared profile creates a custom copy for that site only.
+      </p>
+      <div class="docs-table-wrap">
+        <table class="docs-table">
+          <thead>
+            <tr>
+              <th>Profile</th>
+              <th>Customer promise</th>
+              <th>What it turns on</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="row in PROFILES" :key="row.name">
+              <td class="nowrap"><strong>{{ row.name }}</strong></td>
+              <td>{{ row.promise }}</td>
+              <td>{{ row.rules }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="protection-intents" class="docs-subhead docs-anchor">Quick tuning (intents)</h2>
+      <p class="docs-lead">
+        On <strong>Configure sites → Protect</strong>, intents map to the engines below without opening every rule tab.
+      </p>
+      <div class="docs-table-wrap">
+        <table class="docs-table">
+          <thead>
+            <tr>
+              <th>Intent</th>
+              <th>Uses</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="row in INTENTS" :key="row.name">
+              <td class="nowrap"><strong>{{ row.name }}</strong></td>
+              <td>{{ row.uses }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="docs-lead">
+        Block style Soft / Hard / Ban a while maps to Deny / Drop / Drop+Block on the tuned rules.
+      </p>
+
+      <h2 id="waf-rule-types" class="docs-subhead docs-anchor">Advanced WAF rule types</h2>
+      <p class="docs-lead">
+        Power users and MSPs can still manage reusable packs under
+        <RouterLink :to="{ name: 'waf-rules' }">WAF rules</RouterLink>
+        or open <strong>Advanced rules</strong> on a site. Each rule matches a URL pattern (<code>/*</code> for all paths) and can be switched on or off without deleting it.
       </p>
       <div class="docs-table-wrap">
         <table class="docs-table">
@@ -86,7 +137,7 @@
       </p>
       <ul class="docs-bullets">
         <li>
-          Assign a pack on the site so every attached edge receives the same policy via Angelos.
+          Profiles and packs sync to every attached edge via Angelos.
         </li>
         <li>
           Edge-scoped and global IP blocks:
@@ -120,7 +171,7 @@
             </tr>
             <tr>
               <td><strong>WAF IP lists</strong></td>
-              <td>WAF rules → Blacklist / Whitelist</td>
+              <td>Protect → Advanced, or WAF rules → Blacklist / Whitelist</td>
               <td>Policy packs applied to sites: refuse or trust IPs/CIDRs on matched URLs.</td>
             </tr>
           </tbody>
@@ -132,6 +183,22 @@
 
 <script setup>
 import { RouterLink } from 'vue-router'
+
+const PROFILES = [
+  { name: 'Off', promise: 'Pass traffic with no WAF rules.', rules: 'Empty pack — useful while debugging.' },
+  { name: 'Essential', promise: 'Basic abuse cover for any site.', rules: 'Anti-CC, per-second limit, 404 scanner throttle, scraper user-agents.' },
+  { name: 'Standard', promise: 'Recommended default for new sites.', rules: 'Essential plus sensitive-path limits and high-risk GEO deny.' },
+  { name: 'Strict', promise: 'High-risk or under attack.', rules: 'Tighter thresholds, Challenge / Drop+Block, stricter GEO and UA filters.' },
+  { name: 'Custom', promise: 'Site-specific pack after fork or Advanced edits.', rules: 'Full rule editor for that site only.' },
+]
+
+const INTENTS = [
+  { name: 'Stop request floods', uses: 'Anti-CC and per-second frequency limits' },
+  { name: 'Block scanners', uses: 'Response frequency limits on 404 / 401' },
+  { name: 'Block high-risk countries', uses: 'GEO blacklist' },
+  { name: 'Challenge suspected bots', uses: 'Anti-CC action Challenge vs Return Code' },
+  { name: 'Block style', uses: 'Soft = Deny, Hard = Drop, Ban a while = Drop+Block' },
+]
 
 const WAF_TYPES = [
   { type: 'Whitelist', fields: 'IP or CIDR list · URL · method', use: 'Let trusted sources (office, monitoring, payment callbacks) through without further checks.' },

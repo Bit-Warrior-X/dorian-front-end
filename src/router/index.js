@@ -93,7 +93,7 @@ const routes = [
         meta: {
           title: 'Configure sites',
           section: 'sites',
-          description: 'Origin, ports, cache, compression, and WAF controls for a selected site.',
+          description: 'Origin, ports, cache, compression, and Protect (WAF profiles) for a selected site.',
         }
       },
       {
@@ -115,6 +115,16 @@ const routes = [
           section: 'license',
           description: 'Your licenses, renewals, and edge license tiers.',
         }
+      },
+      {
+        path: 'license/:id(\\d+)',
+        name: 'license-history',
+        component: () => import('@/components/views/LicenseHistoryView.vue'),
+        meta: {
+          title: 'License',
+          section: 'license',
+          hideShellTopbar: true,
+        },
       },
       {
         path: 'orders',

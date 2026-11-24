@@ -191,25 +191,25 @@
             <section class="cfg-section">
               <div class="cfg-section__head">
                 <div>
-                  <h3>WAF protection</h3>
+                  <h3>Protection</h3>
                   <p>{{ wafSectionHint }}</p>
                 </div>
                 <button class="cfg-btn" type="button" @click="onTabClick('waf')">
-                  Security
+                  Protect
                 </button>
               </div>
               <div class="cfg-detail-grid">
                 <div class="cfg-detail">
-                  <span class="cfg-detail__label">Active rule</span>
-                  <span class="cfg-detail__value">{{ loadedSite.wafName || 'Not assigned' }}</span>
+                  <span class="cfg-detail__label">Profile</span>
+                  <span class="cfg-detail__value">{{ protectionProfileLabel }}</span>
                 </div>
                 <div class="cfg-detail">
-                  <span class="cfg-detail__label">Type</span>
+                  <span class="cfg-detail__label">Pack</span>
                   <span class="cfg-detail__value">
+                    {{ loadedSite.wafName || 'Not assigned' }}
                     <span v-if="loadedSite.wafRole" class="role-pill" :class="wafRolePillClass(loadedSite.wafRole)">
                       {{ formatWafRole(loadedSite.wafRole) }}
                     </span>
-                    <span v-else class="cfg-muted">—</span>
                   </span>
                 </div>
               </div>
@@ -256,54 +256,29 @@
           @updated="onOriginUpdated"
         />
 
-        <div v-else-if="activeTab === 'waf' && !canShowWafPanel" class="cfg-waf-prompt">
-          <span class="cfg-head__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 3v5.5c0 4.4-3.2 8.3-7.5 9.5-4.3-1.2-7.5-5.1-7.5-9.5V6L12 3z" /><path d="M9 12l2 2 4-4" /></svg>
-          </span>
-          <p class="cfg-head__kicker">Security</p>
-          <h3>Predefined WAF rule</h3>
-          <p>
-            This site uses the shared rule
-            <strong>{{ loadedSite?.wafName || '—' }}</strong>.
-            Editing it creates a custom copy for this site only, so other sites stay unchanged.
-          </p>
-          <button
-            class="cfg-btn cfg-btn--primary"
-            type="button"
-            :disabled="isForkingWaf || !loadedSite"
-            @click="openWafModifyConfirm"
-          >
-            Customize WAF for this site
-          </button>
-        </div>
-
-        <WafPanel v-else-if="activeTab === 'waf' && canShowWafPanel" :key="wafPanelKey" :site-id="selectedSiteId" />
+        <SiteProtectPanel
+          v-else-if="activeTab === 'waf'"
+          :key="`protect-${selectedSiteId}-${wafPanelKey}`"
+          :site="loadedSite"
+          :site-id="selectedSiteId"
+          @updated="onOriginUpdated"
+        />
         <TrafficPanel v-else-if="activeTab === 'traffic'" :site-id="selectedSiteId" />
       </section>
     </template>
-
-    <ConfirmDialog
-      v-model="isWafModifyConfirmOpen"
-      title="Modify WAF Rule"
-      :message="wafModifyConfirmMessage"
-      confirm-text="Yes"
-      cancel-text="No"
-      @confirm="confirmWafModify"
-      @cancel="cancelWafModify"
-    />
   </div>
 </template>
 
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { fetchSite, fetchSites, forkSiteWafRule, renewSiteCertificate } from '@/api/sites'
+import { fetchSite, fetchSites, renewSiteCertificate } from '@/api/sites'
 import { notifyError, notifySuccess } from '@/utils/notify'
 import { certStatusClass, certStatusDetail, formatCertExpiry, formatCertStatus, isCertIssuing } from '@/utils/certificate'
-import ConfirmDialog from '../ConfirmDialog.vue'
+import { PROTECTION_PROFILE_META, resolveSiteProtectionKey } from '@/utils/protectionProfiles'
 import InfoHint from '../InfoHint.vue'
 import SiteOriginPanel from './SiteOriginPanel.vue'
-import WafPanel from './WafPanel.vue'
+import SiteProtectPanel from './SiteProtectPanel.vue'
 import TrafficPanel from './TrafficPanel.vue'
 import '@/assets/styles/site-config.css'
 
@@ -316,28 +291,13 @@ const siteOptions = ref([])
 const selectedSiteId = ref('')
 const loadedSite = ref(null)
 const activeTab = ref('general')
-const isWafModifyConfirmOpen = ref(false)
-const isForkingWaf = ref(false)
-const pendingWafTab = ref(false)
-const wafEditUnlocked = ref(false)
 const wafPanelKey = ref(0)
 const isRenewingCert = ref(false)
-
-const isPredefinedWaf = computed(() =>
-  String(loadedSite.value?.wafRole || '').toLowerCase() === 'predefined',
-)
-
-const canShowWafPanel = computed(() => wafEditUnlocked.value)
-
-const wafModifyConfirmMessage = computed(() => {
-  const ruleName = loadedSite.value?.wafName || 'this WAF rule'
-  return `This site uses the predefined WAF rule "${ruleName}". Modifying it will create a custom copy for this site only. Do you want to modify the current WAF rule?`
-})
 
 const tabs = [
   { id: 'general', label: 'Overview', hint: 'Live traffic and status' },
   { id: 'traffic', label: 'Delivery', hint: 'Cache, compression, and ports' },
-  { id: 'waf', label: 'Security', hint: 'Firewall rules for this site' },
+  { id: 'waf', label: 'Protect', hint: 'WAF profile and advanced rules' },
   { id: 'origin', label: 'Origin', hint: 'Hostname and port → origin routing' },
   { id: 'certificate', label: 'Certificates', hint: 'HTTPS for this domain' },
 ]
@@ -418,11 +378,20 @@ const sslSectionHint = computed(() => {
 
 const wafSectionHint = computed(() => {
   const site = loadedSite.value
-  if (!site?.wafName) return 'Assign a WAF rule to filter malicious requests.'
-  if (String(site.wafRole || '').toLowerCase() === 'predefined') {
-    return 'Using a shared predefined rule. Editing creates a custom copy for this site.'
-  }
-  return 'Using a custom rule set dedicated to this site.'
+  if (!site?.wafName) return 'Choose a protection profile to filter malicious HTTP requests.'
+  const key = resolveSiteProtectionKey(site)
+  if (key === 'custom') return 'Using a custom rule set dedicated to this site.'
+  if (key === 'off') return 'Protection is off — traffic is not filtered by WAF rules.'
+  return 'Using a shared protection profile. Quick tuning or Advanced edits create a site-specific copy.'
+})
+
+const protectionProfileLabel = computed(() => {
+  const site = loadedSite.value
+  if (!site) return '—'
+  const key = resolveSiteProtectionKey(site)
+  if (key === 'custom') return 'Custom'
+  const meta = PROTECTION_PROFILE_META.find((item) => item.key === key)
+  return meta?.label || site.wafName || '—'
 })
 
 const formatOverviewDate = (value) => {
@@ -500,8 +469,11 @@ const renewCertHint = computed(() => {
 })
 
 const applyLoadedSite = (site) => {
+  const prevWafId = loadedSite.value?.wafId
   loadedSite.value = site
-  wafEditUnlocked.value = String(site.wafRole || '').toLowerCase() !== 'predefined'
+  if (String(prevWafId || '') !== String(site?.wafId || '')) {
+    wafPanelKey.value += 1
+  }
 }
 
 const onOriginUpdated = (site) => {
@@ -538,66 +510,13 @@ const syncRouteTab = async (tabId) => {
   await router.replace({ query })
 }
 
-const openWafModifyConfirm = () => {
-  pendingWafTab.value = true
-  isWafModifyConfirmOpen.value = true
-}
-
 const onTabClick = async (tabId) => {
-  if (tabId === 'waf') {
-    if (!loadedSite.value) {
-      notifyError(SETTINGS_TITLE, 'Site details are still loading. Please try again.')
-      return
-    }
-    activeTab.value = 'waf'
-    await syncRouteTab('waf')
-    if (isPredefinedWaf.value && !wafEditUnlocked.value) {
-      openWafModifyConfirm()
-    }
+  if (tabId === 'waf' && !loadedSite.value) {
+    notifyError(SETTINGS_TITLE, 'Site details are still loading. Please try again.')
     return
   }
   activeTab.value = tabId
   await syncRouteTab(tabId)
-}
-
-const confirmWafModify = async () => {
-  if (!selectedSiteId.value || !loadedSite.value?.wafId || isForkingWaf.value) return
-
-  isForkingWaf.value = true
-  try {
-    const updated = await forkSiteWafRule(selectedSiteId.value)
-    applyLoadedSite(updated)
-    const index = siteOptions.value.findIndex((site) => site.id === updated.id)
-    if (index !== -1) {
-      siteOptions.value[index] = updated
-    }
-
-    wafEditUnlocked.value = true
-    wafPanelKey.value += 1
-    window.dispatchEvent(new CustomEvent('cdnproxy-sites-changed'))
-    activeTab.value = 'waf'
-    pendingWafTab.value = false
-    await syncRouteTab('waf')
-    notifySuccess(SETTINGS_TITLE, 'A custom WAF rule copy was created for this site.')
-  } catch (error) {
-    notifyError(SETTINGS_TITLE, error?.message || 'WAF rule could not be duplicated for this site.')
-  } finally {
-    isForkingWaf.value = false
-  }
-}
-
-const cancelWafModify = () => {
-  pendingWafTab.value = false
-}
-
-const tryOpenPendingWafTab = async () => {
-  if (!pendingWafTab.value || !loadedSite.value) return
-  pendingWafTab.value = false
-  activeTab.value = 'waf'
-  await syncRouteTab('waf')
-  if (isPredefinedWaf.value && !wafEditUnlocked.value) {
-    openWafModifyConfirm()
-  }
 }
 
 const loadSites = async () => {
@@ -613,25 +532,20 @@ const loadSites = async () => {
 const loadSelectedSite = async () => {
   if (!selectedSiteId.value) {
     loadedSite.value = null
-    pendingWafTab.value = false
-    wafEditUnlocked.value = false
     return
   }
 
   try {
     const site = await fetchSite(selectedSiteId.value)
     applyLoadedSite(site)
-    await tryOpenPendingWafTab()
   } catch (error) {
     notifyError(SETTINGS_TITLE, error?.message || 'Site could not be loaded.')
   }
 }
 
 const onSiteSelected = async () => {
-  const keepPendingWafTab = String(route.query.tab || '').toLowerCase() === 'waf'
-  pendingWafTab.value = keepPendingWafTab
-  wafEditUnlocked.value = false
-  if (activeTab.value === 'waf' && !keepPendingWafTab) {
+  const keepProtectTab = String(route.query.tab || '').toLowerCase() === 'waf'
+  if (activeTab.value === 'waf' && !keepProtectTab) {
     activeTab.value = 'general'
   }
   const query = { ...route.query }
@@ -646,30 +560,10 @@ const onSiteSelected = async () => {
 
 const applyRouteQuery = () => {
   const tab = String(route.query.tab || '').toLowerCase()
-  if (tab === 'waf') {
-    pendingWafTab.value = true
-    if (loadedSite.value && wafEditUnlocked.value) {
-      activeTab.value = 'waf'
-      pendingWafTab.value = false
-    } else if (loadedSite.value) {
-      activeTab.value = 'waf'
-    } else {
-      activeTab.value = 'general'
-    }
-  } else if (tab === 'traffic') {
-    pendingWafTab.value = false
-    activeTab.value = 'traffic'
-  } else if (tab === 'origin') {
-    pendingWafTab.value = false
-    activeTab.value = 'origin'
-  } else if (tab === 'certificate') {
-    pendingWafTab.value = false
-    activeTab.value = 'certificate'
+  if (tab === 'waf' || tab === 'traffic' || tab === 'origin' || tab === 'certificate') {
+    activeTab.value = tab
   } else if (tab) {
-    pendingWafTab.value = false
     activeTab.value = 'general'
-  } else if (activeTab.value === 'waf' && !wafEditUnlocked.value && isPredefinedWaf.value) {
-    pendingWafTab.value = false
   }
 
   const siteId = route.query.siteId

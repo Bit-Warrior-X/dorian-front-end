@@ -22,13 +22,20 @@ export const ORDER_PURPOSES = [
 ]
 
 export const ORDER_STATUS = {
-  draft: { label: 'Draft', tone: 'muted' },
-  awaiting_payment: { label: 'Awaiting payment', tone: 'warn' },
-  awaiting_setup: { label: 'Awaiting setup', tone: 'info' },
-  provisioning: { label: 'Setting up', tone: 'info' },
-  active: { label: 'Active', tone: 'ok' },
-  cancelled: { label: 'Cancelled', tone: 'muted' },
+  draft: { label: 'Draft', tone: 'muted', stage: 'draft', hint: 'Not submitted yet' },
+  awaiting_payment: { label: 'Awaiting payment', tone: 'warn', stage: 'progress', hint: 'Invoice issued · waiting for transfer' },
+  awaiting_setup: { label: 'Paid · awaiting setup', tone: 'info', stage: 'progress', hint: 'Payment confirmed · setup not started' },
+  provisioning: { label: 'Setting up', tone: 'info', stage: 'progress', hint: 'Installing or licensing edges and sites' },
+  active: { label: 'Completed', tone: 'ok', stage: 'done', hint: 'Setup finished · licenses are live' },
+  cancelled: { label: 'Cancelled', tone: 'muted', stage: 'cancelled', hint: 'No further action' },
 }
+
+export const ORDER_STAGES = [
+  { id: 'draft', label: 'Drafts', statuses: ['draft'] },
+  { id: 'progress', label: 'In progress', statuses: ['awaiting_payment', 'awaiting_setup', 'provisioning'] },
+  { id: 'done', label: 'Completed', statuses: ['active'] },
+  { id: 'cancelled', label: 'Cancelled', statuses: ['cancelled'] },
+]
 
 export const LICENSE_STATUS = {
   active: { label: 'Active', tone: 'ok' },
@@ -52,8 +59,10 @@ export const purposeTitle = (purpose) => {
 }
 
 export const orderStatusMeta = (order) => {
-  if (order?.status === 'provisioning' && order?.error) return { label: 'Setup failed', tone: 'danger' }
-  return ORDER_STATUS[order?.status] || { label: order?.status || '—', tone: 'muted' }
+  if (order?.status === 'provisioning' && order?.error) {
+    return { label: 'Setup failed', tone: 'danger', stage: 'progress', hint: 'Setup stopped · needs operator attention' }
+  }
+  return ORDER_STATUS[order?.status] || { label: order?.status || '—', tone: 'muted', stage: '', hint: '' }
 }
 
 export const formatMoney = (value, currency = 'USD') => {
@@ -88,13 +97,25 @@ export const daysUntil = (value) => {
 }
 
 export const orderSummary = (order) => {
-  const edges = order?.details?.edges?.length || 0
-  const sites = order?.details?.sites?.length || 0
+  const edgeList = order?.details?.edges || []
+  const siteList = order?.details?.sites || []
   const upgrades = order?.details?.upgradeServerIds?.length || 0
   const renewals = order?.details?.renewLicenseIds?.length || 0
   const parts = []
-  if (edges) parts.push(`${edges} edge${edges === 1 ? '' : 's'}`)
-  if (sites) parts.push(`${sites} site${sites === 1 ? '' : 's'}`)
+  if (edgeList.length) {
+    const registered = edgeList.filter((e) => e.serverId).length
+    const fresh = edgeList.length - registered
+    if (fresh && registered) parts.push(`${fresh} new edge${fresh === 1 ? '' : 's'} · ${registered} registered`)
+    else if (registered) parts.push(`${registered} registered edge${registered === 1 ? '' : 's'}`)
+    else parts.push(`${edgeList.length} edge${edgeList.length === 1 ? '' : 's'}`)
+  }
+  if (siteList.length) {
+    const registered = siteList.filter((s) => s.siteId).length
+    const fresh = siteList.length - registered
+    if (fresh && registered) parts.push(`${fresh} new site${fresh === 1 ? '' : 's'} · ${registered} registered`)
+    else if (registered) parts.push(`${registered} registered site${registered === 1 ? '' : 's'}`)
+    else parts.push(`${siteList.length} site${siteList.length === 1 ? '' : 's'}`)
+  }
   if (upgrades) parts.push(`${upgrades} L4 upgrade${upgrades === 1 ? '' : 's'}`)
   if (renewals) parts.push(`${renewals} license${renewals === 1 ? '' : 's'}`)
   return parts.join(' · ') || '—'
