@@ -5,10 +5,10 @@
     tabindex="0"
     role="img"
     :aria-label="ariaLabel || text"
-    @mouseenter="showTooltip"
-    @mouseleave="hideTooltip"
+    @mouseenter="onAnchorEnter"
+    @mouseleave="onAnchorLeave"
     @focus="showTooltip"
-    @blur="hideTooltip"
+    @blur="onAnchorBlur"
   >
     <span class="info-hint__icon" aria-hidden="true">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -20,18 +20,25 @@
     <Teleport to="body">
       <span
         v-if="visible"
+        ref="tipRef"
         class="info-hint-tooltip"
+        :class="{
+          'info-hint-tooltip--wide': wide,
+          'info-hint-tooltip--bottom': placement === 'bottom',
+        }"
         :style="tooltipStyle"
         role="tooltip"
+        @mouseenter="onTipEnter"
+        @mouseleave="onTipLeave"
       >{{ text }}</span>
     </Teleport>
   </span>
 </template>
 
 <script setup>
-import { onBeforeUnmount, ref } from 'vue'
+import { nextTick, onBeforeUnmount, ref } from 'vue'
 
-defineProps({
+const props = defineProps({
   text: {
     type: String,
     required: true,
@@ -40,25 +47,71 @@ defineProps({
     type: String,
     default: '',
   },
+  // Wider tooltip for longer, categorized help copy.
+  wide: {
+    type: Boolean,
+    default: false,
+  },
 })
 
 const anchorRef = ref(null)
+const tipRef = ref(null)
 const visible = ref(false)
+const placement = ref('top')
 const tooltipStyle = ref({})
 
 let repositionHandler = null
+let hideTimer = null
+let overTip = false
+
+const clearHideTimer = () => {
+  if (!hideTimer) return
+  clearTimeout(hideTimer)
+  hideTimer = null
+}
 
 const updatePosition = () => {
   const el = anchorRef.value
   if (!el) return
   const rect = el.getBoundingClientRect()
+  const tip = tipRef.value
+  const gap = 10
+  const pad = 8
+  const tipW = tip?.offsetWidth || (props.wide ? 420 : 280)
+  const tipH = tip?.offsetHeight || 120
+  const viewH = window.innerHeight
+
+  const spaceAbove = rect.top - pad
+  const spaceBelow = viewH - rect.bottom - pad
+  const preferBottom = spaceAbove < Math.min(tipH + gap, spaceBelow) && spaceBelow >= spaceAbove
+  placement.value = preferBottom ? 'bottom' : 'top'
+
+  let left = rect.left + rect.width / 2
+  const halfW = tipW / 2
+  left = Math.min(Math.max(left, halfW + pad), window.innerWidth - halfW - pad)
+
+  // Keep the box fully in view when possible (no forced inner scrollbar).
+  let top = preferBottom ? rect.bottom : rect.top
+  if (tip) {
+    const estimatedTop = preferBottom ? rect.bottom + gap : rect.top - tipH - gap
+    if (estimatedTop < pad) {
+      placement.value = 'bottom'
+      top = rect.bottom
+    } else if (estimatedTop + tipH > viewH - pad && spaceAbove >= spaceBelow) {
+      placement.value = 'top'
+      top = rect.top
+    }
+  }
+
   tooltipStyle.value = {
-    left: `${rect.left + rect.width / 2}px`,
-    top: `${rect.top}px`,
+    left: `${left}px`,
+    top: `${top}px`,
+    maxHeight: `${Math.max(120, viewH - pad * 2)}px`,
   }
 }
 
 const bindReposition = () => {
+  if (repositionHandler) return
   repositionHandler = () => {
     if (visible.value) updatePosition()
   }
@@ -73,15 +126,51 @@ const unbindReposition = () => {
   repositionHandler = null
 }
 
-const showTooltip = () => {
-  updatePosition()
+const showTooltip = async () => {
+  clearHideTimer()
   visible.value = true
+  await nextTick()
+  updatePosition()
+  requestAnimationFrame(() => updatePosition())
   bindReposition()
 }
 
 const hideTooltip = () => {
+  clearHideTimer()
+  overTip = false
   visible.value = false
+  placement.value = 'top'
   unbindReposition()
+}
+
+const scheduleHide = () => {
+  clearHideTimer()
+  hideTimer = setTimeout(() => {
+    if (!overTip) hideTooltip()
+  }, 160)
+}
+
+const onAnchorEnter = () => {
+  showTooltip()
+}
+
+const onAnchorLeave = () => {
+  scheduleHide()
+}
+
+const onAnchorBlur = () => {
+  // Keep open if focus moved into the tip (selectable text).
+  scheduleHide()
+}
+
+const onTipEnter = () => {
+  overTip = true
+  clearHideTimer()
+}
+
+const onTipLeave = () => {
+  overTip = false
+  scheduleHide()
 }
 
 onBeforeUnmount(() => {

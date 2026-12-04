@@ -136,12 +136,14 @@ export function layerDotClass(server, layer) {
 const LAYER_META = {
   l4: {
     short: 'L4',
-    service: 'Sparta',
+    key: 'sparta',
+    service: 'L4 firewall',
     role: 'Layer 4 DDoS protection (network / XDP)',
   },
   l7: {
     short: 'L7',
-    service: 'Athens',
+    key: 'athens',
+    service: 'L7 proxy',
     role: 'Layer 7 application security (WAF / HTTP)',
   },
 }
@@ -174,9 +176,9 @@ export function layerDotTitle(server, layer) {
   const meta = LAYER_META[layer] || LAYER_META.l4
   const status = resolveLayerStatus(server, layer)
   if (status === 'na') {
-    return `${meta.short} (${meta.service}): ${unlicensedFeatureMessage(meta.service.toLowerCase(), server)}`
+    return `${meta.service}: ${unlicensedFeatureMessage(meta.key, server)}`
   }
-  return `${meta.short} (${meta.service}): ${STATUS_COPY[status] || status}`
+  return `${meta.service}: ${STATUS_COPY[status] || status}`
 }
 
 /** Full description shown in the hover tooltip. */
@@ -184,9 +186,9 @@ export function layerDotDescription(server, layer) {
   const meta = LAYER_META[layer] || LAYER_META.l4
   const status = resolveLayerStatus(server, layer)
   const statusLine = status === 'na'
-    ? unlicensedFeatureMessage(meta.service.toLowerCase(), server)
+    ? unlicensedFeatureMessage(meta.key, server)
     : `${(STATUS_COPY[status] || status).charAt(0).toUpperCase()}${(STATUS_COPY[status] || status).slice(1)}.`
-  return `${meta.short} · ${meta.service}\n${meta.role}\n${statusLine}`
+  return `${meta.service}\n${meta.role}\n${statusLine}`
 }
 
 const SERVICE_META = {
@@ -222,7 +224,7 @@ function serviceHealthMessage(service, status, server) {
     return unlicensedFeatureMessage(service, server)
   }
   const line = STATUS_COPY[status] || status
-  const name = service === 'sparta' ? 'Sparta' : 'Athens'
+  const name = service === 'sparta' ? 'L4 firewall' : 'L7 proxy'
   return `${name} ${line}`
 }
 

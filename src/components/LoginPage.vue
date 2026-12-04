@@ -107,7 +107,7 @@
         </template>
 
         <template v-else-if="forgotMode">
-          <div v-if="!emailDelivery" class="login-form">
+          <div v-if="emailDelivery === false" class="login-form">
             <p class="login-note">
               Email isn't set up on this console yet. Ask an administrator to create a password reset
               link for you from <strong>Team</strong>. The link works once and expires after 24 hours.
@@ -343,10 +343,10 @@
           </div>
 
           <h2 class="showcase-copy__headline">
-            Your PC powers the edge<br />Your sites stay protected
+            Protect any service<br />at the edge
           </h2>
           <p class="showcase-copy__text">
-            Community CDN with L4+L7 protection, automatic traffic analysis, AI WAF rules, and OWASP Top 10 coverage.
+            Websites, APIs, streams and game servers behind one console: L4 flood filtering, WAF, Proxy Shield and live analytics.
           </p>
 
           <div class="showcase-pills">
@@ -446,7 +446,7 @@
                   <strong>Fleet overview</strong>
                   <span>Live traffic · {{ liveMetrics.nodes }} edge nodes</span>
                 </div>
-                <span class="showcase-console__live">LIVE</span>
+                <span class="showcase-console__live">PREVIEW</span>
               </div>
 
               <div class="showcase-console__kpis">
@@ -526,8 +526,8 @@
           <div class="showcase-float-card showcase-float-card--waf">
             <div class="showcase-float-card__head">
               <span class="showcase-dash__pulse" />
-              <strong>AI WAF rule</strong>
-              <em>LIVE</em>
+              <strong>WAF rule</strong>
+              <em>AUTO</em>
             </div>
             <Transition name="showcase-rule" mode="out-in">
               <div :key="activeWafRule.code" class="showcase-float-card__body">
@@ -567,6 +567,13 @@ import { useAuth } from '@/stores/auth'
 import { takeMFAHandoff } from '@/stores/mfaHandoff'
 import DorianBrandMark from '@/components/DorianBrandMark.vue'
 
+/** Only same-app paths; rejects absolute and protocol-relative URLs. */
+const safeRedirect = (value) => {
+  const path = String(value || '')
+  return path.startsWith('/') && !path.startsWith('//') && !path.startsWith('/\\') ? path : ''
+}
+
+
 const router = useRouter()
 const route = useRoute()
 const auth = useAuth()
@@ -596,7 +603,7 @@ const oauthBusy = computed(
 )
 
 const rememberDays = ref(30)
-const emailDelivery = ref(false)
+const emailDelivery = ref(null)
 const forgotMode = ref(false)
 const forgotEmail = ref('')
 const forgotSent = ref(false)
@@ -734,35 +741,35 @@ const currentYear = new Date().getFullYear()
 const scopeCanvas = ref(null)
 const dashCanvas = ref(null)
 
-const capabilityTags = ['Community CDN', 'L4 + L7', 'AI WAF', 'OWASP Top 10']
+const capabilityTags = ['HTTP · TCP · UDP', 'L4 + L7', 'Proxy Shield', 'OWASP Top 10']
 
 const showcaseFeatures = [
   {
-    label: 'Community CDN edges',
-    desc: 'Contribute your PC as an edge node.',
+    label: 'Your own edge fleet',
+    desc: 'Deploy Linux edges over SSH and route sites through them.',
     tone: 'tone-edge',
   },
   {
     label: 'L4 + L7 protection',
-    desc: 'Fast, reliable mitigation at every layer.',
+    desc: 'XDP flood filtering plus WAF rules for every protocol you serve.',
     tone: 'tone-shield',
   },
   {
-    label: 'Auto traffic analysis',
-    desc: 'Real-time inspection of every request.',
+    label: 'Live analytics',
+    desc: 'Traffic, cache, attacks and access logs per site and edge.',
     tone: 'tone-analytics',
   },
   {
-    label: 'AI WAF rules',
-    desc: 'Rules generated from live traffic.',
+    label: 'Proxy Shield',
+    desc: 'Per-visitor rate, concurrency and account-sharing limits.',
     tone: 'tone-ai',
   },
 ]
 
 const showcaseStats = [
-  { label: 'Edge nodes', key: 'nodes' },
-  { label: 'Uptime (30d)', value: '99.98%' },
-  { label: 'Mitigation', value: '<50ms' },
+  { label: 'Protocols', value: 'HTTP · TCP · UDP' },
+  { label: 'Layers', value: 'L4 + L7' },
+  { label: 'Deploy', value: 'SSH, minutes' },
 ]
 
 const meshNodes = [
@@ -790,7 +797,7 @@ const consoleNav = [
 const consoleKpis = ref([
   { label: 'Requests/s', key: 'rps', delta: '+12%', deltaClass: 'up' },
   { label: 'Threats blocked', key: 'threats', delta: '-4%', deltaClass: 'down' },
-  { label: 'Edge health', value: 'Healthy', delta: '99.98%', deltaClass: 'up' },
+  { label: 'Edge health', value: 'Healthy' },
 ])
 
 const threatPool = [
@@ -995,7 +1002,7 @@ const startGoogleSignIn = async () => {
   errorMessage.value = ''
   googleLoading.value = true
   try {
-    const redirectTo = route.query.redirect ? String(route.query.redirect) : '/app'
+    const redirectTo = safeRedirect(route.query.redirect) || '/app'
     const url = await buildGoogleOAuthStartURL({
       redirect: redirectTo,
       remember: rememberMe.value,
@@ -1012,7 +1019,7 @@ const startGitHubSignIn = async () => {
   errorMessage.value = ''
   githubLoading.value = true
   try {
-    const redirectTo = route.query.redirect ? String(route.query.redirect) : '/app'
+    const redirectTo = safeRedirect(route.query.redirect) || '/app'
     const url = await buildGitHubOAuthStartURL({
       redirect: redirectTo,
       remember: rememberMe.value,
@@ -1029,7 +1036,7 @@ const startSSOSignIn = async () => {
   errorMessage.value = ''
   ssoLoading.value = true
   try {
-    const redirectTo = route.query.redirect ? String(route.query.redirect) : '/app'
+    const redirectTo = safeRedirect(route.query.redirect) || '/app'
     const url = await buildSSOOAuthStartURL({
       redirect: redirectTo,
       remember: rememberMe.value,
@@ -1086,8 +1093,8 @@ const completeSignIn = async (user, token, result = {}) => {
   if (result?.mfaSetupRequired) {
     await router.replace({ name: 'users-information', query: { setup2fa: '1' } })
   } else {
-    const fallback = mfaRedirect.value && mfaRedirect.value.startsWith('/') ? mfaRedirect.value : '/app'
-    const redirectTo = route.query.redirect ? String(route.query.redirect) : fallback
+    const fallback = safeRedirect(mfaRedirect.value) || '/app'
+    const redirectTo = safeRedirect(route.query.redirect) || fallback
     await router.replace(redirectTo)
   }
 

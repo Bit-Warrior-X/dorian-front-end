@@ -64,7 +64,7 @@
               <th scope="col" class="num-col">Days left</th>
               <th scope="col">L4</th>
               <th scope="col">L7</th>
-              <th scope="col">Angelos</th>
+              <th scope="col">Agent</th>
             </tr>
           </thead>
           <tbody>
@@ -161,7 +161,7 @@
             </span>
           </div>
           <div class="license-kpi tone-signal" role="listitem">
-            <span class="license-kpi__label">Angelos</span>
+            <span class="license-kpi__label">Agent</span>
             <span class="license-kpi__value">{{ angelosStatusLabel(selectedServerData) }}</span>
             <span class="license-kpi__hint">edge agent</span>
           </div>
@@ -352,7 +352,7 @@ const applyRouteQuery = () => {
 const onLicenseTierSuccess = async (updated) => {
   await loadServers()
   notifySuccess(
-    'License Management',
+    'Licensing',
     `The license is successfully updated to ${updated?.license || 'new tier'}.`,
   )
 }

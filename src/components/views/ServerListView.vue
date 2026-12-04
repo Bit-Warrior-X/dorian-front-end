@@ -85,7 +85,16 @@
         </button>
       </div>
 
-      <div v-if="!filteredServers.length" class="edges-empty edges-empty--panel">
+      <div v-if="serversLoading && !servers.length" class="edges-empty edges-empty--panel">Loading edges…</div>
+      <div v-else-if="serversLoadError && !servers.length" class="edges-empty edges-empty--panel">
+        Edges could not be loaded: {{ serversLoadError }}
+        <button class="edges-empty-link" type="button" @click="loadServers">Retry</button>
+      </div>
+      <div v-else-if="!servers.length" class="edges-empty edges-empty--panel">
+        No edges yet.
+        <button class="edges-empty-link" type="button" @click="openNewServerDialog">{{ isAdminUser ? 'Create your first edge' : 'Order an edge' }}</button>
+      </div>
+      <div v-else-if="!filteredServers.length" class="edges-empty edges-empty--panel">
         No edges match these filters.
         <button class="edges-empty-link" type="button" @click="openNewServerDialog">{{ isAdminUser ? 'Create an edge' : 'Order an edge' }}</button>
       </div>
@@ -506,7 +515,7 @@
       </div>
       <div class="dialog-body">
         <div class="dialog-section">
-          <h4>Basic Setting</h4>
+          <h4>Basics</h4>
           <div class="dialog-grid">
             <div class="dialog-field">
               <label for="edit-server-name">Name</label>
@@ -530,10 +539,10 @@
         </div>
 
         <div class="dialog-section">
-          <h4>SSH Setting</h4>
+          <h4>SSH access</h4>
           <div class="dialog-grid">
             <div class="dialog-field">
-              <label for="edit-server-username">UserName</label>
+              <label for="edit-server-username">Username</label>
               <input
                 id="edit-server-username"
                 v-model="editServer.username"
@@ -783,7 +792,7 @@
           <div class="upgrade-version-head">
             <h4 class="upgrade-version-heading">Available builds</h4>
             <p class="upgrade-version-sub">
-              Filtered to {{ upgradeTargetOsLabel }}. Angelos packages the build and restarts edge services.
+              Filtered to {{ upgradeTargetOsLabel }}. The edge agent packages the build and restarts edge services.
             </p>
           </div>
 
@@ -804,10 +813,10 @@
               :message="upgradeSubmitError"
               :details="upgradeSubmitErrorDetails"
             />
-            <p v-else-if="!upgradeVersions.length" class="muted-text">
+            <p v-if="!upgradeVersionsError && !upgradeVersions.length" class="muted-text">
               No versions available for {{ upgradeTargetOsLabel }}.
             </p>
-            <div v-else class="upgrade-version-panels">
+            <div v-else-if="!upgradeVersionsError" class="upgrade-version-panels">
               <VersionPanelSelector
                 v-model="selectedUpgradeVersionUuid"
                 :versions="upgradeVersions"
@@ -957,7 +966,7 @@ const edgeWizardSteps = [
     id: 'connection',
     label: 'Connection',
     title: 'Connect to the host',
-    description: 'Identify the edge and provide SSH credentials so Angelos can install packages.',
+    description: 'Identify the edge and provide SSH credentials so Dorian can install the edge agent.',
     tips: [
       'Use a reachable public or private IP the control plane can SSH to.',
       'Prefer a dedicated deploy user with sudo when possible.',
@@ -1001,6 +1010,7 @@ const licenseTier = ref('Trial')
 const licenseBillingPeriod = ref(BILLING_PERIODS.ANNUAL)
 const useExistingLicense = ref(false)
 const licenseFileName = ref('')
+const licenseFileContent = ref('')
 const licenseInput = ref(null)
 const userSearch = ref('')
 const activeRowMenu = ref(null)
@@ -1075,6 +1085,7 @@ const canProceedNewServerStep = computed(() => {
 
 const canSubmitCreateServer = computed(() => {
   if (!selectedCreateVersionUuid.value || !createVersions.value.length) return false
+  if (licenseTier.value !== 'Trial' && useExistingLicense.value && !licenseFileContent.value) return false
   return canProceedBasicStep.value
 })
 
@@ -1397,6 +1408,7 @@ const openNewServerDialog = () => {
   licenseBillingPeriod.value = BILLING_PERIODS.ANNUAL
   useExistingLicense.value = false
   licenseFileName.value = ''
+  licenseFileContent.value = ''
   createVersions.value = []
   createVersionsError.value = ''
   createSubmitError.value = ''
@@ -1651,9 +1663,14 @@ const stopEdgeMetricsPolling = () => {
   edgeMetricsTimer = null
 }
 
+const serversLoading = ref(true)
+const serversLoadError = ref('')
+
 const loadServers = async () => {
+  serversLoading.value = true
   try {
     const data = await fetchServers()
+    serversLoadError.value = ''
     const list = Array.isArray(data) ? data.map((server) => ({ ...server })) : []
     const isAdmin =
       String(auth.state.user?.role || '').toLowerCase() === 'admin'
@@ -1673,8 +1690,10 @@ const loadServers = async () => {
         : false
     )
     void loadEdgeHostMetrics(paginatedServers.value)
-  } catch {
-    servers.value = []
+  } catch (error) {
+    if (!servers.value.length) serversLoadError.value = error?.message || 'Please try again.'
+  } finally {
+    serversLoading.value = false
   }
 }
 
@@ -1729,9 +1748,22 @@ const openLicensePicker = () => {
   licenseInput.value.click()
 }
 
-const handleLicenseFile = (event) => {
+const handleLicenseFile = async (event) => {
   const file = event.target.files?.[0]
-  licenseFileName.value = file ? file.name : ''
+  licenseFileName.value = ''
+  licenseFileContent.value = ''
+  if (!file) return
+  try {
+    const text = (await file.text()).trim()
+    if (!text) {
+      notifyError('Edge license', `${file.name} is empty.`)
+      return
+    }
+    licenseFileName.value = file.name
+    licenseFileContent.value = text
+  } catch {
+    notifyError('Edge license', `${file.name} could not be read.`)
+  }
 }
 
 // When the tier switches back to Trial, clear any previously picked file
@@ -1740,12 +1772,14 @@ const onLicenseTierChange = () => {
   if (licenseTier.value === 'Trial') {
     useExistingLicense.value = false
     licenseFileName.value = ''
+    licenseFileContent.value = ''
   }
 }
 
 const onUseExistingLicenseChange = () => {
   if (!useExistingLicense.value) {
     licenseFileName.value = ''
+    licenseFileContent.value = ''
   } else {
     openLicensePicker()
   }
@@ -1797,7 +1831,7 @@ const createServer = async () => {
     // an existing license. The Go backend forwards it as license_string to deploy_license.
     licenseFile:
       licenseTier.value !== 'Trial' && useExistingLicense.value
-        ? licenseFileName.value || ''
+        ? licenseFileContent.value
         : '',
     version: '',
     versionUuid: pickedVersion.uuid,
@@ -1889,7 +1923,7 @@ const setRuntimeStatusRefreshing = (serverId, refreshing) => {
 
 const runtimeStatusAriaLabel = (server, layer) => {
   if (isRuntimeStatusRefreshing(server?.id)) {
-    const name = layer === 'l4' ? 'L4 (Sparta)' : 'L7 (Athens)'
+    const name = layer === 'l4' ? 'L4 firewall' : 'L7 proxy'
     return `${name}: checking status`
   }
   return layerDotTitle(server, layer)
@@ -1897,7 +1931,7 @@ const runtimeStatusAriaLabel = (server, layer) => {
 
 const runtimeStatusDotDescription = (server, layer) => {
   if (isRuntimeStatusRefreshing(server?.id)) {
-    const name = layer === 'l4' ? 'L4 · Sparta' : 'L7 · Athens'
+    const name = layer === 'l4' ? 'L4 firewall' : 'L7 proxy'
     return `${name}\nChecking service status on the remote host…`
   }
   return layerDotDescription(server, layer)
@@ -2016,7 +2050,7 @@ const openLicenseUpgradeDialog = (server) => {
 
 const onLicenseUpgradeSuccess = async (updated) => {
   const label = updated?.license || 'new tier'
-  enqueueNotification(`The license is successfully updated to ${label}.`, 'success', 'License Management')
+  enqueueNotification(`The license is successfully updated to ${label}.`, 'success', 'Licensing')
   isLicenseUpgrading.value = false
   isLicenseUpgradeDialogOpen.value = false
   licenseUpgradeTarget.value = null

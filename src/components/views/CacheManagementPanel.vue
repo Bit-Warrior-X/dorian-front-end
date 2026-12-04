@@ -5,7 +5,7 @@
         <h4 class="info-hint-heading">
           <span>Cache Management</span>
           <InfoHint
-            text="Configure L7 cache rules for static files and URL patterns on this edge."
+            text="Configure L7 cache rules for static files and URL patterns on every edge serving this site."
             aria-label="Cache Management help"
           />
         </h4>
@@ -212,7 +212,7 @@
                 />
                 <span class="input-unit">sec</span>
               </div>
-              <p class="field-hint">0 disables caching (default)</p>
+              <p class="field-hint">Seconds to keep a cached copy. 0 disables caching.</p>
             </div>
           </div>
 
@@ -518,21 +518,21 @@ const CACHE_TITLE = "Cache Management";
 const URL_CACHE_MATCH_DESCRIPTIONS = {
   prefix: [
     "Format: Must start with http:// or https:// and end with /",
-    "Example : https://www.cdnray.com/"
+    "Example : https://www.example.com/"
   ],
   exact: ["Format : Must start with http:// or https://"],
   advanced: [
     "Format: Supports multi-character wildcard matching *.",
     "Any string is accepted (no http:// or https:// required).",
     "Example : Specify specific domains and specific URIs containing 'api'",
-    "www.cdnray.com/*/api/*"
+    "www.example.com/*/api/*"
   ]
 };
 
 const URL_CACHE_MATCH_PLACEHOLDERS = {
-  prefix: "https://www.cdnray.com/",
-  exact: "https://www.cdnray.com/index.html",
-  advanced: "www.cdnray.com/*/api/*"
+  prefix: "https://www.example.com/",
+  exact: "https://www.example.com/index.html",
+  advanced: "www.example.com/*/api/*"
 };
 
 const validateClearUrlCacheContent = (matchType, content) => {
@@ -570,7 +570,7 @@ const FILE_TYPE_GROUPS = [
   {
     id: "page",
     label: "Page",
-    extensions: ["html", "htm", "shtml", "js", "css", "wolf"]
+    extensions: ["html", "htm", "shtml", "js", "css", "woff", "woff2", "svg", "webp", "avif", "json", "m3u8", "ts", "m4s", "mpd"]
   },
   {
     id: "audio-video",
@@ -875,7 +875,7 @@ const confirmTitle = computed(() => {
 
 const confirmMessage = computed(() => {
   if (confirmKind.value === "clear-cache") {
-    return "Are you sure you want to clear all file cache on this edge?";
+    return "Clear all cached files for this site on every edge serving it?";
   }
   return confirmTargetLabel.value
     ? `Are you sure you want to remove ${confirmTargetLabel.value}?`

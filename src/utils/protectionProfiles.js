@@ -32,9 +32,24 @@ export const PROTECTION_PROFILE_META = Object.freeze([
 ])
 
 export const BLOCK_STYLES = Object.freeze([
-  { id: 'soft', label: 'Soft', hint: 'Answer with an error page (Deny)', behavior: 'Deny' },
-  { id: 'hard', label: 'Hard', hint: 'Close the connection (Drop)', behavior: 'Drop' },
-  { id: 'ban', label: 'Ban a while', hint: 'Drop and temporary-block the IP', behavior: 'Drop+Block' },
+  {
+    id: 'soft',
+    label: 'Soft',
+    hint: 'Return an error page to the client (Deny). Best default for most sites.',
+    behavior: 'Deny',
+  },
+  {
+    id: 'hard',
+    label: 'Hard',
+    hint: 'Close the TCP connection immediately (Drop). No response body is sent.',
+    behavior: 'Drop',
+  },
+  {
+    id: 'ban',
+    label: 'Ban',
+    hint: 'Drop the request and temporarily block the source IP at the edge.',
+    behavior: 'Drop+Block',
+  },
 ])
 
 export function profileKeyFromName(name) {

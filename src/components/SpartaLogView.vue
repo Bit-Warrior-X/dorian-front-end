@@ -26,9 +26,9 @@ const logEl = ref(null)
 
 const waitingLabel = computed(() => {
   const key = String(props.service || 'sparta').toLowerCase()
-  if (key === 'angelos') return 'Angelos log'
-  if (key === 'athens') return 'Athens log'
-  return 'Sparta log'
+  if (key === 'angelos') return 'Edge agent log'
+  if (key === 'athens') return 'L7 proxy log'
+  return 'L4 firewall log'
 })
 
 const parseSpartaLine = (raw) => {

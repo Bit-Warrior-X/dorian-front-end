@@ -334,9 +334,9 @@ const services = computed(() => {
   const l4 = resolveLayerStatus(props.server, 'l4')
   const l7 = resolveLayerStatus(props.server, 'l7')
   return [
-    { id: 'angelos', short: 'Angelos', name: 'Angelos', status: angelos.value, label: runtimeStatusLabel(angelos.value) },
-    { id: 'sparta', short: 'L4 Sparta', name: 'Sparta (L4)', status: l4, label: runtimeStatusLabel(l4) },
-    { id: 'athens', short: 'L7 Athens', name: 'Athens (L7)', status: l7, label: runtimeStatusLabel(l7) },
+    { id: 'angelos', short: 'Agent', name: 'Edge agent (Angelos)', status: angelos.value, label: runtimeStatusLabel(angelos.value) },
+    { id: 'sparta', short: 'L4 firewall', name: 'L4 firewall (Sparta)', status: l4, label: runtimeStatusLabel(l4) },
+    { id: 'athens', short: 'L7 proxy', name: 'L7 proxy (Athens)', status: l7, label: runtimeStatusLabel(l7) },
   ]
 })
 </script>

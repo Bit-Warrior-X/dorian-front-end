@@ -49,6 +49,11 @@
   text-decoration: none;
 }
 
+.docs-panel-link {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
 .docs-panel-link:hover,
 .docs-inline-link:hover {
   text-decoration: underline;

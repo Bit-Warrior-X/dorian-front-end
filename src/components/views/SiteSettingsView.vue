@@ -111,7 +111,9 @@
               <div>
                 <p class="cfg-head__kicker">Live</p>
                 <h4>Overview</h4>
-                <p class="cfg-head__desc">Live traffic, certificate, firewall and edge assignment for this hostname. Refreshes every 15 seconds.</p>
+                <p class="cfg-head__desc">
+                  Live traffic plus a summary of each tab — Delivery, Protect, Proxy Shield, Origin, and Certificates. Refreshes every 15 seconds.
+                </p>
               </div>
             </div>
           </header>
@@ -123,7 +125,7 @@
             </article>
             <article class="cfg-metric cfg-metric--ok">
               <span class="cfg-metric__label">Cache hit</span>
-              <strong class="cfg-metric__value num">{{ formatCacheRatio(loadedSite.cacheRatio) }}</strong>
+              <strong class="cfg-metric__value num">{{ hasCacheSamples ? formatCacheRatio(loadedSite.cacheRatio) : '—' }}</strong>
               <span class="cfg-metric__hint">{{ cacheHitMetricHint }}</span>
             </article>
             <article class="cfg-metric cfg-metric--l4">
@@ -139,6 +141,139 @@
           </div>
 
           <div class="cfg-sections">
+            <section class="cfg-section">
+              <div class="cfg-section__head">
+                <div>
+                  <h3>Delivery</h3>
+                  <p>{{ deliverySectionHint }}</p>
+                </div>
+                <button class="cfg-btn" type="button" @click="onTabClick('traffic')">
+                  Delivery
+                </button>
+              </div>
+              <div v-if="overviewExtrasLoading" class="cfg-info-empty">Loading delivery settings…</div>
+              <div v-else class="cfg-detail-grid">
+                <div class="cfg-detail">
+                  <span class="cfg-detail__label">Cache rules</span>
+                  <span class="cfg-detail__value">{{ deliverySummary.cacheRulesLabel }}</span>
+                </div>
+                <div class="cfg-detail">
+                  <span class="cfg-detail__label">Compress</span>
+                  <span class="cfg-detail__value">{{ deliverySummary.compressLabel }}</span>
+                </div>
+                <div class="cfg-detail">
+                  <span class="cfg-detail__label">HTTP ports</span>
+                  <span class="cfg-detail__value">{{ deliverySummary.httpPortsLabel }}</span>
+                </div>
+                <div class="cfg-detail">
+                  <span class="cfg-detail__label">HTTPS ports</span>
+                  <span class="cfg-detail__value">{{ deliverySummary.httpsPortsLabel }}</span>
+                </div>
+              </div>
+            </section>
+
+            <section class="cfg-section">
+              <div class="cfg-section__head">
+                <div>
+                  <h3>Protection</h3>
+                  <p>{{ wafSectionHint }}</p>
+                </div>
+                <button class="cfg-btn" type="button" @click="onTabClick('waf')">
+                  Protect
+                </button>
+              </div>
+              <div class="cfg-detail-grid">
+                <div class="cfg-detail">
+                  <span class="cfg-detail__label">Profile</span>
+                  <span class="cfg-detail__value">{{ protectionProfileLabel }}</span>
+                </div>
+                <div class="cfg-detail">
+                  <span class="cfg-detail__label">Pack</span>
+                  <span class="cfg-detail__value">
+                    {{ loadedSite.wafName || 'Not assigned' }}
+                    <span v-if="loadedSite.wafRole" class="role-pill" :class="wafRolePillClass(loadedSite.wafRole)">
+                      {{ formatWafRole(loadedSite.wafRole) }}
+                    </span>
+                  </span>
+                </div>
+                <div class="cfg-detail">
+                  <span class="cfg-detail__label">Site status</span>
+                  <span class="cfg-detail__value">{{ isSiteEnabled(loadedSite) ? 'Enabled' : 'Disabled' }}</span>
+                </div>
+              </div>
+            </section>
+
+            <section class="cfg-section">
+              <div class="cfg-section__head">
+                <div>
+                  <h3>Proxy Shield</h3>
+                  <p :class="{ 'cfg-section__warn': shieldSectionWarn }">{{ shieldSectionHint }}</p>
+                </div>
+                <button class="cfg-btn" type="button" @click="openShield">
+                  Open Shield
+                </button>
+              </div>
+              <div v-if="overviewExtrasLoading" class="cfg-info-empty">Loading shield settings…</div>
+              <div v-else class="cfg-detail-grid">
+                <div class="cfg-detail">
+                  <span class="cfg-detail__label">Attack mode</span>
+                  <span class="cfg-detail__value">{{ shieldSummary.attackModeLabel }}</span>
+                </div>
+                <div class="cfg-detail">
+                  <span class="cfg-detail__label">Smart detection</span>
+                  <span class="cfg-detail__value">{{ shieldSummary.smartModeLabel }}</span>
+                </div>
+                <div class="cfg-detail">
+                  <span class="cfg-detail__label">Layers</span>
+                  <span class="cfg-detail__value" :class="{ 'cfg-section__warn': shieldSummary.layersWarn }">
+                    {{ shieldSummary.layersLabel }}
+                  </span>
+                </div>
+                <div class="cfg-detail">
+                  <span class="cfg-detail__label">Refused (24h)</span>
+                  <span class="cfg-detail__value">
+                    <RouterLink
+                      class="cfg-detail__link"
+                      :to="{ name: 'shield-analytics', query: { siteId: String(loadedSite.id) } }"
+                    >
+                      {{ shieldSummary.refusedLabel }}
+                    </RouterLink>
+                  </span>
+                </div>
+              </div>
+            </section>
+
+            <section class="cfg-section">
+              <div class="cfg-section__head">
+                <div>
+                  <h3>Origin</h3>
+                  <p>{{ originSectionHint }}</p>
+                </div>
+                <button class="cfg-btn" type="button" @click="onTabClick('origin')">
+                  Origin
+                </button>
+              </div>
+              <div v-if="overviewExtrasLoading" class="cfg-info-empty">Loading origin routing…</div>
+              <div v-else class="cfg-detail-grid">
+                <div class="cfg-detail">
+                  <span class="cfg-detail__label">Upstream servers</span>
+                  <span class="cfg-detail__value">{{ originSummary.upstreamsLabel }}</span>
+                </div>
+                <div class="cfg-detail">
+                  <span class="cfg-detail__label">HTTP routes</span>
+                  <span class="cfg-detail__value">{{ originSummary.httpRoutesLabel }}</span>
+                </div>
+                <div class="cfg-detail">
+                  <span class="cfg-detail__label">HTTPS routes</span>
+                  <span class="cfg-detail__value">{{ originSummary.httpsRoutesLabel }}</span>
+                </div>
+                <div class="cfg-detail">
+                  <span class="cfg-detail__label">Domain</span>
+                  <span class="cfg-detail__value">{{ loadedSite.domain || '—' }}</span>
+                </div>
+              </div>
+            </section>
+
             <section class="cfg-section">
               <div class="cfg-section__head">
                 <div>
@@ -188,52 +323,76 @@
               </div>
             </section>
 
-            <section class="cfg-section">
-              <div class="cfg-section__head">
-                <div>
-                  <h3>Protection</h3>
-                  <p>{{ wafSectionHint }}</p>
-                </div>
-                <button class="cfg-btn" type="button" @click="onTabClick('waf')">
-                  Protect
-                </button>
-              </div>
-              <div class="cfg-detail-grid">
-                <div class="cfg-detail">
-                  <span class="cfg-detail__label">Profile</span>
-                  <span class="cfg-detail__value">{{ protectionProfileLabel }}</span>
-                </div>
-                <div class="cfg-detail">
-                  <span class="cfg-detail__label">Pack</span>
-                  <span class="cfg-detail__value">
-                    {{ loadedSite.wafName || 'Not assigned' }}
-                    <span v-if="loadedSite.wafRole" class="role-pill" :class="wafRolePillClass(loadedSite.wafRole)">
-                      {{ formatWafRole(loadedSite.wafRole) }}
-                    </span>
-                  </span>
-                </div>
-              </div>
-            </section>
-
             <section class="cfg-section cfg-section--wide">
               <div class="cfg-section__head">
                 <div>
                   <h3>Assigned edges</h3>
-                  <p>Edge nodes that currently accept traffic for this domain.</p>
+                  <p>Select the edge nodes that accept traffic for this domain, then save.</p>
                 </div>
-                <button class="cfg-btn" type="button" @click="onTabClick('traffic')">
-                  Delivery
+                <div class="cfg-section__actions">
+                  <button
+                    class="cfg-btn cfg-btn--primary"
+                    type="button"
+                    :disabled="!edgesDirty || isSavingEdges"
+                    @click="saveAssignedEdges"
+                  >
+                    {{ isSavingEdges ? 'Saving…' : 'Save edges' }}
+                  </button>
+                </div>
+              </div>
+
+              <div v-if="draftServerIds.length" class="cfg-edges">
+                <button
+                  v-for="serverId in draftServerIds"
+                  :key="serverId"
+                  type="button"
+                  class="cfg-edge cfg-edge--chip"
+                  :title="`Remove ${getServerLabelById(serverId)}`"
+                  :disabled="isSavingEdges"
+                  @click="removeDraftServer(serverId)"
+                >
+                  <span class="cfg-edge__dot" aria-hidden="true"></span>
+                  <span>{{ getServerLabelById(serverId) }}</span>
+                  <span class="cfg-edge__remove" aria-hidden="true">×</span>
                 </button>
               </div>
-              <div v-if="assignedServers.length" class="cfg-edges">
-                <div v-for="server in assignedServers" :key="server.id" class="cfg-edge">
-                  <span class="cfg-edge__dot" aria-hidden="true"></span>
-                  <span>{{ server.name }}</span>
+              <p v-else class="cfg-info-empty">
+                No edges assigned yet. Search below to attach one or more.
+              </p>
+
+              <div class="cfg-edge-picker" ref="edgePickerRef">
+                <label class="cfg-edge-picker__label" for="overview-edge-search">Add edges</label>
+                <div class="cfg-combobox" @click="toggleServerDropdown">
+                  <input
+                    id="overview-edge-search"
+                    v-model="serverSearch"
+                    type="text"
+                    placeholder="Search and select edges"
+                    :disabled="isSavingEdges"
+                    @focus="openServerDropdown"
+                    @click.stop
+                  />
+                  <span class="cfg-combobox__arrow" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                  </span>
+                  <div v-show="isServerDropdownOpen" class="cfg-combobox__menu" @click.stop>
+                    <button
+                      v-for="server in filteredAvailableServers"
+                      :key="server.id"
+                      type="button"
+                      class="cfg-combobox__option"
+                      @click="addDraftServer(server)"
+                    >
+                      {{ getServerLabel(server) }}
+                    </button>
+                    <div v-if="!filteredAvailableServers.length" class="cfg-combobox__empty">
+                      No edges found
+                    </div>
+                  </div>
                 </div>
               </div>
-              <p v-else class="cfg-info-empty">
-                No edges assigned yet. Edit the site from All sites to attach edge nodes.
-              </p>
             </section>
           </div>
         </div>
@@ -258,9 +417,10 @@
 
         <SiteProtectPanel
           v-else-if="activeTab === 'waf'"
-          :key="`protect-${selectedSiteId}-${wafPanelKey}`"
+          :key="`protect-${selectedSiteId}`"
           :site="loadedSite"
           :site-id="selectedSiteId"
+          :focus-shield="focusShield"
           @updated="onOriginUpdated"
         />
         <TrafficPanel v-else-if="activeTab === 'traffic'" :site-id="selectedSiteId" />
@@ -271,9 +431,18 @@
 
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
-import { fetchSite, fetchSites, renewSiteCertificate } from '@/api/sites'
+import { RouterLink, useRoute, useRouter } from 'vue-router'
+import { fetchCacheRules } from '@/api/cacheRules'
+import { fetchCompressSettings } from '@/api/compress'
+import { fetchOriginRoutes } from '@/api/originRoutes'
+import { fetchServers } from '@/api/servers'
+import { fetchShieldDecisionSummary, fetchShieldOverview, fetchShieldSettings } from '@/api/shield'
+import { shieldRefusalEntries } from '@/utils/shieldDecisions'
+import { fetchSite, fetchSites, renewSiteCertificate, updateSite } from '@/api/sites'
+import { fetchSitePorts } from '@/api/sitePorts'
+import { fetchUpstreamServers } from '@/api/upstreamServers'
 import { notifyError, notifySuccess } from '@/utils/notify'
+import { notifySiteEdgeSync } from '@/utils/siteEdgeSync'
 import { certStatusClass, certStatusDetail, formatCertExpiry, formatCertStatus, isCertIssuing } from '@/utils/certificate'
 import { PROTECTION_PROFILE_META, resolveSiteProtectionKey } from '@/utils/protectionProfiles'
 import InfoHint from '../InfoHint.vue'
@@ -283,6 +452,7 @@ import TrafficPanel from './TrafficPanel.vue'
 import '@/assets/styles/site-config.css'
 
 const SETTINGS_TITLE = 'Site Settings'
+const EDGES_TITLE = 'Assigned edges'
 
 const route = useRoute()
 const router = useRouter()
@@ -291,26 +461,191 @@ const siteOptions = ref([])
 const selectedSiteId = ref('')
 const loadedSite = ref(null)
 const activeTab = ref('general')
-const wafPanelKey = ref(0)
+const focusShield = ref(false)
 const isRenewingCert = ref(false)
+
+const serverOptions = ref([])
+const draftServerIds = ref([])
+const serverSearch = ref('')
+const isServerDropdownOpen = ref(false)
+const isSavingEdges = ref(false)
+const edgePickerRef = ref(null)
+
+const overviewExtrasLoading = ref(false)
+const overviewExtras = ref({
+  cacheRules: [],
+  compress: null,
+  ports: null,
+  shieldSettings: null,
+  shieldOverview: null,
+  upstreams: [],
+  originRoutes: null,
+})
 
 const tabs = [
   { id: 'general', label: 'Overview', hint: 'Live traffic and status' },
   { id: 'traffic', label: 'Delivery', hint: 'Cache, compression, and ports' },
-  { id: 'waf', label: 'Protect', hint: 'WAF profile and advanced rules' },
+  { id: 'waf', label: 'Protect', hint: 'WAF profile, Proxy Shield, and advanced rules' },
   { id: 'origin', label: 'Origin', hint: 'Hostname and port → origin routing' },
   { id: 'certificate', label: 'Certificates', hint: 'HTTPS for this domain' },
 ]
+
+const serversById = computed(() => {
+  const map = new Map()
+  for (const server of serverOptions.value) {
+    map.set(server.id, server)
+  }
+  return map
+})
+
+const getServerLabel = (server) =>
+  server?.name || server?.ip || `Edge #${server?.id ?? ''}`
+
+const getServerLabelById = (serverId) => {
+  const fromOptions = serversById.value.get(serverId)
+  if (fromOptions) return getServerLabel(fromOptions)
+  const site = loadedSite.value
+  const ids = site?.serverIds || []
+  const names = site?.servers || []
+  const index = ids.findIndex((id) => String(id) === String(serverId))
+  if (index >= 0 && names[index]) return names[index]
+  return `Edge #${serverId}`
+}
 
 const assignedServers = computed(() => {
   const site = loadedSite.value
   if (!site) return []
   const ids = site.serverIds || []
-  const names = site.servers || []
-  return ids.map((id, index) => ({
+  return ids.map((id) => ({
     id,
-    name: names[index] || `Edge ${index + 1}`,
+    name: getServerLabelById(id),
   }))
+})
+
+const sortedIds = (ids) =>
+  [...(ids || [])].map(Number).filter((id) => Number.isFinite(id)).sort((a, b) => a - b)
+
+const edgesDirty = computed(() => {
+  const current = sortedIds(loadedSite.value?.serverIds)
+  const draft = sortedIds(draftServerIds.value)
+  if (current.length !== draft.length) return true
+  return current.some((id, index) => id !== draft[index])
+})
+
+const filteredAvailableServers = computed(() => {
+  const selected = new Set(draftServerIds.value.map(Number))
+  const query = serverSearch.value.trim().toLowerCase()
+  return serverOptions.value.filter((server) => {
+    if (selected.has(Number(server.id))) return false
+    if (!query) return true
+    return getServerLabel(server).toLowerCase().includes(query)
+  })
+})
+
+const deliverySummary = computed(() => {
+  const extras = overviewExtras.value
+  const rules = Array.isArray(extras.cacheRules) ? extras.cacheRules : []
+  const compress = extras.compress || {}
+  const mimeKeys = ['css', 'html', 'js', 'audio', 'font', 'applications']
+  const enabledMimes = mimeKeys.filter((key) => Boolean(compress[key]))
+  const portServers = Array.isArray(extras.ports?.servers) ? extras.ports.servers : []
+  const selectedHttp = []
+  const selectedHttps = []
+  for (const server of portServers) {
+    const httpSelected = new Set((server.selectedHttpPortIds || []).map(Number))
+    const httpsSelected = new Set((server.selectedHttpsPortIds || []).map(Number))
+    for (const port of server.httpPorts || []) {
+      if (httpSelected.has(Number(port.id))) selectedHttp.push(Number(port.port))
+    }
+    for (const port of server.httpsPorts || []) {
+      if (httpsSelected.has(Number(port.id))) selectedHttps.push(Number(port.port))
+    }
+  }
+  const routes = extras.originRoutes || {}
+  const routePorts = (groups) =>
+    (Array.isArray(groups) ? groups : []).flatMap((group) => (group.ports || []).map(Number))
+  const uniq = (ports) => [...new Set(ports.filter((p) => Number.isFinite(p)))].sort((a, b) => a - b)
+  const http = uniq([...selectedHttp, ...routePorts(routes.http)])
+  const https = uniq([...selectedHttps, ...routePorts(routes.https)])
+  return {
+    cacheRulesLabel: rules.length === 0 ? 'None' : `${rules.length} rule${rules.length === 1 ? '' : 's'}`,
+    compressLabel: enabledMimes.length
+      ? enabledMimes.map((key) => key.toUpperCase()).join(', ')
+      : 'Off',
+    httpPortsLabel: http.length ? http.join(', ') : 'None',
+    httpsPortsLabel: https.length ? https.join(', ') : 'None',
+  }
+})
+
+const deliverySectionHint = computed(() => {
+  if (overviewExtrasLoading.value) return 'Loading cache, compress, and listen ports…'
+  const { cacheRulesLabel, compressLabel } = deliverySummary.value
+  const rules = cacheRulesLabel === 'None' ? 'No cache rules' : cacheRulesLabel
+  return `${rules} · Gzip ${compressLabel === 'Off' ? 'off' : 'on'}`
+})
+
+const formatShieldMode = (value, fallback = '—') => {
+  const raw = String(value || '').trim().toLowerCase()
+  if (!raw) return fallback
+  return raw.charAt(0).toUpperCase() + raw.slice(1)
+}
+
+const shieldSummary = computed(() => {
+  const settings = overviewExtras.value.shieldSettings || {}
+  const layers = Array.isArray(overviewExtras.value.shieldOverview?.layers)
+    ? overviewExtras.value.shieldOverview.layers
+    : []
+  const count = (state) => layers.filter((layer) => String(layer?.state || '').toLowerCase() === state).length
+  const warn = count('warn')
+  const refused = shieldRefusalEntries(overviewExtras.value.shieldDecisions).reduce((sum, [, c]) => sum + c, 0)
+  return {
+    attackModeLabel: formatShieldMode(settings.attackMode),
+    smartModeLabel: formatShieldMode(settings.smartMode),
+    layersLabel: layers.length
+      ? `${count('ok')}/${layers.length} on${warn ? ` · ${warn} need attention` : ''}`
+      : 'No status yet',
+    layersWarn: warn > 0,
+    refusedLabel: refused.toLocaleString(),
+  }
+})
+
+const shieldSectionHint = computed(() => {
+  if (overviewExtrasLoading.value) return 'Loading Proxy Shield layers…'
+  const settings = overviewExtras.value.shieldSettings
+  if (!settings) return 'Proxy Shield could not be loaded for this site.'
+  if (settings.maintenanceMode) return 'Maintenance mode is on — visitors get 503.'
+  if (settings.whitelistOnly) return 'Whitelist-only is on — only listed IPs get through.'
+  if (!overviewExtras.value.shieldOverview?.edges?.length) return 'No edge assigned — Shield is not running.'
+  return `Attack ${shieldSummary.value.attackModeLabel} · Smart ${shieldSummary.value.smartModeLabel}`
+})
+
+const shieldSectionWarn = computed(() => {
+  const settings = overviewExtras.value.shieldSettings
+  if (overviewExtrasLoading.value || !settings) return false
+  return Boolean(
+    settings.maintenanceMode || settings.whitelistOnly || !overviewExtras.value.shieldOverview?.edges?.length,
+  )
+})
+
+const countRouteGroups = (groups) => (Array.isArray(groups) ? groups.length : 0)
+
+const originSummary = computed(() => {
+  const upstreams = Array.isArray(overviewExtras.value.upstreams) ? overviewExtras.value.upstreams : []
+  const routes = overviewExtras.value.originRoutes || {}
+  const httpCount = countRouteGroups(routes.http)
+  const httpsCount = countRouteGroups(routes.https)
+  return {
+    upstreamsLabel: upstreams.length
+      ? `${upstreams.length} server${upstreams.length === 1 ? '' : 's'}`
+      : 'None',
+    httpRoutesLabel: httpCount ? `${httpCount} group${httpCount === 1 ? '' : 's'}` : 'None',
+    httpsRoutesLabel: httpsCount ? `${httpsCount} group${httpsCount === 1 ? '' : 's'}` : 'None',
+  }
+})
+
+const originSectionHint = computed(() => {
+  if (overviewExtrasLoading.value) return 'Loading upstreams and port → origin maps…'
+  return `${originSummary.value.upstreamsLabel} · HTTP ${originSummary.value.httpRoutesLabel}`
 })
 
 const isSiteEnabled = (site) => String(site?.status || '').toUpperCase() === 'ENABLE'
@@ -359,13 +694,19 @@ const edgesMetricHint = computed(() => {
   return `${names.slice(0, 2).join(' · ')} +${names.length - 2} more`
 })
 
+const hasCacheSamples = computed(() => {
+  const site = loadedSite.value
+  if (!site) return false
+  return Number(site.cacheHitCount || 0) + Number(site.cacheMissCount || 0) + Number(site.cacheBypassCount || 0) > 0
+})
+
 const cacheHitMetricHint = computed(() => {
   const site = loadedSite.value
   if (!site) return 'Latest L7 cache sample'
   const hit = Number(site.cacheHitCount || 0)
   const miss = Number(site.cacheMissCount || 0)
   const bypass = Number(site.cacheBypassCount || 0)
-  if (hit + miss + bypass <= 0) return 'No cacheable responses in latest sample'
+  if (hit + miss + bypass <= 0) return 'No cacheable responses yet'
   return `${hit.toLocaleString()} hit · ${miss.toLocaleString()} miss · ${bypass.toLocaleString()} bypass`
 })
 
@@ -468,22 +809,158 @@ const renewCertHint = computed(() => {
   return 'Select Let\'s Encrypt in Origin settings to renew automatically.'
 })
 
-const applyLoadedSite = (site) => {
-  const prevWafId = loadedSite.value?.wafId
+const syncDraftServersFromSite = (site, { force = false } = {}) => {
+  const sameSite =
+    site &&
+    loadedSite.value &&
+    String(site.id) === String(loadedSite.value.id)
+  // Keep in-progress edge edits across live refreshes.
+  if (!force && sameSite && edgesDirty.value) return
+  draftServerIds.value = Array.isArray(site?.serverIds) ? [...site.serverIds] : []
+  serverSearch.value = ''
+  isServerDropdownOpen.value = false
+}
+
+const applyLoadedSite = (site, { forceEdges = true } = {}) => {
+  syncDraftServersFromSite(site, { force: forceEdges })
   loadedSite.value = site
-  if (String(prevWafId || '') !== String(site?.wafId || '')) {
-    wafPanelKey.value += 1
-  }
 }
 
 const onOriginUpdated = (site) => {
   if (!site) return
-  applyLoadedSite(site)
+  applyLoadedSite(site, { forceEdges: true })
   const index = siteOptions.value.findIndex((item) => String(item.id) === String(site.id))
   if (index !== -1) {
     siteOptions.value[index] = { ...siteOptions.value[index], ...site }
   }
   window.dispatchEvent(new CustomEvent('cdnproxy-sites-changed'))
+  void loadOverviewExtras(site?.id)
+}
+
+const openServerDropdown = () => {
+  isServerDropdownOpen.value = true
+}
+
+const toggleServerDropdown = () => {
+  isServerDropdownOpen.value = !isServerDropdownOpen.value
+}
+
+const addDraftServer = (server) => {
+  if (!server) return
+  const id = Number(server.id)
+  if (!Number.isFinite(id) || draftServerIds.value.some((item) => Number(item) === id)) return
+  draftServerIds.value = [...draftServerIds.value, id]
+  serverSearch.value = ''
+  isServerDropdownOpen.value = false
+}
+
+const removeDraftServer = (serverId) => {
+  const id = Number(serverId)
+  draftServerIds.value = draftServerIds.value.filter((item) => Number(item) !== id)
+}
+
+const buildSiteUpdatePayload = (serverIds) => {
+  const site = loadedSite.value
+  const sslType = String(site?.sslType || 'none').toLowerCase()
+  const isNone = sslType === 'none'
+  return {
+    domain: site.domain,
+    status: site.status,
+    wafId: site.wafId ?? null,
+    certificateStatus: isNone ? 'none' : site.certificateStatus,
+    certificateExpiry: isNone
+      ? null
+      : (site.certificateExpiry ? new Date(site.certificateExpiry).toISOString() : null),
+    cacheRatio: Number(site.cacheRatio) || 0,
+    bandwidth: Number(site.bandwidth) || 0,
+    sslType,
+    sslCert: sslType === 'custom' ? String(site.sslCert || '') : '',
+    sslCertKey: '',
+    serverIds: [...serverIds],
+  }
+}
+
+const saveAssignedEdges = async () => {
+  if (!loadedSite.value?.id || !edgesDirty.value || isSavingEdges.value) return
+  isSavingEdges.value = true
+  try {
+    const updated = await updateSite(loadedSite.value.id, buildSiteUpdatePayload(draftServerIds.value))
+    onOriginUpdated(updated || loadedSite.value)
+    notifySiteEdgeSync(EDGES_TITLE, updated?.edgeSync, {
+      fallbackSuccess: 'Assigned edges updated.',
+    })
+  } catch (error) {
+    notifyError(EDGES_TITLE, error?.message || 'Could not update assigned edges.')
+  } finally {
+    isSavingEdges.value = false
+  }
+}
+
+const resetOverviewExtras = () => {
+  overviewExtras.value = {
+    cacheRules: [],
+    compress: null,
+    ports: null,
+    shieldSettings: null,
+    shieldOverview: null,
+    shieldDecisions: null,
+    upstreams: [],
+    originRoutes: null,
+  }
+}
+
+const loadOverviewExtras = async (siteId) => {
+  if (!siteId) {
+    resetOverviewExtras()
+    overviewExtrasLoading.value = false
+    return
+  }
+  overviewExtrasLoading.value = true
+  try {
+    const [cacheRules, compress, ports, shieldSettings, shieldOverview, shieldDecisions, upstreams, originRoutes] =
+      await Promise.all([
+        fetchCacheRules(siteId).catch(() => []),
+        fetchCompressSettings(siteId).catch(() => null),
+        fetchSitePorts(siteId).catch(() => null),
+        fetchShieldSettings(siteId).catch(() => null),
+        fetchShieldOverview(siteId).catch(() => null),
+        fetchShieldDecisionSummary(siteId).catch(() => null),
+        fetchUpstreamServers(siteId).catch(() => []),
+        fetchOriginRoutes(siteId).catch(() => null),
+      ])
+    if (String(selectedSiteId.value) !== String(siteId)) return
+    overviewExtras.value = {
+      cacheRules: Array.isArray(cacheRules) ? cacheRules : [],
+      compress,
+      ports,
+      shieldSettings,
+      shieldOverview,
+      shieldDecisions,
+      upstreams: Array.isArray(upstreams) ? upstreams : [],
+      originRoutes,
+    }
+  } finally {
+    if (String(selectedSiteId.value) === String(siteId)) {
+      overviewExtrasLoading.value = false
+    }
+  }
+}
+
+const loadServers = async () => {
+  try {
+    const data = await fetchServers()
+    serverOptions.value = Array.isArray(data) ? data : []
+  } catch {
+    serverOptions.value = []
+  }
+}
+
+const onEdgePickerDocumentClick = (event) => {
+  if (!isServerDropdownOpen.value) return
+  const root = edgePickerRef.value
+  if (root && !root.contains(event.target)) {
+    isServerDropdownOpen.value = false
+  }
 }
 
 const renewCert = async () => {
@@ -515,8 +992,14 @@ const onTabClick = async (tabId) => {
     notifyError(SETTINGS_TITLE, 'Site details are still loading. Please try again.')
     return
   }
+  focusShield.value = false
   activeTab.value = tabId
   await syncRouteTab(tabId)
+}
+
+const openShield = async () => {
+  await onTabClick('waf')
+  if (activeTab.value === 'waf') focusShield.value = true
 }
 
 const loadSites = async () => {
@@ -529,17 +1012,28 @@ const loadSites = async () => {
   }
 }
 
+let siteLoadPendingId = null
+
 const loadSelectedSite = async () => {
   if (!selectedSiteId.value) {
     loadedSite.value = null
+    draftServerIds.value = []
+    resetOverviewExtras()
     return
   }
 
+  const requestedId = String(selectedSiteId.value)
+  if (siteLoadPendingId === requestedId) return
+  siteLoadPendingId = requestedId
   try {
-    const site = await fetchSite(selectedSiteId.value)
-    applyLoadedSite(site)
+    const site = await fetchSite(requestedId)
+    if (String(selectedSiteId.value) !== requestedId) return
+    applyLoadedSite(site, { forceEdges: true })
+    void loadOverviewExtras(site?.id)
   } catch (error) {
     notifyError(SETTINGS_TITLE, error?.message || 'Site could not be loaded.')
+  } finally {
+    if (siteLoadPendingId === requestedId) siteLoadPendingId = null
   }
 }
 
@@ -560,7 +1054,11 @@ const onSiteSelected = async () => {
 
 const applyRouteQuery = () => {
   const tab = String(route.query.tab || '').toLowerCase()
-  if (tab === 'waf' || tab === 'traffic' || tab === 'origin' || tab === 'certificate') {
+  if (tab === 'shield') {
+    activeTab.value = 'waf'
+    focusShield.value = true
+    void router.replace({ query: { ...route.query, tab: 'waf' } })
+  } else if (tab === 'waf' || tab === 'traffic' || tab === 'origin' || tab === 'certificate') {
     activeTab.value = tab
   } else if (tab) {
     activeTab.value = 'general'
@@ -576,7 +1074,7 @@ watch(
   () => route.fullPath,
   () => {
     applyRouteQuery()
-    if (selectedSiteId.value) {
+    if (selectedSiteId.value && String(loadedSite.value?.id ?? '') !== String(selectedSiteId.value)) {
       void loadSelectedSite()
     }
   },
@@ -612,13 +1110,14 @@ const refreshSiteLive = async () => {
     const site = await fetchSite(selectedSiteId.value)
     // Refresh overview metrics without broadcasting a global sites-changed event.
     if (loadedSite.value && String(loadedSite.value.id) === String(site.id)) {
-      loadedSite.value = site
+      applyLoadedSite(site, { forceEdges: false })
       const index = siteOptions.value.findIndex((item) => String(item.id) === String(site.id))
       if (index !== -1) {
         siteOptions.value[index] = { ...siteOptions.value[index], ...site }
       }
     } else {
-      applyLoadedSite(site)
+      applyLoadedSite(site, { forceEdges: true })
+      void loadOverviewExtras(site?.id)
     }
   } catch {
     // Silent refresh — keep current view on transient errors.
@@ -651,18 +1150,24 @@ watch(
     certPollTimer = setInterval(async () => {
       try {
         const site = await fetchSite(selectedSiteId.value)
-        onOriginUpdated(site)
+        if (String(site?.id) !== String(selectedSiteId.value)) return
+        if (isCertIssuing(site?.certificateStatus)) {
+          applyLoadedSite(site, { forceEdges: false })
+        } else {
+          onOriginUpdated(site)
+        }
       } catch {
         // Keep polling while renewal is in progress.
       }
-    }, 1000)
+    }, 3000)
   },
   { immediate: true },
 )
 
 onMounted(async () => {
   document.addEventListener('visibilitychange', onVisibilityChange)
-  await loadSites()
+  document.addEventListener('click', onEdgePickerDocumentClick)
+  await Promise.all([loadSites(), loadServers()])
   applyRouteQuery()
   if (!selectedSiteId.value && siteOptions.value.length) {
     selectedSiteId.value = String(siteOptions.value[0].id)
@@ -675,12 +1180,27 @@ onMounted(async () => {
 
 onBeforeUnmount(() => {
   document.removeEventListener('visibilitychange', onVisibilityChange)
+  document.removeEventListener('click', onEdgePickerDocumentClick)
   stopCertPoll()
   stopSiteLivePoll()
 })
 </script>
 
 <style scoped>
+.cfg-section__warn {
+  color: var(--dorian-warn, #e0a83f) !important;
+}
+
+.cfg-detail__link {
+  color: var(--dorian-viper-400, var(--app-accent));
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.cfg-detail__link:hover {
+  text-decoration: underline;
+}
+
 .cfg-view {
   --cfg-radius: 8px;
   display: flex;
@@ -1077,12 +1597,18 @@ onBeforeUnmount(() => {
 
 .cfg-section__head {
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
   margin-bottom: 14px;
   padding-bottom: 12px;
   border-bottom: 0.5px solid var(--app-border);
+}
+
+.cfg-section__head > div:first-child {
+  flex: 1 1 200px;
+  min-width: 0;
 }
 
 .cfg-section__head h3 {
@@ -1188,6 +1714,7 @@ onBeforeUnmount(() => {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+  margin-bottom: 12px;
 }
 
 .cfg-edge {
@@ -1203,6 +1730,22 @@ onBeforeUnmount(() => {
   font-weight: 600;
 }
 
+.cfg-edge--chip {
+  cursor: pointer;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.cfg-edge--chip:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--dorian-viper-400, #3fbd85) 45%, var(--app-border));
+}
+
+.cfg-edge--chip:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
 .cfg-edge .cfg-edge__dot {
   color: var(--dorian-viper-400, #3fbd85);
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--dorian-viper-400, #3fbd85) 18%, transparent);
@@ -1215,8 +1758,101 @@ onBeforeUnmount(() => {
   background: currentColor;
 }
 
+.cfg-edge__remove {
+  margin-left: 2px;
+  font-size: 14px;
+  line-height: 1;
+  color: var(--app-text-muted);
+}
+
+.cfg-edge-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 420px;
+}
+
+.cfg-edge-picker__label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--app-text-muted);
+}
+
+.cfg-combobox {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.cfg-combobox input {
+  width: 100%;
+  padding: 8px 36px 8px 12px;
+  border-radius: 8px;
+  border: 0.5px solid var(--app-border);
+  background: var(--app-surface);
+  color: var(--app-heading);
+  font-size: 13px;
+}
+
+.cfg-combobox input:focus {
+  outline: none;
+  border-color: color-mix(in srgb, var(--dorian-viper-400, #3fbd85) 55%, var(--app-border));
+}
+
+.cfg-combobox__arrow {
+  position: absolute;
+  right: 10px;
+  width: 14px;
+  height: 14px;
+  color: var(--app-text-muted);
+  pointer-events: none;
+}
+
+.cfg-combobox__arrow svg {
+  width: 14px;
+  height: 14px;
+}
+
+.cfg-combobox__menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 20;
+  max-height: 220px;
+  overflow: auto;
+  padding: 4px;
+  border-radius: 8px;
+  border: 0.5px solid var(--app-border);
+  background: var(--app-surface);
+  box-shadow: 0 8px 24px color-mix(in srgb, #000 18%, transparent);
+}
+
+.cfg-combobox__option {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--app-heading);
+  font-size: 12.5px;
+  cursor: pointer;
+}
+
+.cfg-combobox__option:hover {
+  background: color-mix(in srgb, var(--dorian-viper-400, #3fbd85) 12%, transparent);
+}
+
+.cfg-combobox__empty {
+  padding: 10px;
+  font-size: 12.5px;
+  color: var(--app-text-muted);
+}
+
 .cfg-info-empty {
-  margin: 0;
+  margin: 0 0 12px;
   font-size: 13px;
   color: var(--app-text-muted);
 }

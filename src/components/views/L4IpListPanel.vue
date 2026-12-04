@@ -167,7 +167,7 @@ const COPY = {
     flushLabel: 'Flush all',
     flushConfirm: 'Flush',
     emptyTitle: 'No blocked IPs',
-    emptyText: 'Addresses you block, or that Sparta blocks automatically, will appear here.',
+    emptyText: 'Addresses you block, or that the L4 firewall blocks automatically, will appear here.',
     dialogTitle: 'Block an IP address',
     dialogText: 'Traffic from this address is dropped at the NIC.',
     submitLabel: 'Block IP',

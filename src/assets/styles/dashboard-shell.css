@@ -48,8 +48,24 @@
 }
 
 .dash-topbar__links .dash-panel-link {
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  padding: 0 12px;
+  border: 0.5px solid var(--app-border);
+  border-radius: 8px;
+  background: var(--app-surface);
+  color: var(--app-text);
   font-size: 12px;
+  font-weight: 550;
+  text-decoration: none;
   white-space: nowrap;
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+
+.dash-topbar__links .dash-panel-link:hover {
+  border-color: var(--app-accent);
+  color: var(--app-accent);
 }
 
 .dash-live-dot {

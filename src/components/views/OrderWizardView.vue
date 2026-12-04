@@ -138,7 +138,7 @@
             <header class="co-panel__head">
               <div>
                 <h3>Add L4 to existing edges</h3>
-                <p>Sparta network-flood protection for your L7 edges. {{ priceOf('L4_ADDON') }} each, prorated.</p>
+                <p>TCP/UDP flood protection for your L7 edges. {{ priceOf('L4_ADDON') }} each, prorated.</p>
               </div>
             </header>
             <div class="co-tiles">
@@ -270,17 +270,18 @@
                   <input v-model="edge.l7" type="checkbox" />
                   <span class="co-tile__body">
                     <strong>L7 · host my sites</strong>
-                    <small>Athens web protection · {{ priceOf('EDGE_L7') }}</small>
+                    <small>WAF, Proxy Shield and HTTP proxying · {{ priceOf('EDGE_L7') }}</small>
                   </span>
                 </label>
                 <label :class="['co-tile', { active: edge.l4 }]">
                   <input v-model="edge.l4" type="checkbox" />
                   <span class="co-tile__body">
                     <strong>L4 network protection</strong>
-                    <small>Sparta flood filtering · {{ isAddon && !edge.l7 ? priceOf('EDGE_L4') : `+${priceOf('L4_ADDON')}` }}</small>
+                    <small>TCP/UDP flood filtering · {{ isAddon && !edge.l7 ? priceOf('EDGE_L4') : `+${priceOf('L4_ADDON')}` }}</small>
                   </span>
                 </label>
               </div>
+              <small v-if="err(`edge.${edge.key}.layers`)" class="co-err">{{ err(`edge.${edge.key}.layers`) }}</small>
             </div>
           </section>
 
@@ -575,7 +576,7 @@
           <button v-if="!isLastStep" type="button" class="primary-btn" :disabled="!form.purpose" @click="next">
             Continue to {{ steps[step + 1]?.label.toLowerCase() }} →
           </button>
-          <button v-else type="button" class="primary-btn co-nav__place" :disabled="saving || !quote.items.length" @click="save(true)">
+          <button v-else type="button" class="primary-btn co-nav__place" :disabled="saving || quoting || Boolean(quoteError) || !quote.items.length" :title="quoteError || undefined" @click="save(true)">
             Place order · {{ money(quote.total) }}
           </button>
         </div>
@@ -613,6 +614,7 @@
           <span>Due today</span>
           <strong>{{ money(quote.total) }}</strong>
         </div>
+        <p v-if="quoteError" class="co-cart__renew co-cart__error" role="alert">{{ quoteError }} Adjust the order or try again.</p>
         <p v-if="oneTimeItems.length && recurringTotal && !isAddon" class="co-cart__renew">
           Then {{ money(recurringTotal) }} {{ perLabel }}
         </p>
@@ -622,7 +624,7 @@
           v-if="isLastStep"
           type="button"
           class="primary-btn co-cart__cta"
-          :disabled="saving || !quote.items.length"
+          :disabled="saving || quoting || Boolean(quoteError) || !quote.items.length"
           @click="save(true)"
         >
           <span v-if="saving" class="dash-spinner dash-spinner--btn" />
@@ -643,7 +645,7 @@
 </template>
 
 <script setup>
-import { computed, onMounted, reactive, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import AppTopbarActions from '@/components/AppTopbarActions.vue'
 import { useAuth } from '@/stores/auth'
@@ -673,7 +675,7 @@ const ICONS = {
 const PLAN_META = {
   site_platform: {
     includes: [
-      'Athens L7 (WAF, cache, TLS) on our edges',
+      'L7 protection (WAF, Proxy Shield, cache, TLS) on our edges',
       'Several origins per site',
       'Panel access for each site',
     ],
@@ -688,9 +690,9 @@ const PLAN_META = {
   },
   site_own: {
     includes: [
-      'Athens L7 on your edge',
+      'L7 protection on your edge',
       'One site license per domain',
-      'Optional Sparta L4 on that edge',
+      'Optional L4 flood protection on that edge',
     ],
     youProvide: [
       'A new server (IP + SSH) or a registered edge',
@@ -703,20 +705,20 @@ const PLAN_META = {
   },
   edge: {
     includes: [
-      'Sparta L4 flood filtering',
+      'L4 TCP/UDP flood filtering for any service',
       'L4 analytics in the panel',
     ],
     youProvide: [
       'A new server (IP + SSH) or a registered edge',
     ],
     afterPay: [
-      'New edges get Sparta installed; registered ones are licensed only',
+      'New edges get the L4 firewall installed; registered ones are licensed only',
       'License starts once setup is done',
     ],
   },
   edge_site: {
     includes: [
-      'Sparta L4 + Athens L7 on each edge',
+      'L4 firewall + L7 protection on each edge',
       'One site license per domain',
       'WAF and flood filtering together',
     ],
@@ -763,6 +765,7 @@ const maxVisited = ref(0)
 const loading = ref(true)
 const saving = ref(false)
 const quoting = ref(false)
+const quoteError = ref('')
 const errorMessage = ref('')
 const catalog = ref([])
 const licenses = ref([])
@@ -890,7 +893,7 @@ const buildPlan = (id) => {
       const l4 = unitPrice('L4_ADDON')
       formula = `${moneyShort(edge)} + ${moneyShort(site)} × sites`
       example = `For example, 1 edge with 3 sites costs ${moneyShort(edge)} + ${moneyShort(site)} × 3 = ${moneyShort(edge + site * 3)}${per}.${setupNote}`
-      units = [unitRow('EDGE_L7', 'Per edge (Athens L7)'), unitRow('SITE_OWN', 'Per site on the edge')]
+      units = [unitRow('EDGE_L7', 'Per edge (L7)'), unitRow('SITE_OWN', 'Per site on the edge')]
       if (l4 > 0) units.push(unitRow('L4_ADDON', 'Optional L4, per edge'))
       if (setup > 0) units.push(unitRow('SETUP_FEE', 'Setup, per new edge', { oneTime: true }))
       break
@@ -899,7 +902,7 @@ const buildPlan = (id) => {
       const edge = unitPrice('EDGE_L4')
       formula = `${moneyShort(edge)} × edges`
       example = `For example, 2 servers cost ${moneyShort(edge)} × 2 = ${moneyShort(edge * 2)}${per}.${setupNote}`
-      units = [unitRow('EDGE_L4', 'Per edge (Sparta L4)')]
+      units = [unitRow('EDGE_L4', 'Per edge (L4)')]
       if (setup > 0) units.push(unitRow('SETUP_FEE', 'Setup, per new edge', { oneTime: true }))
       break
     }
@@ -1202,6 +1205,7 @@ const validateStep = (id) => {
       if (edge.sshAuthType === 'key' ? !edge.hasSshKey && !edge.sshPrivateKey.trim() : !edge.hasSshPassword && !edge.sshPassword) {
         errors[`edge.${edge.key}.auth`] = edge.sshAuthType === 'key' ? 'Paste the private key.' : 'Enter the SSH password.'
       }
+      if (isAddon.value && !edge.l7 && !edge.l4) errors[`edge.${edge.key}.layers`] = 'Pick L7, L4 or both.'
     }
     if (!isAddon.value && !form.edges.length) errors.form = 'Add at least one edge.'
   }
@@ -1356,8 +1360,10 @@ const refreshQuote = () => {
       quote.currency = data?.currency || 'USD'
       quote.coTermEnd = data?.coTermEnd || null
       altQuoteTotal.value = alt?.items?.length ? alt.total : null
-    } catch {
-      /* keep last quote */
+      quoteError.value = ''
+    } catch (error) {
+      if (seq !== quoteSeq) return
+      quoteError.value = error?.message || 'The price could not be calculated.'
     } finally {
       if (seq === quoteSeq) quoting.value = false
     }
@@ -1396,13 +1402,17 @@ watch(termsAccepted, (value) => {
 watch(
   () => form.userId,
   () => {
+    if (loading.value) return
     for (const edge of form.edges) {
       if (edge.source === 'existing') setEdgeSource(edge, 'new')
     }
     for (const site of form.sites) {
       if (site.source === 'existing') setSiteSource(site, 'new')
     }
+    form.upgradeServerIds = []
+    form.platformServerIds = []
   },
+  { flush: 'sync' },
 )
 
 const save = async (submit) => {
@@ -1489,6 +1499,8 @@ const startAt = (index) => {
   maxVisited.value = steps.value.length - 1
 }
 
+onBeforeUnmount(() => clearTimeout(quoteTimer))
+
 onMounted(async () => {
   try {
     const [cat, lic, servers, sites] = await Promise.all([
@@ -1524,6 +1536,7 @@ onMounted(async () => {
       step.value = route.query.upgrade ? 0 : 1
       maxVisited.value = step.value
     } else if (route.query.purpose && ORDER_PURPOSES.some((p) => p.id === route.query.purpose)) {
+      if (route.query.customer && isAdmin.value) form.userId = Number(route.query.customer)
       choosePurpose(route.query.purpose)
       step.value = 1
       maxVisited.value = 1
@@ -2615,6 +2628,10 @@ onMounted(async () => {
   letter-spacing: -0.02em;
   color: var(--app-heading);
   font-variant-numeric: tabular-nums;
+}
+
+.co-cart__error {
+  color: var(--app-danger, #e5484d);
 }
 
 .co-cart__renew {

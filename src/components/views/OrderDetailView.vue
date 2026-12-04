@@ -656,7 +656,8 @@ const payment = reactive({ amount: 0, reference: '', paidOn: '' })
 const openPayment = () => {
   payment.amount = Math.max(0, Math.round(((order.value.total || 0) - (order.value.paidTotal || 0)) * 100) / 100)
   payment.reference = ''
-  payment.paidOn = new Date().toISOString().slice(0, 10)
+  const now = new Date()
+  payment.paidOn = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10)
   paymentOpen.value = true
 }
 const doRecordPayment = async () => {

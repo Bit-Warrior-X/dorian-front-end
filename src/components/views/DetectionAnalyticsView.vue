@@ -20,7 +20,7 @@
       <article class="dash-kpi dash-kpi--danger">
         <span class="dash-kpi__label">L4 drop rate</span>
         <span class="dash-kpi__value num">{{ formatRate(latestL4DropRate) }}</span>
-        <span class="dash-kpi__hint">latest Sparta sample · {{ filters.rangeLabel }}</span>
+        <span class="dash-kpi__hint">latest L4 firewall sample · {{ filters.rangeLabel }}</span>
       </article>
       <article class="dash-kpi dash-kpi--warn">
         <span class="dash-kpi__label">Refused HTTP</span>
@@ -178,7 +178,7 @@
         <div class="dash-panel-head">
           <div>
             <h3>L4 drop rate</h3>
-            <p class="dash-panel-desc">Sparta drop rate (bytes/s) · edge-wide, site filter ignored · {{ filters.rangeLabel }}</p>
+            <p class="dash-panel-desc">L4 firewall drop rate (bytes/s) · edge-wide, site filter ignored · {{ filters.rangeLabel }}</p>
           </div>
           <RouterLink class="dash-panel-link" :to="{ name: 'ddos-analytics' }">L4 detail</RouterLink>
         </div>
@@ -190,7 +190,7 @@
         <div class="dash-panel-head">
           <div>
             <h3>Refused HTTP</h3>
-            <p class="dash-panel-desc">Every L7 request Athens refused. Long ranges average per chart point · {{ filters.rangeLabel }}</p>
+            <p class="dash-panel-desc">Every L7 request the edge refused. Long ranges average per chart point · {{ filters.rangeLabel }}</p>
           </div>
           <RouterLink class="dash-panel-link" :to="{ name: 'firewall-analytics' }">L7 detail</RouterLink>
         </div>
@@ -852,7 +852,9 @@ onMounted(async () => {
   await filters.loadScope()
   filters.apply()
   pollTimer = window.setInterval(() => {
-    if (document.visibilityState !== 'hidden') void loadDetection()
+    if (document.visibilityState === 'hidden' || isLoading.value || filters.isCustomRange) return
+    if (securityEvents.value.length > ATTACKS_PAGE) return
+    filters.apply()
   }, 60_000)
 })
 

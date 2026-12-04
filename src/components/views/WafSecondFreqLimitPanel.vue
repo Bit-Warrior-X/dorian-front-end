@@ -100,8 +100,9 @@
         </div>
         <div class="dialog-body">
           <div class="form-field">
-            <label for="second-url">
-              URL <span class="required">*</span>
+            <label for="second-url" class="info-hint-heading">
+              <span>URL <span class="required">*</span></span>
+              <InfoHint wide :text="WAF_URL_HELP" aria-label="URL help" />
             </label>
             <div class="field-control">
               <input
@@ -112,13 +113,14 @@
                 placeholder="/api/v1/checkout"
                 @blur="touched.url = true"
               />
-              <p class="field-help">Support regular expressions</p>
+              <p class="field-help">{{ WAF_URL_BLURB }}</p>
               <p v-if="showUrlRequired" class="field-error">This field is required</p>
             </div>
           </div>
           <div class="form-field">
-            <label for="second-count">
-              Request Count <span class="required">*</span>
+            <label for="second-count" class="info-hint-heading">
+              <span>Request Count <span class="required">*</span></span>
+              <InfoHint wide :text="WAF_SECOND_COUNT_HELP" aria-label="Request Count help" />
             </label>
             <div class="field-control">
               <input
@@ -129,12 +131,14 @@
                 class="form-input"
                 @blur="touched.count = true"
               />
+              <p class="field-help">{{ WAF_SECOND_COUNT_BLURB }}</p>
               <p v-if="showCountRequired" class="field-error">This field is required</p>
             </div>
           </div>
           <div class="form-field">
-            <label for="second-burst">
-              Burst <span class="required">*</span>
+            <label for="second-burst" class="info-hint-heading">
+              <span>Burst <span class="required">*</span></span>
+              <InfoHint wide :text="WAF_SECOND_BURST_HELP" aria-label="Burst help" />
             </label>
             <div class="field-control">
               <input
@@ -145,12 +149,14 @@
                 class="form-input"
                 @blur="touched.burst = true"
               />
+              <p class="field-help">{{ WAF_SECOND_BURST_BLURB }}</p>
               <p v-if="showBurstRequired" class="field-error">This field is required</p>
             </div>
           </div>
           <div class="form-field">
-            <label>
-              Behavior <span class="required">*</span>
+            <label class="info-hint-heading">
+              <span>Behavior <span class="required">*</span></span>
+              <InfoHint wide :text="WAF_BEHAVIOR_HELP" aria-label="Behavior help" />
             </label>
             <div class="field-control">
               <div class="option-group">
@@ -179,11 +185,13 @@
                   Drop + Block
                 </button>
               </div>
+              <p class="field-help">{{ WAF_BEHAVIOR_BLURB }}</p>
             </div>
           </div>
           <div class="form-field">
-            <label>
-              Yes / No
+            <label class="info-hint-heading">
+              <span>Yes / No</span>
+              <InfoHint wide :text="WAF_ENABLED_HELP" aria-label="Yes / No help" />
             </label>
             <div class="field-control">
               <button
@@ -201,6 +209,7 @@
                   <span class="toggle-knob" :class="{ on: formState.enabled }"></span>
                 </span>
               </button>
+              <p class="field-help">{{ WAF_ENABLED_BLURB }}</p>
             </div>
           </div>
         </div>
@@ -274,6 +283,18 @@ import {
   deleteSecondRules
 } from "@/api/wafSecondFreqLimit";
 import { notifyError, notifySuccess } from "@/utils/notify";
+import {
+  WAF_BEHAVIOR_BLURB,
+  WAF_BEHAVIOR_HELP,
+  WAF_ENABLED_BLURB,
+  WAF_ENABLED_HELP,
+  WAF_SECOND_BURST_BLURB,
+  WAF_SECOND_BURST_HELP,
+  WAF_SECOND_COUNT_BLURB,
+  WAF_SECOND_COUNT_HELP,
+  WAF_URL_BLURB,
+  WAF_URL_HELP,
+} from "@/utils/wafRuleFieldHelp";
 import InfoHint from "../InfoHint.vue";
 
 const WAF_SECOND_FREQ_TITLE = "WAF Second Frequency";
@@ -328,10 +349,12 @@ const isSubmitDisabled = computed(() => {
   return false;
 });
 
+const isPositiveInt = (value) => /^\d+$/.test(String(value ?? '').trim()) && Number(value) > 0;
+
 const isFormValid = computed(() => {
   return (
     formState.value.url.trim().length > 0 &&
-    String(formState.value.count).trim().length > 0 &&
+    isPositiveInt(formState.value.count) &&
     String(formState.value.burst).trim().length > 0 &&
     formState.value.behavior.trim().length > 0
   );
@@ -411,6 +434,10 @@ const closeDialog = () => {
 
 const saveRule = () => {
   submitAttempted.value = true;
+  if (!isPositiveInt(formState.value.count)) {
+    notifyError("WAF rule", "Use a whole number greater than 0 for count.");
+    return;
+  }
   if (!isFormValid.value) return;
   const payload = buildPayload();
   if (!hasWafScope.value) return;
@@ -821,7 +848,7 @@ watch(
 
 .form-field {
   display: grid;
-  grid-template-columns: 140px minmax(0, 1fr);
+  grid-template-columns: 158px minmax(0, 1fr);
   gap: 12px;
   align-items: start;
 }

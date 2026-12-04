@@ -63,7 +63,7 @@
     <section class="dash-command" aria-label="Network health">
       <div class="dash-command__health">
         <div class="dash-hero__ring" :class="fleetHealthTone" :style="{ '--health': `${edgeHealthPercent}%` }">
-          <span class="dash-hero__ring-value num">{{ edgeHealthPercent }}%</span>
+          <span class="dash-hero__ring-value num">{{ serversLoaded ? `${edgeHealthPercent}%` : '…' }}</span>
           <span class="dash-hero__ring-label">healthy</span>
         </div>
         <div class="dash-hero__copy">
@@ -88,9 +88,9 @@
           <span class="dash-kpi__hint">{{ formatPerMinute(latestResponseRate) }} responses / min</span>
         </div>
         <RouterLink class="dash-kpi tone-warn" role="listitem" :to="{ name: 'security-events' }">
-          <span class="dash-kpi__label">Threats blocked</span>
-          <span class="dash-kpi__value num warn">{{ formatNumber(threatsThisMonth) }}</span>
-          <span class="dash-kpi__hint">this month · Security events</span>
+          <span class="dash-kpi__label">Requests blocked</span>
+          <span class="dash-kpi__value num warn">{{ formatNumber(dashboardStats.l7ThreatsThisMonth) }}</span>
+          <span class="dash-kpi__hint">this month · {{ formatNumber(dashboardStats.l4AttacksThisMonth) }} L4 attack{{ Number(dashboardStats.l4AttacksThisMonth) === 1 ? '' : 's' }}</span>
         </RouterLink>
       </div>
     </section>
@@ -367,6 +367,7 @@ const statusCodeChart = ref(null)
 const nowMs = ref(Date.now())
 
 const serversList = ref([])
+const serversLoaded = ref(false)
 const edgeMetrics = ref({})
 const topUserAgentsRaw = ref([])
 const topReferersRaw = ref([])
@@ -492,6 +493,7 @@ const edgeHealthPercent = computed(() => {
 })
 
 const fleetHealthTone = computed(() => {
+  if (!serversLoaded.value) return ''
   const pct = edgeHealthPercent.value
   if (pct >= 80) return 'ok'
   if (pct >= 50) return 'warn'
@@ -500,24 +502,20 @@ const fleetHealthTone = computed(() => {
 
 const fleetHealthTitle = computed(() => {
   const pct = edgeHealthPercent.value
-  if (!dashboardStats.value.totalServers) return 'No edges deployed'
+  if (!serversLoaded.value) return 'Checking edge health…'
+  if (!serversList.value.length && !dashboardStats.value.totalServers) return 'No edges deployed'
   if (pct >= 80) return 'Network operating normally'
   if (pct >= 50) return 'Network needs attention'
   return 'Network degraded'
 })
 
 const fleetHealthDetail = computed(() => {
-  if (!dashboardStats.value.totalServers) {
+  if (!serversLoaded.value) return 'Loading the edge fleet and live metrics.'
+  if (!serversList.value.length && !dashboardStats.value.totalServers) {
     return 'Add edge nodes to start serving and protecting sites through Dorian.'
   }
-  return `${formatNumber(healthyEdges.value)} of ${formatNumber(serversList.value.length || dashboardStats.value.totalServers)} edges are healthy. Live traffic and defense metrics below reflect the selected scope.`
+  return `${formatNumber(healthyEdges.value)} of ${formatNumber(serversList.value.length || dashboardStats.value.totalServers)} edges healthy. Live traffic and defense metrics below reflect the selected scope.`
 })
-
-const threatsThisMonth = computed(
-  () =>
-    (Number(dashboardStats.value.l4AttacksThisMonth) || 0) +
-    (Number(dashboardStats.value.l7ThreatsThisMonth) || 0),
-)
 
 const threatDelta = (current, previous) => {
   const c = Number(current) || 0
@@ -589,15 +587,26 @@ const threatsAreQuiet = computed(() =>
   threatPanels.value.every((panel) => !Number(panel.value)),
 )
 
+const scopedSites = computed(() =>
+  sitesList.value.filter((site) => {
+    if (selectedSite.value !== 'all' && String(site.id) !== String(selectedSite.value)) return false
+    if (selectedEdge.value !== 'all') {
+      const ids = Array.isArray(site.serverIds) ? site.serverIds.map(String) : []
+      if (!ids.includes(String(selectedEdge.value))) return false
+    }
+    return true
+  }),
+)
+
 const liveEgressKbps = computed(() =>
-  sitesList.value.reduce((sum, site) => sum + (Number(site.currentBandwidth) || 0), 0),
+  scopedSites.value.reduce((sum, site) => sum + (Number(site.currentBandwidth) || 0), 0),
 )
 
 const fleetCacheTotals = computed(() => {
   let hit = 0
   let miss = 0
   let bypass = 0
-  for (const site of sitesList.value) {
+  for (const site of scopedSites.value) {
     hit += Number(site.cacheHitCount) || 0
     miss += Number(site.cacheMissCount) || 0
     bypass += Number(site.cacheBypassCount) || 0
@@ -610,7 +619,7 @@ const fleetCacheHitRatio = computed(() => {
   const denom = hit + miss
   if (denom > 0) return hit / denom
   // Fall back to averaging site ratios when counters are still empty.
-  const withRatio = sitesList.value.filter((site) => Number(site.cacheRatio) > 0)
+  const withRatio = scopedSites.value.filter((site) => Number(site.cacheRatio) > 0)
   if (!withRatio.length) return 0
   const sum = withRatio.reduce((acc, site) => acc + Number(site.cacheRatio || 0), 0)
   return sum / withRatio.length
@@ -740,7 +749,7 @@ const nicEdgeCards = computed(() => {
     const full = fullById.get(server.id) || server
     const metric = edgeMetrics.value[server.id]
     const loading = !metric || metric.loading
-    const hasLive = metric != null && !metric.loading && !metric.error
+    const hasLive = metric != null && !metric.loading && !metric.error && Boolean(metric.netInterface)
       && (metric.netRxBytesPerSec != null || metric.netTxBytesPerSec != null)
     const rx = hasLive ? Number(metric.netRxBytesPerSec) || 0 : null
     const tx = hasLive ? Number(metric.netTxBytesPerSec) || 0 : null
@@ -1161,7 +1170,7 @@ const loadEdgeMetrics = async (servers) => {
     if (payload && !payload.error) {
       const rx = Number(payload?.netRxBytesPerSec) || 0
       const tx = Number(payload?.netTxBytesPerSec) || 0
-      recordEdgeNicSample(server.id, rx, tx)
+      if (payload.netInterface) recordEdgeNicSample(server.id, rx, tx)
       merged[server.id] = {
         ...payload,
         loading: false,
@@ -1295,6 +1304,8 @@ const loadBandwidthServers = async () => {
   } catch (error) {
     serversList.value = []
     bandwidthServers.value = []
+  } finally {
+    serversLoaded.value = true
   }
 }
 

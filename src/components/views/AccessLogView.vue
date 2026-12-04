@@ -360,7 +360,15 @@ const applyCustomRange = async () => {
 
 const togglePause = () => {
   isPaused.value = !isPaused.value
-  status.value = isPaused.value ? 'Paused' : 'Live'
+  if (isPaused.value) {
+    status.value = 'Paused'
+    return
+  }
+  if (wsRef.value?.readyState === WebSocket.OPEN) {
+    status.value = 'Live'
+  } else {
+    connectStream()
+  }
 }
 
 const getWsBaseUrl = async () => {
@@ -388,8 +396,10 @@ const connectStream = async () => {
   }
 
   status.value = 'Connecting'
+  const token = wsToken.value
   try {
     const baseUrl = await getWsBaseUrl()
+    if (wsToken.value !== token) return
     const wsUrl = new URL(`${baseUrl}/servers/${serverId}/access-log/stream`)
     wsUrl.searchParams.set('lines', linesLimit.value)
     // Browser WebSocket cannot send Authorization headers; pass JWT as query param.
@@ -401,8 +411,6 @@ const connectStream = async () => {
     }
     wsUrl.searchParams.set('access_token', accessToken)
     const socket = new WebSocket(wsUrl.toString())
-    const token = wsToken.value + 1
-    wsToken.value = token
     wsRef.value = socket
 
     socket.onopen = () => {
@@ -445,6 +453,7 @@ const connectStream = async () => {
 
     socket.onclose = (event) => {
       if (wsToken.value !== token) return
+      wsRef.value = null
       if (status.value === 'Paused') return
       if (event.code === 1000) {
         status.value = 'Disconnected'
@@ -834,7 +843,7 @@ watch(linesLimit, () => {
 
 onMounted(async () => {
   await Promise.all([loadServers(), loadSites()])
-  if (selectedServer.value) {
+  if (selectedServer.value && !wsRef.value && status.value !== 'Connecting') {
     connectStream()
   }
 })

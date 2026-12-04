@@ -102,8 +102,9 @@
         </div>
         <div class="dialog-body">
           <div class="form-field">
-            <label for="response-url">
-              URL <span class="required">*</span>
+            <label for="response-url" class="info-hint-heading">
+              <span>URL <span class="required">*</span></span>
+              <InfoHint wide :text="WAF_URL_HELP" aria-label="URL help" />
             </label>
             <div class="field-control">
               <input
@@ -114,13 +115,14 @@
                 placeholder="/api/v1/checkout"
                 @blur="touched.url = true"
               />
-              <p class="field-help">Support regular expressions</p>
+              <p class="field-help">{{ WAF_URL_BLURB }}</p>
               <p v-if="showUrlRequired" class="field-error">This field is required</p>
             </div>
           </div>
           <div class="form-field">
-            <label for="response-code">
-              Response Code <span class="required">*</span>
+            <label for="response-code" class="info-hint-heading">
+              <span>Response Code <span class="required">*</span></span>
+              <InfoHint wide :text="WAF_RESPONSE_CODE_HELP" aria-label="Response Code help" />
             </label>
             <div class="field-control">
               <input
@@ -131,13 +133,14 @@
                 placeholder="400 or not 200"
                 @blur="touched.responseCode = true"
               />
-              <p class="field-help">Supports exact code or expressions like "not 200".</p>
+              <p class="field-help">{{ WAF_RESPONSE_CODE_BLURB }}</p>
               <p v-if="showResponseCodeRequired" class="field-error">This field is required</p>
             </div>
           </div>
           <div class="form-field">
-            <label for="response-time">
-              Time (seconds) <span class="required">*</span>
+            <label for="response-time" class="info-hint-heading">
+              <span>Time (seconds) <span class="required">*</span></span>
+              <InfoHint wide :text="WAF_RESPONSE_TIME_HELP" aria-label="Time (seconds) help" />
             </label>
             <div class="field-control">
               <input
@@ -148,12 +151,14 @@
                 class="form-input"
                 @blur="touched.time = true"
               />
+              <p class="field-help">{{ WAF_RESPONSE_TIME_BLURB }}</p>
               <p v-if="showTimeRequired" class="field-error">This field is required</p>
             </div>
           </div>
           <div class="form-field">
-            <label for="response-count">
-              Response Count <span class="required">*</span>
+            <label for="response-count" class="info-hint-heading">
+              <span>Response Count <span class="required">*</span></span>
+              <InfoHint wide :text="WAF_RESPONSE_COUNT_HELP" aria-label="Response Count help" />
             </label>
             <div class="field-control">
               <input
@@ -164,12 +169,14 @@
                 class="form-input"
                 @blur="touched.count = true"
               />
+              <p class="field-help">{{ WAF_RESPONSE_COUNT_BLURB }}</p>
               <p v-if="showCountRequired" class="field-error">This field is required</p>
             </div>
           </div>
           <div class="form-field">
-            <label>
-              Behavior <span class="required">*</span>
+            <label class="info-hint-heading">
+              <span>Behavior <span class="required">*</span></span>
+              <InfoHint wide :text="WAF_BEHAVIOR_HELP" aria-label="Behavior help" />
             </label>
             <div class="field-control">
               <div class="option-group">
@@ -198,11 +205,13 @@
                   Drop + Block
                 </button>
               </div>
+              <p class="field-help">{{ WAF_BEHAVIOR_BLURB }}</p>
             </div>
           </div>
           <div class="form-field">
-            <label>
-              Yes / No
+            <label class="info-hint-heading">
+              <span>Yes / No</span>
+              <InfoHint wide :text="WAF_ENABLED_HELP" aria-label="Yes / No help" />
             </label>
             <div class="field-control">
               <button
@@ -220,6 +229,7 @@
                   <span class="toggle-knob" :class="{ on: formState.enabled }"></span>
                 </span>
               </button>
+              <p class="field-help">{{ WAF_ENABLED_BLURB }}</p>
             </div>
           </div>
         </div>
@@ -293,6 +303,20 @@ import {
   deleteResponseRules
 } from "@/api/wafResponseFreq";
 import { notifyError, notifySuccess } from "@/utils/notify";
+import {
+  WAF_BEHAVIOR_BLURB,
+  WAF_BEHAVIOR_HELP,
+  WAF_ENABLED_BLURB,
+  WAF_ENABLED_HELP,
+  WAF_RESPONSE_CODE_BLURB,
+  WAF_RESPONSE_CODE_HELP,
+  WAF_RESPONSE_COUNT_BLURB,
+  WAF_RESPONSE_COUNT_HELP,
+  WAF_RESPONSE_TIME_BLURB,
+  WAF_RESPONSE_TIME_HELP,
+  WAF_URL_BLURB,
+  WAF_URL_HELP,
+} from "@/utils/wafRuleFieldHelp";
 import InfoHint from "../InfoHint.vue";
 
 const WAF_RESPONSE_FREQ_TITLE = "WAF Response Frequency";
@@ -349,12 +373,14 @@ const isSubmitDisabled = computed(() => {
   return false;
 });
 
+const isPositiveInt = (value) => /^\d+$/.test(String(value ?? '').trim()) && Number(value) > 0;
+
 const isFormValid = computed(() => {
   return (
     formState.value.url.trim().length > 0 &&
     formState.value.responseCode.trim().length > 0 &&
-    String(formState.value.time).trim().length > 0 &&
-    String(formState.value.count).trim().length > 0 &&
+    isPositiveInt(formState.value.time) &&
+    isPositiveInt(formState.value.count) &&
     formState.value.behavior.trim().length > 0
   );
 });
@@ -445,6 +471,10 @@ const closeDialog = () => {
 
 const saveRule = () => {
   submitAttempted.value = true;
+  if (!isPositiveInt(formState.value.time) || !isPositiveInt(formState.value.count)) {
+    notifyError("WAF rule", "Use a whole number greater than 0 for time, count.");
+    return;
+  }
   if (!isFormValid.value) return;
   const payload = buildPayload();
   if (!hasWafScope.value) return;
@@ -859,7 +889,7 @@ watch(
 
 .form-field {
   display: grid;
-  grid-template-columns: 140px minmax(0, 1fr);
+  grid-template-columns: 158px minmax(0, 1fr);
   gap: 12px;
   align-items: start;
 }

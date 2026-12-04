@@ -218,7 +218,7 @@
       <footer class="l7g-applybar">
         <span class="l7g-applybar__copy">
           <i aria-hidden="true" />
-          Settings are pushed to Athens on this edge when applied.
+          Settings are pushed to the L7 proxy on this edge when applied.
         </span>
         <div class="l7g-applybar__actions">
           <button type="button" class="ghost-btn" :disabled="saving" @click="openResetConfirm">Restore defaults</button>

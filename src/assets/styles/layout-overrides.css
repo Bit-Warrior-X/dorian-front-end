@@ -18,25 +18,48 @@
   color: var(--app-heading) !important;
 }
 
-[data-theme='dark'] .left-panel {
+.left-panel {
   background: var(--app-sidebar-bg) !important;
-  border-right-color: var(--app-border) !important;
+  border-right-color: var(--app-sidebar-border) !important;
   box-shadow: none !important;
 }
 
-[data-theme='dark'] .panel-header {
+.panel-header {
   background: transparent !important;
-  border-bottom-color: var(--app-border) !important;
+  border-bottom-color: var(--app-sidebar-border) !important;
 }
 
-[data-theme='dark'] .panel-header h2,
-[data-theme='dark'] .panel-header .dorian-brand__wordmark,
-[data-theme='dark'] .panel-header .panel-header__wordmark {
+.panel-header h2,
+.panel-header .dorian-brand__wordmark,
+.panel-header .panel-header__wordmark {
   background: none !important;
   -webkit-background-clip: initial !important;
   background-clip: initial !important;
-  -webkit-text-fill-color: var(--dorian-text) !important;
-  color: var(--dorian-text) !important;
+  -webkit-text-fill-color: var(--app-sidebar-heading) !important;
+  color: var(--app-sidebar-heading) !important;
+}
+
+[data-theme='light'] .nav-item.active > a {
+  background: var(--nav-item-active-bg) !important;
+  color: var(--nav-item-active-color) !important;
+}
+
+[data-theme='light'] .nav-subitem.active a {
+  background: var(--nav-item-active-bg) !important;
+  color: var(--nav-item-active-color) !important;
+}
+
+[data-theme='light'] .logout-button {
+  background: transparent !important;
+  border-color: var(--app-sidebar-logout-border) !important;
+  color: var(--app-sidebar-logout-fg) !important;
+  box-shadow: none !important;
+}
+
+[data-theme='light'] .logout-button:hover {
+  background: rgba(220, 38, 38, 0.08) !important;
+  border-color: rgba(220, 38, 38, 0.28) !important;
+  color: #b91c1c !important;
 }
 
 [data-theme='dark'] .nav-item.active > a {

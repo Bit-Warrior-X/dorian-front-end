@@ -19,6 +19,20 @@
 <script setup>
 const RELEASES = [
   {
+    date: '2026-12-01',
+    label: '1 Dec 2026',
+    title: 'Proxy Shield for any service',
+    items: [
+      'Proxy Shield moved into Configure sites → Protect, with a service type (General, Website, API, Streaming) that shows only the controls that fit.',
+      'New Analytics → Proxy Shield page: refusals by reason, decision log, and closed accounts or devices.',
+      'Orders and New order: place, pay and track licenses from the console; Licensing links each license to its order.',
+      'Overview filters now apply to egress and cache hit; Requests blocked counts L7 refusals and shows L4 attacks alongside.',
+      'Edges cards show plain service names (Agent, L4 firewall, L7 proxy) and live NIC traffic.',
+      'Temporary blocks accept TTLs like 30m, 12h or 7d. WAF IP lists validate addresses before saving.',
+      'Changing your sign-in email now asks for your current password.',
+    ],
+  },
+  {
     date: '2026-10-20',
     label: '20 Oct 2026',
     title: 'Account security and team management',

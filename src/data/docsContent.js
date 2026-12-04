@@ -5,42 +5,43 @@ import { analyticsNavGroups } from '@/utils/analyticsNav'
 export const startSteps = [
   {
     title: 'Deploy an edge',
-    body: 'Add a Linux host with SSH. Dorian installs Angelos, Sparta (L4), and Athens (L7).',
+    body: 'Add a Linux host with SSH. Dorian installs the edge agent (Angelos), the L4 firewall (Sparta) and the L7 proxy (Athens).',
     tips: [
       'Use a stable public IP and confirm port 22 (or your SSH port) is open from the control plane.',
       'Pick a package that matches the OS detected in the Version step.',
     ],
     to: { name: 'server-list' },
-    cta: 'Go to All edges → New Edge',
+    cta: 'Go to All edges → New Edge (or Order edge)',
   },
   {
     title: 'Choose capacity',
-    body: 'Start on Trial, or select L4, L7, or Unified for production. Billing can be monthly or annual.',
+    body: 'Deploy on a 3-day Trial, or place an order for L4, L7 or Unified edge licenses and site licenses. Billing is monthly or annual.',
     tips: [
-      'Trial is always 3 days and does not use the Monthly/Annual toggle.',
-      'You can upgrade later from Licensing without a full reinstall in most cases.',
+      'Trial does not use the Monthly/Annual toggle.',
+      'Upgrade or add sites later from Orders → Add-on, usually without a reinstall.',
     ],
-    to: { name: 'server-license' },
-    cta: 'Open Licensing',
+    to: { name: 'orders' },
+    cta: 'Open Orders',
   },
   {
     title: 'Create a site',
-    body: 'Register the domain, attach edges, set upstream origins, and configure SSL.',
+    body: 'Register the domain of your website, API or streaming service, attach edges, set listen ports and upstream origins, and configure SSL.',
     tips: [
       'For Let’s Encrypt, set the ACME CNAME before requesting a certificate.',
       'Attach the site to every edge that should terminate its traffic.',
     ],
     to: { name: 'site-list' },
-    cta: 'Go to All sites → New Site',
+    cta: 'Go to All sites → New Site (or Order sites)',
   },
   {
-    title: 'Attach WAF rules',
-    body: 'Create or reuse a WAF pack, then assign it so every edge enforces the same policy.',
+    title: 'Set protection',
+    body: 'New sites start on the Standard protection profile. Adjust it under Configure sites → Protect, and turn on Proxy Shield for edge-level defenses.',
     tips: [
-      'Start from a Predefined pack, then fork to Custom when you need site-specific rules.',
+      'Pick the Proxy Shield service type (General, Website, API or Streaming) so only relevant controls show.',
+      'Use Customize for this site when you need site-specific WAF rules; shared packs live under WAF rules.',
     ],
-    to: { name: 'waf-rules' },
-    cta: 'Open WAF rules',
+    to: { name: 'site-settings', query: { tab: 'waf' } },
+    cta: 'Open Protect',
   },
   {
     title: 'Point DNS and verify',
@@ -122,6 +123,16 @@ export const insightRows = [
     to: { name: 'access-log' },
   },
   {
+    title: 'Proxy Shield',
+    body: 'Edge refusals by reason, top refused IPs, dry-run matches, decision log, closed accounts and device-ID scan bans',
+    to: { name: 'shield-analytics' },
+  },
+  {
+    title: 'Temporary blocks',
+    body: 'Time-limited IP bans from Drop + Block rules, L7 Guard and manual entries, with remaining TTL',
+    to: { name: 'temp-blocks' },
+  },
+  {
     title: 'Export & history',
     body: 'Hourly L4/L7 edge files plus historical access / refused-HTTP queries',
     to: { name: 'log-export' },
@@ -134,7 +145,7 @@ export const troubleshooting = [
     a: 'Runtime capacity or agent reachability is usually the cause.',
     steps: [
       'Open Licensing and confirm the expire date for that edge.',
-      'Configure edges → Monitor → refresh Angelos / Sparta / Athens.',
+      'Configure edges → Monitor → refresh the agent, L4 firewall and L7 proxy services.',
       'On the host, ensure angelos.service is running and port 5000 is reachable from the control plane.',
     ],
     to: { name: 'server-settings' },
@@ -145,8 +156,8 @@ export const troubleshooting = [
     a: 'DNS-01 validation must resolve before issuance completes.',
     steps: [
       'Set _acme-challenge.<domain> CNAME to acme-validation.dorian.center (DNS-only, not proxied).',
-      'Wait for DNS propagation, then retry Automatic SSL or Renew on Overview.',
-      'Check the certificate status / last error on the Origin tab.',
+      'Wait for DNS propagation, then retry Automatic SSL or Renew on the Certificates tab.',
+      'Check the certificate status / last error on the Certificates tab.',
     ],
     to: { name: 'site-settings' },
     cta: 'Open Configure sites',
@@ -156,7 +167,7 @@ export const troubleshooting = [
     a: 'Usually DNS, listening ports, or upstream health.',
     steps: [
       'Confirm DNS A/AAAA points at the edge public IP.',
-      'Verify HTTP/HTTPS listeners on the site Traffic → Ports and edge Ports tabs.',
+      'Verify HTTP/HTTPS listeners on the site Delivery → Ports and edge Ports tabs.',
       'Test the origin from the edge network; watch Live access for 502/504 clues.',
     ],
     to: { name: 'access-log' },
@@ -167,8 +178,8 @@ export const troubleshooting = [
     a: 'Ensure the edge is in path and Sparta thresholds match the attack.',
     steps: [
       'Traffic must hairpin through the edge (DNS / routing), not bypass it.',
-      'Configure edges → XDP: enable relevant flood checks and set block duration.',
-      'Use DDoS (L4) analytics to identify top sources, then Block IP / Temporary blocks.',
+      'Configure edges → L4 firewall: enable relevant flood checks and set block duration.',
+      'Use DDoS (L4) analytics to identify top sources, then Block them (adds to the edge’s Blocked IPs).',
     ],
     to: { name: 'ddos-analytics' },
     cta: 'Open DDoS (L4)',
@@ -181,8 +192,16 @@ export const faq = [
     a: 'L4 stops volumetric floods at the network layer. L7 protects HTTP apps (WAF, bots, rates). Use Unified when you want both on one host license.',
   },
   {
+    q: 'Can Dorian protect non-HTTP services (games, VoIP, DNS, mail)?',
+    a: 'Yes at Layer 4: the L4 firewall filters floods for any TCP/UDP port on the edge. WAF profiles, Proxy Shield, cache and certificates apply only to HTTP/HTTPS sites.',
+  },
+  {
+    q: 'Which Proxy Shield service type should I pick?',
+    a: 'General works for anything. Website and API hide device-ID scan protection, which only matters for set-top-box portals. Streaming keeps every control, including per-account sharing and device-ID scans.',
+  },
+  {
     q: 'Can I change license without redeploying?',
-    a: 'Yes for most upgrades. Use Licensing to apply a new tier — Dorian generates a license and runs a license-only update on the edge.',
+    a: 'Yes. Order the change from Licensing (+ Add-on, or Add L4 protection on an edge row); it is prorated and applied after payment with a license-only update, no reinstall. Admins can also use Edge tier override.',
   },
   {
     q: 'Where should DNS point?',
@@ -205,7 +224,7 @@ export const glossary = [
   },
   {
     t: 'Attach mode',
-    d: 'Where Sparta runs its XDP program. Native (drv) runs inside the network driver and is fastest; skb (generic) works on any NIC but is slower. Chosen under Configure edges → XDP.',
+    d: 'Where Sparta runs its XDP program. Native (drv) runs inside the network driver and is fastest; skb (generic) works on any NIC but is slower. Chosen under Configure edges → L4 firewall.',
   },
   {
     t: 'Byte hit ratio',
@@ -220,6 +239,10 @@ export const glossary = [
     d: 'Athens (L7) and Sparta (L4) processes on the edge that handle real traffic.',
   },
   { t: 'Edge', d: 'A deployed protection host registered in All edges.' },
+  {
+    t: 'Device-ID scan',
+    d: 'One IP cycling through many device IDs (MAC addresses) to brute-force a set-top-box portal such as MAG / Stalker. Proxy Shield can ban it.',
+  },
   {
     t: 'Hit ratio',
     d: 'Share of requests answered from the edge cache (HIT, STALE, UPDATING, or REVALIDATED).',
@@ -239,6 +262,10 @@ export const glossary = [
   {
     t: 'PoP / edge node',
     d: 'Same as Edge in this console — one licensed host in your network.',
+  },
+  {
+    t: 'Proxy Shield',
+    d: 'Edge protection layer in front of the origin: attack defense, scanner traps, VPN/Tor/datacenter blocking, account sharing and device-ID scan bans.',
   },
   {
     t: 'Scope',
@@ -273,6 +300,8 @@ export const cheatSheet = [
   ...analyticsNavGroups.flatMap((group) =>
     group.items.map((item) => ({ label: item.label, path: item.path, to: { name: item.name } })),
   ),
+  { label: 'Orders', path: '/app/orders', to: { name: 'orders' } },
+  { label: 'New order', path: '/app/orders/new', to: { name: 'order-new' } },
   { label: 'Licensing', path: '/app/license', to: { name: 'server-license' } },
   { label: 'Profile', path: '/app/users/information', to: { name: 'users-information' } },
   { label: 'Team', path: '/app/users/list', to: { name: 'users' } },

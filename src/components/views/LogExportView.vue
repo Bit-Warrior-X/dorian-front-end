@@ -3,7 +3,7 @@
     <header class="dash-topbar">
       <div class="dash-topbar__left">
         <h2>Export &amp; history</h2>
-        <p>Download retained edge hours or stream Athens L7 history.</p>
+        <p>Download retained edge hours or stream L7 request history.</p>
       </div>
       <div class="dash-topbar__right">
         <AppTopbarActions />
@@ -224,7 +224,7 @@
           <label for="export-type">Log type</label>
           <select id="export-type" v-model="logType" class="dash-select" :disabled="isExporting">
             <option value="access">Access logs (L7)</option>
-            <option value="security">Refused HTTP (Athens)</option>
+            <option value="security">Refused HTTP (L7)</option>
             <option value="all">Access + refused HTTP</option>
             <option value="error" disabled>Error logs (not available yet)</option>
           </select>
@@ -283,7 +283,7 @@
         <div class="export-panel__head">
           <div>
             <h3>Ready to export</h3>
-            <p class="dash-panel-desc">Athens streams matching rows for the filters above.</p>
+            <p class="dash-panel-desc">The edge streams matching rows for the filters above.</p>
           </div>
         </div>
         <dl class="export-summary-inline">
@@ -740,6 +740,7 @@ const formatBrowseBytes = (value) => {
 
 const shortPath = (path) => {
   const raw = String(path || '')
+  if (raw.includes('/dorian/logs/')) return raw.slice(raw.indexOf('/logs/'))
   if (raw.includes('/sparta/logs/')) return raw.slice(raw.indexOf('/sparta/logs/'))
   if (raw.includes('/athens/nginx/logs/')) return raw.slice(raw.indexOf('/athens/nginx/logs/'))
   return raw
@@ -895,6 +896,7 @@ const loadLogFiles = async () => {
     notifyError(EXPORT_TITLE, 'Select an edge server.')
     return
   }
+  if (!browseIsCustom.value) selectBrowseTimeRange(browseTimeRange.value)
   isListing.value = true
   listError.value = ''
   hasListed.value = true
@@ -1019,6 +1021,7 @@ watch([browseServer, browseLayer], () => {
 
 const handleExport = async () => {
   lastWarning.value = ''
+  if (!isCustomRange.value) selectTimeRange(selectedTimeRange.value)
   if (!canExport.value) {
     notifyError(EXPORT_TITLE, rangeHint.value || 'Select a valid time range.')
     return

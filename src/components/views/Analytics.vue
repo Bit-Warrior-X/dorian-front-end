@@ -1217,7 +1217,7 @@ const analyticsFilterKey = () => {
   if (params.start && params.end) {
     return `${params.serverId}|${params.siteId}|custom|${params.start}|${params.end}`
   }
-  return `${params.serverId}|${params.siteId}|${params.range}`
+  return `${params.serverId}|${params.siteId}|${params.range}|${filters.appliedAt}`
 }
 
 const applyRequestResponseSeries = (requestResponse) => {

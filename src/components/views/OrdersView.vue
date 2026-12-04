@@ -61,6 +61,10 @@
       <section class="dash-panel">
         <div v-if="loading && !orders.length" class="ord-empty"><span class="dash-spinner" /></div>
         <div v-else-if="loadError" class="ord-error">{{ loadError }}</div>
+        <div v-else-if="!visibleOrders.length && orders.length && (stageFilter || statusFilter || search)" class="ord-empty">
+          <h3>No orders match these filters</h3>
+          <button type="button" class="ghost-btn" @click="clearFilters">Clear filters</button>
+        </div>
         <div v-else-if="!visibleOrders.length" class="ord-empty">
           <h3>{{ tab === 'queue' ? 'Queue is clear' : 'No orders yet' }}</h3>
           <p v-if="tab === 'queue'">Orders waiting for payment confirmation or setup show up here.</p>
@@ -136,7 +140,7 @@
                 <span v-else class="ord-muted">—</span>
               </td>
               <td class="num">
-                <button type="button" class="secondary-btn" :disabled="!priceDirty(item) || item.saving" @click="savePrice(item)">Save</button>
+                <button type="button" class="secondary-btn" :disabled="!priceDirty(item) || !priceValid(item) || item.saving" @click="savePrice(item)">Save</button>
               </td>
             </tr>
           </tbody>
@@ -324,7 +328,15 @@ const loadCatalog = async () => {
 const priceDirty = (item) =>
   Number(item.draftMonthly) !== item.monthlyPrice || (!item.oneTime && Number(item.draftAnnual) !== item.annualPrice)
 
+const validPrice = (value) => value !== '' && value != null && Number.isFinite(Number(value)) && Number(value) >= 0
+
+const priceValid = (item) => validPrice(item.draftMonthly) && (item.oneTime || validPrice(item.draftAnnual))
+
 const savePrice = async (item) => {
+  if (!priceValid(item)) {
+    notifyError('Could not update price', 'Enter a price of 0 or more.')
+    return
+  }
   item.saving = true
   try {
     const annual = item.oneTime ? Number(item.draftMonthly) : Number(item.draftAnnual)

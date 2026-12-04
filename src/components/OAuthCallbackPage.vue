@@ -57,20 +57,21 @@ onMounted(async () => {
       return
     }
     if (!token) {
-      throw new Error('Missing sign-in token. Please try Google sign-in again.')
+      throw new Error('Missing sign-in token. Please try signing in again.')
     }
 
     const result = await completeOAuthSession(token)
     auth.setSession({
       user: result.user,
       token: result.token,
+      expiresAt: result.expiresAt,
       rememberMe: remember,
     })
 
     window.history.replaceState({}, document.title, window.location.pathname)
     await router.replace(redirectTo.startsWith('/') ? redirectTo : '/app')
   } catch (error) {
-    errorMessage.value = error?.message || 'Google sign-in failed.'
+    errorMessage.value = error?.message || 'Sign-in failed. Please try again.'
     setTimeout(() => {
       void router.replace({
         name: 'login',

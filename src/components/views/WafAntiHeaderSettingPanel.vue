@@ -102,8 +102,9 @@
         </div>
         <div class="dialog-body">
           <div class="form-field">
-            <label for="anti-header-url">
-              URL <span class="required">*</span>
+            <label for="anti-header-url" class="info-hint-heading">
+              <span>URL <span class="required">*</span></span>
+              <InfoHint wide :text="WAF_URL_HELP" aria-label="URL help" />
             </label>
             <div class="field-control">
               <input
@@ -114,13 +115,14 @@
                 placeholder="/api/v1/health"
                 @blur="touched.url = true"
               />
-              <p class="field-help">Support regular expressions</p>
+              <p class="field-help">{{ WAF_URL_BLURB }}</p>
               <p v-if="showUrlRequired" class="field-error">This field is required</p>
             </div>
           </div>
           <div class="form-field">
-            <label for="anti-header-name">
-              Header <span class="required">*</span>
+            <label for="anti-header-name" class="info-hint-heading">
+              <span>Header <span class="required">*</span></span>
+              <InfoHint wide :text="WAF_HEADER_NAME_HELP" aria-label="Header help" />
             </label>
             <div class="field-control">
               <div class="inline-control">
@@ -143,12 +145,14 @@
                   @blur="touched.customHeader = true"
                 />
               </div>
+              <p class="field-help">{{ WAF_HEADER_NAME_BLURB }}</p>
               <p v-if="showCustomHeaderRequired" class="field-error">This field is required</p>
             </div>
           </div>
           <div class="form-field">
-            <label for="anti-header-value">
-              Value <span class="required">*</span>
+            <label for="anti-header-value" class="info-hint-heading">
+              <span>Value <span class="required">*</span></span>
+              <InfoHint wide :text="WAF_HEADER_VALUE_HELP" aria-label="Value help" />
             </label>
             <div class="field-control">
               <input
@@ -159,12 +163,14 @@
                 placeholder="curl"
                 @blur="touched.value = true"
               />
+              <p class="field-help">{{ WAF_HEADER_VALUE_BLURB }}</p>
               <p v-if="showValueRequired" class="field-error">This field is required</p>
             </div>
           </div>
           <div class="form-field">
-            <label>
-              Block Mode <span class="required">*</span>
+            <label class="info-hint-heading">
+              <span>Block Mode <span class="required">*</span></span>
+              <InfoHint wide :text="WAF_HEADER_BLOCK_MODE_HELP" aria-label="Block Mode help" />
             </label>
             <div class="field-control">
               <div class="option-group">
@@ -185,11 +191,13 @@
                   If not match
                 </button>
               </div>
+              <p class="field-help">{{ WAF_HEADER_BLOCK_MODE_BLURB }}</p>
             </div>
           </div>
           <div class="form-field">
-            <label>
-              Behavior <span class="required">*</span>
+            <label class="info-hint-heading">
+              <span>Behavior <span class="required">*</span></span>
+              <InfoHint wide :text="WAF_BEHAVIOR_HELP" aria-label="Behavior help" />
             </label>
             <div class="field-control">
               <div class="option-group">
@@ -218,11 +226,13 @@
                   Drop + Block
                 </button>
               </div>
+              <p class="field-help">{{ WAF_BEHAVIOR_BLURB }}</p>
             </div>
           </div>
           <div class="form-field">
-            <label>
-              Yes / No
+            <label class="info-hint-heading">
+              <span>Yes / No</span>
+              <InfoHint wide :text="WAF_ENABLED_HELP" aria-label="Yes / No help" />
             </label>
             <div class="field-control">
               <button
@@ -240,6 +250,7 @@
                   <span class="toggle-knob" :class="{ on: formState.enabled }"></span>
                 </span>
               </button>
+              <p class="field-help">{{ WAF_ENABLED_BLURB }}</p>
             </div>
           </div>
         </div>
@@ -313,6 +324,20 @@ import {
   deleteAntiHeaderRules
 } from "@/api/wafAntiHeader";
 import { notifyError, notifySuccess } from "@/utils/notify";
+import {
+  WAF_BEHAVIOR_BLURB,
+  WAF_BEHAVIOR_HELP,
+  WAF_ENABLED_BLURB,
+  WAF_ENABLED_HELP,
+  WAF_HEADER_BLOCK_MODE_BLURB,
+  WAF_HEADER_BLOCK_MODE_HELP,
+  WAF_HEADER_NAME_BLURB,
+  WAF_HEADER_NAME_HELP,
+  WAF_HEADER_VALUE_BLURB,
+  WAF_HEADER_VALUE_HELP,
+  WAF_URL_BLURB,
+  WAF_URL_HELP,
+} from "@/utils/wafRuleFieldHelp";
 import InfoHint from "../InfoHint.vue";
 
 const WAF_ANTI_HEADER_TITLE = "WAF Anti Header";
@@ -888,7 +913,7 @@ watch(
 
 .form-field {
   display: grid;
-  grid-template-columns: 140px minmax(0, 1fr);
+  grid-template-columns: 158px minmax(0, 1fr);
   gap: 12px;
   align-items: start;
 }

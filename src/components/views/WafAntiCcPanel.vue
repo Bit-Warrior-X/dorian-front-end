@@ -104,8 +104,9 @@
         </div>
         <div class="dialog-body">
           <div class="form-field">
-            <label for="anti-cc-url">
-              URL <span class="required">*</span>
+            <label for="anti-cc-url" class="info-hint-heading">
+              <span>URL <span class="required">*</span></span>
+              <InfoHint wide :text="WAF_URL_HELP" aria-label="URL help" />
             </label>
             <div class="field-control">
               <input
@@ -116,13 +117,14 @@
                 placeholder="/api/v1/checkout"
                 @blur="touched.url = true"
               />
-              <p class="field-help">Support regular expressions</p>
+              <p class="field-help">{{ WAF_URL_BLURB }}</p>
               <p v-if="showUrlRequired" class="field-error">This field is required</p>
             </div>
           </div>
           <div class="form-field">
-            <span class="field-label">
-              Method
+            <span class="field-label info-hint-heading">
+              <span>Method</span>
+              <InfoHint wide :text="WAF_METHOD_HELP" aria-label="Method help" />
             </span>
             <div class="field-control">
               <div class="checkbox-grid">
@@ -131,12 +133,14 @@
                   <span>{{ method }}</span>
                 </label>
               </div>
+              <p class="field-help">{{ WAF_METHOD_BLURB }}</p>
               <p v-if="showMethodRequired" class="field-error">Select at least one method</p>
             </div>
           </div>
           <div class="form-field">
-            <label for="anti-cc-threshold">
-              Threshold <span class="required">*</span>
+            <label for="anti-cc-threshold" class="info-hint-heading">
+              <span>Threshold <span class="required">*</span></span>
+              <InfoHint wide :text="WAF_ANTI_CC_THRESHOLD_HELP" aria-label="Threshold help" />
             </label>
             <div class="field-control">
               <input
@@ -147,26 +151,26 @@
                 class="form-input"
                 @blur="touched.threshold = true"
               />
+              <p class="field-help">{{ WAF_ANTI_CC_THRESHOLD_BLURB }}</p>
               <p v-if="showThresholdRequired" class="field-error">This field is required</p>
             </div>
           </div>
           <div class="form-field">
-            <label for="anti-cc-window">
-              Window <span class="required">*</span>
+            <label for="anti-cc-window" class="info-hint-heading">
+              <span>Window <span class="required">*</span></span>
+              <InfoHint wide :text="WAF_ANTI_CC_WINDOW_HELP" aria-label="Window help" />
             </label>
             <div class="field-control">
               <select id="anti-cc-window" v-model="formState.window" class="form-input">
-                <option>1s</option>
-                <option>5s</option>
-                <option>10s</option>
-                <option>30s</option>
-                <option>1m</option>
+                <option v-for="label in windowSelectOptions" :key="label" :value="label">{{ label }}</option>
               </select>
+              <p class="field-help">{{ WAF_ANTI_CC_WINDOW_BLURB }}</p>
             </div>
           </div>
           <div class="form-field">
-            <label for="anti-cc-action">
-              Action <span class="required">*</span>
+            <label for="anti-cc-action" class="info-hint-heading">
+              <span>Action <span class="required">*</span></span>
+              <InfoHint wide :text="WAF_ANTI_CC_ACTION_HELP" aria-label="Action help" />
             </label>
             <div class="field-control">
               <select id="anti-cc-action" v-model="formState.action" class="form-input">
@@ -174,11 +178,13 @@
                 <option>Challenge</option>
                 <option>Return Code</option>
               </select>
+              <p class="field-help">{{ WAF_ANTI_CC_ACTION_BLURB }}</p>
             </div>
           </div>
           <div class="form-field">
-            <label>
-              Behavior <span class="required">*</span>
+            <label class="info-hint-heading">
+              <span>Behavior <span class="required">*</span></span>
+              <InfoHint wide :text="WAF_BEHAVIOR_HELP" aria-label="Behavior help" />
             </label>
             <div class="field-control">
               <div class="option-group">
@@ -207,11 +213,13 @@
                   Drop + Block
                 </button>
               </div>
+              <p class="field-help">{{ WAF_BEHAVIOR_BLURB }}</p>
             </div>
           </div>
           <div class="form-field">
-            <label>
-              Yes / No
+            <label class="info-hint-heading">
+              <span>Yes / No</span>
+              <InfoHint wide :text="WAF_ENABLED_HELP" aria-label="Yes / No help" />
             </label>
             <div class="field-control">
               <button
@@ -229,6 +237,7 @@
                   <span class="toggle-knob" :class="{ on: formState.enabled }"></span>
                 </span>
               </button>
+              <p class="field-help">{{ WAF_ENABLED_BLURB }}</p>
             </div>
           </div>
         </div>
@@ -302,6 +311,22 @@ import {
   deleteAntiCcRules
 } from "@/api/wafAntiCc";
 import { notifyError, notifySuccess } from "@/utils/notify";
+import {
+  WAF_ANTI_CC_ACTION_BLURB,
+  WAF_ANTI_CC_ACTION_HELP,
+  WAF_ANTI_CC_THRESHOLD_BLURB,
+  WAF_ANTI_CC_THRESHOLD_HELP,
+  WAF_ANTI_CC_WINDOW_BLURB,
+  WAF_ANTI_CC_WINDOW_HELP,
+  WAF_BEHAVIOR_BLURB,
+  WAF_BEHAVIOR_HELP,
+  WAF_ENABLED_BLURB,
+  WAF_ENABLED_HELP,
+  WAF_METHOD_BLURB,
+  WAF_METHOD_HELP,
+  WAF_URL_BLURB,
+  WAF_URL_HELP,
+} from "@/utils/wafRuleFieldHelp";
 import InfoHint from "../InfoHint.vue";
 
 const WAF_ANTI_CC_TITLE = "WAF Anti CC";
@@ -365,10 +390,12 @@ const isSubmitDisabled = computed(() => {
   return false;
 });
 
+const isPositiveInt = (value) => /^\d+$/.test(String(value ?? '').trim()) && Number(value) > 0;
+
 const isFormValid = computed(() => {
   return (
     formState.value.url.trim().length > 0 &&
-    String(formState.value.threshold).trim().length > 0 &&
+    isPositiveInt(formState.value.threshold) &&
     formState.value.methods.length > 0 &&
     formState.value.behavior.trim().length > 0
   );
@@ -449,6 +476,10 @@ const closeDialog = () => {
 
 const saveRule = () => {
   submitAttempted.value = true;
+  if (!isPositiveInt(formState.value.threshold)) {
+    notifyError("WAF rule", "Use a whole number greater than 0 for threshold.");
+    return;
+  }
   if (!isFormValid.value) return;
   const payload = buildPayload();
   if (!hasWafScope.value) return;
@@ -505,13 +536,24 @@ const toApiBehavior = (value) => {
 
 const toWindowSeconds = (label) => {
   const option = windowOptions.find((item) => item.label === label);
-  return option ? option.value : 0;
+  if (option) return option.value;
+  const match = String(label || "").match(/^(\d+)\s*(s|m)$/);
+  if (!match) return 0;
+  return Number(match[1]) * (match[2] === "m" ? 60 : 1);
 };
 
 const toWindowLabel = (seconds) => {
-  const option = windowOptions.find((item) => item.value === seconds);
-  return option ? option.label : "10s";
+  const n = Number(seconds);
+  const option = windowOptions.find((item) => item.value === n);
+  if (option) return option.label;
+  return Number.isFinite(n) && n > 0 ? `${n}s` : "10s";
 };
+
+const windowSelectOptions = computed(() => {
+  const labels = windowOptions.map((item) => item.label);
+  const current = formState.value.window;
+  return current && !labels.includes(current) ? [...labels, current] : labels;
+});
 
 const isRuleDirty = (payload) => {
   if (!originalForm.value) return true;
@@ -872,7 +914,7 @@ watch(
 
 .form-field {
   display: grid;
-  grid-template-columns: 140px minmax(0, 1fr);
+  grid-template-columns: 158px minmax(0, 1fr);
   gap: 12px;
   align-items: start;
 }

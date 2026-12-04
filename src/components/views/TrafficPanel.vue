@@ -68,7 +68,7 @@ defineProps({
 
 const trafficItems = [
   { id: 'cache-management', label: 'Cache', hint: 'Rules & purge' },
-  { id: 'compress', label: 'Compress', hint: 'Gzip / Brotli' },
+  { id: 'compress', label: 'Compress', hint: 'Gzip by content type' },
   { id: 'ports', label: 'Ports', hint: 'HTTP / HTTPS listeners' },
 ]
 

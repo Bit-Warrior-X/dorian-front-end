@@ -156,10 +156,11 @@
                 :class="{ active: form.sslType === provider.value }"
                 role="radio"
                 :aria-checked="form.sslType === provider.value"
-                :disabled="savingDomain || savingSsl"
+                :disabled="savingDomain || savingSsl || provider.soon"
+                :title="provider.soon ? 'Coming soon — only Let\'s Encrypt is issued today' : undefined"
                 @click="form.sslType = provider.value"
               >
-                {{ provider.label }}
+                {{ provider.label }}<small v-if="provider.soon"> · soon</small>
               </button>
             </div>
           </div>
@@ -289,8 +290,8 @@ const emit = defineEmits(['updated'])
 
 const automaticProviders = [
   { value: 'letsencrypt', label: "Let's Encrypt" },
-  { value: 'zerossl', label: 'ZeroSSL' },
-  { value: 'googletrust', label: 'Google Trust' },
+  { value: 'zerossl', label: 'ZeroSSL', soon: true },
+  { value: 'googletrust', label: 'Google Trust', soon: true },
 ]
 
 const certificateModes = [
@@ -581,7 +582,9 @@ const refreshCertStatus = async () => {
   try {
     const site = await fetchSite(props.siteId)
     const previous = String(snapshot.certificateStatus || '').toLowerCase()
-    applySite(site || {})
+    snapshot.certificateStatus = site?.certificateStatus || 'none'
+    snapshot.certificateExpiry = site?.certificateExpiry || null
+    snapshot.certificateError = site?.certificateError || ''
     const status = String(site?.certificateStatus || '').toLowerCase()
     if (isCertIssuing(status)) return
     stopCertPoll()
@@ -601,7 +604,7 @@ const startCertPoll = () => {
   void refreshCertStatus()
   certPollTimer = setInterval(() => {
     void refreshCertStatus()
-  }, 1000)
+  }, 3000)
 }
 
 watch(

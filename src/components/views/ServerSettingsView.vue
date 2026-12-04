@@ -11,24 +11,36 @@
           />
         </h2>
       </div>
-      <div class="edge-cfg__picker">
-        <label for="server-settings-target">Edge</label>
-        <select
-          id="server-settings-target"
-          :value="selectedServer === '' || selectedServer == null ? '' : String(selectedServer)"
-          @change="onServerPicked"
-        >
-          <option disabled value="">Select an edge</option>
-          <option v-for="server in serverOptions" :key="server.id" :value="String(server.id)">
-            {{ server.name || server.ip || `Edge #${server.id}` }}
-          </option>
-        </select>
+      <div class="edge-cfg__topbar-right">
+        <div class="edge-cfg__picker">
+          <label for="server-settings-target">Edge</label>
+          <select
+            id="server-settings-target"
+            :value="selectedServer === '' || selectedServer == null ? '' : String(selectedServer)"
+            @change="onServerPicked"
+          >
+            <option disabled value="">Select an edge</option>
+            <option v-for="server in serverOptions" :key="server.id" :value="String(server.id)">
+              {{ server.name || server.ip || `Edge #${server.id}` }}
+            </option>
+          </select>
+        </div>
+        <AppTopbarActions />
       </div>
     </header>
 
     <div v-if="!selectedServerData" class="edge-cfg__empty">
-      <h3 class="info-hint-heading">
-        <span>Choose an edge</span>
+      <template v-if="serversError">
+        <h3>Edges could not be loaded</h3>
+        <p>{{ serversError }}</p>
+        <button type="button" class="edge-cfg__retry" @click="reloadServers">Retry</button>
+      </template>
+      <template v-else-if="serversLoaded && requestedMissing">
+        <h3>Edge not found</h3>
+        <p>This edge does not exist or you do not have access to it. Pick another edge above.</p>
+      </template>
+      <h3 v-else class="info-hint-heading">
+        <span>{{ serversLoaded ? 'Choose an edge' : 'Loading edges…' }}</span>
         <InfoHint
           text="Pick a node above to monitor runtime health, listening ports, and L4 protection."
           aria-label="Choose an edge help"
@@ -69,7 +81,7 @@
             :class="`edge-cfg__angelos--${angelosStatusClass(selectedServerData)}`"
           >
             <span class="edge-cfg__angelos-dot" aria-hidden="true"></span>
-            <strong>Angelos {{ angelosStatusLabel(selectedServerData) }}</strong>
+            <strong>Agent {{ angelosStatusLabel(selectedServerData) }}</strong>
           </div>
           <span class="edge-cfg__pill">{{ selectedServerData.license || 'No license' }}</span>
           <span v-if="selectedServerData.ip" class="edge-cfg__pill edge-cfg__pill--muted num">
@@ -122,6 +134,7 @@
         />
         <ServerStatusPanel
           v-else-if="activeTab === 'server-status' && selectedServerData"
+          :key="`server-status-${selectedServer}`"
           :server-id="selectedServer"
           :server="selectedServerData"
           @updated="onServerStatusUpdated"
@@ -189,6 +202,7 @@ import L4WhitelistPanel from './L4WhitelistPanel.vue'
 import L7GuardPanel from './L7GuardPanel.vue'
 import LayerStatusDot from '../LayerStatusDot.vue'
 import InfoHint from '../InfoHint.vue'
+import AppTopbarActions from '@/components/AppTopbarActions.vue'
 import ListeningPortsPanel from './ListeningPortsPanel.vue'
 import ServerStatusPanel from './ServerStatusPanel.vue'
 import ServerBasicSettingsPanel from './ServerBasicSettingsPanel.vue'
@@ -234,12 +248,23 @@ const statusSummary = computed(() => {
   return parts.filter(Boolean).join(' · ')
 })
 
+const serversLoaded = ref(false)
+const serversError = ref('')
+const requestedMissing = computed(() => {
+  const requested = serverIdFromQuery()
+  return requested != null && !serverOptions.value.some((server) => Number(server.id) === requested)
+})
+
 const loadServers = async () => {
   try {
     const data = await fetchServers()
     serverOptions.value = Array.isArray(data) ? data : []
-  } catch {
+    serversError.value = ''
+  } catch (error) {
     serverOptions.value = []
+    serversError.value = error?.message || 'Please try again.'
+  } finally {
+    serversLoaded.value = true
   }
 
   const requested = serverIdFromQuery()
@@ -252,14 +277,20 @@ const loadServers = async () => {
   }
 }
 
+const reloadServers = async () => {
+  serversLoaded.value = false
+  await loadServers()
+  applyRouteQuery()
+}
+
 const tabs = [
   { id: 'basic-info', label: 'Basic info', hint: 'Edge name, IP, SSH credentials and assigned users.' },
-  { id: 'server-status', label: 'Monitor', hint: 'Host metrics and Angelos / Sparta / Athens service health.' },
+  { id: 'server-status', label: 'Monitor', hint: 'Host metrics and health of the edge agent, L4 firewall and L7 proxy services.' },
   { id: 'listening-ports', label: 'Ports', hint: 'Ports that accept client traffic on this edge.' },
   { id: 'l7-guard', label: 'L7 Guard', hint: 'Per-IP L7 abuse detector thresholds and XDP escalation.', requiresL7: true },
-  { id: 'l4-config', label: 'XDP', hint: 'How Sparta attaches to the NIC and reacts to L4 floods.', requiresL4: true },
-  { id: 'l4-blacklist', label: 'Block IP', hint: 'Blocked source IPs for this edge’s XDP path.', requiresL4: true },
-  { id: 'l4-whitelist', label: 'Allow IP', hint: 'Trusted source IPs that bypass L4 blocking.', requiresL4: true },
+  { id: 'l4-config', label: 'L4 firewall', hint: 'How the XDP firewall attaches to the NIC and reacts to L4 floods.', requiresL4: true },
+  { id: 'l4-blacklist', label: 'Blocked IPs', hint: 'Source IPs dropped by this edge’s L4 firewall.', requiresL4: true },
+  { id: 'l4-whitelist', label: 'Allowed IPs', hint: 'Trusted source IPs that bypass L4 blocking.', requiresL4: true },
 ]
 
 const L4_TAB_IDS = new Set(tabs.filter((tab) => tab.requiresL4).map((tab) => tab.id))
@@ -391,9 +422,9 @@ watch(selectedServer, (id) => {
 
 watch(selectedServerData, (server) => {
   const tabId = activeTab.value
-  if (!server || !L4_TAB_IDS.has(tabId) || isL4LicenseValid(server)) return
+  if (!server || !isTabLocked(tabId)) return
   activeTab.value = 'server-status'
-  notifyL4LicenseBlocked(tabId)
+  notifyLicenseBlocked(tabId)
 })
 
 onMounted(() => {
@@ -504,6 +535,26 @@ onMounted(() => {
 .edge-cfg__empty p {
   margin: 0;
   font-size: 13.5px;
+}
+
+.edge-cfg__retry {
+  margin-top: 12px;
+  height: 30px;
+  padding: 0 14px;
+  border-radius: 8px;
+  border: 0.5px solid var(--app-border-strong, var(--app-border));
+  background: var(--app-surface-muted, var(--app-surface));
+  color: var(--app-heading);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.edge-cfg__topbar-right {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
 }
 
 .edge-cfg__statusbar {

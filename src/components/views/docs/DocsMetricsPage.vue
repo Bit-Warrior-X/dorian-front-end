@@ -108,7 +108,7 @@ const SECTIONS = [
       { name: 'Allowed traffic', body: 'Packets Sparta passed to the operating system after XDP checks.' },
       { name: 'Dropped traffic', body: 'Packets XDP discarded at the network card: floods over threshold, blocked IPs, scans, or blocked countries.' },
       { name: 'Attack', body: 'A detection where one flood type (SYN, ACK, RST, UDP, ICMP, GRE, …) went over its threshold under Configure edges → XDP.' },
-      { name: 'Top attacking IPs', body: 'Sources with the most dropped traffic. Add noisy ones to Block IP from this list.' },
+      { name: 'Top attacking IPs', body: 'Sources with the most dropped traffic. Block noisy ones from this list; they go to the edge’s Blocked IPs.' },
     ],
   },
 ]

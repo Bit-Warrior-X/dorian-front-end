@@ -3,28 +3,28 @@
     <div class="docs-article__head">
       <div>
         <h1 class="docs-article__title">Sites</h1>
-        <p class="docs-article__lead">Domains, SSL, origins, cache, and edge assignment.</p>
+        <p class="docs-article__lead">Any HTTP service — websites, APIs or streaming — with its domain, origins, certificates, cache and protection.</p>
       </div>
       <RouterLink class="docs-panel-link" :to="{ name: 'site-list' }">Open All sites</RouterLink>
     </div>
     <div class="docs-article__body">
       <h2 class="docs-subhead">New Site wizard</h2>
       <ul class="docs-bullets">
-        <li><strong>Basics</strong> — hostname only (not <code>host:port</code>).</li>
+        <li><strong>Basics</strong> — hostname only (not <code>host:port</code>) and an optional WAF rule (empty = Standard profile).</li>
         <li><strong>SSL</strong> — not configured, automatic (ACME), or manual PEM.</li>
-        <li><strong>Origins</strong> — upstream inventory (<code>ip:port</code> + protocol).</li>
         <li><strong>Edges</strong> — which protection nodes terminate this site.</li>
+        <li><strong>Ports</strong> — HTTP/HTTPS listen ports on those edges.</li>
+        <li><strong>Origins</strong> — upstream inventory (<code>ip:port</code> + protocol) and port → origin routing.</li>
       </ul>
       <p class="docs-lead">
-        After create, open <strong>Origin</strong> to map HTTP/HTTPS listen ports to origin pools
-        (for example port 80 → origin1/origin2, port 443 → origin8).
+        Change routing later under <strong>Origin</strong> (for example port 80 → origin1/origin2, port 443 → origin8).
       </p>
 
       <h2 class="docs-subhead">Configure sites</h2>
       <p class="docs-lead">
         Route:
-        <RouterLink :to="{ name: 'site-settings' }">Configure sites</RouterLink>
-        <span class="docs-path num">/app/sites/settings</span>
+        <RouterLink :to="{ name: 'site-list' }">All sites</RouterLink> → <strong>Configure</strong> on a row
+        <span class="docs-path num">/app/sites/settings?siteId=…</span>
       </p>
       <div class="docs-table-wrap">
         <table class="docs-table">
@@ -37,29 +37,33 @@
           <tbody>
             <tr>
               <td>Overview</td>
-              <td>Live KPIs (egress, cache hit, edges) and shortcuts into SSL / WAF / Traffic</td>
+              <td>Live KPIs (egress, cache hit), assigned edges, and status cards for Delivery, Protection, Proxy Shield, Origin and SSL</td>
             </tr>
             <tr>
-              <td>Origin</td>
+              <td>Delivery</td>
               <td>
-                Domain; SSL modes Not configured / Automatic / Manual; Automatic providers Let’s
-                Encrypt, ZeroSSL, Google Trust; <strong>origin routing</strong> (HTTP/HTTPS
-                listen-port → origin <code>ip:port</code> rules) plus shared origin inventory
+                <strong>Cache</strong> rules &amp; purge · <strong>Compress</strong> (gzip MIME
+                categories) · <strong>Ports</strong> (HTTP/HTTPS listeners for the hostname)
               </td>
             </tr>
             <tr>
               <td>Protect</td>
               <td>
-                Protection profiles (Off / Essential / Standard / Strict), quick tuning, and Advanced
-                WAF rules; customizing a shared profile forks a site-only pack
+                Protection profiles (Off / Essential / Standard / Strict), quick tuning,
+                <RouterLink :to="{ name: 'docs-proxy-shield' }">Proxy Shield</RouterLink>, and advanced WAF rules
+                (<strong>Customize for this site</strong> forks a shared profile into a site-only pack)
               </td>
             </tr>
             <tr>
-              <td>Traffic</td>
+              <td>Origin</td>
               <td>
-                <strong>Cache</strong> rules &amp; purge · <strong>Compress</strong> (gzip MIME
-                categories) · <strong>Ports</strong> (HTTP/HTTPS listeners for the hostname)
+                Hostname, <strong>origin routing</strong> (HTTP/HTTPS listen-port → origin <code>ip:port</code>
+                rules) and the shared origin inventory
               </td>
+            </tr>
+            <tr>
+              <td>Certificates</td>
+              <td>SSL modes Not configured / Automatic / Manual; automatic issuance via Let’s Encrypt (DNS-01); status, last error and renew</td>
             </tr>
           </tbody>
         </table>
@@ -73,7 +77,7 @@
           →
           <code class="num">acme-validation.dorian.center</code>
           (not proxied / grey-cloud). Issuance runs in the background — watch certificate status
-          and last error on Origin / Overview.
+          and last error on Certificates / Overview.
         </span>
       </div>
 

@@ -576,7 +576,7 @@ const wafSubtitle = computed(() => {
 })
 
 const form = reactive({ name: '' })
-const createForm = reactive({ name: '', role: 'predefined' })
+const createForm = reactive({ name: '', role: 'custom' })
 const duplicateForm = reactive({ name: '' })
 
 const matchesMinCount = (value, minimum) => {
@@ -909,7 +909,7 @@ const resetCreateWizard = () => {
   createStep.value = 1
   createDraftId.value = null
   createForm.name = ''
-  createForm.role = 'predefined'
+  createForm.role = 'custom'
 }
 
 const openCreateDialog = () => {

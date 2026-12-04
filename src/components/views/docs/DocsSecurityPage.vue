@@ -4,7 +4,7 @@
       <div>
         <h1 class="docs-article__title">Security</h1>
         <p class="docs-article__lead">
-          Protection profiles for sites, plus temporary blocks and Layer-4 mitigation.
+          Protection for any service: Layer-4 flood mitigation for all traffic, plus WAF profiles and Proxy Shield for HTTP sites — websites, APIs and streaming.
         </p>
       </div>
       <RouterLink class="docs-panel-link" :to="{ name: 'site-settings', query: { tab: 'waf' } }">
@@ -17,22 +17,25 @@
         <div class="docs-concept">
           <h3>Layer 4 (Sparta / XDP)</h3>
           <p>
-            Stops volumetric network floods — SYN, ACK, RST, STOMP (TCP PSH+ACK), UDP, ICMP, GRE — and drops SOCKET scans (NULL, XMAS, FIN) before HTTP. Tune
-            under Configure edges → <strong>XDP</strong>.
+            Stops volumetric network floods — SYN, ACK, RST, STOMP (TCP PSH+ACK), UDP, ICMP, GRE — and drops SOCKET scans (NULL, XMAS, FIN) before HTTP.
+            Works for <strong>any</strong> TCP/UDP service on the edge, including game servers, VoIP, DNS and mail. Tune
+            under Configure edges → <strong>L4 firewall</strong>.
           </p>
         </div>
         <div class="docs-concept">
           <h3>Layer 7 (Athens / WAF)</h3>
           <p>
             Protects HTTP applications — floods, bots, geo, headers, and IP lists. On each site open
-            <strong>Protect</strong>, pick a profile, and optionally tune intents. Advanced rule tabs stay available for experts.
+            <strong>Protect</strong>, pick a profile, and optionally tune intents. Add
+            <RouterLink :to="{ name: 'docs-proxy-shield' }">Proxy Shield</RouterLink> for edge-level attack defense, anonymizer
+            blocking and account-sharing control, and per-edge <strong>L7 Guard</strong> for abusive clients. Advanced rule tabs stay available for experts.
           </p>
         </div>
       </div>
 
       <h2 id="protection-profiles" class="docs-subhead docs-anchor">Protection profiles</h2>
       <p class="docs-lead">
-        New L7 sites get <strong>Standard</strong> by default. Profiles are shared predefined packs; changing a toggle or opening Advanced on a shared profile creates a custom copy for that site only.
+        New L7 sites get <strong>Standard</strong> by default. Profiles are shared predefined packs; changing a quick-tuning toggle, or clicking <strong>Customize for this site</strong> under Show advanced WAF rules, creates a custom copy for that site only.
       </p>
       <div class="docs-table-wrap">
         <table class="docs-table">
@@ -81,7 +84,7 @@
       <p class="docs-lead">
         Power users and MSPs can still manage reusable packs under
         <RouterLink :to="{ name: 'waf-rules' }">WAF rules</RouterLink>
-        or open <strong>Advanced rules</strong> on a site. Each rule matches a URL pattern (<code>/*</code> for all paths) and can be switched on or off without deleting it.
+        or click <strong>Show advanced WAF rules</strong> on a site's Protect tab. Each rule matches a URL pattern (<code>/*</code> for all paths) and can be switched on or off without deleting it.
       </p>
       <div class="docs-table-wrap">
         <table class="docs-table">
@@ -142,7 +145,7 @@
         <li>
           Edge-scoped and global IP blocks:
           <RouterLink :to="{ name: 'temp-blocks' }">Temporary blocks</RouterLink>
-          and Configure edges → Block IP / Allow IP.
+          and Configure edges → Blocked IPs / Allowed IPs.
         </li>
       </ul>
 
@@ -162,16 +165,16 @@
               <td>
                 <RouterLink :to="{ name: 'temp-blocks' }">Analytics → Temporary blocks</RouterLink>
               </td>
-              <td>Short-lived IP bans from Drop+Block / L7 Guard. Expire automatically.</td>
+              <td>Short-lived IP bans from Drop+Block, L7 Guard, Proxy Shield auto-ban, or added by hand with a TTL. Expire automatically.</td>
             </tr>
             <tr>
               <td><strong>L4 block / allow list</strong></td>
-              <td>Configure edges → Block IP / Allow IP (XDP)</td>
+              <td>Configure edges → Blocked IPs / Allowed IPs (L4 firewall)</td>
               <td>Persistent network-layer IP lists on a single edge, before HTTP.</td>
             </tr>
             <tr>
               <td><strong>WAF IP lists</strong></td>
-              <td>Protect → Advanced, or WAF rules → Blacklist / Whitelist</td>
+              <td>Protect → Show advanced WAF rules → Whitelist / Blacklist, or WAF rules → Configure</td>
               <td>Policy packs applied to sites: refuse or trust IPs/CIDRs on matched URLs.</td>
             </tr>
           </tbody>

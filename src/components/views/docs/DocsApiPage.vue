@@ -5,7 +5,7 @@
         <h1 class="docs-article__title">API reference</h1>
         <p class="docs-article__lead">Automate edges, sites, WAF, and analytics with the same REST API the console uses.</p>
       </div>
-      <RouterLink class="docs-panel-link" :to="{ name: 'users-information', hash: '#api-tokens' }">Create a token</RouterLink>
+      <RouterLink class="docs-panel-link" :to="{ name: 'users-information' }">Create a token</RouterLink>
     </div>
     <div class="docs-article__body">
       <div class="docs-callout docs-callout--info">
@@ -129,7 +129,7 @@ const API_GROUPS = [
       { methods: 'GET', path: '/servers/{id}/host-metrics', note: 'CPU, memory, disk, and NIC load.' },
       { methods: 'POST', path: '/servers/{id}/refresh-runtime-status', note: 'Re-check Angelos, Sparta, and Athens.' },
       { methods: 'GET PUT', path: '/servers/{id}/l4', note: 'XDP settings. L4 license required.' },
-      { methods: 'GET POST', path: '/servers/{id}/l4/blacklist · /l4/whitelist', note: 'Block IP and Allow IP lists.' },
+      { methods: 'GET POST', path: '/servers/{id}/l4/blacklist · /l4/whitelist', note: 'Blocked IPs and Allowed IPs (L4 firewall).' },
       { methods: 'GET PUT', path: '/servers/{id}/l7-guard', note: 'L7 Guard abuse detector. L7 license required.' },
       { methods: 'GET POST …', path: '/servers/{id}/listening-ports · /upstream-servers · /cache-rules · /compress' },
       { methods: 'POST', path: '/servers/{id}/upgrade-license', note: 'Change tier. Admin only.' },

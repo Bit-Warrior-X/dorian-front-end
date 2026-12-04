@@ -6,12 +6,24 @@ const formatEdge = (edge) => {
   return ip ? `${name} (${ip})` : name
 }
 
+const humanizeEdgeError = (raw) => {
+  const reason = String(raw || '').trim() || 'unknown error'
+  const lower = reason.toLowerCase()
+  if (
+    lower.includes('license server is not working') ||
+    lower.includes('license server is not configured') ||
+    lower.includes('mint_site_entitlement') ||
+    lower.includes('connection refused') ||
+    (lower.includes('127.0.0.1:9090') && lower.includes('dial tcp'))
+  ) {
+    return 'license server is not working'
+  }
+  return reason
+}
+
 const formatEdgeDetails = (edges) =>
   edges
-    .map((edge) => {
-      const reason = String(edge?.error || '').trim() || 'unknown error'
-      return `${formatEdge(edge)}: ${reason}`
-    })
+    .map((edge) => `${formatEdge(edge)}: ${humanizeEdgeError(edge?.error)}`)
     .join('; ')
 
 /**

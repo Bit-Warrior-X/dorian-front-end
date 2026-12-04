@@ -100,8 +100,9 @@
         </div>
         <div class="dialog-body">
           <div class="form-field">
-            <label for="ua-url">
-              URL <span class="required">*</span>
+            <label for="ua-url" class="info-hint-heading">
+              <span>URL <span class="required">*</span></span>
+              <InfoHint wide :text="WAF_URL_HELP" aria-label="URL help" />
             </label>
             <div class="field-control">
               <input
@@ -112,13 +113,14 @@
                 placeholder="/api/v1/search"
                 @blur="touched.url = true"
               />
-              <p class="field-help">Support regular expressions</p>
+              <p class="field-help">{{ WAF_URL_BLURB }}</p>
               <p v-if="showUrlRequired" class="field-error">This field is required</p>
             </div>
           </div>
           <div class="form-field">
-            <label for="ua-agent">
-              User Agent <span class="required">*</span>
+            <label for="ua-agent" class="info-hint-heading">
+              <span>User Agent <span class="required">*</span></span>
+              <InfoHint wide :text="WAF_UA_AGENT_HELP" aria-label="User Agent help" />
             </label>
             <div class="field-control">
               <input
@@ -129,12 +131,14 @@
                 placeholder="curl/7.79"
                 @blur="touched.agent = true"
               />
+              <p class="field-help">{{ WAF_UA_AGENT_BLURB }}</p>
               <p v-if="showAgentRequired" class="field-error">This field is required</p>
             </div>
           </div>
           <div class="form-field">
-            <label>
-              Match <span class="required">*</span>
+            <label class="info-hint-heading">
+              <span>Match <span class="required">*</span></span>
+              <InfoHint wide :text="WAF_UA_MATCH_HELP" aria-label="Match help" />
             </label>
             <div class="field-control">
               <div class="option-group">
@@ -163,11 +167,13 @@
                   Regex
                 </button>
               </div>
+              <p class="field-help">{{ WAF_UA_MATCH_BLURB }}</p>
             </div>
           </div>
           <div class="form-field">
-            <label>
-              Behavior <span class="required">*</span>
+            <label class="info-hint-heading">
+              <span>Behavior <span class="required">*</span></span>
+              <InfoHint wide :text="WAF_BEHAVIOR_HELP" aria-label="Behavior help" />
             </label>
             <div class="field-control">
               <div class="option-group">
@@ -196,11 +202,13 @@
                   Drop + Block
                 </button>
               </div>
+              <p class="field-help">{{ WAF_BEHAVIOR_BLURB }}</p>
             </div>
           </div>
           <div class="form-field">
-            <label>
-              Yes / No
+            <label class="info-hint-heading">
+              <span>Yes / No</span>
+              <InfoHint wide :text="WAF_ENABLED_HELP" aria-label="Yes / No help" />
             </label>
             <div class="field-control">
               <button
@@ -218,6 +226,7 @@
                   <span class="toggle-knob" :class="{ on: formState.enabled }"></span>
                 </span>
               </button>
+              <p class="field-help">{{ WAF_ENABLED_BLURB }}</p>
             </div>
           </div>
         </div>
@@ -291,6 +300,18 @@ import {
   deleteUserAgentRules
 } from "@/api/wafUserAgent";
 import { notifyError, notifySuccess } from "@/utils/notify";
+import {
+  WAF_BEHAVIOR_BLURB,
+  WAF_BEHAVIOR_HELP,
+  WAF_ENABLED_BLURB,
+  WAF_ENABLED_HELP,
+  WAF_UA_AGENT_BLURB,
+  WAF_UA_AGENT_HELP,
+  WAF_UA_MATCH_BLURB,
+  WAF_UA_MATCH_HELP,
+  WAF_URL_BLURB,
+  WAF_URL_HELP,
+} from "@/utils/wafRuleFieldHelp";
 import InfoHint from "../InfoHint.vue";
 
 const WAF_USER_AGENT_TITLE = "WAF User Agent";
@@ -419,6 +440,14 @@ const closeDialog = () => {
 const saveRule = () => {
   submitAttempted.value = true;
   if (!isFormValid.value) return;
+  if (formState.value.match === "Regex") {
+    try {
+      new RegExp(formState.value.userAgent.trim());
+    } catch (error) {
+      notifyError(WAF_USER_AGENT_TITLE, `Invalid regular expression: ${error.message}`);
+      return;
+    }
+  }
   const payload = buildPayload();
   if (!hasWafScope.value) return;
   if (editingRuleId.value && !isRuleDirty(payload)) {
@@ -828,7 +857,7 @@ watch(
 
 .form-field {
   display: grid;
-  grid-template-columns: 140px minmax(0, 1fr);
+  grid-template-columns: 158px minmax(0, 1fr);
   gap: 12px;
   align-items: start;
 }

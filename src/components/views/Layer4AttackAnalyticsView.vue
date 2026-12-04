@@ -55,7 +55,7 @@
           <div class="dash-panel-head">
             <div>
               <h3>Allowed vs blocked rate</h3>
-              <p class="dash-panel-desc">Sparta samples in bytes/s · {{ selectedRangeLabel }}</p>
+              <p class="dash-panel-desc">L4 firewall samples in bytes/s · {{ selectedRangeLabel }}</p>
             </div>
             <div class="l4-chart-readouts">
               <div class="l4-chart-readout">
@@ -113,13 +113,13 @@
       <section class="l4-attack-summary" aria-label="Attack summary">
         <article class="l4-attack-summary__card">
           <span class="l4-attack-summary__label">Attack periods</span>
-          <span class="l4-attack-summary__value num">{{ formatNumber(attackPeriodRows.length) }}</span>
-          <span class="l4-attack-summary__hint">Sparta campaigns in {{ selectedRangeLabel }}</span>
+          <span class="l4-attack-summary__value num">{{ formatNumber(attackPeriodRows.length) }}{{ attackPeriodsCapped ? '+' : '' }}</span>
+          <span class="l4-attack-summary__hint">L4 attack campaigns in {{ selectedRangeLabel }}</span>
         </article>
         <article class="l4-attack-summary__card">
           <span class="l4-attack-summary__label">Source blocks</span>
           <span class="l4-attack-summary__value num">{{ formatNumber(attackSummary.attempts) }}</span>
-          <span class="l4-attack-summary__hint">every per-IP Sparta block in {{ selectedRangeLabel }}</span>
+          <span class="l4-attack-summary__hint">every per-IP L4 firewall block in {{ selectedRangeLabel }}</span>
         </article>
         <article class="l4-attack-summary__card">
           <span class="l4-attack-summary__label">Unique sources</span>
@@ -138,7 +138,7 @@
           <div class="dash-panel-head">
             <div>
               <h3>Attack periods</h3>
-              <p class="dash-panel-desc">Detected L4 campaigns (short Sparta fragments are folded into one window)</p>
+              <p class="dash-panel-desc">Detected L4 campaigns (short attack fragments are folded into one window)</p>
             </div>
             <span class="dash-count-tag">{{ formatNumber(attackPeriodRows.length) }} shown</span>
           </div>
@@ -189,7 +189,7 @@
           <div class="dash-panel-head">
             <div>
               <h3>Recent source blocks</h3>
-              <p class="dash-panel-desc">Per-IP Sparta blocks — often fewer than the flood's true source set</p>
+              <p class="dash-panel-desc">Per-IP L4 firewall blocks — often fewer than the flood's true source set</p>
             </div>
             <span class="dash-count-tag">{{ formatNumber(recentAttackRows.length) }} shown</span>
           </div>
@@ -432,6 +432,8 @@ const l4Summary = ref({
 const trafficPoints = ref([])
 const protocolPoints = ref([])
 const recentAttackRows = ref([])
+const ATTACK_PERIOD_LIMIT = 40
+const attackPeriodsCapped = ref(false)
 const attackPeriodRows = ref([])
 const seenIpRows = ref([])
 const attackTotals = ref({ attempts: 0, sources: 0, edges: 0 })
@@ -524,7 +526,7 @@ const metricCards = computed(() => {
     {
       label: 'Total rate',
       value: formatRate(totalNow),
-      hint: `latest Sparta sample · ${selectedRangeLabel.value}`,
+      hint: `latest L4 firewall sample · ${selectedRangeLabel.value}`,
       tone: 'total',
     },
     {
@@ -665,11 +667,12 @@ const loadL4AttackLists = async (params = buildL4Params()) => {
       fetchL4Attacks('recent', { ...params, limit: 40 }),
       fetchL4Attacks('top-ips', { ...params, limit: 50 }),
       fetchL4Attacks('summary', params).catch(() => null),
-      fetchSecurityEvents(40, params.serverId || 'all', range, 'l4').catch(() => []),
+      fetchSecurityEvents(ATTACK_PERIOD_LIMIT, params.serverId || 'all', range, 'l4').catch(() => []),
     ])
     recentAttackRows.value = Array.isArray(recentAttacks) ? recentAttacks : []
     seenIpRows.value = Array.isArray(topIps) ? topIps : []
     attackPeriodRows.value = Array.isArray(periods) ? periods.filter((row) => row?.reqId) : []
+    attackPeriodsCapped.value = Array.isArray(periods) && periods.length >= ATTACK_PERIOD_LIMIT
     attackTotals.value = {
       attempts: Number(attackSummaryPayload?.attempts) || 0,
       sources: Number(attackSummaryPayload?.sources) || 0,

@@ -3,12 +3,13 @@
     <div class="waf-section-header">
       <div>
         <h4 class="info-hint-heading">
-          <span>IP Repulation</span>
+          <span>IP reputation</span>
           <InfoHint
             text="Use threat intelligence scores to block or challenge risky IPs."
-            aria-label="IP Repulation help"
+            aria-label="IP reputation help"
           />
         </h4>
+        <p class="waf-preview-note">Preview — sample rows only. Rules here are not saved or pushed to edges yet; use Blacklist or GEO locations to block sources today.</p>
       </div>
       <div class="header-actions">
         <button
@@ -100,8 +101,9 @@
         </div>
         <div class="dialog-body">
           <div class="form-field">
-            <label for="iprep-range">
-              IP / CIDR <span class="required">*</span>
+            <label for="iprep-range" class="info-hint-heading">
+              <span>IP / CIDR <span class="required">*</span></span>
+              <InfoHint wide :text="WAF_IPREP_RANGE_HELP" aria-label="IP / CIDR help" />
             </label>
             <div class="field-control">
               <input
@@ -112,12 +114,14 @@
                 placeholder="203.0.113.0/24"
                 @blur="touched.ipRange = true"
               />
+              <p class="field-help">{{ WAF_IPREP_RANGE_BLURB }}</p>
               <p v-if="showIpRangeRequired" class="field-error">This field is required</p>
             </div>
           </div>
           <div class="form-field">
-            <label for="iprep-score">
-              Risk Score <span class="required">*</span>
+            <label for="iprep-score" class="info-hint-heading">
+              <span>Risk Score <span class="required">*</span></span>
+              <InfoHint wide :text="WAF_IPREP_SCORE_HELP" aria-label="Risk Score help" />
             </label>
             <div class="field-control">
               <input
@@ -129,12 +133,14 @@
                 class="form-input"
                 @blur="touched.riskScore = true"
               />
+              <p class="field-help">{{ WAF_IPREP_SCORE_BLURB }}</p>
               <p v-if="showRiskRequired" class="field-error">This field is required</p>
             </div>
           </div>
           <div class="form-field">
-            <label for="iprep-category">
-              Category <span class="required">*</span>
+            <label for="iprep-category" class="info-hint-heading">
+              <span>Category <span class="required">*</span></span>
+              <InfoHint wide :text="WAF_IPREP_CATEGORY_HELP" aria-label="Category help" />
             </label>
             <div class="field-control">
               <select id="iprep-category" v-model="formState.category" class="form-input">
@@ -144,11 +150,13 @@
                 <option>Brute Force</option>
                 <option>Proxy/VPN</option>
               </select>
+              <p class="field-help">{{ WAF_IPREP_CATEGORY_BLURB }}</p>
             </div>
           </div>
           <div class="form-field">
-            <label>
-              Behavior <span class="required">*</span>
+            <label class="info-hint-heading">
+              <span>Behavior <span class="required">*</span></span>
+              <InfoHint wide :text="WAF_BEHAVIOR_HELP" aria-label="Behavior help" />
             </label>
             <div class="field-control">
               <div class="option-group">
@@ -171,17 +179,19 @@
                 <button
                   type="button"
                   class="option-btn"
-                  :class="{ active: formState.behavior === 'Drop + Black' }"
-                  @click="formState.behavior = 'Drop + Black'"
+                  :class="{ active: formState.behavior === 'Drop + Block' }"
+                  @click="formState.behavior = 'Drop + Block'"
                 >
-                  Drop + Black
+                  Drop + Block
                 </button>
               </div>
+              <p class="field-help">{{ WAF_BEHAVIOR_BLURB }}</p>
             </div>
           </div>
           <div class="form-field">
-            <label>
-              Yes / No
+            <label class="info-hint-heading">
+              <span>Yes / No</span>
+              <InfoHint wide :text="WAF_ENABLED_HELP" aria-label="Yes / No help" />
             </label>
             <div class="field-control">
               <button
@@ -199,6 +209,7 @@
                   <span class="toggle-knob" :class="{ on: formState.enabled }"></span>
                 </span>
               </button>
+              <p class="field-help">{{ WAF_ENABLED_BLURB }}</p>
             </div>
           </div>
         </div>
@@ -263,6 +274,18 @@
 
 <script setup>
 import { ref, computed } from "vue";
+import {
+  WAF_BEHAVIOR_BLURB,
+  WAF_BEHAVIOR_HELP,
+  WAF_ENABLED_BLURB,
+  WAF_ENABLED_HELP,
+  WAF_IPREP_CATEGORY_BLURB,
+  WAF_IPREP_CATEGORY_HELP,
+  WAF_IPREP_RANGE_BLURB,
+  WAF_IPREP_RANGE_HELP,
+  WAF_IPREP_SCORE_BLURB,
+  WAF_IPREP_SCORE_HELP,
+} from "@/utils/wafRuleFieldHelp";
 import InfoHint from "../InfoHint.vue";
 
 const ipRepRules = ref([
@@ -287,7 +310,7 @@ const ipRepRules = ref([
     ipRange: "192.0.2.0/28",
     riskScore: 92,
     category: "Malware",
-    behavior: "Drop + Black",
+    behavior: "Drop + Block",
     enabled: false
   }
 ]);
@@ -441,6 +464,18 @@ const confirmBatchRemove = () => {
 </script>
 
 <style scoped>
+.waf-preview-note {
+  margin: 6px 0 0;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 0.5px solid color-mix(in srgb, var(--app-warning, #d9a441) 45%, transparent);
+  background: color-mix(in srgb, var(--app-warning, #d9a441) 10%, transparent);
+  color: var(--app-text);
+  font-size: 12px;
+  line-height: 1.4;
+  max-width: 62ch;
+}
+
 .waf-section-card {
   display: flex;
   flex-direction: column;
@@ -691,7 +726,7 @@ const confirmBatchRemove = () => {
 
 .form-field {
   display: grid;
-  grid-template-columns: 140px minmax(0, 1fr);
+  grid-template-columns: 158px minmax(0, 1fr);
   gap: 12px;
   align-items: start;
 }
@@ -725,6 +760,13 @@ const confirmBatchRemove = () => {
 .form-input:focus {
   border-color: var(--app-accent);
   box-shadow: 0 0 0 3px var(--app-accent-soft);
+}
+
+.field-help {
+  margin: 0;
+  font-size: var(--type-caption);
+  color: var(--app-text-muted);
+  line-height: 1.4;
 }
 
 .field-error {

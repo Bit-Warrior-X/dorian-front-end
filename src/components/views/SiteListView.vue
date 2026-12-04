@@ -108,7 +108,7 @@
             </tr>
             <tr v-else-if="!filteredSites.length">
               <td colspan="8" class="sites-empty">
-                No sites match these filters.
+                {{ sites.length ? 'No sites match these filters.' : 'No sites yet — add your first website, API or streaming domain.' }}
                 <button class="sites-empty-link" type="button" @click="openNewSiteDialog">{{ isAdminUser ? 'Create a site' : 'Order sites' }}</button>
               </td>
             </tr>
@@ -125,7 +125,7 @@
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5" /><path d="M3.5 12h17M12 3.5c2.4 2.4 3.6 5.2 3.6 8.5s-1.2 6.1-3.6 8.5c-2.4-2.4-3.6-5.2-3.6-8.5S9.6 5.9 12 3.5z" /></svg>
                   </span>
                   <div class="sites-domain__copy">
-                    <span class="sites-domain__name">{{ site.domain }}</span>
+                    <span class="sites-domain__name" :title="site.domain">{{ site.domain }}</span>
                     <span class="sites-domain__meta">{{ formatSslType(site.sslType) }}</span>
                   </div>
                 </div>
@@ -377,7 +377,7 @@
           <h3>Edit Site</h3>
           <p>Update domain, SSL, origins, and edge assignment for this site.</p>
         </div>
-        <button class="dialog-close" type="button" aria-label="Close dialog" @click="closeEditSiteDialog">
+        <button class="dialog-close" type="button" aria-label="Close dialog" @click="cancelEditSiteDialog">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <line x1="18" y1="6" x2="6" y2="18"></line>
             <line x1="6" y1="6" x2="18" y2="18"></line>
@@ -409,7 +409,7 @@
         <span v-if="editHasChanges" class="edit-dirty-footer">Unsaved changes</span>
         <span v-else class="edit-dirty-footer edit-dirty-footer--muted">No changes yet</span>
         <div class="dialog-footer__actions">
-          <button class="secondary-btn" type="button" @click="closeEditSiteDialog">Cancel</button>
+          <button class="secondary-btn" type="button" @click="cancelEditSiteDialog">Cancel</button>
           <button
             class="primary-btn"
             type="button"
@@ -518,7 +518,7 @@ const newSiteSteps = [
       'Tell Dorian which domain to protect. This is the public hostname visitors use, such as example.com or www.example.com.',
     tips: [
       'Enter the domain exactly as it appears in DNS (no https:// or path).',
-      'Choose a WAF rule if you already have one; you can leave it as None and assign one later.',
+      'Choose a WAF rule if you already have one; otherwise the site starts on the Standard protection profile, which you can change under Protect.',
       'You can edit these settings any time after the site is created.',
     ],
   },
@@ -798,15 +798,17 @@ const formatSslType = (value) => {
   if (normalized === 'googletrust') return 'Google Trust'
   if (normalized === 'custom') return 'Manual'
   if (normalized === 'managed') return 'Managed'
-  return 'Not Configured'
+  return 'HTTP only'
 }
 
-const formatLiveBandwidth = (kbps) => {
-  const value = Number(kbps || 0)
-  if (!Number.isFinite(value) || value <= 0) return '0 Kbps'
-  if (value >= 1024 * 1024) return `${(value / (1024 * 1024)).toFixed(1)} Gbps`
-  if (value >= 1024) return `${(value / 1024).toFixed(1)} Mbps`
-  return `${Math.round(value)} Kbps`
+// Stored as the edge's bits/s divided by 1024; shown in decimal units like the dashboard.
+const formatLiveBandwidth = (value) => {
+  const numeric = Number(value || 0)
+  if (!Number.isFinite(numeric) || numeric <= 0) return '0 Kbps'
+  const bits = numeric * 1024
+  if (bits >= 1e9) return `${(bits / 1e9).toFixed(2)} Gbps`
+  if (bits >= 1e6) return `${(bits / 1e6).toFixed(1)} Mbps`
+  return `${Math.round(bits / 1e3)} Kbps`
 }
 
 const formatCacheRatio = (value) => {
@@ -1326,6 +1328,12 @@ const closeEditSiteDialog = () => {
   isEditSaving.value = false
 }
 
+const cancelEditSiteDialog = () => {
+  if (isEditSaving.value) return
+  if (editHasChanges.value && !window.confirm('Discard unsaved changes to this site?')) return
+  closeEditSiteDialog()
+}
+
 const openSiteSettings = (site) => {
   activeRowMenu.value = null
   void router.push({ name: 'site-settings', query: { siteId: String(site.id) } })
@@ -1381,7 +1389,7 @@ const validateSiteForm = (form, { requireOrigins = true } = {}) => {
     return 'Domain is required.'
   }
   if (/:\d+\s*$/.test(form.domain.trim())) {
-    return 'Use a hostname only (for example xstream.wtf). Map listen ports to origins under Site Settings → Origin.'
+    return 'Use a hostname only (for example app.example.com). Map listen ports to origins under Site Settings → Origin.'
   }
   if (String(form.sslType || '').toLowerCase() === 'custom') {
     if (!String(form.sslCert || '').trim() || (!String(form.sslCertKey || '').trim() && !form.hasSslCertKey)) {
@@ -1399,12 +1407,29 @@ const performCreateSite = async () => {
   isSaving.value = true
   try {
     const created = await createSite(buildPayload(newSite))
+    let originError = null
     if (created?.id) {
-      await syncOriginServers(created.id, newSite.originServers, [])
-      const routes = buildOriginRoutesPayload(newSite)
-      if ((routes.http || []).length || (routes.https || []).length) {
-        await updateOriginRoutes(created.id, routes)
+      try {
+        await syncOriginServers(created.id, newSite.originServers, [])
+        const routes = buildOriginRoutesPayload(newSite)
+        if ((routes.http || []).length || (routes.https || []).length) {
+          await updateOriginRoutes(created.id, routes)
+        }
+      } catch (error) {
+        originError = error
       }
+    }
+    if (originError) {
+      notifyError(
+        SITES_TITLE,
+        `${newSite.domain || 'The site'} was created, but its origins could not be saved (${originError?.message || 'unknown error'}). Finish them under Configure sites → Origin.`,
+      )
+      currentPage.value = 1
+      isNewSiteDialogOpen.value = false
+      resetNewSiteForm()
+      await loadSites({ silent: true })
+      notifySitesChanged()
+      return
     }
     notifySiteEdgeSync(SITES_TITLE, created?.edgeSync, {
       fallbackSuccess: String(newSite.sslType || '').toLowerCase() === 'letsencrypt'
@@ -1414,7 +1439,7 @@ const performCreateSite = async () => {
     currentPage.value = 1
     isNewSiteDialogOpen.value = false
     resetNewSiteForm()
-    await loadSites()
+    await loadSites({ silent: true })
     notifySitesChanged()
   } catch (error) {
     notifyError(SITES_TITLE, error?.message || 'The site could not be created.')
@@ -1488,7 +1513,7 @@ const applyEditSite = async () => {
       fallbackSuccess: 'The site is successfully updated.',
     })
     closeEditSiteDialog()
-    await loadSites()
+    await loadSites({ silent: true })
     notifySitesChanged()
   } catch (error) {
     notifyError(SITES_TITLE, error?.message || 'The site could not be updated.')
@@ -1500,19 +1525,27 @@ const applyEditSite = async () => {
 const handleDeleteSite = async () => {
   const site = deleteTarget.value
   if (!site?.id) return
+  const deletedId = site.id
   try {
-    const result = await deleteSite(site.id)
-    await loadSites()
+    const result = await deleteSite(deletedId)
+    // Keep the table mounted — avoid the full "Loading sites…" swap that jumps layout.
+    sites.value = sites.value.filter((item) => item.id !== deletedId)
+    if (currentPage.value > totalPages.value) {
+      currentPage.value = totalPages.value
+    }
+    clearDeleteConfirm()
+    notifySiteEdgeSync(SITES_TITLE, result?.edgeSync, {
+      fallbackSuccess: 'The site is successfully deleted.',
+    })
     notifySitesChanged()
-    notifySuccess(SITES_TITLE, 'The site is successfully deleted.')
-    notifySiteEdgeSync(SITES_TITLE, result?.edgeSync)
+    await loadSites({ silent: true })
     if (currentPage.value > totalPages.value) {
       currentPage.value = totalPages.value
     }
   } catch (error) {
     notifyError(SITES_TITLE, error?.message || 'The site could not be deleted.')
-  } finally {
     clearDeleteConfirm()
+    await loadSites({ silent: true })
   }
 }
 
@@ -1834,8 +1867,11 @@ onBeforeUnmount(() => {
   font-size: 13.5px;
   font-weight: 650;
   color: var(--app-heading);
-  word-break: break-word;
   line-height: 1.3;
+  max-width: 240px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .sites-domain__meta {

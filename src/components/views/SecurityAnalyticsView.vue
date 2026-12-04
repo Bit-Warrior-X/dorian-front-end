@@ -83,7 +83,7 @@
               <h3 class="info-hint-heading">
                 <span>Blocks by rule</span>
                 <InfoHint
-                  text="Blocked requests attributed to the WAF rule category that made the final decision (Athens block_reason_stats). Per site and minute, these counts sum to blocked_request_count."
+                  text="Blocked requests attributed to the WAF rule category that made the final decision (L7 block reason stats). Per site and minute, these counts sum to blocked_request_count."
                   aria-label="Blocks by rule help"
                 />
               </h3>
@@ -215,7 +215,7 @@
               <h3 class="info-hint-heading">
                 <span>Recent temp-block events</span>
                 <InfoHint
-                  text="One row per time an IP was added to Temporary blocks (Drop+Block / temp ban). This is not the same as Overview “Blocked requests”, which counts every refused HTTP request from Athens. Rows remain after the Temporary blocks TTL expires."
+                  text="One row per time an IP was added to Temporary blocks (Drop+Block / temp ban). This is not the same as Overview “Blocked requests”, which counts every refused HTTP request at L7. Rows remain after the Temporary blocks TTL expires."
                   aria-label="Recent L7 blocks help"
                 />
               </h3>

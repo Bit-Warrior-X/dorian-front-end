@@ -24,7 +24,7 @@ const UNAUTHORIZED_REASONS = {
 
 const handleUnauthorized = (path, payload) => {
   if (isLoginRequestPath(path)) return
-  if (!auth.isAuthenticated.value) return
+  if (!auth.state.token) return
 
   auth.clearSession()
 
@@ -84,7 +84,7 @@ export const extractApiErrorMessage = (payload, response) => {
       /^error code:\s*504$/i.test(trimmed)
     ) {
       if (status === 502 || status === 504) {
-        return 'Deploy timed out or the target host became unreachable from the control plane. Confirm SSH IP/port/firewall, then retry (large GeoIP sync no longer blocks create).'
+        return 'Panel API is unreachable (HTTP 502/504). The control plane may be down — retry in a moment.'
       }
       return firstNonEmptyString(response?.statusText, statusHint)
     }

@@ -51,7 +51,7 @@ const detail = computed(() => {
     : (count > 0 ? `${count} source${count === 1 ? '' : 's'} blocked` : 'sources are being blocked')
   const hint = isL7
     ? 'Open the attack view for blocked vs passed requests, vectors, and top clients.'
-    : 'Open the attack view for NIC traffic, the Sparta log, and the addresses currently blocked.'
+    : 'Open the attack view for NIC traffic, the L4 firewall log, and the addresses currently blocked.'
   return `${title}. ${sources}. ${hint}`
 })
 

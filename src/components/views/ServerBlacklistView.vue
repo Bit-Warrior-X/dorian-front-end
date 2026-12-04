@@ -9,7 +9,7 @@
         <h3>Filters</h3>
         <div class="filter-actions">
           <button class="primary-btn" type="button" @click="blockIp" style="display: none;">Block IP</button>
-          <button class="danger-btn" type="button" @click="flushAll">Flush All</button>
+          <button class="danger-btn" type="button" @click="flushAll">{{ serverFilter ? 'Flush edge' : 'Flush all' }}</button>
         </div>
       </div>
       <div class="filter-row">
@@ -100,7 +100,7 @@
                 <td>{{ entry.geolocation }}</td>
                 <td>{{ triggerLabel(entry) }}</td>
                 <td>{{ formatTimestamp(entry.createdAt) }}</td>
-                <td>{{ entry.ttl || 'Indefinite' }}</td>
+                <td>{{ formatTtl(entry.ttl) }}</td>
                 <td>{{ formatRemainingTime(entry) }}</td>
                 <td>{{ entry.server || '-' }}</td>
                 <td>{{ siteLabel(entry) }}</td>
@@ -183,7 +183,7 @@
               id="block-ttl"
               v-model="newBlock.ttl"
               type="text"
-              placeholder="30d"
+              placeholder="30m, 12h or 7d"
               required
             />
           </div>
@@ -242,6 +242,7 @@ import {
   flushBlacklistEntries
 } from "@/api/serverBlacklist";
 import { notifyError, notifySuccess } from "@/utils/notify";
+import { isValidIpOrCidr } from "@/utils/ipValidation";
 
 const BLACKLIST_TITLE = "Temporary blocks";
 const serverFilter = ref("");
@@ -424,6 +425,19 @@ const formatDurationSeconds = (totalSeconds) => {
   return `${seconds}s`;
 };
 
+const formatTtl = (value) => {
+  const seconds = Number.parseInt(value, 10);
+  return Number.isFinite(seconds) && seconds > 0 ? formatDurationSeconds(seconds) : "Default";
+};
+
+const TTL_UNITS = { s: 1, m: 60, h: 3600, d: 86400 };
+
+const parseTtlSeconds = (value) => {
+  const match = String(value || "").trim().toLowerCase().match(/^(\d+)\s*([smhd]?)$/);
+  if (!match) return 0;
+  return Number(match[1]) * TTL_UNITS[match[2] || "s"];
+};
+
 const remainingSecondsFor = (entry) => {
   if (!entry) return null;
 
@@ -554,6 +568,15 @@ const createBlock = async () => {
     validationError.value = "IP address and TTL are required.";
     return;
   }
+  if (!isValidIpOrCidr(ipAddress)) {
+    validationError.value = "Enter a valid IPv4 or IPv6 address.";
+    return;
+  }
+  const ttlSeconds = parseTtlSeconds(newBlock.value.ttl);
+  if (!ttlSeconds) {
+    validationError.value = "TTL must be a number with an optional unit: 90s, 30m, 12h or 7d.";
+    return;
+  }
   if (!newBlock.value.server) {
     validationError.value = "Please select an edge.";
     return;
@@ -583,7 +606,7 @@ const createBlock = async () => {
       reason,
       url: newBlock.value.url.trim() || "",
       server: serverName,
-      ttl: newBlock.value.ttl.trim() || "Indefinite",
+      ttl: String(ttlSeconds),
       triggerRule
     });
     await loadBlacklist();
@@ -606,15 +629,24 @@ const removeEntry = (entryId) => {
   isConfirmDialogOpen.value = true;
 };
 
+const flushScopeLabel = computed(() => {
+  if (!serverFilter.value) return "every edge";
+  const server = servers.value.find((item) => String(item.id) === String(serverFilter.value));
+  return server?.name || server?.ip || `edge #${serverFilter.value}`;
+});
+
 const confirmTitle = computed(() => {
-  if (confirmAction.value === "flush") return "Flush all temporary blocks";
+  if (confirmAction.value === "flush") {
+    return serverFilter.value ? `Flush temporary blocks on ${flushScopeLabel.value}` : "Flush temporary blocks on every edge";
+  }
   if (confirmAction.value === "remove") return "Remove temporary block";
   return "Confirm action";
 });
 
 const confirmMessage = computed(() => {
   if (confirmAction.value === "flush") {
-    return "Are you sure you want to flush all temporary blocks?";
+    const siteNote = siteFilter.value ? " The site filter does not apply — blocks for every site on that scope are removed." : "";
+    return `This removes all temporary blocks on ${flushScopeLabel.value} immediately; blocked clients can reconnect.${siteNote}`;
   }
   if (confirmAction.value === "remove") {
     return "Are you sure you want to remove this temporary block?";
@@ -632,7 +664,7 @@ const handleConfirmDialog = async () => {
   try {
     if (confirmAction.value === "flush") {
       await flushBlacklistEntries(serverFilter.value ? Number(serverFilter.value) : undefined);
-      notifySuccess(BLACKLIST_TITLE, "All temporary blocks are successfully flushed.");
+      notifySuccess(BLACKLIST_TITLE, `Temporary blocks flushed on ${flushScopeLabel.value}.`);
     } else if (confirmAction.value === "remove") {
       await deleteBlacklistEntry(confirmTargetId.value);
       notifySuccess(BLACKLIST_TITLE, "The temporary block is successfully removed.");

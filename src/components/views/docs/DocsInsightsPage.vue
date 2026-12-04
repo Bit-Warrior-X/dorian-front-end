@@ -34,8 +34,8 @@
           builds offline downloads (access / error / security / all · CSV, JSON, or TXT).
         </li>
         <li>
-          On DDoS (L4) → Sources, you can promote noisy IPs into Temporary blocks from the top
-          attacking IPs list.
+          On DDoS (L4), the top attacking IPs list has a <strong>Block</strong> action that adds the
+          source to that edge’s Blocked IPs (L4 firewall).
         </li>
       </ul>
     </div>

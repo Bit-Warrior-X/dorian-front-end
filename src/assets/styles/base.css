@@ -93,3 +93,12 @@ samp {
 [data-theme='dark'] *::-webkit-scrollbar-thumb:active {
   background: var(--app-accent);
 }
+
+[data-theme='light'] *::-webkit-scrollbar-thumb:active {
+  background: var(--scrollbar-thumb-hover);
+}
+
+[data-theme='light'] .left-panel::-webkit-scrollbar-thumb:active,
+[data-theme='light'] .panel-nav::-webkit-scrollbar-thumb:active {
+  background: var(--sidebar-scrollbar-thumb-hover);
+}

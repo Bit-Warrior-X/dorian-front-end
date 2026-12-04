@@ -96,6 +96,18 @@
                 />
                 <p class="acct-hint">Used to sign in and for invite and reset emails.</p>
               </div>
+              <div v-if="emailChanged && profile.hasPassword" class="acct-field acct-field--full">
+                <label for="info-email-password">Current password</label>
+                <input
+                  id="info-email-password"
+                  v-model="emailPassword"
+                  class="acct-input"
+                  type="password"
+                  autocomplete="current-password"
+                  :disabled="saving"
+                />
+                <p class="acct-hint">Required to change the email you sign in with.</p>
+              </div>
             </div>
             <div class="acct-form-actions">
               <button class="acct-btn" type="button" :disabled="!detailsDirty || saving" @click="resetForm">Discard</button>
@@ -544,12 +556,16 @@ const currentSessionHint = computed(() => {
 
 const profileNames = computed(() => splitDisplayName(profile.name))
 
+const emailPassword = ref('')
+
+const emailChanged = computed(
+  () => isEditingEmail.value && form.email.trim().toLowerCase() !== String(profile.email || '').trim().toLowerCase(),
+)
+
 const detailsDirty = computed(() => {
   const nameChanged =
     form.firstName.trim() !== profileNames.value.firstName || form.secondName.trim() !== profileNames.value.secondName
-  const emailChanged =
-    isEditingEmail.value && form.email.trim().toLowerCase() !== String(profile.email || '').trim().toLowerCase()
-  return nameChanged || emailChanged
+  return nameChanged || emailChanged.value
 })
 
 const showPasswordMismatch = computed(
@@ -592,6 +608,7 @@ const resetForm = () => {
   form.confirmPassword = ''
   currentPasswordRejected.value = false
   isEditingEmail.value = false
+  emailPassword.value = ''
 }
 
 const startEmailChange = async () => {
@@ -603,6 +620,7 @@ const startEmailChange = async () => {
 const cancelEmailEdit = () => {
   form.email = profile.email
   isEditingEmail.value = false
+  emailPassword.value = ''
 }
 
 const loadProfile = async () => {
@@ -644,6 +662,13 @@ const saveDetails = async () => {
   if (!form.firstName.trim() || !payload.email) {
     notifyError(TITLE, 'First name and email are required.')
     return
+  }
+  if (emailChanged.value && profile.hasPassword) {
+    if (!emailPassword.value) {
+      notifyError(TITLE, 'Enter your current password to change your email.')
+      return
+    }
+    payload.currentPassword = emailPassword.value
   }
   saving.value = 'details'
   try {

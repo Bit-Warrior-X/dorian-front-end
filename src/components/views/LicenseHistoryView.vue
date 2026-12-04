@@ -321,6 +321,7 @@ const reorderRoute = computed(() => {
   if (isAdmin.value && l.userId !== auth.state.user?.id) query.customer = String(l.userId)
   if (l.scope === 'site') query.purpose = l.kind === 'SITE_OWN' ? 'site_own' : 'site_platform'
   else if (l.kind === 'L4') query.purpose = 'edge'
+  else if (l.kind === 'L7') query.purpose = 'site_own'
   else query.purpose = 'edge_site'
   return { name: 'order-new', query }
 })

@@ -63,7 +63,7 @@ const routes = [
         meta: {
           title: 'All edges',
           section: 'servers',
-          description: 'Inventory of edge nodes with Angelos, L4 (Sparta), and L7 (Athens) runtime status.\nHover L4/L7 dots for layer details.',
+          description: 'Inventory of edge nodes with agent, L4 firewall and L7 proxy runtime status.\nHover L4/L7 dots for layer details.',
         }
       },
       {
@@ -93,7 +93,7 @@ const routes = [
         meta: {
           title: 'Configure sites',
           section: 'sites',
-          description: 'Origin, ports, cache, compression, and Protect (WAF profiles) for a selected site.',
+          description: 'Overview, delivery (cache, compression, ports), Protect (WAF profile and Proxy Shield), origin routing and certificates for a selected site.',
         }
       },
       {
@@ -180,7 +180,7 @@ const routes = [
               title: 'Architecture',
               section: 'docs',
               hideShellTopbar: true,
-              description: 'Control plane, Angelos, Athens, and Sparta.',
+              description: 'Control plane, edge agent, L4 firewall and L7 proxy.',
             },
           },
           {
@@ -202,7 +202,7 @@ const routes = [
               title: 'Sites',
               section: 'docs',
               hideShellTopbar: true,
-              description: 'Domains, SSL, origins, cache, and DNS.',
+              description: 'Websites, APIs and streaming domains: SSL, origins, cache, and DNS.',
             },
           },
           {
@@ -214,6 +214,17 @@ const routes = [
               section: 'docs',
               hideShellTopbar: true,
               description: 'WAF packs, blocklists, and L4 mitigation.',
+            },
+          },
+          {
+            path: 'proxy-shield',
+            name: 'docs-proxy-shield',
+            component: () => import('@/components/views/docs/DocsProxyShieldPage.vue'),
+            meta: {
+              title: 'Proxy Shield',
+              section: 'docs',
+              hideShellTopbar: true,
+              description: 'Edge protection for websites, APIs and streaming: attack defense, access gate, account sharing, CLI.',
             },
           },
           {
@@ -411,6 +422,16 @@ const routes = [
         }
       },
       {
+        path: 'analytics/shield',
+        name: 'shield-analytics',
+        component: () => import('@/components/views/ShieldAnalyticsView.vue'),
+        meta: {
+          title: 'Proxy Shield',
+          section: 'analytics',
+          description: 'What Proxy Shield refused on the edge, why, and which accounts or devices were closed. Configure under Sites → Protect → Proxy Shield.',
+        }
+      },
+      {
         path: 'analytics/logs',
         name: 'access-log',
         component: () => import('@/components/views/AccessLogView.vue'),
@@ -505,7 +526,7 @@ router.beforeEach((to) => {
   }
 
   const isLoggedIn = auth.isAuthenticated.value
-  const isAdmin = auth.state.user?.role === 'Admin'
+  const isAdmin = String(auth.state.user?.role || '').toLowerCase() === 'admin'
   const isPublic = to.matched.some((record) => record.meta?.public)
   const requiresAuth = to.matched.some((record) => record.meta?.requiresAuth)
   const requiresAdmin = to.matched.some((record) => record.meta?.requiresAdmin)

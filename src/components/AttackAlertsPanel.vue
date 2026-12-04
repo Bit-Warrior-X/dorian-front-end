@@ -74,10 +74,19 @@
         <span class="dash-attack-name">
           <strong>{{ attackHeadline(period) }}</strong>
           <span>{{ period.serverName || 'Edge' }}</span>
+          <span
+            v-if="sourcesNote(period)"
+            class="dash-attack-note"
+            :title="sourcesNote(period)"
+          >{{ sourcesNote(period) }}</span>
         </span>
-        <span class="num dash-attack-dim">{{ formatAttackDay(period.startedAt) }} {{ formatLogTime(period.startedAt) }}</span>
+        <span class="num dash-attack-dim" :title="formatFullTime(period.startedAt)">{{ formatAttackDay(period.startedAt) }} {{ formatLogTime(period.startedAt) }}</span>
         <span class="num dash-attack-dim">{{ attackDuration(period) }}</span>
-        <span class="num">{{ formatNumber(period.ipCount || 0) }}</span>
+        <span
+          class="num"
+          :class="{ 'dash-attack-dim': !period.ipCount }"
+          :title="period.ipCount ? '' : sourcesHint(period)"
+        >{{ period.ipCount ? formatNumber(period.ipCount) : sourcesEmptyLabel(period) }}</span>
         <span class="dash-attack-vectors" :title="vectorTitle(period)">
           <i v-for="part in vectorParts(period)" :key="part.label" :style="{ width: `${part.share}%`, background: part.color }"></i>
         </span>
@@ -85,15 +94,19 @@
     </div>
 
     <div v-if="securityNotices.length" class="dash-notices">
-      <span class="dash-notices__label">Notices</span>
+      <div class="dash-notices__intro">
+        <span class="dash-notices__label">Notices</span>
+        <span class="dash-notices__help" title="One-off edge signals that are not part of a full attack episode (for example TCP connection-limit blocks).">Outside attack episodes</span>
+      </div>
       <button
         v-for="event in securityNotices.slice(0, 3)"
         :key="event.id"
         type="button"
         class="dash-notice"
+        :title="noticeSummary(event)"
         @click="openSecurityEvent(event)"
       >
-        <span class="num">{{ formatLogTime(event.createdAt) }}</span>
+        <span class="num" :title="formatFullTime(event.createdAt)">{{ formatAttackDay(event.createdAt) }} {{ formatLogTime(event.createdAt) }}</span>
         <span>{{ noticeLabel(event) }}</span>
         <span v-if="event.serverName" class="dash-attack-dim">{{ event.serverName }}</span>
       </button>
@@ -324,9 +337,30 @@ const formatAttackDay = (value) => {
 }
 
 const noticeLabel = (event) => {
-  const raw = String(event?.attackType || event?.title || '')
-  if (/CONNECTION_LIMIT/i.test(raw)) return 'TCP connection limit reached'
-  return event?.title || raw.replace(/^EVENT_/, '').replace(/_/g, ' ').toLowerCase()
+  const raw = String(event?.attackType || event?.data || event?.title || '')
+  if (/CONNECTION_LIMIT/i.test(raw) || /CONNECTION_LIMIT/i.test(String(event?.description || ''))) {
+    return 'TCP connection limit reached'
+  }
+  if (/report_protection/i.test(String(event?.command || '')) || /protection/i.test(String(event?.title || ''))) {
+    return 'Protection mode'
+  }
+  if (/license/i.test(String(event?.title || '')) || /report_license/i.test(String(event?.command || ''))) {
+    return event?.title || 'License notice'
+  }
+  const title = String(event?.title || '').trim()
+  if (title && !/^ddos attack detected$/i.test(title)) return title
+  return raw.replace(/^EVENT_/, '').replace(/_/g, ' ').toLowerCase() || 'Security notice'
+}
+
+const noticeSummary = (event) => {
+  const description = String(event?.description || '').trim()
+  if (/CONNECTION_LIMIT/i.test(String(event?.attackType || '')) || /CONNECTION_LIMIT/i.test(description)) {
+    const ip = String(event?.sourceIp || '').trim() || (description.match(/\bIP\s+([^\s,]+)/i)?.[1] || '')
+    return ip
+      ? `${ip} hit the per-IP TCP connection limit and was blocked.`
+      : 'A source hit the per-IP TCP connection limit and was blocked.'
+  }
+  return description || noticeLabel(event)
 }
 
 const formatNumber = (value) => {
@@ -339,7 +373,25 @@ const formatLogTime = (value) => {
   if (!value) return '—'
   const date = new Date(value)
   if (Number.isNaN(date.getTime())) return '—'
-  return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })
+  return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false })
+}
+
+const formatFullTime = (value) => {
+  const date = toDate(value)
+  return date ? date.toLocaleString([], { dateStyle: 'medium', timeStyle: 'medium' }) : ''
+}
+
+const sourcesHint = (period) => (isL7Period(period)
+  ? 'No client IPs were recorded for this attack.'
+  : 'Mitigated with a destination rate cap (DST_CAP). Sparta limited flood volume to the host instead of blocking individual source IPs, so the Sources column stays empty.')
+
+const sourcesEmptyLabel = (period) => (isL7Period(period) ? '—' : 'rate cap')
+
+const sourcesNote = (period) => {
+  if (period?.ipCount) return ''
+  const fromApi = String(period?.description || '').trim()
+  if (fromApi && /rate cap|no source/i.test(fromApi)) return fromApi
+  return sourcesHint(period)
 }
 
 const openSecurityEvent = (event) => {
@@ -710,6 +762,16 @@ button.dash-attack-row:hover {
   font-size: 12px;
 }
 
+.dash-attack-note {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-height: 1.35;
+  color: var(--app-text-muted);
+  font-size: 11.5px;
+}
+
 .dash-attack-vectors {
   display: flex;
   gap: 2px;
@@ -733,12 +795,24 @@ button.dash-attack-row:hover {
   font-size: 12px;
 }
 
+.dash-notices__intro {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-right: 4px;
+}
+
 .dash-notices__label {
   color: var(--app-text-muted);
   font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
   font-size: 10px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
+}
+
+.dash-notices__help {
+  color: var(--app-text-muted);
+  font-size: 11px;
 }
 
 .dash-notice {

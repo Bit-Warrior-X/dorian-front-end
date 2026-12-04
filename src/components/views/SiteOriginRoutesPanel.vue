@@ -348,7 +348,7 @@ import {
   fetchUpstreamServers,
 } from '@/api/upstreamServers'
 import { notifyError, notifySuccess } from '@/utils/notify'
-import { buildOriginDescription, parseOriginDescription } from '@/utils/originServers'
+import { buildOriginDescription, parseOriginDescription, validateOriginServers } from '@/utils/originServers'
 
 const props = defineProps({
   siteId: { type: [Number, String], required: true },
@@ -589,6 +589,15 @@ const addOrigin = async () => {
   const port = String(newOrigin.port || '').trim()
   if (!ip || !port) {
     notifyError('Origins', 'Server address and port are required.')
+    return
+  }
+  if (/\s/.test(ip)) {
+    notifyError('Origins', 'The server address cannot contain spaces.')
+    return
+  }
+  const invalid = validateOriginServers([{ ...newOrigin, ip, port }])
+  if (invalid) {
+    notifyError('Origins', invalid.replace('Origin server #1: ', ''))
     return
   }
   addingOrigin.value = true

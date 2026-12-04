@@ -11,14 +11,14 @@
             <h4 class="info-hint-heading">
               <span>XDP config</span>
               <InfoHint
-                text="Sparta detects Attack with adaptive shadow statistics (EWMA / CUSUM), not fixed host-wide flood thresholds.
+                text="The L4 firewall detects Attack with adaptive shadow statistics (EWMA / CUSUM), not fixed host-wide flood thresholds.
 Detection Level (1–10) sets how quickly those signals raise Attack. Alert Hold delays episode START so short spikes do not flap.
 While under Attack, per-class burst and fixed limits mitigate floods, and blocked sources use Block Initial TTL that can double up to Block Max TTL.
 NULL and XMAS scans are dropped immediately; other unusual TCP flags use the SOCKET limits."
                 aria-label="XDP config help"
               />
             </h4>
-            <p class="cfg-head__desc">Tune how Sparta attaches to the NIC and reacts under Attack. Changes apply when you confirm.</p>
+            <p class="cfg-head__desc">Tune how the L4 firewall attaches to the NIC and reacts under Attack. Changes apply when you confirm.</p>
           </div>
         </div>
       </header>
@@ -37,7 +37,7 @@ NULL and XMAS scans are dropped immediately; other unusual TCP flags use the SOC
                         <label for="global-protection-mode" class="info-hint-heading">
                           Protection Mode
                           <InfoHint
-                            text="Always On applies mitigation when Sparta is in Attack. Monitor watches and can raise alerts with lighter enforcement. Use Always On on production edges."
+                            text="Always On applies mitigation when the L4 firewall is in Attack. Monitor watches and can raise alerts with lighter enforcement. Use Always On on production edges."
                             aria-label="Protection Mode help"
                           />
                         </label>
@@ -1195,7 +1195,7 @@ Blocklist: listed countries are denied; others follow the opposite rule."
         <footer class="l4-applybar">
           <span class="l4-applybar__copy">
             <i aria-hidden="true" />
-            Settings are pushed to Sparta on this edge when applied.
+            Settings are pushed to the L4 firewall on this edge when applied.
           </span>
           <button type="button" class="primary-btn confirm-btn" @click="confirmGlobalSettings">
             Apply settings
@@ -1368,9 +1368,9 @@ const tcpDetailedForm = ref({
   segmentationCheck: true
 });
 const geoIpForm = ref({
-  enabled: true,
+  enabled: false,
   countryListMode: "allow",
-  selectedCountries: ["United States", "Canada", "United Kingdom"],
+  selectedCountries: [],
   activeContinent: "North America",
   geoDbIpv4Path: "geodb/ipv4.csv",
   geoDbLocationPath: "geodb/location.csv",
@@ -1605,13 +1605,20 @@ const confirmGlobalSettings = () => {
   openConfirmDialog();
 };
 
+const loadedConfig = ref(null);
+
 const loadConfig = async () => {
   if (!props.serverId) return;
   try {
     const data = await fetchL4Config(props.serverId);
+    loadedConfig.value = data && typeof data === "object" ? data : null;
     applyConfig(data);
-  } catch {
-    // ignore for now
+  } catch (error) {
+    loadedConfig.value = null;
+    notifyError(
+      L4_DDOS_TITLE,
+      error?.message || "The L4 settings could not be loaded. Saving is disabled until they load."
+    );
   }
 };
 
@@ -1779,6 +1786,10 @@ const applyConfig = (config) => {
 
 const saveConfig = async () => {
   if (!props.serverId) return;
+  if (!loadedConfig.value) {
+    notifyError(L4_DDOS_TITLE, "The current L4 settings are not loaded yet, so saving would overwrite them. Reload the page and try again.");
+    return;
+  }
 
   if (geoIpForm.value.enabled && (!geoIpForm.value.selectedCountries || geoIpForm.value.selectedCountries.length === 0)) {
     const modeLabel =
@@ -1791,10 +1802,11 @@ const saveConfig = async () => {
   }
   
   try {
-    await updateL4Config(props.serverId, buildPayload());
-    notifySuccess(L4_DDOS_TITLE, "The L4 settings are successfully updated.");
-  } catch {
-    notifyError(L4_DDOS_TITLE, "The L4 settings could not be updated.");
+    await updateL4Config(props.serverId, { ...loadedConfig.value, ...buildPayload() });
+    notifySuccess(L4_DDOS_TITLE, "L4 settings saved.");
+    await loadConfig();
+  } catch (error) {
+    notifyError(L4_DDOS_TITLE, error?.message || "The L4 settings could not be updated.");
   }
 };
 
@@ -1813,8 +1825,8 @@ const handleConfirmDialog = async () => {
 const buildPayload = () => {
   let detectionLevel = Number(globalForm.value.detectionLevel) || 5;
   detectionLevel = Math.min(10, Math.max(1, detectionLevel));
-  let blockInitial = parseNumber(globalForm.value.blockInitialSeconds, 60);
-  let blockMax = parseNumber(globalForm.value.blockMaxSeconds, 3600);
+  let blockInitial = parseDuration(globalForm.value.blockInitialSeconds, 60);
+  let blockMax = parseDuration(globalForm.value.blockMaxSeconds, 3600);
   if (blockMax < blockInitial) blockMax = blockInitial;
   const alertHold = Math.max(1, parseNumber(globalForm.value.alertHoldWindows, 5));
 
@@ -1838,56 +1850,56 @@ const buildPayload = () => {
     synBurstPkt: parseNumber(synForm.value.burstPkt, 0),
     synBurstCountPerSec: parseNumber(synForm.value.burstCounter, 0),
     synFixedThreshold: parseNumber(synForm.value.fixedThreshold, 0),
-    synFixedCheckDuration: parseNumber(synForm.value.fixedDuration, 0),
-    challengeTimeout: parseNumber(synForm.value.challengeTimeout, 0),
-    synProtectionDuration: parseNumber(synForm.value.blockDuration, 0),
+    synFixedCheckDuration: parseDuration(synForm.value.fixedDuration, 0),
+    challengeTimeout: parseDuration(synForm.value.challengeTimeout, 0),
+    synProtectionDuration: parseDuration(synForm.value.blockDuration, 0),
     ackValid: Boolean(ackForm.value.enabled),
     ackThreshold: parseNumber(ackForm.value.threshold, 0),
     ackBurstPkt: parseNumber(ackForm.value.burstPkt, 0),
     ackBurstCountPerSec: parseNumber(ackForm.value.burstCounter, 0),
     ackFixedThreshold: parseNumber(ackForm.value.fixedThreshold, 0),
-    ackFixedCheckDuration: parseNumber(ackForm.value.fixedDuration, 0),
-    ackProtectionDuration: parseNumber(ackForm.value.blockDuration, 0),
+    ackFixedCheckDuration: parseDuration(ackForm.value.fixedDuration, 0),
+    ackProtectionDuration: parseDuration(ackForm.value.blockDuration, 0),
     rstValid: Boolean(rstForm.value.enabled),
     rstThreshold: parseNumber(rstForm.value.threshold, 0),
     rstBurstPkt: parseNumber(rstForm.value.burstPkt, 0),
     rstBurstCountPerSec: parseNumber(rstForm.value.burstCounter, 0),
     rstFixedThreshold: parseNumber(rstForm.value.fixedThreshold, 0),
-    rstFixedCheckDuration: parseNumber(rstForm.value.fixedDuration, 0),
-    rstProtectionDuration: parseNumber(rstForm.value.blockDuration, 0),
+    rstFixedCheckDuration: parseDuration(rstForm.value.fixedDuration, 0),
+    rstProtectionDuration: parseDuration(rstForm.value.blockDuration, 0),
     stompValid: Boolean(stompForm.value.enabled),
     stompThreshold: parseNumber(stompForm.value.threshold, 0),
     stompBurstPkt: parseNumber(stompForm.value.burstPkt, 0),
     stompBurstCountPerSec: parseNumber(stompForm.value.burstCounter, 0),
     stompFixedThreshold: parseNumber(stompForm.value.fixedThreshold, 0),
-    stompFixedCheckDuration: parseNumber(stompForm.value.fixedDuration, 0),
+    stompFixedCheckDuration: parseDuration(stompForm.value.fixedDuration, 0),
     stompProtectionDuration:
-      parseNumber(stompForm.value.blockDuration, 0) || parseNumber(rstForm.value.blockDuration, 120),
+      parseDuration(stompForm.value.blockDuration, 0) || parseDuration(rstForm.value.blockDuration, 120),
     socketValid: Boolean(socketForm.value.enabled),
     socketFinThreshold: parseNumber(socketForm.value.finThreshold, 0),
     socketFixedThreshold: parseNumber(socketForm.value.fixedThreshold, 0),
-    socketFixedCheckDuration: parseNumber(socketForm.value.fixedDuration, 0),
+    socketFixedCheckDuration: parseDuration(socketForm.value.fixedDuration, 0),
     icmpValid: Boolean(icmpForm.value.enabled),
     icmpThreshold: parseNumber(icmpForm.value.threshold, 0),
     icmpBurstPkt: parseNumber(icmpForm.value.burstPkt, 0),
     icmpBurstCountPerSec: parseNumber(icmpForm.value.burstCounter, 0),
     icmpFixedThreshold: parseNumber(icmpForm.value.fixedThreshold, 0),
-    icmpFixedCheckDuration: parseNumber(icmpForm.value.fixedDuration, 0),
-    icmpProtectionDuration: parseNumber(icmpForm.value.blockDuration, 0),
+    icmpFixedCheckDuration: parseDuration(icmpForm.value.fixedDuration, 0),
+    icmpProtectionDuration: parseDuration(icmpForm.value.blockDuration, 0),
     udpValid: Boolean(udpForm.value.enabled),
     udpThreshold: parseNumber(udpForm.value.threshold, 0),
     udpBurstPkt: parseNumber(udpForm.value.burstPkt, 0),
     udpBurstCountPerSec: parseNumber(udpForm.value.burstCounter, 0),
     udpFixedThreshold: parseNumber(udpForm.value.fixedThreshold, 0),
-    udpFixedCheckDuration: parseNumber(udpForm.value.fixedDuration, 0),
-    udpProtectionDuration: parseNumber(udpForm.value.blockDuration, 0),
+    udpFixedCheckDuration: parseDuration(udpForm.value.fixedDuration, 0),
+    udpProtectionDuration: parseDuration(udpForm.value.blockDuration, 0),
     greValid: Boolean(greForm.value.enabled),
     greThreshold: parseNumber(greForm.value.threshold, 0),
     greBurstPkt: parseNumber(greForm.value.burstPkt, 0),
     greBurstCountPerSec: parseNumber(greForm.value.burstCounter, 0),
     greFixedThreshold: parseNumber(greForm.value.fixedThreshold, 0),
-    greFixedCheckDuration: parseNumber(greForm.value.fixedDuration, 0),
-    greProtectionDuration: parseNumber(greForm.value.blockDuration, 0),
+    greFixedCheckDuration: parseDuration(greForm.value.fixedDuration, 0),
+    greProtectionDuration: parseDuration(greForm.value.blockDuration, 0),
     tcpSegCheck: Boolean(tcpDetailedForm.value.segmentationCheck),
     geoCheck: Boolean(geoIpForm.value.enabled),
     geoDbIpv4Path: geoIpForm.value.geoDbIpv4Path,
@@ -1899,19 +1911,26 @@ const buildPayload = () => {
   };
 };
 
-const parseNumber = (value, fallback) => {
+const parseScaled = (value, fallback, pattern, multipliers) => {
   if (value === null || value === undefined) return fallback;
-  const raw = String(value).trim().toLowerCase();
+  const raw = String(value).trim().toLowerCase().replace(/,/g, "");
   if (!raw) return fallback;
-  let multiplier = 1;
-  if (raw.includes("k")) multiplier = 1000;
-  if (raw.includes("m")) multiplier = 1000000;
-  const match = raw.match(/[\d.]+/);
+  const match = raw.match(pattern);
   if (!match) return fallback;
-  const parsed = Number(match[0]);
-  if (Number.isNaN(parsed)) return fallback;
-  return Math.round(parsed * multiplier);
+  const parsed = Number(match[1]);
+  if (!Number.isFinite(parsed)) return fallback;
+  return Math.round(parsed * (multipliers[match[2] || ""] ?? 1));
 };
+
+/** Rates and counts: "250", "200k", "1.5m", "200k pps". */
+const parseNumber = (value, fallback) =>
+  parseScaled(value, fallback, /^([\d.]+)\s*(k|m)?(?![a-z])/, { k: 1000, m: 1000000 });
+
+/** Durations in seconds: "90", "90s", "5m", "5min", "2h". */
+const parseDuration = (value, fallback) =>
+  parseScaled(value, fallback, /^([\d.]+)\s*(s|sec|secs|m|min|mins|h|hr|hrs)?(?![a-z])/, {
+    s: 1, sec: 1, secs: 1, m: 60, min: 60, mins: 60, h: 3600, hr: 3600, hrs: 3600,
+  });
 
 onMounted(() => {
   void loadOptions();

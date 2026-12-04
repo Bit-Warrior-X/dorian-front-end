@@ -94,8 +94,9 @@
         </div>
         <div class="dialog-body">
           <div class="form-field">
-            <label for="whitelist-ips">
-              White IP Lists <span class="required">*</span>
+            <label for="whitelist-ips" class="info-hint-heading">
+              <span>White IP Lists <span class="required">*</span></span>
+              <InfoHint wide :text="WAF_WHITELIST_IPS_HELP" aria-label="White IP Lists help" />
             </label>
             <div class="field-control">
               <textarea
@@ -106,17 +107,17 @@
                 placeholder="127.0.0.1&#10;127.0.0.1/24"
                 @blur="touched.ipList = true"
               ></textarea>
-              <p class="field-help">
-                Accept Network Segment, Ex:127.0.0.1,127.0.0.1/24 Accept Adding Multiple IP With
-                Line Break Whitelist the entire URL, set to 0.0.0.0/0 The URL whitelist feature takes
-                precedence over all rules
-              </p>
+              <p class="field-help">{{ WAF_WHITELIST_IPS_BLURB }}</p>
               <p v-if="showIpRequired" class="field-error">This field is required</p>
+              <p v-else-if="invalidIps.length" class="field-error">
+                Not a valid IP or CIDR: {{ invalidIps.slice(0, 3).join(', ') }}{{ invalidIps.length > 3 ? ` (+${invalidIps.length - 3} more)` : '' }}
+              </p>
             </div>
           </div>
           <div class="form-field">
-            <label for="whitelist-url">
-              URL <span class="required">*</span>
+            <label for="whitelist-url" class="info-hint-heading">
+              <span>URL <span class="required">*</span></span>
+              <InfoHint wide :text="WAF_URL_HELP" aria-label="URL help" />
             </label>
             <div class="field-control">
               <input
@@ -127,13 +128,14 @@
                 placeholder="/api/v1/health"
                 @blur="touched.url = true"
               />
-              <p class="field-help">Support regular expressions</p>
+              <p class="field-help">{{ WAF_URL_BLURB }}</p>
               <p v-if="showUrlRequired" class="field-error">This field is required</p>
             </div>
           </div>
           <div class="form-field">
-            <span class="field-label">
-              Method
+            <span class="field-label info-hint-heading">
+              <span>Method</span>
+              <InfoHint wide :text="WAF_METHOD_HELP" aria-label="Method help" />
             </span>
             <div class="field-control">
               <div class="checkbox-grid">
@@ -142,12 +144,14 @@
                   <span>{{ method }}</span>
                 </label>
               </div>
+              <p class="field-help">{{ WAF_METHOD_BLURB }}</p>
               <p v-if="showMethodRequired" class="field-error">Select at least one method</p>
             </div>
           </div>
           <div class="form-field">
-            <label for="whitelist-desc">
-              Description <span class="required">*</span>
+            <label for="whitelist-desc" class="info-hint-heading">
+              <span>Description</span>
+              <InfoHint wide :text="WAF_DESCRIPTION_HELP" aria-label="Description help" />
             </label>
             <div class="field-control">
               <textarea
@@ -157,6 +161,7 @@
                 rows="3"
                 placeholder="Optional note for this rule"
               ></textarea>
+              <p class="field-help">{{ WAF_DESCRIPTION_BLURB }}</p>
             </div>
           </div>
         </div>
@@ -230,6 +235,17 @@ import {
   deleteWhitelistRules
 } from "@/api/wafWhitelist";
 import { notifyError, notifySuccess } from "@/utils/notify";
+import { invalidIpEntries } from "@/utils/ipValidation";
+import {
+  WAF_DESCRIPTION_BLURB,
+  WAF_DESCRIPTION_HELP,
+  WAF_METHOD_BLURB,
+  WAF_METHOD_HELP,
+  WAF_URL_BLURB,
+  WAF_URL_HELP,
+  WAF_WHITELIST_IPS_BLURB,
+  WAF_WHITELIST_IPS_HELP,
+} from "@/utils/wafRuleFieldHelp";
 import InfoHint from "../InfoHint.vue";
 
 const WAF_WHITELIST_TITLE = "WAF Whitelist";
@@ -276,11 +292,13 @@ const formState = ref({
 
 const hasSelection = computed(() => selectedRuleIds.value.length > 0);
 
+const invalidIps = computed(() => invalidIpEntries(formState.value.ipList));
+
 const isFormValid = computed(() => {
   return (
     formState.value.ipList.trim().length > 0 &&
+    invalidIps.value.length === 0 &&
     formState.value.url.trim().length > 0 &&
-    formState.value.description.trim().length > 0 &&
     formState.value.methods.length > 0
   );
 });
@@ -331,7 +349,7 @@ const openEditDialog = (rule) => {
     .filter(Boolean);
   const methods = parsedMethods;
   formState.value = {
-    ipList: rule.ips.split(",").map((ip) => ip.trim()).join("\n"),
+    ipList: String(rule.ips || "").split(",").map((ip) => ip.trim()).filter(Boolean).join("\n"),
     url: rule.url,
     methods,
     description: rule.description
@@ -699,7 +717,7 @@ watch(
 
 .form-field {
   display: grid;
-  grid-template-columns: 140px minmax(0, 1fr);
+  grid-template-columns: 158px minmax(0, 1fr);
   gap: 12px;
   align-items: start;
 }

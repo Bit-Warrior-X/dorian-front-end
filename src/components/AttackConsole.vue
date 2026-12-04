@@ -26,11 +26,11 @@
           <dl class="attack-console__times">
             <div>
               <dt>Started</dt>
-              <dd>{{ formatClock(startedMs) || '—' }}</dd>
+              <dd :title="formatFullStamp(startedMs)">{{ formatStamp(startedMs) || '—' }}</dd>
             </div>
             <div>
               <dt>Ended</dt>
-              <dd>{{ ongoing ? '—' : (formatClock(endedMs) || '—') }}</dd>
+              <dd :title="ongoing ? '' : formatFullStamp(endedMs)">{{ ongoing ? '—' : (formatStamp(endedMs) || '—') }}</dd>
             </div>
             <div>
               <dt>Duration</dt>
@@ -105,7 +105,7 @@
               <template v-if="peakHost.sampledAt"> · {{ formatClock(Date.parse(peakHost.sampledAt)) }}</template>
               <template v-if="peakHost.sampleSkewSeconds >= 60"> · {{ peakHost.sampleSkewSeconds }}s from peak</template>
             </small>
-            <small v-else>{{ ongoing ? 'Sampling during attack…' : 'No host sample during this attack' }}</small>
+            <small v-else :title="hostPeakEmptyHint">{{ hostPeakEmptyLabel }}</small>
           </article>
           <article>
             <span>{{ isL7 ? 'Unique clients' : 'Sources blocked' }}</span>
@@ -211,7 +211,7 @@
           <section ref="spartaEl" class="console">
             <header class="panel__head">
               <div>
-                <h3>Sparta console</h3>
+                <h3>L4 firewall console</h3>
                 <p class="stream" :class="{ live: ongoing }">
                   <i></i>{{ ongoing ? 'Live stream' : 'Stream closed' }} · {{ attack?.serverName || 'edge' }}<template v-if="logRangeLabel"> · {{ logRangeLabel }}</template>
                 </p>
@@ -227,8 +227,8 @@
               class="console__log"
               @scroll.passive="onSpartaScroll"
             >
-              <p v-if="spartaLoading && !logs.length" class="empty">Loading Sparta counters…</p>
-              <p v-else-if="!logs.length" class="empty">{{ spartaError || (ongoing ? 'Waiting for Sparta counters…' : 'No Sparta counters in this archive.') }}</p>
+              <p v-if="spartaLoading && !logs.length" class="empty">Loading firewall counters…</p>
+              <p v-else-if="!logs.length" class="empty">{{ spartaError || (ongoing ? 'Waiting for firewall counters…' : 'No firewall counters in this archive.') }}</p>
               <p v-else-if="spartaLoadingOlder" class="empty">Loading earlier…</p>
               <p v-else-if="!spartaHasMore && logs.length" class="empty">Start of counters</p>
               <div v-for="(line, index) in logs" :key="`${line.time}-${index}`" class="console__row">
@@ -260,7 +260,7 @@
         <section class="full-log" role="dialog" aria-modal="true" aria-labelledby="full-log-title">
           <header class="full-log__head">
             <div>
-              <h3 id="full-log-title">Full Sparta log</h3>
+              <h3 id="full-log-title">{{ fullLogTitle }}</h3>
               <p class="full-log__meta mono">
                 {{ attack?.serverName || 'edge' }}
                 <template v-if="fullLogFileName"> · {{ fullLogFileName }}</template>
@@ -272,7 +272,7 @@
               <button
                 class="ghost"
                 type="button"
-                :disabled="fullLogDownloading || (!fullLogLines.length && !fullLogFileName)"
+                :disabled="fullLogDownloading || !fullLogLines.length"
                 @click="downloadLoadedLog"
               >
                 Export loaded
@@ -280,10 +280,10 @@
               <button
                 class="ghost"
                 type="button"
-                :disabled="fullLogDownloading || (!fullLogFileName && !fullLogLines.length)"
+                :disabled="fullLogDownloading || !fullLogLines.length"
                 @click="downloadArchiveFile"
               >
-                {{ fullLogDownloading ? 'Downloading…' : 'Download archive' }}
+                {{ fullLogDownloading ? 'Downloading…' : fullLogDownloadLabel }}
               </button>
               <button class="icon" type="button" aria-label="Close full log" @click="closeFullLog">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -293,13 +293,14 @@
             </div>
           </header>
           <p v-if="fullLogError" class="full-log__error">{{ fullLogError }}</p>
+          <p v-else-if="fullLogNotice" class="full-log__notice">{{ fullLogNotice }}</p>
           <div
             ref="fullLogEl"
             class="full-log__body"
             @scroll.passive="onFullLogScroll"
           >
-            <p v-if="!fullLogLines.length && fullLogLoading" class="full-log__empty">Loading archive…</p>
-            <p v-else-if="!fullLogLines.length && !fullLogLoading" class="full-log__empty">No archive file for this attack.</p>
+            <p v-if="!fullLogLines.length && fullLogLoading" class="full-log__empty">Loading log…</p>
+            <p v-else-if="!fullLogLines.length && !fullLogLoading" class="full-log__empty">No log lines are available for this attack.</p>
             <div
               v-for="(line, index) in fullLogLines"
               :key="index"
@@ -310,7 +311,7 @@
               <span class="full-log__text">{{ line.text }}</span>
             </div>
             <p v-if="fullLogLines.length && fullLogLoading" class="full-log__more">Loading more…</p>
-            <p v-else-if="fullLogLines.length && !fullLogHasMore" class="full-log__more">End of archive</p>
+            <p v-else-if="fullLogLines.length && !fullLogHasMore" class="full-log__more">End of log</p>
           </div>
         </section>
       </div>
@@ -336,7 +337,7 @@ const SAMPLE_MS = 5000
 const attackTabsAll = [
   { id: 'traffic', label: 'Traffic' },
   { id: 'sources', label: 'Blocked sources' },
-  { id: 'console', label: 'Sparta console' },
+  { id: 'console', label: 'Firewall console' },
 ]
 const attackTabsL7 = [
   { id: 'traffic', label: 'Requests' },
@@ -408,6 +409,9 @@ const fullLogFileName = ref('')
 const fullLogError = ref('')
 const fullLogLoading = ref(false)
 const fullLogDownloading = ref(false)
+/** `archive` (Sparta attack file), `edge` (hourly edge log for the window) or `panel` (recorded events). */
+const fullLogSource = ref('')
+const fullLogNotice = ref('')
 const FULL_LOG_PAGE = 200
 let trafficChart = null
 let pollTimer = 0
@@ -415,6 +419,15 @@ let clockTimer = 0
 let spartaPollTimer = 0
 
 const isL7 = computed(() => String(attack.value?.layer || '').toUpperCase() === 'L7' || Boolean(l7Incident.value))
+const fullLogTitle = computed(() => {
+  if (fullLogSource.value === 'panel') return 'Attack timeline'
+  return isL7.value ? 'Full L7 access log' : 'Full L4 firewall log'
+})
+const fullLogDownloadLabel = computed(() => ({
+  archive: 'Download archive',
+  edge: 'Download log',
+  panel: 'Download timeline',
+}[fullLogSource.value] || 'Download'))
 const attackTabs = computed(() => (isL7.value ? attackTabsL7 : attackTabsAll))
 const ongoing = computed(() => attack.value?.status === 'ongoing')
 const hasDrops = computed(() => drops.value.length > 0)
@@ -464,7 +477,7 @@ const protectionOn = computed(() => {
 })
 const modeLabel = computed(() => {
   if (isL7.value) {
-    return ongoing.value ? 'Detector: under attack · Athens' : 'Detector: normal · Athens'
+    return ongoing.value ? 'Detector: under attack' : 'Detector: normal'
   }
   const events = Array.isArray(attack.value?.events) ? attack.value.events : []
   const blob = [
@@ -504,13 +517,19 @@ const blockPercent = computed(() => {
 })
 const durationLabel = computed(() => {
   if (!startedMs.value) return ''
-  // Ongoing: live clock from started_at. Ended: prefer edge attack.duration.
+  // Ongoing: live clock from started_at. Ended: use the larger of edge
+  // attack.duration and started→ended so collapsed edge clocks (duration=1
+  // with identical start/end) do not disagree with the history list.
   if (ongoing.value) return formatDuration(startedMs.value, now.value)
   const edgeSeconds = Number(l7Incident.value?.duration)
-  if (Number.isFinite(edgeSeconds) && edgeSeconds > 0) {
-    return formatDuration(0, edgeSeconds * 1000)
-  }
-  if (endedMs.value) return formatDuration(startedMs.value, endedMs.value)
+  const spanSeconds = endedMs.value
+    ? Math.max(0, Math.round((endedMs.value - startedMs.value) / 1000))
+    : 0
+  const seconds = Math.max(
+    Number.isFinite(edgeSeconds) && edgeSeconds > 0 ? edgeSeconds : 0,
+    spanSeconds,
+  )
+  if (seconds > 0) return formatDuration(0, seconds * 1000)
   return ''
 })
 const timeToBlock = computed(() => {
@@ -583,6 +602,16 @@ const peakHost = computed(() => {
     sampleSkewSeconds: Number(host.sampleSkewSeconds) || 0,
   }
 })
+// Host CPU/RAM is only sampled while an attack is live on the panel. Short or
+// late-imported attacks (archive backfill) have no sample in their window.
+const hostPeakEmptyLabel = computed(() => (
+  ongoing.value ? 'Sampling during attack…' : 'No host sample during this attack'
+))
+const hostPeakEmptyHint = computed(() => (
+  ongoing.value
+    ? 'Probing the edge for CPU and RAM while the attack is open.'
+    : 'Peak CPU/RAM comes from live host samples taken while the attack was open on the panel. This attack has none in its time window (often because it was very short, or reports arrived only after it ended).'
+))
 const peakIngress = computed(() => {
   if (isL7.value) {
     const peak = Number(l7Incident.value?.peak_rps) || 0
@@ -697,6 +726,14 @@ const logRangeLabel = computed(() => {
 const sourcesEmptyText = computed(() => {
   if (srcQuery.value.trim()) return 'No sources match that address.'
   if (srcFilter.value === 'active' && sourceCount.value > 0) return 'No sources are blocked right now.'
+  if (isL7.value && l7TotalRequests.value > 0) {
+    return 'No client IPs were sampled for this attack (edge reported request totals only).'
+  }
+  if (!isL7.value && !(Number(attack.value?.ipCount) > 0)) {
+    const fromApi = String(attack.value?.description || '').trim()
+    if (fromApi && /rate cap|no source/i.test(fromApi)) return fromApi
+    return 'No source IPs were blocked — this flood was mitigated with a destination rate cap instead of per-source blocks.'
+  }
   return 'No source addresses recorded for this attack.'
 })
 const sourceStatus = (source) => {
@@ -720,6 +757,26 @@ const formatDuration = (start, end) => {
   const remain = seconds % 60
   if (minutes <= 0) return `${remain}s`
   return `${minutes}m ${String(remain).padStart(2, '0')}s`
+}
+
+const toEpochMs = (value) => (typeof value === 'number'
+  ? value
+  : value instanceof Date ? value.getTime() : Date.parse(value || ''))
+
+/** Clock time, prefixed with the day when it is not today (e.g. `Nov 19 09:09:26`). */
+const formatStamp = (value) => {
+  const parsed = toEpochMs(value)
+  if (!Number.isFinite(parsed)) return ''
+  const date = new Date(parsed)
+  const clock = formatClock(parsed)
+  if (date.toDateString() === new Date(now.value).toDateString()) return clock
+  return `${date.toLocaleDateString([], { month: 'short', day: 'numeric' })} ${clock}`
+}
+
+const formatFullStamp = (value) => {
+  const parsed = toEpochMs(value)
+  if (!Number.isFinite(parsed)) return ''
+  return new Date(parsed).toLocaleString([], { dateStyle: 'medium', timeStyle: 'medium' })
 }
 
 const formatClock = (value) => {
@@ -1279,11 +1336,11 @@ const exportReport = () => {
       source.active ? 'blocking' : 'released',
     ].join('\t')),
     '',
-    '## Sparta counters (console sample)',
+    '## L4 firewall counters (console sample)',
     ...spartaLog.value.slice(0, 500).map((line) => `${line.time || ''}\t${line.text || ''}`),
     spartaLog.value.length > 500 ? `… ${spartaLog.value.length - 500} more counter lines in Full log` : '',
     '',
-    'Open Full log → Download archive for the complete Sparta attack file.',
+    'Open Full log → Download archive for the complete L4 firewall attack file.',
   ]
   const blob = new Blob([`${lines.filter((line) => line !== null && line !== undefined).join('\n')}\n`], { type: 'text/plain;charset=utf-8' })
   saveBlob(blob, `attack-${props.reqId}-report.txt`)
@@ -1292,7 +1349,7 @@ const exportReport = () => {
 
 const downloadLoadedLog = () => {
   if (!fullLogLines.value.length) {
-    notifyError('Sparta log', 'Load the archive first, then export.')
+    notifyError('Firewall log', 'Load the archive first, then export.')
     return
   }
   const body = fullLogLines.value.map((line) => line.text || '').join('\n')
@@ -1300,7 +1357,7 @@ const downloadLoadedLog = () => {
     ? fullLogFileName.value.replace(/\.log$/i, '') + `-loaded-${fullLogLines.value.length}.log`
     : `sparta-attack-${props.reqId}-loaded.log`
   saveBlob(new Blob([`${body}\n`], { type: 'text/plain;charset=utf-8' }), name)
-  notifySuccess('Sparta log', `Exported ${fullLogLines.value.length.toLocaleString()} loaded lines.`)
+  notifySuccess('Firewall log', `Exported ${fullLogLines.value.length.toLocaleString()} loaded lines.`)
 }
 
 const downloadArchiveFile = async () => {
@@ -1310,9 +1367,9 @@ const downloadArchiveFile = async () => {
     const { blob, fileName, size } = await downloadAttackSpartaArchive(props.reqId)
     saveBlob(blob, fileName)
     const mb = size > 0 ? ` (${(size / (1024 * 1024)).toFixed(1)} MB)` : ''
-    notifySuccess('Sparta log', `Archive downloaded${mb}.`)
+    notifySuccess(fullLogTitle.value, `Downloaded ${fileName}${mb}.`)
   } catch (err) {
-    notifyError('Sparta log', err?.message || 'Archive download failed.')
+    notifyError(fullLogTitle.value, err?.message || 'Download failed.')
   } finally {
     fullLogDownloading.value = false
   }
@@ -1416,6 +1473,11 @@ const loadSpartaPage = async ({ older = false, replace = false } = {}) => {
       })
       if (probe?.error) spartaError.value = probe.error
       else spartaError.value = ''
+      if (probe?.source === 'panel') {
+        spartaError.value = 'The edge no longer keeps firewall counters for this attack. Open Full log for the recorded timeline.'
+        spartaHasMore.value = false
+        return
+      }
       total = Number(probe?.total) || 0
       if (total > 0) spartaTotal.value = total
       if (probe?.fileName) spartaFileName.value = probe.fileName
@@ -1490,7 +1552,7 @@ const loadSpartaPage = async ({ older = false, replace = false } = {}) => {
       }
     }
   } catch (err) {
-    spartaError.value = err?.message || 'Sparta log is unavailable'
+    spartaError.value = err?.message || 'Firewall log is unavailable'
     if (replace || !spartaLog.value.length) spartaHasMore.value = false
   } finally {
     spartaLoading.value = false
@@ -1523,6 +1585,8 @@ const resetFullLog = () => {
   fullLogHasMore.value = false
   fullLogFileName.value = ''
   fullLogError.value = ''
+  fullLogSource.value = ''
+  fullLogNotice.value = ''
 }
 
 const closeFullLog = () => {
@@ -1544,6 +1608,8 @@ const loadFullLogPage = async () => {
     if (payload?.error) {
       fullLogError.value = payload.error
     }
+    if (payload?.source) fullLogSource.value = payload.source
+    if (payload?.notice) fullLogNotice.value = payload.notice
     const chunk = Array.isArray(payload?.lines) ? payload.lines : []
     fullLogLines.value = fullLogLines.value.concat(chunk)
     if (Number(payload?.total) > 0) fullLogTotal.value = Number(payload.total)
@@ -1551,11 +1617,8 @@ const loadFullLogPage = async () => {
     fullLogHasMore.value = Boolean(payload?.hasMore)
     if (payload?.fileName) fullLogFileName.value = payload.fileName
     else if (payload?.file) fullLogFileName.value = String(payload.file).split('/').pop() || ''
-    if (!chunk.length && !fullLogLines.value.length && !fullLogError.value) {
-      fullLogError.value = 'No archive file for this attack.'
-    }
   } catch (err) {
-    fullLogError.value = err?.message || 'The Sparta archive could not be loaded.'
+    fullLogError.value = err?.message || 'The attack log could not be loaded.'
     fullLogHasMore.value = false
   } finally {
     fullLogLoading.value = false
@@ -2243,6 +2306,15 @@ footer button {
   color: var(--dorian-danger);
   border-bottom: 1px solid var(--app-border);
   font-size: 13px;
+}
+.full-log__notice {
+  margin: 0;
+  padding: 9px 18px;
+  border-bottom: 1px solid var(--app-border);
+  background: color-mix(in srgb, var(--app-accent) 8%, transparent);
+  color: var(--app-text-secondary, var(--app-text-muted));
+  font-size: 12.5px;
+  line-height: 1.45;
 }
 .full-log__body {
   flex: 1;

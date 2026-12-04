@@ -269,7 +269,9 @@ const auth = useAuth()
 const route = useRoute()
 const router = useRouter()
 
-const isPanelOpen = ref(true)
+const isMobileViewport = () =>
+  typeof window !== 'undefined' && window.matchMedia?.('(max-width: 768px)').matches
+const isPanelOpen = ref(!isMobileViewport())
 const isDataAnalyticsOpen = ref(false)
 const isUsersOpen = ref(false)
 
@@ -311,6 +313,7 @@ const isAdmin = computed(
 watch(
   () => route.path,
   () => {
+    if (isMobileViewport()) isPanelOpen.value = false
     if (isUsersRoute.value) {
       isUsersOpen.value = true
     }

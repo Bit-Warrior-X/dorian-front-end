@@ -55,7 +55,7 @@
         <div>
           <p class="cfg-head__kicker">Runtime</p>
           <h4>Monitor</h4>
-          <p class="cfg-head__desc">Live host vitals, interface traffic and the health of Angelos, Sparta and Athens.</p>
+          <p class="cfg-head__desc">Live host vitals, interface traffic and the health of the edge agent, L4 firewall and L7 proxy.</p>
         </div>
       </div>
     </header>
@@ -190,7 +190,7 @@
 
     <div v-if="showServices" class="service-grid">
       <ServiceStatusCard
-        title="Angelos"
+        title="Edge agent"
         service="angelos"
         :server="localServer"
         :status="angelosStatus"
@@ -203,7 +203,7 @@
       />
 
       <ServiceStatusCard
-        title="Sparta"
+        title="L4 firewall"
         service="sparta"
         :server="localServer"
         :status="spartaStatus"
@@ -216,7 +216,7 @@
       />
 
       <ServiceStatusCard
-        title="Athens"
+        title="L7 proxy"
         service="athens"
         :server="localServer"
         :status="athensStatus"
@@ -289,9 +289,9 @@ import StatusCornerDot from '../StatusCornerDot.vue'
 import UsageMetricBar from '../UsageMetricBar.vue'
 
 const SERVICE_LABELS = {
-  angelos: 'Angelos',
-  sparta: 'Sparta',
-  athens: 'Athens',
+  angelos: 'Edge agent',
+  sparta: 'L4 firewall',
+  athens: 'L7 proxy',
 }
 
 const props = defineProps({
@@ -321,9 +321,9 @@ const emit = defineEmits(['updated'])
 
 const statusTitle = computed(() => (props.variant === 'snapshot' ? 'Edge details' : 'Monitor Status'))
 const serviceLogOptions = [
-  { id: 'angelos', label: 'Angelos' },
-  { id: 'sparta', label: 'Sparta' },
-  { id: 'athens', label: 'Athens' },
+  { id: 'angelos', label: 'Edge agent' },
+  { id: 'sparta', label: 'L4 firewall' },
+  { id: 'athens', label: 'L7 proxy' },
 ]
 const logService = ref('sparta')
 const serviceLogLines = ref([])
@@ -334,7 +334,7 @@ let serviceLogPicked = false
 
 const serviceLogTitle = computed(() => {
   const match = serviceLogOptions.find((option) => option.id === logService.value)
-  return `${match?.label || 'Sparta'} log`
+  return `${match?.label || 'L4 firewall'} log`
 })
 
 const selectServiceLog = (service) => {
@@ -883,14 +883,14 @@ const refreshServiceStatuses = async (options) => {
 const controlService = async (service, action) => {
   if (!props.serverId || serviceBusy[service]) return
   serviceBusy[service] = true
+  const label = service.charAt(0).toUpperCase() + service.slice(1)
   try {
     const updated = await controlServerService(props.serverId, { service, action })
     mergeServerUpdate(updated)
     markServiceChecked()
-    const label = service.charAt(0).toUpperCase() + service.slice(1)
-    notifySuccess(statusTitle.value, `The ${label} ${action} command is successfully sent.`)
+    notifySuccess(statusTitle.value, `${label} ${action} command sent.`)
   } catch (error) {
-    notifyError(statusTitle.value, error?.message || `The ${label} service could not be ${action}.`)
+    notifyError(statusTitle.value, error?.message || `${label} ${action} command failed.`)
   } finally {
     serviceBusy[service] = false
   }
@@ -979,7 +979,7 @@ onMounted(() => {
   void refreshMetrics()
   void refreshServiceStatuses({ announce: false })
   void loadServiceLog()
-  serviceLogTimer = window.setInterval(loadServiceLog, 2000)
+  serviceLogTimer = window.setInterval(loadServiceLog, 5000)
 })
 
 onBeforeUnmount(() => {

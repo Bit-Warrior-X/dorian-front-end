@@ -839,3 +839,60 @@
 @media (max-width: 640px) {
   [data-theme] .site-cfg .cache-form { grid-template-columns: 1fr; }
 }
+
+/* Shared cfg buttons — used by nested panels (Shield, Protect) and Analytics */
+.cfg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--btn-height-md, 36px);
+  border: 0.5px solid var(--app-border-strong);
+  background: transparent;
+  color: var(--app-text);
+  border-radius: var(--btn-radius, 8px);
+  padding: 0 var(--btn-padding-x-md, 16px);
+  font-size: var(--btn-font-size-md, 13px);
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.cfg-btn:hover:not(:disabled) {
+  color: var(--app-heading);
+  background: var(--app-surface);
+  border-color: var(--app-border-strong);
+}
+
+.cfg-btn--primary {
+  border: none;
+  background: var(--dorian-viper-500, var(--app-accent));
+  color: #08120e;
+}
+
+.cfg-btn--primary:hover:not(:disabled) {
+  filter: brightness(1.06);
+  color: #08120e;
+  background: var(--dorian-viper-500, var(--app-accent));
+}
+
+.cfg-btn--danger {
+  border-color: color-mix(in srgb, var(--dorian-danger, #e15241) 45%, var(--app-border));
+  color: var(--dorian-danger, #e15241);
+}
+
+.cfg-btn--danger:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--dorian-danger, #e15241) 10%, transparent);
+  color: var(--dorian-danger, #e15241);
+}
+
+.cfg-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.cfg-btn--sm {
+  height: var(--btn-height-sm, 28px);
+  padding: 0 var(--btn-padding-x-sm, 12px);
+  font-size: var(--btn-font-size-sm, 12px);
+}

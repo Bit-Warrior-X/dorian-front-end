@@ -3,7 +3,7 @@
     <header class="dash-topbar">
       <div class="dash-topbar__left">
         <h2>Docs</h2>
-        <p>Operator handbook — browse topics like a modern CDN knowledge base.</p>
+        <p>Deploy edges, protect any website, API, stream or TCP/UDP service, and read what happened.</p>
       </div>
       <div class="dash-topbar__right">
         <AppTopbarActions />
@@ -147,6 +147,19 @@ onMounted(scrollToHash)
   width: 100%;
   min-width: 0;
   box-sizing: border-box;
+  height: 34px;
+  padding: 0 10px;
+  border: 0.5px solid var(--app-input-border, var(--app-border));
+  border-radius: 8px;
+  background: var(--app-input-bg, var(--app-surface));
+  color: var(--app-text);
+  font-size: var(--type-caption);
+  outline: none;
+}
+
+.docs-sidebar__search .dash-input:focus {
+  border-color: var(--app-accent);
+  box-shadow: 0 0 0 3px var(--app-accent-soft);
 }
 
 .docs-sidebar__nav {

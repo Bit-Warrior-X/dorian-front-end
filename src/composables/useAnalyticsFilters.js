@@ -102,6 +102,7 @@ export function useAnalyticsFilters(onApply) {
     selectedTimeRange.value = value
     isCustomRange.value = false
     writeSharedTimeRange(value)
+    apply()
   }
 
   const applyCustomRange = () => {
@@ -142,6 +143,7 @@ export function useAnalyticsFilters(onApply) {
     showHeavyRangeHint,
     params,
     window,
+    appliedAt: computed(() => applied.appliedAt),
     apply,
     selectTimeRange,
     applyCustomRange,

@@ -49,6 +49,7 @@ export const completeOAuthSession = async (token) => {
   }
   return {
     token,
+    expiresAt: Number(claims.exp) > 0 ? new Date(Number(claims.exp) * 1000).toISOString() : null,
     user: {
       id: Number(claims.uid || claims.sub) || null,
       email: claims.email || '',

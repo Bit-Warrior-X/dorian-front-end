@@ -235,14 +235,14 @@
             </div>
             <div class="acct-field">
               <label for="member-role">Role</label>
-              <select id="member-role" v-model="newUser.role" class="acct-select">
+              <select id="member-role" v-model="newUser.role" class="acct-select" :disabled="isEditingSelf" :title="isEditingSelf ? 'Ask another admin to change your role.' : undefined">
                 <option value="User">User · assigned edges</option>
                 <option value="Admin">Admin · everything</option>
               </select>
             </div>
             <div v-if="isEditMode" class="acct-field">
               <label for="member-status">Status</label>
-              <select id="member-status" v-model="newUser.status" class="acct-select">
+              <select id="member-status" v-model="newUser.status" class="acct-select" :disabled="isEditingSelf" :title="isEditingSelf ? 'You cannot change your own status.' : undefined">
                 <option value="Active">Active</option>
                 <option value="Waiting">Pending</option>
                 <option value="Block">Blocked</option>
@@ -486,6 +486,7 @@ const closeMenu = () => {
 
 const isAddDialogOpen = ref(false)
 const isEditMode = ref(false)
+const isEditingSelf = computed(() => isEditMode.value && editingUserId.value != null && editingUserId.value === myId.value)
 const editingUserId = ref(null)
 const dialogBusy = ref(false)
 const dialogError = ref('')

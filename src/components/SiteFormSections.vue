@@ -48,7 +48,7 @@
                     {{ formatWafRole(selectedWafRule.role) }}
                   </span>
                 </template>
-                <span v-else class="waf-rule-trigger__placeholder">None</span>
+                <span v-else class="waf-rule-trigger__placeholder">{{ emptyWafLabel }}</span>
               </span>
               <span class="combobox-arrow">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -63,7 +63,7 @@
                 :class="{ active: !form.wafId }"
                 @click="selectWafRule('')"
               >
-                <span class="waf-rule-option__name">None</span>
+                <span class="waf-rule-option__name">{{ emptyWafLabel }}</span>
               </button>
               <button
                 v-for="rule in wafRuleOptions"
@@ -154,9 +154,11 @@
             :class="{ active: form.sslType === provider.value }"
             role="radio"
             :aria-checked="form.sslType === provider.value"
+            :disabled="provider.soon"
+            :title="provider.soon ? 'Coming soon — only Let\'s Encrypt is issued today' : undefined"
             @click="form.sslType = provider.value"
           >
-            {{ provider.label }}
+            {{ provider.label }}<small v-if="provider.soon"> · soon</small>
           </button>
         </div>
       </div>
@@ -398,8 +400,8 @@ import SiteWizardOriginPanel from './SiteWizardOriginPanel.vue'
 
 const automaticProviders = [
   { value: 'letsencrypt', label: "Let's Encrypt" },
-  { value: 'zerossl', label: 'ZeroSSL' },
-  { value: 'googletrust', label: 'Google Trust' },
+  { value: 'zerossl', label: 'ZeroSSL', soon: true },
+  { value: 'googletrust', label: 'Google Trust', soon: true },
 ]
 
 const certificateModes = [
@@ -411,7 +413,7 @@ const certificateModes = [
   {
     value: 'automatic',
     label: 'Automatic',
-    description: "Let's Encrypt, ZeroSSL, Google Trust",
+    description: "Let's Encrypt (more providers soon)",
   },
   {
     value: 'manual',
@@ -477,6 +479,9 @@ const props = defineProps({
     default: '',
   },
 })
+
+// New sites without a pick start on the Standard protection profile; on edit, empty means no WAF.
+const emptyWafLabel = computed(() => (props.activeStep ? 'Standard (default)' : 'None'))
 
 const emit = defineEmits([
   'toggle-server-dropdown',

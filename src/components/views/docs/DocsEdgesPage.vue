@@ -50,12 +50,12 @@
       </div>
       <ul class="docs-bullets">
         <li>
-          Deploy installs Angelos plus the L4/L7 data plane (“Deploying package… may take a
+          Deploy installs the edge agent (Angelos) plus the L4 firewall and L7 proxy (“Deploying package… may take a
           minute”).
         </li>
         <li>
-          On success, the list refreshes with license, version, OS, and expire date. Status dots
-          show <strong>Angelos / L4 / L7</strong> — hover for the last known reason.
+          On success, the card shows license, version, uptime and live traffic. Service chips
+          show <strong>Agent / L4 firewall / L7 proxy</strong> — hover for the last known reason.
         </li>
         <li>
           Later you can <strong>Upgrade</strong> the build (license/SSH unchanged) or open
@@ -79,11 +79,15 @@
           </thead>
           <tbody>
             <tr>
+              <td>Basic info</td>
+              <td>Edge name, IP, SSH credentials and port, and assigned users</td>
+            </tr>
+            <tr>
               <td>Monitor</td>
               <td>
                 CPU, memory, disk, swap, load, uptime, temperature, and network throughput,
-                plus SSH summary and power actions; start · stop · refresh for Angelos, Sparta,
-                Athens
+                plus SSH summary and power actions; start · stop · refresh for the edge agent (Angelos),
+                L4 firewall (Sparta) and L7 proxy (Athens)
               </td>
             </tr>
             <tr>
@@ -98,26 +102,27 @@
               </td>
             </tr>
             <tr>
-              <td>XDP</td>
+              <td>L4 firewall</td>
               <td>
-                Sparta L4: protection mode, sensitivity, NIC, attach mode, block duration; TCP
+                XDP firewall (Sparta): protection mode, sensitivity, NIC, attach mode, block duration; TCP
                 connection limit; SYN / ACK / RST / STOMP (TCP PSH+ACK) floods; SOCKET scans (NULL, XMAS, FIN); ICMP / UDP / GRE floods; geo IP check
               </td>
             </tr>
             <tr>
-              <td>Block IP</td>
-              <td>Edge-scoped XDP blacklist</td>
+              <td>Blocked IPs</td>
+              <td>Source IPs dropped by this edge’s XDP firewall</td>
             </tr>
             <tr>
-              <td>Allow IP</td>
+              <td>Allowed IPs</td>
               <td>Trusted sources that bypass L4 blocking</td>
             </tr>
           </tbody>
         </table>
       </div>
       <p class="docs-lead">
-        Fleet-wide blocks also live under
-        <RouterLink :to="{ name: 'temp-blocks' }">Temporary blocks</RouterLink>.
+        Time-limited bans from Drop + Block rules, L7 Guard and manual entries live under
+        <RouterLink :to="{ name: 'temp-blocks' }">Temporary blocks</RouterLink>. L4 firewall, Blocked IPs and
+        Allowed IPs need a valid L4 license; L7 Guard needs L7.
       </p>
     </div>
   </div>
