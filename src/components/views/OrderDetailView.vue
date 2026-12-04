@@ -49,6 +49,10 @@
         </div>
       </div>
 
+      <p v-if="pollWarning" class="ord-note ord-note--warn" role="status">
+        Status can't be refreshed right now ({{ pollWarning }}). The progress shown may be out of date; still retrying.
+      </p>
+
       <div v-if="order.error" class="ord-error" role="alert">
         <strong>{{ order.status === 'cancelled' ? 'Reason' : 'Setup stopped' }}:</strong> {{ order.error }}
       </div>
@@ -396,6 +400,7 @@ const loadError = ref('')
 const busy = ref(false)
 const lastKnownStatus = ref('')
 const lastKnownError = ref('')
+const pollWarning = ref('')
 
 const statusMeta = computed(() => orderStatusMeta(order.value))
 const isRunning = computed(() => order.value?.status === 'provisioning' && !order.value?.error)
@@ -585,6 +590,8 @@ const timeline = computed(() => {
 })
 
 let pollTimer = null
+let pollFailures = 0
+const POLL_FAILURE_WARN_AFTER = 3
 
 const trackOrderSnapshot = (next, { announce = false } = {}) => {
   if (!next) return
@@ -604,8 +611,14 @@ const load = async ({ quiet = false } = {}) => {
     order.value = next
     trackOrderSnapshot(next, { announce: quiet })
     loadError.value = ''
+    pollFailures = 0
+    pollWarning.value = ''
   } catch (e) {
-    if (!quiet) loadError.value = e?.message || 'Could not load the order.'
+    if (!quiet) {
+      loadError.value = e?.message || 'Could not load the order.'
+    } else if (++pollFailures >= POLL_FAILURE_WARN_AFTER) {
+      pollWarning.value = e?.message || 'request failed'
+    }
   } finally {
     loading.value = false
   }
@@ -613,6 +626,8 @@ const load = async ({ quiet = false } = {}) => {
 
 watch(isRunning, (running) => {
   clearInterval(pollTimer)
+  pollFailures = 0
+  pollWarning.value = ''
   pollTimer = running ? setInterval(() => load({ quiet: true }), 4000) : null
 })
 

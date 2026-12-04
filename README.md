@@ -51,7 +51,9 @@ VITE_API_BASE_URL=http://localhost:8080
 VITE_USE_MOCKS=true
 ```
 
-If `VITE_USE_MOCKS` is not set and no API URL is provided, mocks are enabled automatically.
+Mock mode is strictly opt-in: it is enabled only when `VITE_USE_MOCKS=true` is set or `config.json` contains `"useMocks": true`. A missing or unreadable `config.json` never enables mocks.
+
+If no API URL is configured, requests go to the same origin as the dashboard (e.g. `/api/v1/...`). With `npm run dev`, the Vite dev server proxies `/api`, `/auth`, `/servers`, etc. to `http://127.0.0.1:8080`, so a locally running back-end works without any config. To develop the UI without a back-end, set `VITE_USE_MOCKS=true`.
 
 ### Runtime config (`public/config.json`)
 

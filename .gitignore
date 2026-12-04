@@ -37,3 +37,6 @@ __screenshots__/
 
 #config
 public/config.json
+
+# Runtime secrets (e.g. ACME account key) - anchored so src/data/ is not ignored
+/data/

@@ -32,6 +32,7 @@ import { completeOAuthSession } from '@/api/oauth'
 import DorianBrandMark from '@/components/DorianBrandMark.vue'
 import { useAuth } from '@/stores/auth'
 import { saveMFAHandoff } from '@/stores/mfaHandoff'
+import { safeRedirect } from '@/utils/safeRedirect'
 
 const router = useRouter()
 const auth = useAuth()
@@ -48,7 +49,7 @@ onMounted(async () => {
     const token = params.get('token')
     const mfaToken = params.get('mfa_token')
     const remember = params.get('remember') === '1'
-    const redirectTo = params.get('redirect') || '/app'
+    const redirectTo = safeRedirect(params.get('redirect')) || '/app'
 
     if (mfaToken) {
       saveMFAHandoff({ mfaToken, redirect: redirectTo, remember })
@@ -69,7 +70,7 @@ onMounted(async () => {
     })
 
     window.history.replaceState({}, document.title, window.location.pathname)
-    await router.replace(redirectTo.startsWith('/') ? redirectTo : '/app')
+    await router.replace(redirectTo)
   } catch (error) {
     errorMessage.value = error?.message || 'Sign-in failed. Please try again.'
     setTimeout(() => {

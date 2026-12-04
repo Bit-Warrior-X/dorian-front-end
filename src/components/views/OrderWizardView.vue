@@ -36,6 +36,15 @@
 
     <div v-else class="co-layout">
       <div class="co-main">
+        <div v-if="accountDataError" class="ord-error co-load-error" role="alert">
+          <span>
+            Your existing licenses, edges and sites could not be loaded ({{ accountDataError }}). Pricing and renewal dates
+            may be wrong, so placing the order is disabled until they load.
+          </span>
+          <button type="button" class="ghost-btn" :disabled="accountDataLoading" @click="loadAccountData">
+            {{ accountDataLoading ? 'Retrying…' : 'Retry' }}
+          </button>
+        </div>
         <!-- Plan -->
         <template v-if="stepId === 'plan'">
           <section class="dash-panel co-panel">
@@ -576,7 +585,7 @@
           <button v-if="!isLastStep" type="button" class="primary-btn" :disabled="!form.purpose" @click="next">
             Continue to {{ steps[step + 1]?.label.toLowerCase() }} →
           </button>
-          <button v-else type="button" class="primary-btn co-nav__place" :disabled="saving || quoting || Boolean(quoteError) || !quote.items.length" :title="quoteError || undefined" @click="save(true)">
+          <button v-else type="button" class="primary-btn co-nav__place" :disabled="saving || quoting || Boolean(quoteError) || Boolean(accountDataError) || !quote.items.length" :title="quoteError || accountDataError || undefined" @click="save(true)">
             Place order · {{ money(quote.total) }}
           </button>
         </div>
@@ -624,7 +633,7 @@
           v-if="isLastStep"
           type="button"
           class="primary-btn co-cart__cta"
-          :disabled="saving || quoting || Boolean(quoteError) || !quote.items.length"
+          :disabled="saving || quoting || Boolean(quoteError) || Boolean(accountDataError) || !quote.items.length"
           @click="save(true)"
         >
           <span v-if="saving" class="dash-spinner dash-spinner--btn" />
@@ -767,6 +776,8 @@ const saving = ref(false)
 const quoting = ref(false)
 const quoteError = ref('')
 const errorMessage = ref('')
+const accountDataError = ref('')
+const accountDataLoading = ref(false)
 const catalog = ref([])
 const licenses = ref([])
 const customers = ref([])
@@ -1335,6 +1346,16 @@ const buildPayload = (submit, period = form.period) => ({
   },
 })
 
+// Pricing never needs SSH credentials; keep them out of the debounced quote
+// requests and send them only with the real save/submit.
+const buildQuotePayload = (period = form.period) => {
+  const payload = buildPayload(false, period)
+  payload.details.edges = payload.details.edges.map(
+    ({ sshPassword, sshPrivateKey, sshKeyPassphrase, ...edge }) => edge,
+  )
+  return payload
+}
+
 let quoteTimer = null
 let quoteSeq = 0
 const refreshQuote = () => {
@@ -1351,8 +1372,8 @@ const refreshQuote = () => {
     const otherPeriod = form.period === 'month' ? 'year' : 'month'
     try {
       const [data, alt] = await Promise.all([
-        quoteOrder(buildPayload(false)),
-        quoteOrder(buildPayload(false, otherPeriod)).catch(() => null),
+        quoteOrder(buildQuotePayload()),
+        quoteOrder(buildQuotePayload(otherPeriod)).catch(() => null),
       ])
       if (seq !== quoteSeq) return
       quote.items = data?.items || []
@@ -1423,6 +1444,10 @@ const save = async (submit) => {
     return
   }
   if (submit) {
+    if (accountDataError.value) {
+      errorMessage.value = 'Your existing licenses, edges and sites must load before the order can be placed.'
+      return
+    }
     for (const [index, item] of steps.value.entries()) {
       const errors = validateStep(item.id)
       if (Object.keys(errors).length) {
@@ -1501,18 +1526,28 @@ const startAt = (index) => {
 
 onBeforeUnmount(() => clearTimeout(quoteTimer))
 
-onMounted(async () => {
+// Licenses, edges and sites drive co-terming and the "existing" pickers; a silent
+// empty fallback would quote wrong renewal dates or let the user re-order what
+// they already own, so failures are surfaced and block placing the order.
+const loadAccountData = async () => {
+  accountDataLoading.value = true
   try {
-    const [cat, lic, servers, sites] = await Promise.all([
-      fetchOrderCatalog(),
-      fetchLicenses().catch(() => []),
-      fetchServers().catch(() => []),
-      fetchSites().catch(() => []),
-    ])
-    catalog.value = Array.isArray(cat) ? cat : []
+    const [lic, servers, sites] = await Promise.all([fetchLicenses(), fetchServers(), fetchSites()])
     licenses.value = Array.isArray(lic) ? lic : []
     registeredServers.value = Array.isArray(servers) ? servers : []
     registeredSites.value = Array.isArray(sites) ? sites : []
+    accountDataError.value = ''
+  } catch (e) {
+    accountDataError.value = e?.message || 'request failed'
+  } finally {
+    accountDataLoading.value = false
+  }
+}
+
+onMounted(async () => {
+  try {
+    const [cat] = await Promise.all([fetchOrderCatalog(), loadAccountData()])
+    catalog.value = Array.isArray(cat) ? cat : []
     if (isAdmin.value) {
       customers.value = await fetchUsers().catch(() => [])
       const kinds = await fetchServerKinds().catch(() => [])
@@ -1554,6 +1589,16 @@ onMounted(async () => {
 .order-wizard {
   --co-accent: var(--dorian-viper-400, var(--app-accent, #3fbd85));
   --co-accent-soft: color-mix(in srgb, var(--co-accent) 12%, transparent);
+}
+
+.co-load-error {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.co-load-error > span {
+  flex: 1;
 }
 
 .mono {
