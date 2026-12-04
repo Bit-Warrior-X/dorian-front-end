@@ -7,7 +7,7 @@
         <p>{{ wafSubtitle }}</p>
       </div>
       <div class="waf-topbar__right">
-        <button class="waf-primary-btn" type="button" @click="openCreateDialog">
+        <button v-if="isAdmin" class="waf-primary-btn" type="button" @click="openCreateDialog">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M12 5v14M5 12h14" />
           </svg>
@@ -94,7 +94,7 @@
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 3v5.5c0 4.4-3.2 8.3-7.5 9.5-4.3-1.2-7.5-5.1-7.5-9.5V6L12 3z" /></svg>
                 </span>
                 <span>No WAF rule sets match these filters.</span>
-                <button class="waf-empty-link" type="button" @click="openCreateDialog">Create a rule set</button>
+                <button v-if="isAdmin" class="waf-empty-link" type="button" @click="openCreateDialog">Create a rule set</button>
               </td>
             </tr>
             <tr
@@ -129,7 +129,7 @@
                 </span>
               </td>
               <td class="waf-col-actions" @click.stop>
-                <div class="waf-actions">
+                <div v-if="isAdmin" class="waf-actions">
                   <button
                     v-if="!isPredefinedRule(rule)"
                     class="waf-action-btn"
@@ -253,7 +253,7 @@
         <div class="dialog-actions">
           <button class="secondary-btn" type="button" @click="closeRuleDialog">Close</button>
           <button
-            v-if="!isPredefinedRule(loadedRule)"
+            v-if="isAdmin && !isPredefinedRule(loadedRule)"
             class="primary-btn"
             type="button"
             @click="openConfigureDialog(loadedRule, 'waf')"
@@ -261,7 +261,7 @@
             Configure rules
           </button>
           <button
-            v-else
+            v-else-if="isAdmin"
             class="primary-btn"
             type="button"
             @click="duplicateFromDetail"
@@ -530,11 +530,15 @@ import { createWafRule, deleteWafRule, duplicateWafRule, fetchWafRule, fetchWafR
 import { notifyError, notifySuccess } from '@/utils/notify'
 import { fetchWafRuleSummaries } from '@/utils/wafRuleSummary'
 import WafPanel from './WafPanel.vue'
+import { useAuth } from '@/stores/auth'
 import '@/assets/styles/site-config.css'
 
 const PAGE_TITLE = 'WAF Rule Set'
 
 const route = useRoute()
+const auth = useAuth()
+// Rule sets are shared across tenants; the API allows writes for admins only.
+const isAdmin = computed(() => String(auth.state.user?.role || '').toLowerCase() === 'admin')
 const router = useRouter()
 
 const rules = ref([])
