@@ -47,8 +47,9 @@
                   </h5>
                   <p>Arms stricter blocking when request rate spikes. Existing connections stay open.</p>
                   <p class="shield-note">
-                    Flood detection runs per edge (Edge settings → L7 Guard). This site setting is saved,
-                    but edges do not apply a per-site attack mode yet.
+                    While armed, IPs new to this site may send 60 requests per 10 s; visitors who
+                    already had answers are not limited. Start, peaks and end raise an alarm.
+                    L7 Guard (Edge settings) still runs per edge on top.
                   </p>
                 </div>
               </div>
@@ -957,11 +958,17 @@ const askExamples = [
 
 const ATTACK_HELP = [
   'Attack defense',
-  'When armed, the edge applies stricter Proxy Shield blocking during floods.',
+  'When armed, each edge limits IPs that are new to this site during a flood.',
+  '',
+  'While armed',
+  '• An IP that has not had a successful answer from this site may send 60 requests per 10 s; more are refused.',
+  '• An IP that keeps going to 180 per 10 s is banned from this site for 10 minutes.',
+  '• Visitors and viewers who already had answers are not limited, so open streams keep playing.',
   '',
   'Important',
-  '• Existing open connections are not cut — only new abusive requests are refused.',
-  '• Independent of the WAF security level; both can run together.',
+  '• Works for every site, with or without the Proxy Shield add-on.',
+  '• Start, new peaks and end raise a panel alarm and appear in the decision log.',
+  '• Independent of the WAF security level and of L7 Guard; they all run together.',
   '',
   'Use the Mode, Threshold, × baseline, and Smart detection helps below for each control.',
 ].join('\n')
@@ -976,7 +983,8 @@ const ATTACK_MODE_HELP = [
   'Auto (recommended)',
   '• Idle during normal traffic.',
   '• Arms when either Threshold / min or × baseline is crossed.',
-  '• Disarms again when traffic settles.',
+  '• The baseline (normal level) is learned per edge over the first 10 minutes of traffic; until then only the threshold applies.',
+  '• Disarms after traffic stays under half the arming level for a minute.',
   '',
   'Always',
   '• Stays armed at all times, even when traffic is quiet.',
