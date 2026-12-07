@@ -25,18 +25,16 @@ export const getApiConfig = async () => {
   if (cachedConfig) return cachedConfig
 
   const fileConfig = await loadFileConfig()
-  const merged = {
+  const fileUseMocks = parseBool(fileConfig.useMocks)
+
+  // Mocks are strictly opt-in: only VITE_USE_MOCKS=true or "useMocks": true in
+  // config.json enables them. A missing/invalid config.json (or an HTML SPA
+  // fallback) must never silently switch the app to fake data. With no
+  // apiBaseUrl the client uses same-origin requests (see resolveApiBaseUrl).
+  cachedConfig = {
     apiBaseUrl: fileConfig.apiBaseUrl || envConfig.apiBaseUrl || '',
     useMocks:
-      envConfig.useMocks !== undefined ? envConfig.useMocks : fileConfig.useMocks,
-  }
-
-  cachedConfig = {
-    ...merged,
-    useMocks:
-      merged.useMocks !== undefined
-        ? merged.useMocks
-        : !merged.apiBaseUrl,
+      envConfig.useMocks !== undefined ? envConfig.useMocks : fileUseMocks === true,
   }
 
   return cachedConfig

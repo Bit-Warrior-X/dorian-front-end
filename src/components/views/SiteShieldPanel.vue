@@ -1859,6 +1859,7 @@ const removeFilter = async (filterId) => {
 
 const saveSettings = async () => {
   if (!props.siteId || !form.value) return
+  const siteId = props.siteId
   saving.value = true
   try {
     const payload = {
@@ -1868,7 +1869,14 @@ const saveSettings = async () => {
       asnAllow: parseAsnList(asnAllowText.value),
       asnDeny: parseAsnList(asnDenyText.value),
     }
-    form.value = await updateShieldSettings(props.siteId, payload)
+    const saved = await updateShieldSettings(siteId, payload)
+    // The user may have switched sites while the save was in flight; don't show
+    // this site's response under the newly selected one.
+    if (props.siteId !== siteId) {
+      notifySuccess('Proxy Shield', 'Saved.')
+      return
+    }
+    form.value = saved
     syncAsnText()
     notifySuccess('Proxy Shield', 'Saved.')
     emit('saved', form.value)

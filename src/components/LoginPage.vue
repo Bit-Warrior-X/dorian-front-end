@@ -566,13 +566,7 @@ import { buildGitHubOAuthStartURL, buildGoogleOAuthStartURL, buildSSOOAuthStartU
 import { useAuth } from '@/stores/auth'
 import { takeMFAHandoff } from '@/stores/mfaHandoff'
 import DorianBrandMark from '@/components/DorianBrandMark.vue'
-
-/** Only same-app paths; rejects absolute and protocol-relative URLs. */
-const safeRedirect = (value) => {
-  const path = String(value || '')
-  return path.startsWith('/') && !path.startsWith('//') && !path.startsWith('/\\') ? path : ''
-}
-
+import { safeRedirect } from '@/utils/safeRedirect'
 
 const router = useRouter()
 const route = useRoute()
