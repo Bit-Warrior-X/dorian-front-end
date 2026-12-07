@@ -26,7 +26,7 @@ export const ORDER_STATUS = {
   awaiting_payment: { label: 'Awaiting payment', tone: 'warn', stage: 'progress', hint: 'Invoice issued · waiting for transfer' },
   awaiting_setup: { label: 'Paid · awaiting setup', tone: 'info', stage: 'progress', hint: 'Payment confirmed · setup not started' },
   provisioning: { label: 'Setting up', tone: 'info', stage: 'progress', hint: 'Installing or licensing edges and sites' },
-  active: { label: 'Completed', tone: 'ok', stage: 'done', hint: 'Setup finished · licenses are live' },
+  active: { label: 'Completed', tone: 'ok', stage: 'done', hint: 'Setup finished · services are live' },
   cancelled: { label: 'Cancelled', tone: 'muted', stage: 'cancelled', hint: 'No further action' },
 }
 

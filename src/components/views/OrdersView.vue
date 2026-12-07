@@ -4,7 +4,7 @@
       <div class="dash-topbar__left">
         <p class="ord-kicker">Billing</p>
         <h2>Orders</h2>
-        <p>{{ isAdmin ? 'Customer orders, payments, setup, and pricing.' : 'Order protection, track payment and setup, and add to what you have.' }}</p>
+        <p>{{ isAdmin ? 'Checkout, invoices, payments, and setup for customer services.' : 'Buy or renew protection. Each completed order activates or extends a service.' }}</p>
       </div>
       <div class="dash-topbar__right">
         <router-link class="ord-cta-btn" :to="{ name: 'order-new' }">

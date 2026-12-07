@@ -3,11 +3,11 @@
     <header class="dash-topbar">
       <div class="dash-topbar__left">
         <p class="ord-kicker">
-          <router-link :to="{ name: 'server-license' }" class="lh-back">← Licensing</router-link>
+          <router-link :to="{ name: 'server-license' }" class="lh-back">← Services</router-link>
         </p>
         <h2 class="lh-title">
           <template v-if="license">{{ targetLabel }}</template>
-          <template v-else>License #{{ licenseId }}</template>
+          <template v-else>Service #{{ licenseId }}</template>
           <span v-if="license" class="ord-chip" :class="`tone-${statusMeta.tone}`">{{ statusMeta.label }}</span>
         </h2>
         <p v-if="license">
@@ -49,7 +49,7 @@
             type="button"
             class="ghost-btn"
             @click="cancelOpen = true"
-          >Cancel license…</button>
+          >Cancel service…</button>
           <button
             v-if="canRenew"
             type="button"
@@ -74,78 +74,43 @@
         <div class="lh-main">
           <section class="dash-panel">
             <div class="dash-panel-head">
-              <h3>Activity <span class="dash-count-tag">{{ events.length }}</span></h3>
+              <h3>Billing history <span class="dash-count-tag">{{ timeline.length }}</span></h3>
             </div>
-            <p v-if="!events.length" class="ord-muted">No activate, renew, or cancel events recorded for this {{ license.scope === 'site' ? 'site' : 'edge' }} yet.</p>
+            <p class="lh-intro">
+              One timeline for this service: orders, renewals, payments, and cancel/resume events.
+            </p>
+            <p v-if="!timeline.length" class="ord-muted">No billing activity recorded for this {{ license.scope === 'site' ? 'site' : 'edge' }} yet.</p>
             <ol v-else class="lh-timeline">
-              <li v-for="event in events" :key="event.id" :class="`is-${event.eventType}`">
+              <li v-for="entry in timeline" :key="entry.id" :class="`is-${entry.eventType}`">
                 <span class="lh-timeline__dot" aria-hidden="true" />
-                <div>
-                  <strong>{{ event.title }}</strong>
-                  <p v-if="event.body">{{ event.body }}</p>
+                <div class="lh-timeline__body">
+                  <div class="lh-timeline__top">
+                    <strong>{{ entry.title }}</strong>
+                    <span v-if="entry.amount != null" class="lh-amount">
+                      {{ formatMoney(entry.amount, entry.currency || summary.currency) }}
+                    </span>
+                  </div>
+                  <p v-if="entry.body">{{ entry.body }}</p>
                   <span class="ord-sub">
-                    {{ formatDateTime(event.eventAt) }}
-                    <template v-if="event.orderId">
+                    {{ formatDateTime(entry.at) }}
+                    <template v-if="entry.orderId">
                       ·
-                      <router-link :to="{ name: 'order-detail', params: { id: event.orderId } }">
-                        Order #{{ event.orderId }}
+                      <router-link :to="{ name: 'order-detail', params: { id: entry.orderId } }">
+                        Order #{{ entry.orderId }}
+                        <template v-if="entry.order?.invoiceNo"> · {{ entry.order.invoiceNo }}</template>
                       </router-link>
                     </template>
-                    · {{ eventTypeLabel(event.eventType) }}
+                    · {{ eventTypeLabel(entry.eventType) }}
+                    <template v-if="entry.order?.status">
+                      ·
+                      <span class="ord-chip lh-mini-chip" :class="`tone-${orderStatusTone(entry.order.status)}`">
+                        {{ ORDER_STATUS[entry.order.status]?.label || entry.order.status.replace(/_/g, ' ') }}
+                      </span>
+                    </template>
                   </span>
                 </div>
               </li>
             </ol>
-          </section>
-
-          <section class="dash-panel">
-            <div class="dash-panel-head">
-              <h3>Related orders <span class="dash-count-tag">{{ orders.length }}</span></h3>
-            </div>
-            <p v-if="!orders.length" class="ord-muted">No orders reference this {{ license.scope === 'site' ? 'site' : 'edge' }}.</p>
-            <div v-else class="ord-table-wrap">
-              <table class="ord-table">
-                <thead>
-                  <tr>
-                    <th>Order</th>
-                    <th>Status</th>
-                    <th>Summary</th>
-                    <th>Period</th>
-                    <th class="num">Total</th>
-                    <th>Dates</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr v-for="order in orders" :key="order.id">
-                    <td>
-                      <router-link
-                        class="ord-strong lh-link"
-                        :to="{ name: 'order-detail', params: { id: order.id } }"
-                      >#{{ order.id }}</router-link>
-                      <span v-if="order.invoiceNo" class="ord-sub mono">{{ order.invoiceNo }}</span>
-                      <span class="ord-sub">{{ order.kind || 'new' }}</span>
-                    </td>
-                    <td>
-                      <span class="ord-chip" :class="`tone-${orderStatusTone(order.status)}`">
-                        {{ ORDER_STATUS[order.status]?.label || order.status.replace(/_/g, ' ') }}
-                      </span>
-                    </td>
-                    <td>
-                      <span>{{ order.summary || purposeTitle(order.purpose) }}</span>
-                      <span v-if="orderAssets(order)" class="ord-sub">{{ orderAssets(order) }}</span>
-                    </td>
-                    <td>{{ periodLabel(order.period) }}</td>
-                    <td class="num">{{ formatMoney(order.total, order.currency) }}</td>
-                    <td>
-                      <span>{{ formatDate(order.createdAt) }}</span>
-                      <span v-if="order.activatedAt" class="ord-sub">Completed {{ formatDate(order.activatedAt) }}</span>
-                      <span v-else-if="order.cancelledAt" class="ord-sub">Cancelled {{ formatDate(order.cancelledAt) }}</span>
-                      <span v-else-if="order.paidAt" class="ord-sub">Paid {{ formatDate(order.paidAt) }}</span>
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
           </section>
         </div>
 
@@ -161,7 +126,7 @@
               <dd>{{ summary.renewalOrders || 0 }}</dd>
               <dt>Cancellations</dt>
               <dd>{{ summary.cancelEvents || 0 }} <span class="ord-sub">{{ summary.reactivations || 0 }} re-activated</span></dd>
-              <dt>First licensed</dt>
+              <dt>First active</dt>
               <dd>{{ summary.firstLicensedAt ? formatDate(summary.firstLicensedAt) : '—' }}</dd>
               <dt>Last change</dt>
               <dd>
@@ -175,7 +140,7 @@
           </section>
 
           <section class="dash-panel">
-            <div class="dash-panel-head"><h3>License</h3></div>
+            <div class="dash-panel-head"><h3>Service</h3></div>
             <dl class="ord-dl">
               <dt>ID</dt>
               <dd class="mono">#{{ license.id }}</dd>
@@ -228,14 +193,14 @@
 
     <div v-if="cancelOpen" class="ord-dialog-backdrop" @click.self="cancelOpen = false">
       <div class="ord-dialog" role="dialog" aria-modal="true">
-        <h3>Cancel license for {{ targetLabel }}?</h3>
+        <h3>Cancel service for {{ targetLabel }}?</h3>
         <p>
           It stays active until <strong>{{ formatDate(license.currentPeriodEnd) }}</strong> and will not renew.
           After that, protection keeps its last configuration but changes are locked. There are no refunds;
           you can undo this any time before the end date.
         </p>
         <p v-if="license.renewalOrderId" class="ord-note ord-note--warn">
-          Unpaid renewal order #{{ license.renewalOrderId }} will be re-issued without this license.
+          Unpaid renewal order #{{ license.renewalOrderId }} will be re-issued without this service.
         </p>
         <label v-if="isAdmin" class="ord-check">
           <input v-model="cancelImmediate" type="checkbox" />
@@ -244,7 +209,7 @@
         <div class="ord-actions ord-actions--end">
           <button type="button" class="ghost-btn" @click="cancelOpen = false">Back</button>
           <button type="button" class="danger-btn" :disabled="busy" @click="doCancel">
-            {{ cancelImmediate ? 'End license now' : 'Cancel at period end' }}
+            {{ cancelImmediate ? 'End service now' : 'Cancel at period end' }}
           </button>
         </div>
       </div>
@@ -273,7 +238,6 @@ import {
   formatDateTime,
   formatMoney,
   periodLabel,
-  purposeTitle,
 } from '@/utils/orders'
 
 const EVENT_TYPE_LABEL = {
@@ -283,6 +247,9 @@ const EVENT_TYPE_LABEL = {
   cancel_scheduled: 'Cancel scheduled',
   cancelled: 'Cancelled',
   order_cancelled: 'Order cancelled',
+  order_completed: 'Order completed',
+  order_open: 'Awaiting payment',
+  order_progress: 'In progress',
   past_due: 'Past due',
   resumed: 'Resumed',
   expired: 'Expired',
@@ -296,8 +263,7 @@ const isAdmin = computed(() => String(auth.state.user?.role || '').toLowerCase()
 const licenseId = computed(() => Number(route.params.id))
 const license = ref(null)
 const summary = ref({})
-const events = ref([])
-const orders = ref([])
+const timeline = ref([])
 const loading = ref(true)
 const loadError = ref('')
 const busy = ref(false)
@@ -308,7 +274,7 @@ const statusMeta = computed(() => LICENSE_STATUS[license.value?.status] || { lab
 const targetLabel = computed(() =>
   license.value?.targetName || `${license.value?.scope === 'site' ? 'Site' : 'Edge'} #${license.value?.targetId || licenseId.value}`,
 )
-const scopeLabel = computed(() => (license.value?.scope === 'site' ? 'Site license' : 'Edge license'))
+const scopeLabel = computed(() => (license.value?.scope === 'site' ? 'Site service' : 'Edge service'))
 const targetRoute = computed(() =>
   license.value?.scope === 'site'
     ? { name: 'site-settings', query: { siteId: String(license.value.targetId) } }
@@ -333,12 +299,12 @@ const canResume = computed(() => license.value && license.value.cancelAtPeriodEn
 const actionTitle = computed(() => {
   const l = license.value
   if (!l) return ''
-  if (l.status === 'cancelled') return 'License cancelled'
-  if (l.status === 'expired') return 'License expired'
+  if (l.status === 'cancelled') return 'Service cancelled'
+  if (l.status === 'expired') return 'Service expired'
   if (l.status === 'past_due') return 'Payment past due'
   if (l.cancelAtPeriodEnd) return 'Scheduled to end'
   if (l.renewalOrderId) return 'Renewal awaiting payment'
-  return 'License in good standing'
+  return 'Service in good standing'
 })
 
 const actionHint = computed(() => {
@@ -364,14 +330,6 @@ const relDays = (value) => {
   return `${-days} day${days === -1 ? '' : 's'} ago`
 }
 
-const orderAssets = (order) => {
-  const parts = []
-  if (order.siteDomains?.length) parts.push(`Sites: ${order.siteDomains.join(', ')}`)
-  if (order.edgeNames?.length) parts.push(`Edges: ${order.edgeNames.join(', ')}`)
-  if (order.platformServerIds?.length) parts.push(`Platform edges #${order.platformServerIds.join(', #')}`)
-  return parts.join(' · ')
-}
-
 const load = async () => {
   loading.value = true
   loadError.value = ''
@@ -379,12 +337,45 @@ const load = async () => {
     const data = await fetchLicenseHistory(licenseId.value)
     license.value = data?.license || null
     summary.value = data?.summary || {}
-    events.value = Array.isArray(data?.events) ? data.events : []
-    orders.value = Array.isArray(data?.orders) ? data.orders : []
-    if (!license.value) loadError.value = 'License not found.'
+    const feed = Array.isArray(data?.timeline) ? data.timeline : []
+    if (feed.length) {
+      timeline.value = feed
+    } else {
+      // Older API fallback: stitch events + orders client-side.
+      const events = Array.isArray(data?.events) ? data.events : []
+      const orders = Array.isArray(data?.orders) ? data.orders : []
+      const covered = new Set(events.map((e) => e.orderId).filter(Boolean))
+      timeline.value = [
+        ...events.map((event) => ({
+          id: `event-${event.id}`,
+          source: 'lifecycle',
+          eventType: event.eventType,
+          title: event.title,
+          body: event.body,
+          orderId: event.orderId,
+          order: orders.find((o) => o.id === event.orderId) || null,
+          amount: null,
+          currency: summary.value.currency,
+          at: event.eventAt,
+        })),
+        ...orders.filter((o) => !covered.has(o.id)).map((order) => ({
+          id: `order-${order.id}`,
+          source: 'order',
+          eventType: order.kind === 'renewal' ? 'renewed' : 'order_completed',
+          title: `Order #${order.id}`,
+          body: order.summary,
+          orderId: order.id,
+          order,
+          amount: order.total,
+          currency: order.currency,
+          at: order.activatedAt || order.paidAt || order.submittedAt || order.createdAt,
+        })),
+      ].sort((a, b) => Date.parse(b.at) - Date.parse(a.at))
+    }
+    if (!license.value) loadError.value = 'Service not found.'
   } catch (e) {
     license.value = null
-    loadError.value = e?.message || 'Could not load license history.'
+    loadError.value = e?.message || 'Could not load service history.'
   } finally {
     loading.value = false
   }
@@ -407,7 +398,7 @@ const doResume = async () => {
   busy.value = true
   try {
     license.value = await resumeLicense(license.value.id)
-    notifySuccess('License will renew', targetLabel.value)
+    notifySuccess('Service will renew', targetLabel.value)
     await load()
   } catch (e) {
     notifyError('Could not undo cancellation', e?.message || '')
@@ -421,7 +412,7 @@ const doCancel = async () => {
   try {
     license.value = await cancelLicense(license.value.id, cancelImmediate.value)
     notifySuccess(
-      cancelImmediate.value ? 'License ended' : 'Cancellation scheduled',
+      cancelImmediate.value ? 'Service ended' : 'Cancellation scheduled',
       cancelImmediate.value ? targetLabel.value : `Active until ${formatDate(license.value.currentPeriodEnd)}.`,
     )
     cancelOpen.value = false
@@ -502,6 +493,13 @@ onMounted(load)
   min-width: 0;
 }
 
+.lh-intro {
+  margin: 0 0 12px;
+  font-size: 12.5px;
+  color: var(--app-text-muted);
+  line-height: 1.4;
+}
+
 .lh-link {
   color: inherit;
   text-decoration: none;
@@ -524,7 +522,7 @@ onMounted(load)
   position: relative;
   display: flex;
   gap: 12px;
-  padding-bottom: 14px;
+  padding-bottom: 16px;
   font-size: 12.5px;
   color: var(--app-text);
 }
@@ -563,21 +561,44 @@ onMounted(load)
 .lh-timeline li.is-activated .lh-timeline__dot,
 .lh-timeline li.is-reactivated .lh-timeline__dot,
 .lh-timeline li.is-renewed .lh-timeline__dot,
-.lh-timeline li.is-resumed .lh-timeline__dot {
+.lh-timeline li.is-resumed .lh-timeline__dot,
+.lh-timeline li.is-order_completed .lh-timeline__dot {
   background: var(--dorian-viper-400, var(--app-accent));
   border-color: transparent;
 }
 
 .lh-timeline li.is-cancel_scheduled .lh-timeline__dot,
-.lh-timeline li.is-past_due .lh-timeline__dot {
+.lh-timeline li.is-past_due .lh-timeline__dot,
+.lh-timeline li.is-order_open .lh-timeline__dot,
+.lh-timeline li.is-order_progress .lh-timeline__dot {
   background: var(--dorian-warn, #e0a83f);
   border-color: transparent;
+}
+
+.lh-timeline__body {
+  min-width: 0;
+  flex: 1;
+}
+
+.lh-timeline__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
 }
 
 .lh-timeline strong {
   display: block;
   color: var(--app-heading);
   font-size: 13px;
+}
+
+.lh-amount {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: var(--app-heading);
+  font-size: 12.5px;
 }
 
 .lh-timeline p {
@@ -593,14 +614,16 @@ onMounted(load)
   color: var(--app-heading);
 }
 
+.lh-mini-chip {
+  display: inline-flex;
+  vertical-align: middle;
+  font-size: 10.5px;
+  padding: 1px 6px;
+}
+
 .mono {
   font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
   font-size: 12px;
-}
-
-.num {
-  text-align: right;
-  font-variant-numeric: tabular-nums;
 }
 
 @media (max-width: 1280px) {

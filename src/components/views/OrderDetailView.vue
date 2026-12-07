@@ -78,14 +78,14 @@
               </div>
               <p v-if="purchaseSummary" class="ord-muted od-foot">{{ purchaseSummary }}</p>
               <p v-if="order.details?.coTermEnd" class="ord-muted od-foot">
-                Prorated to end on {{ formatDate(order.details.coTermEnd) }} with your existing licenses.
+                Prorated to end on {{ formatDate(order.details.coTermEnd) }} with your existing services.
               </p>
             </div>
           </section>
 
           <section v-if="orderLicenses.length" class="dash-panel">
             <div class="dash-panel-head">
-              <h3>Licenses <span class="dash-count-tag">{{ orderLicenses.length }}</span></h3>
+              <h3>Services <span class="dash-count-tag">{{ orderLicenses.length }}</span></h3>
             </div>
             <div class="ord-table-wrap">
               <table class="ord-table">
@@ -95,6 +95,7 @@
                     <th>Plan</th>
                     <th>Status</th>
                     <th>Valid until</th>
+                    <th />
                   </tr>
                 </thead>
                 <tbody>
@@ -115,6 +116,12 @@
                       </span>
                     </td>
                     <td>{{ formatDate(license.currentPeriodEnd) }}</td>
+                    <td>
+                      <router-link
+                        class="ghost-btn"
+                        :to="{ name: 'license-history', params: { id: license.id } }"
+                      >History</router-link>
+                    </td>
                   </tr>
                 </tbody>
               </table>
@@ -225,9 +232,14 @@
           </section>
 
           <section v-if="order.details?.renewLicenseIds?.length && !orderLicenses.length" class="dash-panel">
-            <div class="dash-panel-head"><h3>Licenses to renew</h3></div>
+            <div class="dash-panel-head"><h3>Services to renew</h3></div>
             <div class="od-upgrades">
-              <span v-for="id in order.details.renewLicenseIds" :key="id" class="ord-chip tone-info">License #{{ id }}</span>
+              <router-link
+                v-for="id in order.details.renewLicenseIds"
+                :key="id"
+                class="ord-chip tone-info"
+                :to="{ name: 'license-history', params: { id } }"
+              >Service #{{ id }}</router-link>
             </div>
           </section>
         </div>
@@ -298,7 +310,7 @@
     <div v-if="paymentOpen" class="ord-dialog-backdrop" @click.self="paymentOpen = false">
       <form class="ord-dialog" @submit.prevent="doRecordPayment">
         <h3>Record payment</h3>
-        <p>Once payments cover {{ formatMoney(order.total, order.currency) }}, the order moves to setup{{ order.kind === 'renewal' ? ' and the licenses are extended' : '' }}.</p>
+        <p>Once payments cover {{ formatMoney(order.total, order.currency) }}, the order moves to setup{{ order.kind === 'renewal' ? ' and the services are extended' : '' }}.</p>
         <div class="ord-grid">
           <label class="ord-field"><span>Amount ({{ order.currency }})</span><input v-model.number="payment.amount" type="number" min="0.01" step="0.01" class="ord-input" required /></label>
           <label class="ord-field"><span>Paid on</span><input v-model="payment.paidOn" type="date" class="ord-input" /></label>
@@ -517,8 +529,8 @@ const announceCompletion = (next) => {
   if (next.status === 'active') {
     const title = next.kind === 'renewal' ? `Renewal #${next.id} completed` : `Order #${next.id} completed`
     const body = next.kind === 'renewal'
-      ? `Licenses extended. ${summary}`
-      : `Setup finished — protection is licensed and live. ${summary}`
+      ? `Services extended. ${summary}`
+      : `Setup finished — services are live. ${summary}`
     notifySuccess(title, body)
     void alarms.load()
     return
@@ -541,7 +553,7 @@ const nextStepTitle = computed(() => {
     case 'provisioning':
       return o.error ? 'In progress · setup needs attention' : 'In progress · setting up'
     case 'active':
-      return 'Completed — licenses are live'
+      return 'Completed — services are live'
     case 'cancelled':
       return 'Cancelled'
     default:
@@ -563,7 +575,7 @@ const nextStepHint = computed(() => {
         ? (isAdmin.value ? 'Fix the cause and retry; finished steps are kept.' : 'Our team is looking into it.')
         : 'Installing new edges/sites and licensing registered ones. This page refreshes on its own.'
     case 'active':
-      return 'Setup finished. Renew from Licensing, or place an add-on order to extend this setup.'
+      return 'Setup finished. Renew from Services, or place an add-on order to extend this setup.'
     case 'cancelled':
       return 'No further action.'
     default:
@@ -583,7 +595,7 @@ const timeline = computed(() => {
     events.push({ label: 'Approved', at: o.approvedAt })
     events.push({ label: 'Completed', at: o.activatedAt, current: isRunning.value })
   } else {
-    events.push({ label: 'Licenses extended', at: o.activatedAt })
+    events.push({ label: 'Services extended', at: o.activatedAt })
   }
   if (o.cancelledAt) events.push({ label: 'Cancelled', at: o.cancelledAt })
   return events

@@ -2,12 +2,12 @@
   <div class="lic">
     <div v-if="licenses.length" class="lic-summary">
       <div class="lic-stat lic-stat--edge">
-        <span class="lic-stat__label">Edge licenses</span>
+        <span class="lic-stat__label">Edge services</span>
         <strong class="lic-stat__value">{{ scopeCounts.server }}</strong>
         <span class="lic-stat__hint">{{ edgeAttention ? `${edgeAttention} need attention` : 'servers you protect' }}</span>
       </div>
       <div class="lic-stat lic-stat--site">
-        <span class="lic-stat__label">Site licenses</span>
+        <span class="lic-stat__label">Site services</span>
         <strong class="lic-stat__value">{{ scopeCounts.site }}</strong>
         <span class="lic-stat__hint">{{ siteAttention ? `${siteAttention} need attention` : 'domains you protect' }}</span>
       </div>
@@ -16,7 +16,7 @@
         <strong class="lic-stat__value">{{ nextRenewal ? formatDate(nextRenewal.date) : '—' }}</strong>
         <span class="lic-stat__hint">
           <template v-if="nextRenewal">
-            {{ nextRenewal.count }} license{{ nextRenewal.count === 1 ? '' : 's' }}
+            {{ nextRenewal.count }} service{{ nextRenewal.count === 1 ? '' : 's' }}
             <template v-if="nextRenewal.amount"> · {{ money(nextRenewal.amount) }}</template>
             · {{ relDays(nextRenewal.date) }}
           </template>
@@ -30,7 +30,7 @@
       >
         <span class="lic-stat__label">Needs attention</span>
         <strong class="lic-stat__value">{{ attentionCount }}</strong>
-        <span class="lic-stat__hint">{{ attentionCount ? 'ending soon, past due or expired' : 'all licenses are in good standing' }}</span>
+        <span class="lic-stat__hint">{{ attentionCount ? 'ending soon, past due or expired' : 'all services are in good standing' }}</span>
       </button>
     </div>
 
@@ -74,8 +74,8 @@
       <span class="lic-empty__icon" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8.5-8 9-4.5-.5-8-4-8-9V7l8-4z" /></svg>
       </span>
-      <h3>No licenses yet</h3>
-      <p>Licenses are issued when an order is paid and set up.</p>
+      <h3>No services yet</h3>
+      <p>Services start when an order is paid and set up — one service per edge or site.</p>
       <router-link class="primary-btn" :to="{ name: 'order-new' }">Order protection</router-link>
     </div>
 
@@ -233,7 +233,7 @@
                           role="menuitem"
                           :to="addL4Route(license)"
                         >Add L4 protection</router-link>
-                        <router-link role="menuitem" :to="{ name: 'license-history', params: { id: license.id } }">View license history</router-link>
+                        <router-link role="menuitem" :to="{ name: 'license-history', params: { id: license.id } }">View billing history</router-link>
                         <router-link v-if="license.orderId" role="menuitem" :to="{ name: 'order-detail', params: { id: license.orderId } }">
                           View original order #{{ license.orderId }}
                         </router-link>
@@ -243,7 +243,7 @@
                           Keep renewing
                         </button>
                         <button v-else-if="license.status !== 'cancelled'" type="button" role="menuitem" class="is-danger" @click="openCancel(license)">
-                          Cancel license…
+                          Cancel service…
                         </button>
                       </div>
                     </div>
@@ -278,14 +278,14 @@
 
     <div v-if="cancelOpen" class="ord-dialog-backdrop" @click.self="cancelOpen = null">
       <div class="ord-dialog" role="dialog" aria-modal="true">
-        <h3>Cancel license for {{ targetLabel(cancelOpen) }}?</h3>
+        <h3>Cancel service for {{ targetLabel(cancelOpen) }}?</h3>
         <p>
           It stays active until <strong>{{ formatDate(cancelOpen.currentPeriodEnd) }}</strong> and will not renew.
           After that, protection keeps its last configuration but changes are locked. There are no refunds;
           you can undo this any time before the end date.
         </p>
         <p v-if="cancelOpen.renewalOrderId" class="ord-note ord-note--warn">
-          Unpaid renewal order #{{ cancelOpen.renewalOrderId }} will be re-issued without this license.
+          Unpaid renewal order #{{ cancelOpen.renewalOrderId }} will be re-issued without this service.
         </p>
         <label v-if="isAdmin" class="ord-check">
           <input v-model="cancelImmediate" type="checkbox" />
@@ -294,7 +294,7 @@
         <div class="ord-actions ord-actions--end">
           <button type="button" class="ghost-btn" @click="cancelOpen = null">Back</button>
           <button type="button" class="danger-btn" :disabled="busyId === cancelOpen.id" @click="confirmCancel">
-            {{ cancelImmediate ? 'End license now' : 'Cancel at period end' }}
+            {{ cancelImmediate ? 'End service now' : 'Cancel at period end' }}
           </button>
         </div>
       </div>
@@ -483,8 +483,8 @@ const licenseGroups = computed(() => {
       rows,
       attention: rows.filter(needsAttention).length,
       empty: statusFilter.value || search.value || customerFilter.value
-        ? 'No edge licenses match these filters.'
-        : 'No edge licenses yet.',
+        ? 'No edge services match these filters.'
+        : 'No edge services yet.',
     })
   }
   if (hasScope('site') || !licenses.value.length) {
@@ -492,12 +492,12 @@ const licenseGroups = computed(() => {
     groups.push({
       id: 'site',
       title: 'Sites',
-      hint: 'One license per domain on your edges or the platform',
+      hint: 'One service per domain on your edges or the platform',
       rows,
       attention: rows.filter(needsAttention).length,
       empty: statusFilter.value || search.value || customerFilter.value
-        ? 'No site licenses match these filters.'
-        : 'No site licenses yet.',
+        ? 'No site services match these filters.'
+        : 'No site services yet.',
     })
   }
   // Always show both sections when there is any inventory, even if one scope is empty.
@@ -508,11 +508,11 @@ const licenseGroups = computed(() => {
       id: missing,
       title: missing === 'site' ? 'Sites' : 'Edges',
       hint: missing === 'site'
-        ? 'One license per domain on your edges or the platform'
+        ? 'One service per domain on your edges or the platform'
         : 'L4 / L7 / Unified protection on your servers',
       rows,
       attention: rows.filter(needsAttention).length,
-      empty: missing === 'site' ? 'No site licenses yet.' : 'No edge licenses yet.',
+      empty: missing === 'site' ? 'No site services yet.' : 'No edge services yet.',
     })
   }
   return groups
@@ -568,7 +568,7 @@ const canSelect = (license) => canRenew(license) && (selectedOwner.value == null
 
 const selectTitle = (license) => {
   if (license.renewalOrderId) return `Renewal order #${license.renewalOrderId} already exists`
-  if (license.status === 'cancelled') return 'Cancelled licenses cannot be renewed'
+  if (license.status === 'cancelled') return 'Cancelled services cannot be renewed'
   if (selectedOwner.value != null && selectedOwner.value !== license.userId) return 'A renewal order covers one customer'
   return ''
 }
@@ -628,7 +628,7 @@ const confirmCancel = async () => {
   try {
     replaceLicense(await cancelLicense(license.id, cancelImmediate.value))
     notifySuccess(
-      cancelImmediate.value ? 'License ended' : 'Cancellation scheduled',
+      cancelImmediate.value ? 'Service ended' : 'Cancellation scheduled',
       cancelImmediate.value ? targetLabel(license) : `Active until ${formatDate(license.currentPeriodEnd)}.`,
     )
     if (license.renewalOrderId) await load()
@@ -646,7 +646,7 @@ const resume = async (license) => {
   busyId.value = license.id
   try {
     replaceLicense(await resumeLicense(license.id))
-    notifySuccess('License will renew', targetLabel(license))
+    notifySuccess('Service will renew', targetLabel(license))
   } catch (e) {
     notifyError('Could not undo cancellation', e?.message || '')
   } finally {
@@ -658,7 +658,7 @@ const renew = async (ids, period = renewPeriod.value) => {
   renewing.value = true
   try {
     const order = await renewLicenses(ids, period)
-    notifySuccess('Renewal order created', `Invoice ${order.invoiceNo || `#${order.id}`} for ${ids.length} license${ids.length === 1 ? '' : 's'}.`)
+    notifySuccess('Renewal order created', `Invoice ${order.invoiceNo || `#${order.id}`} for ${ids.length} service${ids.length === 1 ? '' : 's'}.`)
     selected.value = []
     router.push({ name: 'order-detail', params: { id: order.id } })
   } catch (e) {

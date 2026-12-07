@@ -143,7 +143,7 @@
                   <path d="m9 15 2 2 4-4"></path>
                 </svg>
               </span>
-              <span>Licensing</span>
+              <span>Services</span>
             </RouterLink>
           </li>
           <li class="nav-group-label" aria-hidden="true">Account</li>

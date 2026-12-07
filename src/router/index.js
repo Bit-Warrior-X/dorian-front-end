@@ -111,9 +111,9 @@ const routes = [
         name: 'server-license',
         component: () => import('@/components/views/ServerLicenseView.vue'),
         meta: {
-          title: 'Licensing',
+          title: 'Services',
           section: 'license',
-          description: 'Your licenses, renewals, and edge license tiers.',
+          description: 'Active edge and site services, renewals, and billing status.',
         }
       },
       {
@@ -121,7 +121,7 @@ const routes = [
         name: 'license-history',
         component: () => import('@/components/views/LicenseHistoryView.vue'),
         meta: {
-          title: 'License',
+          title: 'Service',
           section: 'license',
           hideShellTopbar: true,
         },

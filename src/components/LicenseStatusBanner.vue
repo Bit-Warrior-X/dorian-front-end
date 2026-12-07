@@ -27,10 +27,10 @@ const tone = computed(() => (expired.value.length ? 'danger' : 'warn'))
 const message = computed(() => {
   if (isAdmin.value || route.name === 'server-license') return ''
   if (expired.value.length) {
-    return `${plural(expired.value.length, 'license')} expired. Protection keeps running, but changes are locked until you renew.`
+    return `${plural(expired.value.length, 'service')} expired. Protection keeps running, but changes are locked until you renew.`
   }
   if (pastDue.value.length) {
-    return `${plural(pastDue.value.length, 'license')} past due. Renew within 14 days of the end date to keep changes unlocked.`
+    return `${plural(pastDue.value.length, 'service')} past due. Renew within 14 days of the end date to keep changes unlocked.`
   }
   return ''
 })

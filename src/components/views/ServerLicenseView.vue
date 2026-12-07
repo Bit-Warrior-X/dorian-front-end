@@ -3,8 +3,8 @@
     <header class="dash-topbar">
       <div class="dash-topbar__left">
         <p class="dash-kicker">Billing</p>
-        <h2>Licensing</h2>
-        <p>Manage edge and site licenses separately — renewals, cancellations, and what each one costs.</p>
+        <h2>Services</h2>
+        <p>Your active edge and site protection — renew, cancel, or open billing history for each service.</p>
       </div>
       <div class="dash-topbar__right">
         <router-link class="ord-cta-btn license-head-btn" :to="{ name: 'order-new' }">
@@ -20,7 +20,7 @@
 
     <div v-if="isAdmin" class="license-tabs" role="tablist">
       <button type="button" role="tab" :aria-selected="tab === 'licenses'" :class="{ active: tab === 'licenses' }" @click="setTab('licenses')">
-        Customer licenses
+        Customer services
       </button>
       <button type="button" role="tab" :aria-selected="tab === 'override'" :class="{ active: tab === 'override' }" @click="setTab('override')">
         Edge tier override
