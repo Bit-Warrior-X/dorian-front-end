@@ -56,7 +56,7 @@
                 <template v-else-if="item.id === 'waf-request'"><path d="M4 5h16l-6 7.5V19l-4-2v-4.5L4 5z" /></template>
                 <template v-else-if="item.id === 'shield-setup'"><path d="M4 7h8M18 7h2M4 17h2M12 17h8" /><circle cx="15" cy="7" r="2.5" /><circle cx="9" cy="17" r="2.5" /></template>
                 <template v-else-if="item.id === 'shield-protection'"><path d="M12 3l7.5 3v5.5c0 4.4-3.2 8.3-7.5 9.5-4.3-1.2-7.5-5.1-7.5-9.5V6L12 3z" /></template>
-                <template v-else-if="item.id === 'shield-access'"><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></template>
+                <template v-else-if="item.id === 'shield-access' || item.id === 'shield-gate'"><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></template>
                 <template v-else-if="item.id === 'shield-sharing'"><path d="M16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM8 19a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM16 13a5 5 0 0 0-4.5 2.7M8 13a5 5 0 0 1 4.5-2.7" /></template>
                 <template v-else><rect x="4" y="5" width="16" height="14" rx="2" /><path d="M8 10l2.5 2L8 14M13 14h3" /></template>
               </svg>
@@ -158,14 +158,14 @@
               <p v-if="!shieldSettings" class="protect-muted">{{ shieldError || 'Loading Shield…' }}</p>
               <div v-else class="cfg-detail-grid">
                 <div class="cfg-detail">
-                  <span class="cfg-detail__label">Service type</span>
-                  <span class="cfg-detail__value">{{ shieldServiceLabel(shieldService) }}</span>
+                  <span class="cfg-detail__label">Add-on</span>
+                  <span class="cfg-detail__value">{{ shieldAddonLabel(shieldSettings) }}</span>
                 </div>
                 <div class="cfg-detail">
                   <span class="cfg-detail__label">Edges</span>
                   <span class="cfg-detail__value" :class="{ 'protect-warn': !shieldEdges.length }">{{ shieldEdgesLabel }}</span>
                 </div>
-                <div v-for="item in visibleShieldIntents" :key="item.key" class="cfg-detail">
+                <div v-for="item in summaryShieldIntents" :key="item.key" class="cfg-detail">
                   <span class="cfg-detail__label">{{ item.short }}</span>
                   <span class="cfg-detail__value protect-state" :class="{ 'is-on': item.isOn(shieldSettings) }">
                     {{ item.isOn(shieldSettings) ? 'On' : 'Off' }}
@@ -675,10 +675,10 @@
             <div v-if="shieldAccessWarning" class="protect-banner protect-banner--warn" role="alert">
               <span><strong>Visitors may be blocked.</strong> {{ shieldAccessWarning }}</span>
               <button
-                v-if="activeItem !== 'shield-access'"
+                v-if="activeItem !== 'shield-gate'"
                 type="button"
                 class="protect-banner__action"
-                @click="openShieldSettings('access')"
+                @click="openShieldSettings('gate')"
               >
                 Review
               </button>
@@ -697,22 +697,25 @@
               <section class="cfg-section" aria-labelledby="protect-service-title">
                 <div class="cfg-section__head">
                   <div>
-                    <h3 id="protect-service-title">Service type</h3>
-                    <p>Tell Shield what this site serves so it shows the right controls.</p>
+                    <h3 id="protect-service-title">Proxy Shield add-on</h3>
+                    <p>
+                      Application protection on top of the WAF. Leave it off for websites and APIs: their
+                      general rules (access mode, scanner traps, network and request filters) are under WAF.
+                    </p>
                   </div>
-                  <span class="cfg-pill" :class="pillClass(shieldTone)">{{ shieldStatusLabel }}</span>
+                  <span class="cfg-pill" :class="pillClass(shieldGroupTone)">{{ shieldGroupState }}</span>
                 </div>
-                <div class="protect-options" role="radiogroup" aria-label="Service type">
+                <div class="protect-options" role="radiogroup" aria-label="Proxy Shield profile">
                   <button
-                    v-for="type in SHIELD_SERVICE_TYPES"
+                    v-for="type in SHIELD_ADDON_CHOICES"
                     :key="type.value"
                     type="button"
                     class="protect-option"
                     role="radio"
-                    :class="{ 'is-active': shieldService === type.value }"
-                    :aria-checked="shieldService === type.value ? 'true' : 'false'"
+                    :class="{ 'is-active': shieldChoice === type.value }"
+                    :aria-checked="shieldChoice === type.value ? 'true' : 'false'"
                     :disabled="shieldBusy"
-                    @click="onShieldServiceChange(type.value)"
+                    @click="onShieldAddonChange(type.value)"
                   >
                     <span class="protect-option__radio" aria-hidden="true"></span>
                     <span class="protect-option__copy">
@@ -723,13 +726,13 @@
                 </div>
               </section>
 
-              <section class="cfg-section" aria-labelledby="protect-edge-title">
+              <section v-if="shieldAddonOn" class="cfg-section" aria-labelledby="protect-edge-title">
                 <div class="cfg-section__head">
                   <div>
                     <h3 id="protect-edge-title" class="info-hint-heading">
                       <span>Edge protections</span>
                       <InfoHint
-                        text="Runs on the CDN edge in front of your origin, independent of the WAF level. Changes save instantly. Use Tune for thresholds."
+                        text="Xtream checks run on the CDN edge in front of your panel, after the WAF. Changes save instantly. Use Tune for thresholds."
                         aria-label="Edge protections help"
                       />
                     </h3>
@@ -811,11 +814,10 @@ import { notifyError, notifySuccess } from '@/utils/notify'
 import { notifySiteEdgeSync } from '@/utils/siteEdgeSync'
 import { shieldDecisionLabel, shieldRefusalEntries } from '@/utils/shieldDecisions'
 import {
-  SHIELD_SERVICE_TYPES,
-  normalizeShieldService,
-  shieldServiceLabel,
-  shieldServicePatch,
-  shieldServiceUsesDeviceIds,
+  SHIELD_ADDON_CHOICES,
+  shieldAddonChoice,
+  shieldAddonLabel,
+  shieldAddonPatch,
 } from '@/utils/shieldService'
 import {
   BLOCK_STYLES,
@@ -1203,6 +1205,7 @@ const shieldIntentItems = [
     short: 'Account sharing',
     title: 'Stop account sharing',
     section: 'sharing',
+    addon: true,
     help: [
       'Stop account sharing',
       '',
@@ -1233,24 +1236,33 @@ const shieldIntentItems = [
       '• Bans an IP that tries too many device IDs (MACs) in a short window.',
       '• Typical MAG / Stalker / set-top-box brute force.',
       '',
-      'Shown for',
-      '• General and Streaming service types only.',
-      '',
       'Tune',
       '• Limits are under Sharing → Device-ID scan.',
     ].join('\n'),
     offHint: 'Off',
-    devices: true,
+    addon: true,
     hint: (s) => `Ban after ${s.macScanLimit || 0} device IDs in ${s.macScanWindowSeconds || 0}s`,
     isOn: (s) => Boolean(s.macScanEnabled),
     patch: (_s, on) => ({ macScanEnabled: on }),
   },
 ]
 
-const shieldService = computed(() => normalizeShieldService(shieldSettings.value?.serviceType))
-const visibleShieldIntents = computed(() =>
-  shieldIntentItems.filter((item) => !item.devices || shieldServiceUsesDeviceIds(shieldService.value)),
+const shieldChoice = computed(() => shieldAddonChoice(shieldSettings.value))
+const shieldAddonOn = computed(() => shieldChoice.value !== 'off')
+// Setup page: the add-on's own switches. General rules live under WAF · Edge rules.
+const visibleShieldIntents = computed(() => (shieldAddonOn.value ? shieldIntentItems.filter((item) => item.addon) : []))
+// Overview: every general rule, plus the add-on switches when it is on.
+const summaryShieldIntents = computed(() =>
+  shieldIntentItems.filter((item) => !item.addon || shieldAddonOn.value),
 )
+const shieldGroupState = computed(() => (shieldSettings.value && !shieldAddonOn.value ? 'Off' : shieldStatusLabel.value))
+const shieldGroupTone = computed(() => (shieldSettings.value && !shieldAddonOn.value ? 'off' : shieldTone.value))
+// Turning the add-on off hides its pages; do not leave the view on one.
+watch([shieldAddonOn, () => activeItem.value], ([on, item]) => {
+  if (shieldSettings.value && !on && (item === 'shield-access' || item === 'shield-sharing')) {
+    activeItem.value = 'shield-setup'
+  }
+})
 
 const pillClass = (tone) => {
   if (tone === 'on' || tone === 'strict' || tone === 'custom') return 'on'
@@ -1276,9 +1288,13 @@ const saveShieldPatch = async (patch, successMessage) => {
   }
 }
 
-const onShieldServiceChange = (value) => {
-  if (value === shieldService.value) return
-  saveShieldPatch(shieldServicePatch(value), `Service type set to ${shieldServiceLabel(value)}.`)
+const onShieldAddonChange = (choice) => {
+  if (choice === shieldChoice.value) return
+  const patch = shieldAddonPatch(choice, shieldSettings.value)
+  saveShieldPatch(
+    patch,
+    patch.enabled ? `Proxy Shield on · ${shieldAddonLabel(patch)}.` : 'Proxy Shield off.',
+  )
 }
 
 const isShieldIntentLocked = () => false
@@ -1371,6 +1387,7 @@ const navGroups = computed(() => [
     items: [
       { id: 'overview', label: 'Overview', hint: 'Status & blocked traffic' },
       { id: 'test-request', label: 'Test request', hint: 'Would this URL pass?' },
+      { id: 'shield-tools', label: 'Tools', hint: 'Ask, CLI, backups' },
     ],
   },
   {
@@ -1383,19 +1400,23 @@ const navGroups = computed(() => [
       { id: 'waf-access', label: 'Access control', hint: 'IP lists, reputation, GEO' },
       { id: 'waf-rate', label: 'Rate limits', hint: 'Anti-CC & request caps' },
       { id: 'waf-request', label: 'Request filters', hint: 'Headers & user agents' },
+      { id: 'shield-protection', label: 'Edge rules', hint: 'Traps, network, filters' },
+      { id: 'shield-gate', label: 'Access mode', hint: 'Maintenance, whitelist only' },
     ],
   },
   {
     id: 'shield',
     label: 'Proxy Shield',
-    state: shieldStatusLabel.value,
-    tone: shieldTone.value,
+    state: shieldGroupState.value,
+    tone: shieldGroupTone.value,
     items: [
-      { id: 'shield-setup', label: 'Essentials', hint: 'Service type & protections' },
-      { id: 'shield-protection', label: 'Attack & network', hint: 'Attack, network, filters' },
-      { id: 'shield-access', label: 'Access', hint: 'Gate, limits, blocks' },
-      { id: 'shield-sharing', label: 'Sharing', hint: 'Multi-IP & devices' },
-      { id: 'shield-tools', label: 'Tools', hint: 'Ask, CLI, backups' },
+      { id: 'shield-setup', label: 'Setup', hint: shieldAddonOn.value ? shieldAddonLabel(shieldSettings.value) : 'Add-on · off' },
+      ...(shieldAddonOn.value
+        ? [
+            { id: 'shield-access', label: 'Limits & users', hint: 'Streams, API, user blocks' },
+            { id: 'shield-sharing', label: 'Sharing', hint: 'Multi-IP & devices' },
+          ]
+        : []),
     ],
   },
 ])
@@ -1405,9 +1426,9 @@ const commonTasks = [
   { label: 'Block or allow an IP or country', where: 'WAF · Access control', to: 'waf-access' },
   { label: 'Limit how fast clients can request', where: 'WAF · Rate limits', to: 'waf-rate' },
   { label: 'Filter by header or user agent', where: 'WAF · Request filters', to: 'waf-request' },
-  { label: 'Block VPN, Tor and datacenter traffic', where: 'Proxy Shield · Essentials', to: 'shield-setup' },
-  { label: 'Restrict the site to allowed IPs', where: 'WAF whitelist + Shield gate', to: 'waf-access' },
-  { label: 'Stop account sharing', where: 'Proxy Shield · Sharing', to: 'shield-sharing' },
+  { label: 'Block VPN, Tor and datacenter traffic', where: 'WAF · Edge rules', to: 'shield-protection' },
+  { label: 'Restrict the site to allowed IPs', where: 'WAF · Access control + Access mode', to: 'shield-gate' },
+  { label: 'Stop Xtream account sharing', where: 'Proxy Shield · Setup', to: 'shield-setup' },
 ]
 
 const TEST_REQUEST_HELP = [

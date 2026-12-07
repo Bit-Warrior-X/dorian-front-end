@@ -19,6 +19,18 @@
 <script setup>
 const RELEASES = [
   {
+    date: '2026-12-07',
+    label: '7 Dec 2026',
+    title: 'Proxy Shield becomes an add-on',
+    items: [
+      'Proxy Shield is now an opt-in add-on per site, off by default. Its first profile is Xtream / IPTV: account sharing, user blocks, device-ID scans, stream and API limits run only on sites that turn it on.',
+      'General edge rules moved under WAF for every site: Edge rules (attack, scanner traps, deny direct IP, VPN / Tor / datacenter, ASN, request filters) and Access mode (maintenance, whitelist only).',
+      'Scanner traps and smart detection are off for new sites (traps banned visitors of /wp-admin and /wp-login.php on every site).',
+      'Timed user blocks and sharing closures now end on time on the edge.',
+      'Edges: L4 and L7 are licensed per layer; an L7 guard block falls back to nftables when Sparta is not running.',
+    ],
+  },
+  {
     date: '2026-12-01',
     label: '1 Dec 2026',
     title: 'Proxy Shield for any service',

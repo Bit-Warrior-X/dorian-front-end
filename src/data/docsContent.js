@@ -37,7 +37,8 @@ export const startSteps = [
     title: 'Set protection',
     body: 'New sites start on the Standard protection profile. Adjust it under Configure sites → Protect, and turn on Proxy Shield for edge-level defenses.',
     tips: [
-      'Pick the Proxy Shield service type (General, Website, API or Streaming) so only relevant controls show.',
+      'General edge rules (access mode, scanner traps, VPN / Tor / datacenter, request filters) are under WAF for every site.',
+      'Turn on the Proxy Shield add-on only for an Xtream / IPTV panel: it adds account sharing, user blocks, device-ID scans and stream limits.',
       'Use Customize for this site when you need site-specific WAF rules; shared packs live under WAF rules.',
     ],
     to: { name: 'site-settings', query: { tab: 'waf' } },
@@ -196,8 +197,8 @@ export const faq = [
     a: 'Yes at Layer 4: the L4 firewall filters floods for any TCP/UDP port on the edge. WAF profiles, Proxy Shield, cache and certificates apply only to HTTP/HTTPS sites.',
   },
   {
-    q: 'Which Proxy Shield service type should I pick?',
-    a: 'General works for anything. Website and API hide device-ID scan protection, which only matters for set-top-box portals. Streaming keeps every control, including per-account sharing and device-ID scans.',
+    q: 'Do I need Proxy Shield?',
+    a: 'Only for an application it has a profile for. Websites and APIs are covered by the WAF and its general edge rules. Turn the add-on on with the Xtream / IPTV profile for an Xtream Codes or XUI panel: it adds account sharing, user blocks, device-ID scans, stream and API limits.',
   },
   {
     q: 'Can I change license without redeploying?',

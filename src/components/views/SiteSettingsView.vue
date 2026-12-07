@@ -216,6 +216,10 @@
               <div v-if="overviewExtrasLoading" class="cfg-info-empty">Loading shield settings…</div>
               <div v-else class="cfg-detail-grid">
                 <div class="cfg-detail">
+                  <span class="cfg-detail__label">Add-on</span>
+                  <span class="cfg-detail__value">{{ shieldAddonLabel(overviewExtras.shieldSettings) }}</span>
+                </div>
+                <div class="cfg-detail">
                   <span class="cfg-detail__label">Attack mode</span>
                   <span class="cfg-detail__value">{{ shieldSummary.attackModeLabel }}</span>
                 </div>
@@ -438,6 +442,7 @@ import { fetchOriginRoutes } from '@/api/originRoutes'
 import { fetchServers } from '@/api/servers'
 import { fetchShieldDecisionSummary, fetchShieldOverview, fetchShieldSettings } from '@/api/shield'
 import { shieldRefusalEntries } from '@/utils/shieldDecisions'
+import { shieldAddonLabel } from '@/utils/shieldService'
 import { fetchSite, fetchSites, renewSiteCertificate, updateSite } from '@/api/sites'
 import { fetchSitePorts } from '@/api/sitePorts'
 import { fetchUpstreamServers } from '@/api/upstreamServers'
@@ -616,7 +621,8 @@ const shieldSectionHint = computed(() => {
   if (settings.maintenanceMode) return 'Maintenance mode is on — visitors get 503.'
   if (settings.whitelistOnly) return 'Whitelist-only is on — only listed IPs get through.'
   if (!overviewExtras.value.shieldOverview?.edges?.length) return 'No edge assigned — Shield is not running.'
-  return `Attack ${shieldSummary.value.attackModeLabel} · Smart ${shieldSummary.value.smartModeLabel}`
+  const addon = settings.enabled ? `${shieldAddonLabel(settings)} add-on on` : 'Add-on off · general edge rules only'
+  return `${addon} · Smart ${shieldSummary.value.smartModeLabel}`
 })
 
 const shieldSectionWarn = computed(() => {
