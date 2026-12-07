@@ -744,7 +744,7 @@ watch([availableHttpPorts, availableHttpsPorts], () => {
 
 .oroutes__card {
   border: 1px solid var(--app-border);
-  border-radius: 14px;
+  border-radius: var(--radius-xl);
   background:
     linear-gradient(180deg, color-mix(in srgb, #ffffff 3%, transparent), transparent 42%),
     var(--app-surface-muted);
@@ -795,7 +795,7 @@ watch([availableHttpPorts, availableHttpsPorts], () => {
   margin-bottom: 12px;
   padding: 12px;
   border: 1px dashed var(--app-border-strong);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   background: var(--app-surface-solid);
 }
 
@@ -824,7 +824,7 @@ watch([availableHttpPorts, availableHttpsPorts], () => {
   height: 38px;
   padding: 0 12px;
   border: 1px solid var(--app-border);
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   background: var(--app-surface-muted);
   color: var(--app-heading);
 }
@@ -838,7 +838,7 @@ watch([availableHttpPorts, availableHttpsPorts], () => {
   display: inline-flex;
   width: 100%;
   border: 1px solid var(--app-border);
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   overflow: hidden;
   background: var(--app-surface-muted);
 }
@@ -872,7 +872,7 @@ watch([availableHttpPorts, availableHttpsPorts], () => {
   margin: 0;
   padding: 16px;
   border: 1px dashed var(--app-border);
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   color: var(--app-text-muted);
   font-size: 13px;
   text-align: center;
@@ -880,7 +880,7 @@ watch([availableHttpPorts, availableHttpsPorts], () => {
 
 .oroutes__table-wrap {
   border: 1px solid var(--app-border);
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   overflow: auto;
   background: var(--app-surface-solid);
 }
@@ -944,7 +944,7 @@ watch([availableHttpPorts, availableHttpsPorts], () => {
   height: 30px;
   padding: 0 10px;
   border: 1px solid var(--app-border);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: transparent;
   color: var(--app-text-muted);
   font: inherit;
@@ -989,7 +989,7 @@ watch([availableHttpPorts, availableHttpsPorts], () => {
   align-items: center;
   padding: 12px;
   border: 1px solid var(--app-border);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   background: var(--app-surface-solid);
   transition: border-color 0.15s ease, background 0.15s ease;
 }
@@ -1144,7 +1144,7 @@ watch([availableHttpPorts, availableHttpsPorts], () => {
   overflow-y: auto;
   padding: 6px;
   border: 1px solid var(--app-border-strong);
-  border-radius: 14px;
+  border-radius: var(--radius-xl);
   background: var(--app-surface-elevated, var(--app-surface-solid));
   box-shadow: 0 18px 40px -14px rgba(0, 0, 0, 0.55);
 }
@@ -1157,7 +1157,7 @@ watch([availableHttpPorts, availableHttpsPorts], () => {
   width: 100%;
   padding: 9px 10px;
   border: 0;
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   background: transparent;
   color: var(--app-text);
   font: inherit;

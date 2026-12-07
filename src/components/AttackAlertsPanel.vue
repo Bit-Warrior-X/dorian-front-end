@@ -472,7 +472,7 @@ onBeforeUnmount(() => {
   flex-direction: column;
   gap: 12px;
   padding: 14px 16px;
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   border: 0.5px solid var(--app-border);
   background: var(--app-surface);
 }
@@ -542,7 +542,7 @@ onBeforeUnmount(() => {
   width: 100%;
   padding: 12px 14px;
   border: 1px solid color-mix(in srgb, var(--dorian-danger, #e15241) 45%, var(--app-border));
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   background: color-mix(in srgb, var(--dorian-danger, #e15241) 10%, var(--app-surface-muted));
   color: var(--app-text);
   font: inherit;
@@ -615,7 +615,7 @@ onBeforeUnmount(() => {
 
 .dash-live-attack__open {
   padding: 7px 12px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: var(--dorian-danger, #e15241);
   color: #fff;
   font-size: 12px;
@@ -628,7 +628,7 @@ onBeforeUnmount(() => {
   align-items: center;
   gap: 10px;
   padding: 10px 12px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   border: 0.5px solid var(--app-border);
   background: var(--app-surface-muted);
   color: var(--app-text-muted);
@@ -669,7 +669,7 @@ onBeforeUnmount(() => {
   min-width: 34px;
   height: 22px;
   padding: 0 8px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
   font-size: 11px;
   font-weight: 700;
@@ -717,9 +717,9 @@ button.dash-attack-row:hover {
   padding-top: 0;
   padding-bottom: 8px;
   color: var(--app-text-muted);
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
-  font-size: 10px;
-  letter-spacing: 0.06em;
+  font-family: var(--font-label);
+  font-size: var(--type-label);
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   cursor: default;
 }
@@ -804,9 +804,9 @@ button.dash-attack-row:hover {
 
 .dash-notices__label {
   color: var(--app-text-muted);
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
-  font-size: 10px;
-  letter-spacing: 0.06em;
+  font-family: var(--font-label);
+  font-size: var(--type-label);
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
 }
 

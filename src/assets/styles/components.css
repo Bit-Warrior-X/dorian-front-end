@@ -1558,7 +1558,7 @@ button.danger-btn.confirm-action {
   align-items: center;
   gap: 2px;
   padding: 3px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   border: 1px solid var(--app-border);
   background: var(--app-bg);
 }
@@ -1572,7 +1572,7 @@ button.danger-btn.confirm-action {
   font-weight: 600;
   line-height: 1;
   padding: 7px 10px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   cursor: pointer;
 }
 
@@ -1591,7 +1591,7 @@ button.danger-btn.confirm-action {
   gap: 8px;
   height: 34px;
   padding: 0 12px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   border: 1px solid var(--app-border);
   background: transparent;
   color: var(--app-text);
@@ -1628,7 +1628,7 @@ button.danger-btn.confirm-action {
   flex-direction: column;
   gap: 10px;
   padding: 12px;
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   border: 1px solid var(--app-border-strong);
   background: var(--app-surface-solid, var(--app-surface));
 }

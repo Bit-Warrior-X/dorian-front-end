@@ -1839,7 +1839,7 @@ onBeforeUnmount(() => {
   justify-content: center;
   width: 22px;
   height: 22px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   color: var(--icon-tone);
   background: color-mix(in srgb, var(--icon-tone) 14%, transparent);
   flex: none;
@@ -1863,7 +1863,7 @@ onBeforeUnmount(() => {
   display: grid;
   grid-template-columns: 1.2fr repeat(3, minmax(0, 1fr));
   border: 0.5px solid var(--app-border);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: var(--app-surface-muted);
   margin-bottom: 8px;
 }
@@ -1884,9 +1884,9 @@ onBeforeUnmount(() => {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
-  font-size: 10px;
-  letter-spacing: 0.06em;
+  font-family: var(--font-label);
+  font-size: var(--type-label);
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--app-text-muted);
 }
@@ -1960,7 +1960,7 @@ onBeforeUnmount(() => {
 .world-map {
   width: 100%;
   height: fit-content;
-  border-radius: 16px;
+  border-radius: var(--radius-xl);
   border: 1px solid var(--app-border);
   background: var(--app-surface-muted);
   padding: 12px;
@@ -1986,7 +1986,7 @@ onBeforeUnmount(() => {
   position: absolute;
   z-index: 5;
   padding: 6px 10px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: rgba(15, 23, 42, 0.92);
   color: #f8fafc;
   font-size: var(--type-caption);
@@ -1997,7 +1997,7 @@ onBeforeUnmount(() => {
 
 .table-card {
   background: var(--app-surface-muted);
-  border-radius: 14px;
+  border-radius: var(--radius-xl);
   padding: 16px;
   border: 1px solid var(--app-border);
 }
@@ -2042,7 +2042,7 @@ onBeforeUnmount(() => {
   height: 100%;
   margin-bottom: 0;
   border: none;
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   background: transparent;
   overflow: visible;
   padding: 4px 0;

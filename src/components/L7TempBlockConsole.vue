@@ -297,7 +297,7 @@ onBeforeUnmount(() => {
   max-height: calc(100vh - 32px);
   overflow: hidden;
   border: 1px solid var(--app-border-strong);
-  border-radius: 16px;
+  border-radius: var(--radius-xl);
   background: var(--app-surface-solid);
   color: var(--app-text);
   box-shadow: 0 24px 80px var(--app-shadow);
@@ -379,7 +379,7 @@ onBeforeUnmount(() => {
 .ghost,
 .icon {
   border: 1px solid var(--app-btn-surface-border);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: var(--app-btn-surface-bg);
   color: var(--app-btn-surface-fg);
   cursor: pointer;
@@ -523,7 +523,7 @@ onBeforeUnmount(() => {
 .facts article {
   padding: 14px 14px 12px;
   border: 1px solid var(--app-border);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   background: var(--app-surface-muted);
 }
 
@@ -552,7 +552,7 @@ onBeforeUnmount(() => {
 
 .panel {
   border: 1px solid var(--app-border);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   background: var(--app-surface-muted);
   overflow: hidden;
 }
@@ -590,7 +590,7 @@ onBeforeUnmount(() => {
 .request {
   margin: 12px 16px 16px;
   padding: 12px 14px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: var(--app-surface-solid);
   color: var(--app-heading);
   word-break: break-all;

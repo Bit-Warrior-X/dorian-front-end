@@ -1973,10 +1973,10 @@ watch(
 
 .edge-subpanel__kicker {
   margin: 0 0 3px;
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
-  font-size: 10px;
+  font-family: var(--font-label);
+  font-size: var(--type-label);
   font-weight: 650;
-  letter-spacing: 0.1em;
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--dorian-viper-400, var(--app-accent));
 }
@@ -2017,7 +2017,7 @@ watch(
   display: inline-flex;
   align-items: stretch;
   padding: 2px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--app-border);
   background: color-mix(in srgb, var(--app-surface) 85%, transparent);
   gap: 2px;
@@ -2028,7 +2028,7 @@ watch(
   min-width: 40px;
   padding: 5px 10px;
   border: none;
-  border-radius: 4px;
+  border-radius: var(--radius-xs);
   background: transparent;
   color: var(--app-text-muted);
   font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
@@ -2159,7 +2159,7 @@ watch(
 .l4-config-section {
   padding: 16px 16px 18px;
   border: 1px solid var(--app-border-strong);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: var(--app-surface-elevated);
 }
 
@@ -2263,7 +2263,7 @@ watch(
   display: inline-flex;
   align-items: center;
   padding: 3px 8px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: rgba(46, 158, 108, 0.12);
   color: var(--dorian-viper-400, var(--app-accent));
   font-size: 11.5px;
@@ -2282,7 +2282,7 @@ watch(
   border: 1px solid var(--app-border-strong);
   background: var(--app-surface-solid);
   color: var(--app-text-secondary);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   padding: 6px 10px;
   font-size: 12px;
   font-weight: 650;
@@ -2313,7 +2313,7 @@ watch(
   align-items: center;
   gap: 8px;
   padding: 8px 10px;
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   border: 1px solid var(--app-border-strong);
   background: var(--app-surface-elevated);
   font-size: var(--type-base);
@@ -2365,7 +2365,7 @@ watch(
 
 .l4-input {
   border: 1px solid var(--app-border-strong);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   padding: 7px 10px;
   font-size: var(--type-caption);
   color: var(--app-heading);
@@ -2416,7 +2416,7 @@ watch(
   font-size: var(--type-caption);
   background: var(--app-surface-hover);
   padding: 2px 6px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
 }
 
 .l4-description-group h5 {
@@ -2446,7 +2446,7 @@ watch(
   flex-direction: column;
   gap: 6px;
   padding: 10px 12px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   border: 1px solid var(--app-border-strong);
   background: var(--app-surface-elevated);
 }
@@ -2491,7 +2491,7 @@ watch(
   height: 36px;
   display: grid;
   place-items: center;
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   color: var(--dorian-l4, #6b9fd4);
   background: color-mix(in srgb, var(--dorian-l4, #6b9fd4) 13%, transparent);
   border: 0.5px solid color-mix(in srgb, var(--dorian-l4, #6b9fd4) 30%, transparent);
@@ -2501,10 +2501,10 @@ watch(
 
 .cfg-head__kicker {
   margin: 0 0 2px;
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
-  font-size: 10px;
+  font-family: var(--font-label);
+  font-size: var(--type-label);
   font-weight: 650;
-  letter-spacing: 0.1em;
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--dorian-viper-400, var(--app-accent));
 }
@@ -2636,7 +2636,7 @@ watch(
 
 .l4-panel .country-option {
   padding: 7px 10px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   border: 0.5px solid var(--app-border);
   background: var(--app-surface);
   font-size: 12.5px;
@@ -2667,7 +2667,7 @@ watch(
   gap: 12px;
   margin-top: 14px;
   padding: 10px 14px;
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   border: 0.5px solid var(--app-border);
   background: color-mix(in srgb, var(--app-surface) 92%, transparent);
   backdrop-filter: blur(6px);

@@ -1,7 +1,7 @@
 .analytics-page .analytics-error {
   margin: 0;
   padding: 10px 14px;
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   border: 0.5px solid color-mix(in srgb, var(--dorian-danger, #e15241) 40%, transparent);
   background: color-mix(in srgb, var(--dorian-danger, #e15241) 10%, transparent);
   color: var(--dorian-danger, #e15241);
@@ -36,10 +36,10 @@
   top: 0;
   z-index: 1;
   background: var(--app-surface) !important;
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
-  font-size: 10px;
+  font-family: var(--font-label);
+  font-size: var(--type-label);
   font-weight: 650;
-  letter-spacing: 0.06em;
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--app-text-muted) !important;
 }

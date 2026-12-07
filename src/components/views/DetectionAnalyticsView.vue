@@ -1050,7 +1050,7 @@ onBeforeUnmount(() => {
 .detect-timeline__track {
   position: relative;
   min-height: calc(var(--track-pad) * 2 + var(--lane-rows) * var(--bar-h) + (var(--lane-rows) - 1) * var(--bar-gap));
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   border: 1px solid color-mix(in srgb, var(--app-border) 90%, transparent);
   background:
     linear-gradient(
@@ -1103,7 +1103,7 @@ onBeforeUnmount(() => {
   margin: 0;
   padding: 0 10px;
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   overflow: hidden;
   cursor: pointer;
   text-align: left;
@@ -1224,7 +1224,7 @@ onBeforeUnmount(() => {
   z-index: 1200;
   width: min(320px, calc(100vw - 16px));
   padding: 12px 14px;
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   border: 1px solid color-mix(in srgb, var(--app-border) 70%, #4A86C7);
   background:
     linear-gradient(
@@ -1397,7 +1397,7 @@ a.dash-kpi {
   margin: 0;
   padding: 4px 6px;
   border: 0;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: transparent;
   color: var(--app-text-muted);
   font: inherit;

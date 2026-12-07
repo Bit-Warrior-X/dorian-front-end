@@ -464,9 +464,9 @@ onMounted(() => {
 
 .edge-cfg__kicker {
   margin: 0 0 3px;
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
-  font-size: 10px;
-  letter-spacing: 0.1em;
+  font-family: var(--font-label);
+  font-size: var(--type-label);
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--dorian-viper-400, var(--app-accent));
 }
@@ -503,7 +503,7 @@ onMounted(() => {
 
 .edge-cfg__picker select {
   border: 1px solid var(--app-input-border);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   padding: 9px 12px;
   font-size: 13.5px;
   background: var(--app-input-bg);
@@ -541,7 +541,7 @@ onMounted(() => {
   margin-top: 12px;
   height: 30px;
   padding: 0 14px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   border: 0.5px solid var(--app-border-strong, var(--app-border));
   background: var(--app-surface-muted, var(--app-surface));
   color: var(--app-heading);
@@ -565,7 +565,7 @@ onMounted(() => {
   gap: 12px 14px;
   padding: 12px 14px;
   border: 0.5px solid var(--app-border);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   background:
     radial-gradient(90% 140% at 0% 0%, color-mix(in srgb, var(--status-tone) 9%, transparent) 0%, transparent 60%),
     var(--app-surface);
@@ -581,7 +581,7 @@ onMounted(() => {
   flex-shrink: 0;
   display: grid;
   place-items: center;
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   color: var(--status-tone);
   background: color-mix(in srgb, var(--status-tone) 13%, transparent);
   border: 0.5px solid color-mix(in srgb, var(--status-tone) 30%, transparent);
@@ -700,7 +700,7 @@ onMounted(() => {
   display: flex;
   gap: 4px;
   padding: 4px;
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   border: 0.5px solid var(--app-border);
   background: var(--app-surface);
   overflow-x: auto;
@@ -758,7 +758,7 @@ onMounted(() => {
 
 .edge-cfg__tab-tag {
   padding: 1px 5px;
-  border-radius: 4px;
+  border-radius: var(--radius-xs);
   font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
   font-size: 9px;
   font-weight: 700;
@@ -769,7 +769,7 @@ onMounted(() => {
 
 .edge-cfg__panel {
   border: 0.5px solid var(--app-border);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   background: var(--app-surface);
   padding: 18px;
   min-height: 320px;
@@ -811,7 +811,7 @@ onMounted(() => {
   display: inline-flex;
   align-items: center;
   padding: 3px 8px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   font-size: 11px;
   font-weight: 650;
   color: var(--app-text-muted);

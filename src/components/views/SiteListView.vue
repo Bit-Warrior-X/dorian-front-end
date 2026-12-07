@@ -1620,9 +1620,9 @@ onBeforeUnmount(() => {
 
 .sites-kicker {
   margin: 0 0 3px;
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
-  font-size: 10px;
-  letter-spacing: 0.1em;
+  font-family: var(--font-label);
+  font-size: var(--type-label);
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--dorian-viper-400, var(--app-accent));
 }
@@ -1704,7 +1704,7 @@ onBeforeUnmount(() => {
   height: 34px;
   padding: 0 12px 0 32px;
   border: 1px solid var(--app-input-border);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   font-size: 13px;
   background: var(--app-input-bg);
   color: var(--app-text);
@@ -1733,7 +1733,7 @@ onBeforeUnmount(() => {
 
 .sites-filter-field select {
   border: 1px solid var(--app-input-border);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   padding: 8px 11px;
   font-size: 13px;
   background: var(--app-input-bg);
@@ -1768,7 +1768,7 @@ onBeforeUnmount(() => {
   display: flex;
   flex-direction: column;
   min-height: 0;
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   border: 0.5px solid var(--app-border);
   background: var(--app-surface);
 }
@@ -2052,7 +2052,7 @@ onBeforeUnmount(() => {
 .sites-icon-btn {
   width: 30px;
   height: 30px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   border: 0.5px solid transparent;
   background: transparent;
   color: var(--app-text-muted);
@@ -2103,7 +2103,7 @@ onBeforeUnmount(() => {
   border: 0.5px solid var(--app-border-strong);
   background: var(--app-surface);
   color: var(--app-text);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   padding: 0 12px;
   font-size: 12px;
   font-weight: 600;
@@ -2138,7 +2138,7 @@ onBeforeUnmount(() => {
   min-width: 168px;
   background: var(--app-surface-solid);
   border: 0.5px solid var(--app-border-strong);
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   box-shadow: 0 14px 32px var(--app-shadow);
   padding: 4px;
   z-index: 50;
@@ -2153,7 +2153,7 @@ onBeforeUnmount(() => {
   width: 100%;
   text-align: left;
   padding: 8px 10px;
-  border-radius: 7px;
+  border-radius: var(--radius-md);
   border: none;
   background: transparent;
   font-size: 12.5px;
@@ -2211,7 +2211,7 @@ onBeforeUnmount(() => {
   width: 100%;
   max-width: 520px;
   background: var(--app-surface-solid);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   box-shadow: 0 24px 48px var(--app-shadow);
   border: 1px solid var(--app-border);
   padding: 20px;
@@ -2233,7 +2233,7 @@ onBeforeUnmount(() => {
 .edit-dirty-banner {
   margin: 0 0 12px;
   padding: 10px 12px;
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   border: 1px solid color-mix(in srgb, var(--dorian-warn, #e0a83f) 40%, var(--app-border));
   background: color-mix(in srgb, var(--dorian-warn, #e0a83f) 12%, transparent);
   color: var(--app-heading);
@@ -2309,7 +2309,7 @@ onBeforeUnmount(() => {
   gap: 6px;
   min-width: 0;
   padding: 7px 8px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   border: 1px solid var(--app-border);
   background: var(--app-surface-muted);
   color: var(--app-text-muted);
@@ -2348,7 +2348,7 @@ onBeforeUnmount(() => {
   width: 22px;
   height: 22px;
   flex-shrink: 0;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   border: 1px solid currentColor;
   font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
   font-size: 11px;
@@ -2374,7 +2374,7 @@ onBeforeUnmount(() => {
 .site-wizard-guide {
   margin-bottom: 14px;
   padding: 12px 14px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   border: 1px solid var(--app-border);
   background: var(--app-accent-soft);
   flex-shrink: 0;

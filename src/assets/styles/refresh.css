@@ -1,0 +1,294 @@
+/* =============================================================================
+   Modern refresh layer. Loaded last so it can refine the shared shell, cards and
+   controls without touching every view. Sizes, radii and colours come from
+   tokens.css; this file only applies them.
+   ============================================================================= */
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  /* Inter: straight-sided digits and a clearer "l" for IDs and IPs */
+  font-feature-settings: 'cv11', 'ss01', 'calt';
+}
+
+::selection {
+  background: color-mix(in srgb, var(--dorian-viper-400) 32%, transparent);
+}
+
+/* -------------------------------------------------------------------------- */
+/* Focus: one visible ring for keyboard users everywhere                        */
+/* -------------------------------------------------------------------------- */
+
+:where(a, button, [role='button'], [tabindex], summary):focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--app-accent) 75%, transparent);
+  outline-offset: 2px;
+}
+
+[data-theme] input:focus-visible,
+[data-theme] select:focus-visible,
+[data-theme] textarea:focus-visible {
+  outline: none;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Sidebar                                                                     */
+/* -------------------------------------------------------------------------- */
+
+.left-panel {
+  background: var(--app-sidebar-bg);
+  border-right: 0.5px solid var(--app-sidebar-border);
+}
+
+.panel-header h2,
+.panel-header .panel-header__wordmark {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.08em;
+}
+
+.panel-brand__sub {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+}
+
+.nav-group-label,
+.nav-subgroup-label {
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  padding-top: 18px;
+}
+
+.nav-group-label:first-child {
+  padding-top: 6px;
+}
+
+.nav-item a,
+.nav-subitem a {
+  border-radius: var(--radius-md);
+  transition: background var(--dur-fast) ease, color var(--dur-fast) ease;
+}
+
+.nav-item a {
+  font-size: 13.5px;
+  padding: 8px 10px;
+}
+
+.nav-item.active > a,
+.nav-item-parent.active:not(.open) > a {
+  box-shadow: inset 0 0 0 0.5px color-mix(in srgb, var(--nav-item-accent) 30%, transparent);
+}
+
+.panel-status {
+  font-family: var(--font-sans);
+  font-size: 12px;
+}
+
+.logout-button {
+  border-radius: var(--radius-md);
+}
+
+/* -------------------------------------------------------------------------- */
+/* Page header                                                                 */
+/* -------------------------------------------------------------------------- */
+
+.app-topbar__titles h1,
+.view-header h1 {
+  letter-spacing: var(--tracking-title);
+  font-weight: 650;
+}
+
+.menu-toggle-btn,
+.floating-toggle-btn,
+.panel-toggle-btn {
+  border-radius: var(--radius-md);
+  transition: background var(--dur-fast) ease, color var(--dur-fast) ease, border-color var(--dur-fast) ease;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Cards and panels                                                            */
+/* -------------------------------------------------------------------------- */
+
+.dash-panel,
+.dash-filter-bar,
+.dash-command,
+.content-card,
+.view-card,
+.analytics-card,
+.settings-card,
+.chart-card,
+.attack-chart-card,
+.attack-table-card,
+.dash-metric-card,
+.access-stat-card,
+.l4-kpi {
+  box-shadow: var(--app-shadow-md);
+}
+
+.dash-panel-head h3 {
+  letter-spacing: var(--tracking-tight);
+}
+
+/* KPI tiles: neutral border with a small status dot instead of a coloured edge */
+.dash-kpi,
+.l4-kpi,
+.access-stat-card,
+.dash-metric-card,
+.dash-threat-tile {
+  position: relative;
+  --kpi-tone: transparent;
+}
+
+.dash-kpi--ok, .l4-kpi--ok, .access-stat-card--ok, .dash-metric-card--ok { --kpi-tone: var(--dorian-viper-400); }
+.dash-kpi--danger, .l4-kpi--danger, .access-stat-card--danger, .dash-metric-card--danger { --kpi-tone: var(--dorian-danger); }
+.dash-kpi--warn, .l4-kpi--warn, .access-stat-card--warn, .dash-metric-card--warn { --kpi-tone: var(--dorian-warn); }
+.dash-kpi--info, .dash-kpi--total, .l4-kpi--total, .access-stat-card--info,
+.access-stat-card--total, .dash-metric-card--info { --kpi-tone: var(--dorian-l4); }
+
+.dash-kpi::after,
+.l4-kpi::after,
+.access-stat-card::after,
+.dash-metric-card::after,
+.dash-threat-tile::after {
+  content: '';
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--kpi-tone);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--kpi-tone) 18%, transparent);
+  pointer-events: none;
+}
+
+.dash-kpi__value,
+.l4-kpi__value,
+.access-stat-value,
+.dash-metric-value {
+  letter-spacing: -0.02em;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Form controls                                                               */
+/* -------------------------------------------------------------------------- */
+
+[data-theme] input:not([type='checkbox']):not([type='radio']):not([type='range']),
+[data-theme] select,
+[data-theme] textarea {
+  transition: border-color var(--dur-fast) ease, box-shadow var(--dur-fast) ease, background-color var(--dur-fast) ease;
+}
+
+[data-theme] input:not([type='checkbox']):not([type='radio']):not([type='range']):focus,
+[data-theme] select:focus,
+[data-theme] textarea:focus,
+[data-theme] .form-input:focus {
+  border-color: color-mix(in srgb, var(--app-accent) 70%, transparent) !important;
+  box-shadow: var(--app-focus-ring) !important;
+}
+
+/* One custom chevron for every native single select. Views set the `background`
+   shorthand in scoped styles, so the image needs !important to survive. */
+select:not([multiple]):not([size]) {
+  -webkit-appearance: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238b978f' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 10px center !important;
+  background-size: 12px 12px !important;
+  padding-right: 30px !important;
+  cursor: pointer;
+}
+
+.dash-select {
+  border-radius: var(--radius-md);
+}
+
+.dash-range-pills {
+  border-radius: var(--radius-md);
+  background: var(--app-input-bg);
+}
+
+/* -------------------------------------------------------------------------- */
+/* Buttons                                                                     */
+/* -------------------------------------------------------------------------- */
+
+.primary-btn,
+.btn-primary,
+.btn-secondary,
+.secondary-btn,
+.ghost-btn,
+.danger-btn,
+.apply-filter-btn,
+.apply-btn,
+.cancel-btn,
+.dialog-btn,
+.add-button,
+.export-button,
+.confirm-btn,
+.success-btn,
+.control-btn,
+.pagination-btn,
+.icon-btn,
+.icon-action-btn,
+.icon-danger-btn,
+.action-btn {
+  transition:
+    background-color var(--dur-fast) ease,
+    border-color var(--dur-fast) ease,
+    color var(--dur-fast) ease,
+    box-shadow var(--dur-fast) ease,
+    transform var(--dur-fast) var(--ease-out) !important;
+}
+
+.primary-btn,
+.btn-primary,
+.apply-filter-btn,
+.apply-btn,
+.add-button,
+.confirm-btn,
+.success-btn {
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.18) inset, 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+.primary-btn:active,
+.btn-primary:active,
+.secondary-btn:active,
+.btn-secondary:active,
+.add-button:active,
+.confirm-btn:active,
+.danger-btn:active {
+  transform: translateY(0.5px);
+}
+
+/* -------------------------------------------------------------------------- */
+/* Tables                                                                      */
+/* -------------------------------------------------------------------------- */
+
+.main-view .view-content table th,
+.main-view .view-content .servers-table th,
+.main-view .view-content .config-table th,
+.main-view .view-content .waf-table th,
+.main-view .view-content .list-table th {
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: var(--type-label);
+  letter-spacing: var(--tracking-label);
+  color: var(--app-text-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

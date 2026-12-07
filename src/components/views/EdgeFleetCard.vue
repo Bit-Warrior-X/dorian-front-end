@@ -350,7 +350,7 @@ const services = computed(() => {
   display: flex;
   flex-direction: column;
   min-width: 0;
-  border-radius: 14px;
+  border-radius: var(--radius-xl);
   border: 0.5px solid var(--app-border);
   background:
     radial-gradient(120% 70% at 0% 0%, color-mix(in srgb, var(--efc-tone) 9%, transparent) 0%, transparent 55%),
@@ -390,7 +390,7 @@ const services = computed(() => {
   position: relative;
   width: 38px;
   height: 38px;
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   display: grid;
   place-items: center;
   color: var(--efc-tone);
@@ -436,9 +436,9 @@ const services = computed(() => {
 .efc__tier {
   flex-shrink: 0;
   padding: 2px 7px;
-  border-radius: 5px;
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
-  font-size: 10px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-label);
+  font-size: var(--type-label);
   font-weight: 650;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -495,7 +495,7 @@ const services = computed(() => {
   height: 30px;
   display: grid;
   place-items: center;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   border: 0.5px solid transparent;
   background: transparent;
   color: var(--app-text-muted);
@@ -518,7 +518,7 @@ const services = computed(() => {
   z-index: 20;
   min-width: 180px;
   padding: 5px;
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   border: 0.5px solid var(--app-border-strong);
   background: var(--app-surface-elevated, var(--app-surface));
   box-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.55);
@@ -529,7 +529,7 @@ const services = computed(() => {
   width: 100%;
   padding: 7px 10px;
   border: 0;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: transparent;
   color: var(--app-text);
   font: inherit;
@@ -547,7 +547,7 @@ const services = computed(() => {
 .efc__net {
   margin: 0 14px;
   padding: 12px 12px 8px;
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   border: 0.5px solid var(--app-border);
   background: var(--app-surface-muted);
 }
@@ -648,7 +648,7 @@ const services = computed(() => {
   height: 100%;
   display: grid;
   place-items: center;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   border: 0.5px dashed var(--app-border-strong);
   font-size: 11.5px;
   color: var(--app-text-muted);
@@ -679,7 +679,7 @@ const services = computed(() => {
   gap: 9px;
   min-width: 0;
   padding: 9px 10px;
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   border: 0.5px solid var(--app-border);
   background: var(--app-surface-muted);
 }
@@ -781,7 +781,7 @@ const services = computed(() => {
   align-items: center;
   gap: 6px;
   padding: 4px 9px;
-  border-radius: 7px;
+  border-radius: var(--radius-md);
   font-size: 11.5px;
   font-weight: 600;
   color: var(--app-text);
@@ -804,7 +804,7 @@ const services = computed(() => {
   flex-shrink: 0;
   padding: 8px 13px;
   border: none;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   font: inherit;
   font-size: 12.5px;
   font-weight: 650;

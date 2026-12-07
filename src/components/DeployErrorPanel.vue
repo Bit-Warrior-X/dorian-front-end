@@ -84,7 +84,7 @@ const copyDetails = async () => {
 .deploy-error {
   margin: 0;
   padding: 12px 14px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: rgba(239, 68, 68, 0.12);
   border: 1px solid rgba(239, 68, 68, 0.35);
   color: #f87171;
@@ -111,7 +111,7 @@ const copyDetails = async () => {
   border: 1px solid rgba(248, 113, 113, 0.45);
   background: rgba(0, 0, 0, 0.18);
   color: #fecaca;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   padding: 4px 10px;
   font-size: var(--type-caption, 0.72rem);
   font-weight: 600;
@@ -128,7 +128,7 @@ const copyDetails = async () => {
   padding: 10px 12px;
   max-height: 220px;
   overflow: auto;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: rgba(0, 0, 0, 0.35);
   border: 1px solid rgba(248, 113, 113, 0.25);
   color: #fecaca;

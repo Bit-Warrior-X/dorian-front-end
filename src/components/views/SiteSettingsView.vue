@@ -1227,9 +1227,9 @@ onBeforeUnmount(() => {
 
 .cfg-kicker {
   margin: 0 0 3px;
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
-  font-size: 10px;
-  letter-spacing: 0.1em;
+  font-family: var(--font-label);
+  font-size: var(--type-label);
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--dorian-viper-400, var(--app-accent));
 }
@@ -1266,7 +1266,7 @@ onBeforeUnmount(() => {
 
 .cfg-site-picker select {
   border: 1px solid var(--app-input-border);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   padding: 9px 12px;
   font-size: 13.5px;
   background: var(--app-input-bg);
@@ -1309,7 +1309,7 @@ onBeforeUnmount(() => {
   gap: 12px 14px;
   padding: 12px 14px;
   border: 0.5px solid var(--app-border);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   background:
     radial-gradient(90% 140% at 0% 0%, color-mix(in srgb, var(--status-tone) 9%, transparent) 0%, transparent 60%),
     var(--app-surface);
@@ -1324,7 +1324,7 @@ onBeforeUnmount(() => {
   flex-shrink: 0;
   display: grid;
   place-items: center;
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   color: var(--status-tone);
   background: color-mix(in srgb, var(--status-tone) 13%, transparent);
   border: 0.5px solid color-mix(in srgb, var(--status-tone) 30%, transparent);
@@ -1440,7 +1440,7 @@ onBeforeUnmount(() => {
   display: flex;
   gap: 4px;
   padding: 4px;
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   border: 0.5px solid var(--app-border);
   background: var(--app-surface);
   overflow-x: auto;
@@ -1496,7 +1496,7 @@ onBeforeUnmount(() => {
 
 .cfg-panel {
   border: 0.5px solid var(--app-border);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   background: var(--app-surface);
   padding: 18px;
   min-height: 320px;
@@ -1510,9 +1510,9 @@ onBeforeUnmount(() => {
 
 .cfg-section-kicker {
   margin: 0;
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
-  font-size: 10px;
-  letter-spacing: 0.1em;
+  font-family: var(--font-label);
+  font-size: var(--type-label);
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--dorian-viper-400, var(--app-accent));
 }
@@ -1526,7 +1526,7 @@ onBeforeUnmount(() => {
 .cfg-metric {
   position: relative;
   padding: 13px 14px;
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   border: 0.5px solid var(--app-border);
   background:
     radial-gradient(120% 120% at 100% 0%, color-mix(in srgb, var(--metric-accent) 8%, transparent) 0%, transparent 55%),
@@ -1586,7 +1586,7 @@ onBeforeUnmount(() => {
 
 .cfg-section {
   padding: 14px 16px 16px;
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   border: 0.5px solid var(--app-border);
   background: var(--app-surface-muted);
 }
@@ -1787,7 +1787,7 @@ onBeforeUnmount(() => {
 .cfg-combobox input {
   width: 100%;
   padding: 8px 36px 8px 12px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   border: 0.5px solid var(--app-border);
   background: var(--app-surface);
   color: var(--app-heading);
@@ -1822,7 +1822,7 @@ onBeforeUnmount(() => {
   max-height: 220px;
   overflow: auto;
   padding: 4px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   border: 0.5px solid var(--app-border);
   background: var(--app-surface);
   box-shadow: 0 8px 24px color-mix(in srgb, #000 18%, transparent);
@@ -1834,7 +1834,7 @@ onBeforeUnmount(() => {
   text-align: left;
   padding: 8px 10px;
   border: 0;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: transparent;
   color: var(--app-heading);
   font-size: 12.5px;
@@ -1861,7 +1861,7 @@ onBeforeUnmount(() => {
   max-width: 560px;
   margin: 24px auto;
   padding: 24px;
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   border: 0.5px solid var(--app-border);
   background: var(--app-surface-muted);
   display: flex;
@@ -1893,7 +1893,7 @@ onBeforeUnmount(() => {
   display: inline-flex;
   align-items: center;
   width: fit-content;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   padding: 3px 8px;
   font-size: 11px;
   font-weight: 650;

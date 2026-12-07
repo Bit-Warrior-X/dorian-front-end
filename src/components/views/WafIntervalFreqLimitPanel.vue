@@ -657,7 +657,7 @@ watch(
 
 .secondary-btn {
   border: 1px solid var(--app-border-strong);
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   padding: 9px 14px;
   font-size: var(--type-base);
   font-weight: 600;
@@ -677,7 +677,7 @@ watch(
 
 .waf-table-wrapper {
   overflow: auto;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   border: 1px solid var(--app-border-strong);
   width: 100%;
   flex: 1;
@@ -734,7 +734,7 @@ watch(
   background: var(--app-surface-solid);
   width: 34px;
   height: 34px;
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -795,7 +795,7 @@ watch(
   width: min(720px, 100%);
   max-height: 80vh;
   background: var(--app-surface-solid);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   box-shadow: 0 20px 50px rgba(15, 23, 42, 0.3);
   display: flex;
   flex-direction: column;
@@ -827,7 +827,7 @@ watch(
   color: var(--app-text-secondary);
   width: 32px;
   height: 32px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   cursor: pointer;
   font-size: var(--type-section-title);
 }
@@ -869,7 +869,7 @@ watch(
 
 .form-input {
   border: 1px solid var(--app-border-strong);
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   padding: 10px 12px;
   font-size: var(--type-base);
   color: var(--app-heading);
@@ -953,7 +953,7 @@ watch(
   border: 1px solid rgba(46, 158, 108, 0.35);
   background: var(--app-accent-soft);
   color: var(--app-accent);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   padding: 4px 10px;
   font-size: var(--type-caption);
   font-weight: 600;
@@ -1006,7 +1006,7 @@ watch(
   background: var(--app-surface-elevated);
   color: var(--app-heading);
   padding: 8px 10px;
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   font-size: var(--type-base);
   cursor: pointer;
   text-align: left;

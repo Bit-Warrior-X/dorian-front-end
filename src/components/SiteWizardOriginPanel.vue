@@ -438,7 +438,7 @@ onBeforeUnmount(() => {
   gap: 12px;
   padding: 14px;
   border: 1px solid var(--app-border);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   background: var(--app-surface-solid);
 }
 
@@ -484,7 +484,7 @@ onBeforeUnmount(() => {
   align-items: end;
   padding: 12px;
   border: 1px dashed var(--app-border-strong);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   background: var(--app-surface-muted);
 }
 
@@ -509,7 +509,7 @@ onBeforeUnmount(() => {
   height: 38px;
   padding: 0 12px;
   border: 1px solid var(--app-border);
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   background: var(--app-surface-solid);
   color: var(--app-heading);
 }
@@ -518,7 +518,7 @@ onBeforeUnmount(() => {
   display: inline-flex;
   width: 100%;
   border: 1px solid var(--app-border);
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   overflow: hidden;
   background: var(--app-surface-solid);
 }
@@ -551,7 +551,7 @@ onBeforeUnmount(() => {
   margin: 0;
   padding: 16px;
   border: 1px dashed var(--app-border);
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   color: var(--app-text-muted);
   font-size: 13px;
   text-align: center;
@@ -559,7 +559,7 @@ onBeforeUnmount(() => {
 
 .sw-origin__table-wrap {
   border: 1px solid var(--app-border);
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   overflow: auto;
 }
 
@@ -594,7 +594,7 @@ onBeforeUnmount(() => {
   height: 30px;
   padding: 0 10px;
   border: 1px solid var(--app-border);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: transparent;
   color: var(--app-text-muted);
   font: inherit;
@@ -621,7 +621,7 @@ onBeforeUnmount(() => {
   align-items: center;
   padding: 12px;
   border: 1px solid var(--app-border);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   background: var(--app-surface-muted);
 }
 
@@ -741,7 +741,7 @@ onBeforeUnmount(() => {
   overflow-y: auto;
   padding: 6px;
   border: 1px solid var(--app-border-strong);
-  border-radius: 14px;
+  border-radius: var(--radius-xl);
   background: var(--app-surface-elevated, var(--app-surface-solid));
   box-shadow: 0 18px 40px -14px rgba(0, 0, 0, 0.55);
 }
@@ -754,7 +754,7 @@ onBeforeUnmount(() => {
   width: 100%;
   padding: 9px 10px;
   border: 0;
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   background: transparent;
   color: var(--app-text);
   font: inherit;

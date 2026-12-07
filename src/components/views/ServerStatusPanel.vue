@@ -1012,7 +1012,7 @@ onBeforeUnmount(() => {
   height: 36px;
   display: grid;
   place-items: center;
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   color: var(--dorian-viper-400, #3fbd85);
   background: color-mix(in srgb, var(--dorian-viper-400, #3fbd85) 13%, transparent);
   border: 0.5px solid color-mix(in srgb, var(--dorian-viper-400, #3fbd85) 30%, transparent);
@@ -1022,10 +1022,10 @@ onBeforeUnmount(() => {
 
 .cfg-head__kicker {
   margin: 0 0 2px;
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
-  font-size: 10px;
+  font-family: var(--font-label);
+  font-size: var(--type-label);
   font-weight: 650;
-  letter-spacing: 0.1em;
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--dorian-viper-400, var(--app-accent));
 }
@@ -1061,7 +1061,7 @@ onBeforeUnmount(() => {
   height: 28px;
   padding: 0 11px;
   border: 0;
-  border-radius: 7px;
+  border-radius: var(--radius-md);
   background: transparent;
   color: var(--app-text-muted);
   font: inherit;
@@ -1081,7 +1081,7 @@ onBeforeUnmount(() => {
   flex-direction: column;
   min-height: 0;
   border: 0.5px solid var(--app-border);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   background: var(--app-surface-muted);
   overflow: hidden;
 }
@@ -1222,7 +1222,7 @@ onBeforeUnmount(() => {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   padding: 6px 12px;
   font: inherit;
   font-size: 12px;
@@ -1264,7 +1264,7 @@ onBeforeUnmount(() => {
 .primary-btn {
   display: inline-flex;
   align-items: center;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   padding: 8px 12px;
   font-size: 12.5px;
   font-weight: 600;
@@ -1357,7 +1357,7 @@ onBeforeUnmount(() => {
 .host-snapshot__vital {
   min-width: 0;
   padding: 12px 12px 10px;
-  border-radius: 14px;
+  border-radius: var(--radius-xl);
   background: color-mix(in srgb, var(--app-bg) 72%, var(--app-surface-solid, var(--app-surface)));
 }
 

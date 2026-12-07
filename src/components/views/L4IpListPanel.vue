@@ -392,7 +392,7 @@ watch(() => props.serverId, loadEntries)
   height: 36px;
   display: grid;
   place-items: center;
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   color: var(--ipl-tone);
   background: color-mix(in srgb, var(--ipl-tone) 13%, transparent);
   border: 0.5px solid color-mix(in srgb, var(--ipl-tone) 30%, transparent);
@@ -402,10 +402,10 @@ watch(() => props.serverId, loadEntries)
 
 .cfg-head__kicker {
   margin: 0 0 2px;
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
-  font-size: 10px;
+  font-family: var(--font-label);
+  font-size: var(--type-label);
   font-weight: 650;
-  letter-spacing: 0.1em;
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--dorian-viper-400, var(--app-accent));
 }
@@ -438,7 +438,7 @@ watch(() => props.serverId, loadEntries)
 
 .ipl__ghost {
   padding: 8px 12px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   border: 0.5px solid var(--app-border-strong);
   background: transparent;
   color: var(--app-text-muted);
@@ -466,7 +466,7 @@ watch(() => props.serverId, loadEntries)
 
 .ipl__stat {
   padding: 11px 14px;
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   border: 0.5px solid var(--app-border);
   background: var(--app-surface-muted);
 }
@@ -491,7 +491,7 @@ watch(() => props.serverId, loadEntries)
 
 /* Table card */
 .ipl__table-card {
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   border: 0.5px solid var(--app-border);
   background: var(--app-surface-muted);
   overflow: hidden;
@@ -525,7 +525,7 @@ watch(() => props.serverId, loadEntries)
   width: 100%;
   box-sizing: border-box;
   padding: 7px 10px 7px 31px;
-  border-radius: 7px;
+  border-radius: var(--radius-md);
   border: 1px solid var(--app-input-border);
   background: var(--app-input-bg);
   color: var(--app-text);
@@ -552,7 +552,7 @@ watch(() => props.serverId, loadEntries)
   flex-shrink: 0;
   display: grid;
   place-items: center;
-  border-radius: 7px;
+  border-radius: var(--radius-md);
   border: 0.5px solid var(--app-border);
   background: var(--app-surface);
   color: var(--app-text-muted);
@@ -620,7 +620,7 @@ watch(() => props.serverId, loadEntries)
   display: inline-block;
   max-width: 320px;
   padding: 2px 8px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   font-size: 12px;
   color: var(--app-text);
   background: var(--app-surface);
@@ -640,7 +640,7 @@ watch(() => props.serverId, loadEntries)
   display: inline-grid;
   place-items: center;
   border: 0;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: transparent;
   color: var(--app-text-muted);
   cursor: pointer;
@@ -672,7 +672,7 @@ watch(() => props.serverId, loadEntries)
   display: grid;
   place-items: center;
   margin-bottom: 4px;
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   color: var(--app-text-muted);
   background: var(--app-surface);
   border: 0.5px solid var(--app-border);
@@ -700,7 +700,7 @@ watch(() => props.serverId, loadEntries)
   flex-direction: column;
   gap: 14px;
   padding: 18px;
-  border-radius: 14px;
+  border-radius: var(--radius-xl);
   border: 0.5px solid var(--app-border-strong);
   background: var(--app-surface-solid, var(--app-surface));
   box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.7);
@@ -731,7 +731,7 @@ watch(() => props.serverId, loadEntries)
 
 .ipl-dialog__field input {
   padding: 9px 11px;
-  border-radius: 7px;
+  border-radius: var(--radius-md);
   border: 1px solid var(--app-input-border);
   background: var(--app-input-bg);
   color: var(--app-text);

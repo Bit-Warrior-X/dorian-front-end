@@ -739,7 +739,7 @@ onBeforeUnmount(() => {
 .content-card {
   background: rgba(255, 255, 255, 0.9);
   backdrop-filter: blur(20px);
-  border-radius: 16px;
+  border-radius: var(--radius-xl);
   padding: 28px;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(255, 255, 255, 0.5);
   border: 1px solid rgba(226, 232, 240, 0.8);
@@ -799,7 +799,7 @@ onBeforeUnmount(() => {
 .filter-field input,
 .filter-field select {
   border: 1px solid rgba(226, 232, 240, 0.9);
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   padding: 10px 12px;
   font-size: var(--type-base);
   background: white;
@@ -842,7 +842,7 @@ onBeforeUnmount(() => {
 .icon-danger-btn {
   width: 34px;
   height: 34px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   border: 1px solid rgba(239, 68, 68, 0.6);
   background: rgba(254, 242, 242, 0.9);
   color: #b91c1c;
@@ -911,7 +911,7 @@ onBeforeUnmount(() => {
   color: #475569;
   width: 32px;
   height: 32px;
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   cursor: pointer;
   display: inline-flex;
   align-items: center;
@@ -945,7 +945,7 @@ onBeforeUnmount(() => {
 .dialog-field input,
 .dialog-field select {
   border: 1px solid rgba(226, 232, 240, 0.9);
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   padding: 10px 12px;
   font-size: var(--type-base);
   background: white;
@@ -1016,7 +1016,7 @@ onBeforeUnmount(() => {
 }
 
 .table-wrap {
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   border: 1px solid rgba(226, 232, 240, 0.9);
   overflow: hidden;
 }

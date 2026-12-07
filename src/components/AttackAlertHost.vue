@@ -197,7 +197,7 @@ onBeforeUnmount(() => {
   width: min(460px, 100%);
   padding: 22px;
   border: 1px solid var(--app-border);
-  border-radius: 16px;
+  border-radius: var(--radius-xl);
   background: var(--app-surface-solid, var(--app-surface));
   box-shadow: 0 24px 70px rgba(0, 0, 0, 0.35);
 }
@@ -232,7 +232,7 @@ onBeforeUnmount(() => {
 .attack-alert__secondary {
   height: 36px;
   padding: 0 14px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   cursor: pointer;
   font: inherit;
 }

@@ -649,10 +649,10 @@ onUnmounted(stopCertPoll)
 
 .origin-kicker {
   margin: 0 0 3px;
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
-  font-size: 10px;
+  font-family: var(--font-label);
+  font-size: var(--type-label);
   font-weight: 650;
-  letter-spacing: 0.1em;
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--dorian-viper-400, var(--app-accent));
 }
@@ -684,7 +684,7 @@ onUnmounted(stopCertPoll)
 .summary-chip {
   min-width: 112px;
   padding: 9px 12px;
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   border: 0.5px solid var(--app-border);
   background: var(--app-surface-muted);
   display: flex;
@@ -726,7 +726,7 @@ onUnmounted(stopCertPoll)
 .origin-card {
   display: flex;
   flex-direction: column;
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   border: 0.5px solid var(--app-border);
   background: var(--app-surface-muted);
   overflow: hidden;
@@ -759,7 +759,7 @@ onUnmounted(stopCertPoll)
   justify-content: center;
   width: 26px;
   height: 26px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: color-mix(in srgb, var(--dorian-viper-400, #3fbd85) 13%, transparent);
   border: 0.5px solid color-mix(in srgb, var(--dorian-viper-400, #3fbd85) 30%, transparent);
   color: var(--dorian-viper-400, var(--app-accent));
@@ -791,8 +791,8 @@ onUnmounted(stopCertPoll)
   background: color-mix(in srgb, var(--dorian-warn, #e0a83f) 13%, transparent);
   border: 0.5px solid color-mix(in srgb, var(--dorian-warn, #e0a83f) 30%, transparent);
   color: var(--dorian-warn, #e0a83f);
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
-  font-size: 10px;
+  font-family: var(--font-label);
+  font-size: var(--type-label);
   font-weight: 650;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -841,7 +841,7 @@ onUnmounted(stopCertPoll)
   display: flex;
   align-items: stretch;
   border: 1px solid var(--app-input-border);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: var(--app-input-bg);
   overflow: hidden;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
@@ -878,7 +878,7 @@ onUnmounted(stopCertPoll)
 
 .form-field textarea {
   border: 1px solid var(--app-input-border);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   padding: 10px 12px;
   font-size: 12px;
   color: var(--app-text);
@@ -916,7 +916,7 @@ onUnmounted(stopCertPoll)
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px;
   padding: 12px 14px;
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   background: var(--app-surface);
   border: 0.5px solid var(--app-border);
 }
@@ -935,7 +935,7 @@ onUnmounted(stopCertPoll)
 
 .ssl-status-bar__error {
   padding: 8px 10px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: rgba(225, 82, 65, 0.08);
   color: #e15241;
   word-break: break-word;
@@ -967,7 +967,7 @@ onUnmounted(stopCertPoll)
   align-items: center;
   width: fit-content;
   padding: 3px 8px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
   font-size: 11px;
   font-weight: 650;
@@ -1028,7 +1028,7 @@ onUnmounted(stopCertPoll)
   gap: 4px;
   min-height: 76px;
   padding: 12px 14px;
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   border: 0.5px solid var(--app-border);
   background: var(--app-surface);
   color: var(--app-text);
@@ -1070,7 +1070,7 @@ onUnmounted(stopCertPoll)
 
 .subpanel {
   padding: 14px;
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   border: 0.5px solid var(--app-border);
   background: var(--app-surface);
 }
@@ -1086,7 +1086,7 @@ onUnmounted(stopCertPoll)
   flex-wrap: wrap;
   gap: 3px;
   padding: 3px;
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   border: 0.5px solid var(--app-border);
   background: var(--app-surface-muted);
 }
@@ -1095,7 +1095,7 @@ onUnmounted(stopCertPoll)
   border: 0;
   background: transparent;
   color: var(--app-text-muted);
-  border-radius: 7px;
+  border-radius: var(--radius-md);
   padding: 6px 12px;
   font-size: 12.5px;
   font-weight: 600;

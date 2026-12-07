@@ -2391,7 +2391,7 @@ defineExpose({ refresh })
   position: relative;
   min-width: 0;
   padding: 13px 14px;
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   border: 0.5px solid var(--app-border);
   background:
     radial-gradient(120% 120% at 100% 0%, color-mix(in srgb, var(--metric-accent) 8%, transparent) 0%, transparent 55%),
@@ -2458,7 +2458,7 @@ defineExpose({ refresh })
 .cfg-section {
   min-width: 0;
   padding: 14px 16px 16px;
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   border: 0.5px solid var(--app-border);
   background: var(--app-surface-muted);
 }
@@ -2600,7 +2600,7 @@ defineExpose({ refresh })
   margin: 0;
   padding: 10px 14px;
   border: 0.5px solid var(--app-border);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   background: var(--app-surface-muted);
   color: var(--app-text);
   font-size: 12.5px;
@@ -2647,7 +2647,7 @@ defineExpose({ refresh })
   margin: 0;
   padding: 9px 14px;
   border: 0.5px solid var(--app-border);
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   background: var(--app-surface);
   color: var(--app-text);
   font: inherit;
@@ -2731,7 +2731,7 @@ defineExpose({ refresh })
 .protect-option__tag {
   flex: none;
   padding: 3px 8px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   font-size: 11px;
   font-weight: 650;
   color: var(--dorian-viper-400, #3fbd85);
@@ -2761,7 +2761,7 @@ defineExpose({ refresh })
   margin: 0;
   padding: 9px 12px 9px 14px;
   border: 0.5px solid var(--app-border);
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   background: var(--app-surface);
   color: var(--app-text);
   font: inherit;
@@ -2889,7 +2889,7 @@ defineExpose({ refresh })
   gap: 10px;
   padding: 12px 14px 14px;
   border: 0.5px solid var(--app-border);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   background: var(--app-surface, color-mix(in srgb, var(--app-surface, #111) 72%, transparent));
 }
 
@@ -3010,7 +3010,7 @@ defineExpose({ refresh })
   width: 32px;
   height: 32px;
   border: none;
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   background: transparent;
   color: var(--app-text-muted);
   font-size: 16px;
@@ -3044,7 +3044,7 @@ defineExpose({ refresh })
   align-items: center;
   gap: 8px;
   padding: 22px 16px 20px;
-  border-radius: 14px;
+  border-radius: var(--radius-xl);
   text-align: center;
 }
 
@@ -3099,7 +3099,7 @@ defineExpose({ refresh })
   justify-content: space-between;
   gap: 8px;
   padding: 12px 14px;
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   border: 1px solid var(--app-border);
   background: var(--app-surface-muted, transparent);
 }
@@ -3153,7 +3153,7 @@ defineExpose({ refresh })
 
 .protect-test-why-card {
   padding: 12px 14px;
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   border: 1px solid color-mix(in srgb, var(--dorian-danger, #e85d5d) 28%, var(--app-border));
   background: color-mix(in srgb, var(--dorian-danger, #e85d5d) 6%, transparent);
 }
@@ -3272,7 +3272,7 @@ defineExpose({ refresh })
   min-width: 0;
   padding: 10px 12px;
   border: 1px solid var(--app-border);
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   background: var(--app-surface-muted, transparent);
 }
 
@@ -3318,7 +3318,7 @@ defineExpose({ refresh })
   gap: 10px;
   align-items: start;
   padding: 8px 10px;
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   background: var(--app-surface-muted, color-mix(in srgb, var(--app-surface, #111) 88%, transparent));
 }
 
@@ -3373,7 +3373,7 @@ defineExpose({ refresh })
 .protect-test-notes-box {
   padding: 12px 14px;
   border: 0.5px solid var(--app-border);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   background: var(--app-surface-muted, transparent);
 }
 

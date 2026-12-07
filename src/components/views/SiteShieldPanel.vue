@@ -2063,7 +2063,7 @@ watch(activeSection, loadSection)
   gap: 8px 12px;
   margin: 0;
   padding: 11px 14px;
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   font-size: 12.5px;
   line-height: 1.4;
 }
@@ -2094,7 +2094,7 @@ watch(activeSection, loadSection)
   margin: 0;
   padding: 10px 12px;
   border: 0.5px solid color-mix(in srgb, var(--dorian-l4, #6b9fd4) 35%, var(--app-border));
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   background: color-mix(in srgb, var(--dorian-l4, #6b9fd4) 8%, transparent);
   color: var(--app-text);
   font-size: 12.5px;
@@ -2141,7 +2141,7 @@ watch(activeSection, loadSection)
   min-width: 0;
   padding: 14px 16px 16px;
   border: 0.5px solid var(--app-border);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   background: var(--app-surface-muted, color-mix(in srgb, var(--app-surface, #111) 88%, transparent));
 }
 
@@ -2189,7 +2189,7 @@ watch(activeSection, loadSection)
   align-items: center;
   padding: 10px 12px;
   border: 0.5px solid var(--app-border);
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   background: var(--app-surface, color-mix(in srgb, var(--app-surface, #111) 70%, transparent));
   transition: border-color 0.15s ease, background 0.15s ease;
 }
@@ -2270,7 +2270,7 @@ watch(activeSection, loadSection)
   min-height: 32px;
   padding: 0 4px 0 10px;
   border: 0.5px solid var(--app-border);
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   background: var(--app-surface, transparent);
   color: var(--app-text-muted);
   font-size: 12px;
@@ -2291,10 +2291,10 @@ watch(activeSection, loadSection)
 
 .shield-section__label {
   margin: 2px 0 0;
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
-  font-size: 10px;
+  font-family: var(--font-label);
+  font-size: var(--type-label);
   font-weight: 650;
-  letter-spacing: 0.06em;
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--app-text-muted);
 }
@@ -2369,7 +2369,7 @@ watch(activeSection, loadSection)
   gap: 3px;
   padding: 3px;
   border: 0.5px solid var(--app-border);
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   background: var(--app-surface-muted, var(--app-surface, transparent));
   width: fit-content;
 }
@@ -2387,7 +2387,7 @@ watch(activeSection, loadSection)
   min-height: var(--btn-height-sm, 28px);
   padding: 6px 12px;
   border: 0 !important;
-  border-radius: 7px;
+  border-radius: var(--radius-md);
   background: transparent !important;
   color: var(--app-text-muted) !important;
   font-size: var(--btn-font-size-sm, 12px);
@@ -2451,7 +2451,7 @@ watch(activeSection, loadSection)
 .shield-cli__in input {
   padding: 8px 10px;
   border: 0.5px solid var(--app-border);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: var(--app-surface, color-mix(in srgb, var(--app-surface, #111) 70%, transparent));
   color: var(--app-heading);
   font: inherit;
@@ -2511,7 +2511,7 @@ watch(activeSection, loadSection)
   gap: 12px;
   padding: 10px 12px;
   border: 0.5px solid var(--app-border);
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   background: var(--app-surface, color-mix(in srgb, var(--app-surface, #111) 88%, transparent));
 }
 
@@ -2542,7 +2542,7 @@ watch(activeSection, loadSection)
 .shield-answer {
   margin: 0;
   padding: 12px 14px;
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   border: 0.5px solid var(--app-border);
   background: var(--app-surface, color-mix(in srgb, var(--app-surface, #111) 88%, transparent));
   font-size: 13px;
@@ -2557,7 +2557,7 @@ watch(activeSection, loadSection)
   min-height: 120px;
   max-height: 240px;
   overflow: auto;
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   border: 0.5px solid var(--app-border);
   background: color-mix(in srgb, var(--app-surface, #111) 70%, #000 30%);
   color: var(--app-heading);

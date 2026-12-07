@@ -210,7 +210,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
   flex-direction: column;
   gap: 16px;
   padding: 18px 18px 16px;
-  border-radius: 14px;
+  border-radius: var(--radius-xl);
   border: 0.5px solid var(--app-border-strong, var(--app-border));
   background: var(--app-surface-solid, var(--app-surface));
   box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.45);
@@ -231,10 +231,10 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
   height: 24px;
   padding: 0 8px;
   border-radius: 999px;
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
-  font-size: 10px;
+  font-family: var(--font-label);
+  font-size: var(--type-label);
   font-weight: 650;
-  letter-spacing: 0.06em;
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
 }
 
@@ -275,7 +275,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
   width: 32px;
   height: 32px;
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: transparent;
   color: var(--app-text-muted);
   cursor: pointer;
@@ -296,7 +296,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
   gap: 10px;
   margin: 0;
   padding: 12px 14px;
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   background: var(--app-surface-muted, color-mix(in srgb, var(--app-border) 55%, transparent));
 }
 
@@ -373,7 +373,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
   flex: none;
   padding: 8px 14px;
   border: 0.5px solid var(--app-border);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: var(--app-surface-muted, transparent);
   color: var(--app-heading);
   font: inherit;

@@ -176,7 +176,7 @@ watch(() => props.serverId, () => {
 .edge-nic {
   padding: 12px 14px 6px;
   border: 0.5px solid var(--app-border);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   background: var(--app-surface-muted);
 }
 

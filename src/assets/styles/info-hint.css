@@ -44,7 +44,7 @@
   min-width: 220px;
   max-width: min(360px, calc(100vw - 16px));
   padding: 12px 14px;
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   background: var(--app-tooltip-bg);
   color: var(--app-tooltip-text);
   border: 1px solid var(--app-tooltip-border);

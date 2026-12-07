@@ -69,7 +69,7 @@ watch(
   gap: 10px;
   margin: 0 0 14px;
   padding: 9px 14px;
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   font-size: 13px;
   color: var(--app-text);
   background: color-mix(in srgb, var(--banner-tone) 10%, var(--app-surface));

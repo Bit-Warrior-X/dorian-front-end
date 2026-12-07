@@ -10,6 +10,7 @@
 .main-view .view-header h1 {
   font-size: var(--type-page-title);
   font-weight: 600;
+  letter-spacing: var(--tracking-title);
   line-height: 1.25;
   margin: 0;
 }
@@ -47,7 +48,8 @@
 .main-view .settings-card h2,
 .main-view .settings-card h3 {
   font-size: var(--type-section-title) !important;
-  font-weight: 500;
+  font-weight: 600;
+  letter-spacing: var(--tracking-tight);
   line-height: 1.35;
 }
 
@@ -79,8 +81,8 @@
 .main-view .view-content .form-group label,
 .main-view .view-content .field-label {
   font-size: var(--type-label) !important;
-  font-family: var(--font-mono) !important;
-  letter-spacing: 0.06em;
+  font-family: var(--font-label) !important;
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   font-weight: 500;
 }
@@ -111,7 +113,7 @@
 .main-view .view-content .waf-table th,
 .main-view .view-content .list-table th {
   font-size: var(--type-caption);
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
   letter-spacing: 0.04em;
   text-transform: uppercase;
   font-weight: 500;

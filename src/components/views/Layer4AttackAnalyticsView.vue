@@ -1001,21 +1001,21 @@ onBeforeUnmount(() => {
   flex-direction: column;
   gap: 6px;
   padding: 14px 16px;
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   border: 0.5px solid var(--app-border);
   background: var(--app-surface);
   min-width: 0;
 }
 
-.l4-kpi--ok { border-top: 2px solid var(--dorian-viper-500, #2e9e6c); }
-.l4-kpi--danger { border-top: 2px solid var(--dorian-danger, #e15241); }
-.l4-kpi--warn { border-top: 2px solid var(--dorian-warn, #e0a83f); }
-.l4-kpi--total { border-top: 2px solid #6b9fd4; }
+.l4-kpi--ok { --kpi-tone: var(--dorian-viper-500, #2e9e6c); }
+.l4-kpi--danger { --kpi-tone: var(--dorian-danger, #e15241); }
+.l4-kpi--warn { --kpi-tone: var(--dorian-warn, #e0a83f); }
+.l4-kpi--total { --kpi-tone: #6b9fd4; }
 
 .l4-kpi__label {
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
-  font-size: 10px;
-  letter-spacing: 0.06em;
+  font-family: var(--font-label);
+  font-size: var(--type-label);
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--app-text-muted);
 }
@@ -1066,7 +1066,7 @@ onBeforeUnmount(() => {
 .l4-chart-readout__swatch {
   width: 8px;
   height: 28px;
-  border-radius: 4px;
+  border-radius: var(--radius-xs);
   flex-shrink: 0;
 }
 
@@ -1079,8 +1079,8 @@ onBeforeUnmount(() => {
 }
 
 .l4-chart-readout__label {
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
-  font-size: 10px;
+  font-family: var(--font-label);
+  font-size: var(--type-label);
   letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--app-text-muted);
@@ -1145,7 +1145,7 @@ onBeforeUnmount(() => {
   flex-direction: column;
   gap: 4px;
   padding: 14px 16px;
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   border: 0.5px solid var(--app-border);
   background:
     linear-gradient(180deg, color-mix(in srgb, var(--dorian-danger, #e15241) 6%, transparent) 0%, transparent 70%),
@@ -1153,9 +1153,9 @@ onBeforeUnmount(() => {
 }
 
 .l4-attack-summary__label {
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
-  font-size: 10px;
-  letter-spacing: 0.06em;
+  font-family: var(--font-label);
+  font-size: var(--type-label);
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--app-text-muted);
 }
@@ -1304,7 +1304,7 @@ onBeforeUnmount(() => {
 }
 
 .ip-table th {
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
+  font-family: var(--font-label);
   font-size: var(--type-label);
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -1506,7 +1506,7 @@ onBeforeUnmount(() => {
 .dialog-content {
   background: var(--app-surface-solid);
   border: 1px solid var(--app-border-strong);
-  border-radius: 16px;
+  border-radius: var(--radius-xl);
   box-shadow: 0 20px 60px var(--app-shadow);
   width: 90%;
   max-width: 500px;
@@ -1555,7 +1555,7 @@ onBeforeUnmount(() => {
 .dialog-input {
   padding: 10px 12px;
   border: 1px solid var(--app-input-border);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   font-size: var(--type-base);
   outline: none;
   background: var(--app-input-bg);
@@ -1576,7 +1576,7 @@ onBeforeUnmount(() => {
 .dialog-btn {
   padding: 8px 16px;
   border: none;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   font-size: var(--type-base);
   font-weight: 600;
   cursor: pointer;

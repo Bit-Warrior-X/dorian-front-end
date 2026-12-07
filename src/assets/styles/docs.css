@@ -87,7 +87,7 @@
 .docs-callout {
   margin: 0 0 18px;
   padding: 12px 14px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   border: 0.5px solid var(--app-border);
   background: var(--app-surface-muted, var(--app-bg));
 }
@@ -128,7 +128,7 @@
 .docs-code {
   margin: 0 0 18px;
   padding: 12px 14px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   border: 0.5px solid var(--app-border);
   background: var(--app-bg);
   overflow-x: auto;
@@ -184,7 +184,7 @@
   gap: 8px;
   margin-bottom: 16px;
   padding: 10px 12px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   border: 0.5px solid var(--app-border);
   background: var(--app-surface-muted, var(--app-bg));
   font-size: var(--type-caption);
@@ -212,7 +212,7 @@
   gap: 8px;
   margin: 0;
   padding: 14px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   border: 0.5px solid var(--app-border);
   background: var(--app-surface-muted, var(--app-bg));
 }
@@ -233,7 +233,7 @@
   justify-content: center;
   width: 28px;
   height: 28px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   border: 0.5px solid var(--app-border-strong);
   background: var(--app-surface-elevated, var(--app-surface));
   color: var(--app-heading);
@@ -287,7 +287,7 @@
 
 .docs-concept {
   padding: 12px 14px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   border: 0.5px solid var(--app-border);
   background: var(--app-surface-muted, var(--app-bg));
 }
@@ -360,7 +360,7 @@
   overflow-x: auto;
   margin: 0 0 14px;
   border: 0.5px solid var(--app-border);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
 }
 
 .docs-table {
@@ -379,7 +379,7 @@
 }
 
 .docs-table th {
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
+  font-family: var(--font-label);
   font-size: 11px;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -404,7 +404,7 @@
 
 .docs-faq__item {
   border: 0.5px solid var(--app-border);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   padding: 10px 12px;
   background: var(--app-surface-muted, var(--app-bg));
 }

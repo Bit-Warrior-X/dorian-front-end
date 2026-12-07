@@ -700,7 +700,7 @@ onMounted(loadSiteList)
   gap: 12px;
   align-items: center;
   padding: 4px 6px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
 }
 
 .url-bar-row--btn {
@@ -799,9 +799,9 @@ onMounted(loadSiteList)
   top: 0;
   z-index: 1;
   background: var(--app-surface);
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
-  font-size: 10px;
-  letter-spacing: 0.06em;
+  font-family: var(--font-label);
+  font-size: var(--type-label);
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--app-text-muted);
 }
@@ -869,7 +869,7 @@ onMounted(loadSiteList)
   align-items: center;
   height: 22px;
   padding: 0 8px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   border: 0.5px solid color-mix(in srgb, var(--dorian-danger, #e15241) 35%, var(--app-border));
   background: color-mix(in srgb, var(--dorian-danger, #e15241) 9%, transparent);
   color: var(--app-heading);
@@ -887,9 +887,9 @@ onMounted(loadSiteList)
 
 .shield-an__dry {
   margin-left: 6px;
-  font-family: var(--font-mono, ui-monospace, monospace);
-  font-size: 10px;
-  letter-spacing: 0.06em;
+  font-family: var(--font-label);
+  font-size: var(--type-label);
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--app-text-muted);
 }
@@ -936,7 +936,7 @@ onMounted(loadSiteList)
   height: 34px;
   padding: 0 10px 0 32px;
   border: 0.5px solid var(--app-border-strong);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: var(--app-surface);
   color: var(--app-heading);
   font: inherit;
@@ -961,7 +961,7 @@ onMounted(loadSiteList)
   height: 28px;
   padding: 0 12px;
   border: 0;
-  border-radius: 7px;
+  border-radius: var(--radius-md);
   background: transparent;
   color: var(--app-text-secondary);
   font: inherit;
@@ -1017,7 +1017,7 @@ onMounted(loadSiteList)
   gap: 12px;
   padding: 10px 12px;
   border: 0.5px solid var(--app-border);
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   background: var(--app-surface);
 }
 

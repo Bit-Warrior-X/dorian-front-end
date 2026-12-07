@@ -160,10 +160,11 @@ const copyDetails = async () => {
   position: relative;
   overflow: hidden;
   width: min(360px, calc(100vw - 32px));
-  border-radius: 8px;
+  border-radius: var(--radius-lg);
   background: var(--app-surface-elevated, var(--app-surface-solid));
-  border: 0.5px solid var(--app-border);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+  border: 0.5px solid var(--app-border-strong);
+  box-shadow: var(--app-shadow-lg);
+  backdrop-filter: blur(12px);
   color: var(--app-text);
 }
 
@@ -172,7 +173,7 @@ const copyDetails = async () => {
   left: 0;
   top: 0;
   bottom: 0;
-  width: 3px;
+  width: 0;
   background: var(--toast-accent);
 }
 
@@ -190,7 +191,7 @@ const copyDetails = async () => {
   justify-content: center;
   width: 28px;
   height: 28px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   border: 0.5px solid color-mix(in srgb, var(--toast-accent) 35%, transparent);
   background: var(--toast-accent-soft);
   color: var(--toast-accent-fg);
@@ -215,10 +216,10 @@ const copyDetails = async () => {
 }
 
 .toast__kind {
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
-  font-size: 10px;
+  font-family: var(--font-label);
+  font-size: var(--type-label);
   font-weight: 600;
-  letter-spacing: 0.1em;
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--toast-accent-fg);
 }
@@ -255,7 +256,7 @@ const copyDetails = async () => {
   border: 0.5px solid var(--app-border);
   background: var(--app-surface-hover, rgba(255, 255, 255, 0.04));
   color: var(--app-text-muted);
-  border-radius: 5px;
+  border-radius: var(--radius-sm);
   padding: 2px 8px;
   font-size: 10px;
   font-weight: 650;
@@ -273,7 +274,7 @@ const copyDetails = async () => {
   padding: 8px 10px;
   max-height: 9rem;
   overflow: auto;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: rgba(0, 0, 0, 0.28);
   border: 0.5px solid var(--app-border);
   color: var(--app-text-muted);
@@ -292,7 +293,7 @@ const copyDetails = async () => {
   align-items: center;
   justify-content: center;
   border: 0.5px solid transparent;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: transparent;
   color: var(--app-text-muted);
   cursor: pointer;

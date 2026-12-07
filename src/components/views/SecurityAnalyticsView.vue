@@ -932,7 +932,7 @@ onBeforeUnmount(() => {
 .world-map {
   width: 100%;
   height: fit-content;
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   border: 1px solid var(--app-border);
   background: var(--app-surface-muted);
   padding: 12px;
@@ -958,7 +958,7 @@ onBeforeUnmount(() => {
   position: absolute;
   z-index: 5;
   padding: 6px 10px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: rgba(15, 23, 42, 0.92);
   color: #f8fafc;
   font-size: var(--type-caption);
@@ -987,7 +987,7 @@ onBeforeUnmount(() => {
 }
 
 .ip-table th {
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
+  font-family: var(--font-label);
   font-size: var(--type-label);
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -1107,7 +1107,7 @@ onBeforeUnmount(() => {
 .l7-attack-summary__card {
   padding: 14px 16px;
   border: 1px solid var(--app-border);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   background: var(--app-surface);
 }
 
@@ -1150,7 +1150,7 @@ onBeforeUnmount(() => {
   width: 100%;
   padding: 10px 12px;
   border: 1px solid var(--app-border);
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   background: color-mix(in srgb, var(--app-surface) 88%, transparent);
   color: inherit;
   font: inherit;

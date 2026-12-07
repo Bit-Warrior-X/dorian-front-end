@@ -67,7 +67,7 @@ const isDark = theme.isDark
   width: 40px;
   height: 40px;
   padding: 0;
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   border: 1px solid var(--app-border, rgba(226, 232, 240, 0.9));
   background: var(--app-surface-solid, #fff);
   color: var(--app-text, #1f2937);
@@ -90,7 +90,7 @@ const isDark = theme.isDark
 .theme-toggle.icon-btn {
   width: 32px;
   height: 32px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   border: 0.5px solid var(--app-border-strong);
   background: var(--app-surface);
   color: var(--app-text-muted);
@@ -136,7 +136,7 @@ const isDark = theme.isDark
   width: 100%;
   height: auto;
   padding: 12px 16px;
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   background: rgba(255, 255, 255, 0.08);
   border-color: rgba(255, 255, 255, 0.15);
   color: rgba(255, 255, 255, 0.9);

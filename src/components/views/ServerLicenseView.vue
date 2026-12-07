@@ -434,9 +434,9 @@ onMounted(() => {
 
 .dash-kicker {
   margin: 0 0 4px;
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
-  font-size: 10px;
-  letter-spacing: 0.08em;
+  font-family: var(--font-label);
+  font-size: var(--type-label);
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--app-text-muted);
 }
@@ -457,7 +457,7 @@ onMounted(() => {
   gap: 14px;
   align-items: stretch;
   padding: 14px 16px;
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   border: 0.5px solid var(--app-border);
   background:
     radial-gradient(ellipse at 0% 0%, color-mix(in srgb, var(--dorian-viper-400, var(--app-accent)) 12%, transparent) 0%, transparent 55%),
@@ -475,7 +475,7 @@ onMounted(() => {
   --icon-tone: var(--dorian-l4, #6b9fd4);
   width: 48px;
   height: 48px;
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   display: inline-grid;
   place-items: center;
   color: var(--icon-tone);
@@ -496,9 +496,9 @@ onMounted(() => {
 
 .license-command__kicker {
   margin: 0 0 2px;
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
-  font-size: 10px;
-  letter-spacing: 0.06em;
+  font-family: var(--font-label);
+  font-size: var(--type-label);
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--app-text-muted);
 }
@@ -530,7 +530,7 @@ onMounted(() => {
   flex-direction: column;
   justify-content: center;
   padding: 11px 12px 11px 14px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   border: 0.5px solid var(--app-border);
   background: var(--app-surface-muted);
   min-width: 0;
@@ -538,14 +538,16 @@ onMounted(() => {
 }
 
 .license-kpi::before {
+  /* status dot (was a coloured side bar) */
   content: '';
   position: absolute;
-  left: 0;
-  top: 10px;
-  bottom: 10px;
-  width: 2px;
-  border-radius: 2px;
+  top: 14px;
+  right: 14px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
   background: var(--kpi-tone);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--kpi-tone) 18%, transparent);
 }
 
 .license-kpi.tone-signal { --kpi-tone: var(--dorian-viper-400, var(--app-accent)); }
@@ -587,10 +589,10 @@ onMounted(() => {
 .license-fleet__table th {
   padding: 8px 10px;
   text-align: left;
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
-  font-size: 10px;
+  font-family: var(--font-label);
+  font-size: var(--type-label);
   font-weight: 500;
-  letter-spacing: 0.06em;
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--app-text-muted);
   border-bottom: 0.5px solid var(--app-border);
@@ -678,9 +680,9 @@ onMounted(() => {
 
 .license-kpi__label {
   display: block;
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
-  font-size: 10px;
-  letter-spacing: 0.06em;
+  font-family: var(--font-label);
+  font-size: var(--type-label);
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--app-text-muted);
   margin-bottom: 4px;
@@ -731,7 +733,7 @@ onMounted(() => {
 .license-panel-icon {
   width: 20px;
   height: 20px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   display: inline-grid;
   place-items: center;
   color: var(--dorian-viper-400, var(--app-accent));
@@ -765,7 +767,7 @@ onMounted(() => {
 .license-empty__icon {
   width: 44px;
   height: 44px;
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   display: grid;
   place-items: center;
   color: var(--dorian-viper-400, var(--app-accent));

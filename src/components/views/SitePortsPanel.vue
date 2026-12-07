@@ -407,7 +407,7 @@ onBeforeUnmount(() => {
 .section-card {
   background: var(--app-surface-muted);
   border: 1px solid var(--app-border-strong);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   padding: 18px;
 }
 
@@ -432,7 +432,7 @@ onBeforeUnmount(() => {
   border: 1px solid var(--app-border-strong);
   background: var(--app-surface-solid);
   color: var(--app-text-secondary);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   padding: 10px 14px;
   cursor: pointer;
   min-width: 160px;
@@ -499,7 +499,7 @@ onBeforeUnmount(() => {
   gap: 8px;
   min-height: 44px;
   border: 1px solid var(--app-input-border);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   padding: 8px 12px;
   background: var(--app-input-bg);
 }
@@ -514,7 +514,7 @@ onBeforeUnmount(() => {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   padding: 3px 8px;
   background: rgba(46, 158, 108, 0.12);
   border: 1px solid rgba(46, 158, 108, 0.24);
@@ -565,7 +565,7 @@ onBeforeUnmount(() => {
   max-height: 240px;
   overflow-y: auto;
   border: 1px solid var(--app-border-strong);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: var(--app-surface-solid);
   box-shadow: 0 16px 32px var(--app-shadow);
   padding: 6px;
@@ -579,7 +579,7 @@ onBeforeUnmount(() => {
   border: none;
   background: transparent;
   color: var(--app-text);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   padding: 10px 12px;
   cursor: pointer;
   text-align: left;

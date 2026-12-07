@@ -902,7 +902,7 @@ onBeforeUnmount(() => {
 
 .dash-input {
   border: 1px solid var(--app-input-border);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   padding: 8px 10px;
   font-size: var(--type-base);
   background: var(--app-input-bg);
@@ -1019,7 +1019,7 @@ onBeforeUnmount(() => {
   height: 100%;
   overflow: auto;
   border: 1px solid var(--app-border);
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   background: var(--app-surface-muted);
 }
 
@@ -1042,7 +1042,7 @@ onBeforeUnmount(() => {
   top: 0;
   z-index: 1;
   background: var(--app-surface);
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
+  font-family: var(--font-label);
   font-size: var(--type-label);
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -1148,7 +1148,7 @@ onBeforeUnmount(() => {
 .dialog-content {
   background: var(--app-surface-solid);
   border: 1px solid var(--app-border-strong);
-  border-radius: 16px;
+  border-radius: var(--radius-xl);
   box-shadow: 0 20px 60px var(--app-shadow);
   width: 90%;
   max-width: 500px;
@@ -1197,7 +1197,7 @@ onBeforeUnmount(() => {
 .dialog-input {
   padding: 10px 12px;
   border: 1px solid var(--app-input-border);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   font-size: var(--type-base);
   outline: none;
   background: var(--app-input-bg);
@@ -1218,7 +1218,7 @@ onBeforeUnmount(() => {
 .dialog-btn {
   padding: 8px 16px;
   border: none;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   font-size: var(--type-base);
   font-weight: 600;
   cursor: pointer;

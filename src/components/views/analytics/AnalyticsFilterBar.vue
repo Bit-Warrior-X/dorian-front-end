@@ -127,7 +127,7 @@ const pickerConfig = { enableTime: true, time_24hr: true, dateFormat: 'Y-m-d H:i
   flex-direction: column;
   width: min(440px, 100%);
   overflow: hidden;
-  border-radius: 14px;
+  border-radius: var(--radius-xl);
   border: 0.5px solid var(--app-border-strong);
   background: var(--app-surface);
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
@@ -155,7 +155,7 @@ const pickerConfig = { enableTime: true, time_24hr: true, dateFormat: 'Y-m-d H:i
   height: 28px;
   padding: 0;
   border: 0;
-  border-radius: 7px;
+  border-radius: var(--radius-md);
   background: transparent;
   color: var(--app-text-muted);
   cursor: pointer;
@@ -196,7 +196,7 @@ const pickerConfig = { enableTime: true, time_24hr: true, dateFormat: 'Y-m-d H:i
   height: 36px;
   padding: 0 12px;
   border: 1px solid var(--app-input-border);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   font-size: 13px;
   background: var(--app-input-bg);
   color: var(--app-text);

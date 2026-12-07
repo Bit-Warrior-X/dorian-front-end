@@ -2204,13 +2204,16 @@ const nextPage = () => {
 }
 
 .edges-metric::before {
+  /* status dot (was a coloured side bar) */
   content: '';
   position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: 2px;
+  top: 14px;
+  right: 14px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
   background: var(--metric-accent, var(--dorian-viper-500, var(--app-accent)));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--metric-accent, var(--dorian-viper-500)) 18%, transparent);
 }
 
 .edges-metric--viper { --metric-accent: var(--dorian-viper-500, #2e9e6c); }
@@ -2279,7 +2282,7 @@ const nextPage = () => {
 .edges-filter-field input,
 .edges-filter-field select {
   border: 1px solid var(--app-input-border);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   padding: 8px 11px;
   font-size: 13px;
   background: var(--app-input-bg);
@@ -2299,7 +2302,7 @@ const nextPage = () => {
   gap: 7px;
   margin-left: auto;
   padding: 8px 10px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: rgba(46, 158, 108, 0.08);
   color: var(--dorian-viper-400, var(--app-accent));
   font-size: 12px;
@@ -2360,7 +2363,7 @@ const nextPage = () => {
   display: inline-flex;
   align-items: center;
   padding: 2px 8px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--app-border);
   font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
   font-size: 11px;
@@ -2481,7 +2484,7 @@ const nextPage = () => {
   align-items: center;
   gap: 7px;
   padding: 4px 8px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   border: 1px solid transparent;
 }
 
@@ -2562,7 +2565,7 @@ const nextPage = () => {
   display: inline-flex;
   align-items: center;
   padding: 2px 7px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   border: 1px solid rgba(46, 158, 108, 0.24);
   background: rgba(46, 158, 108, 0.1);
   color: var(--dorian-viper-400, #3fbd85);
@@ -2591,7 +2594,7 @@ const nextPage = () => {
   flex-direction: column;
   gap: 1px;
   padding: 4px 8px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   border: 1px solid transparent;
 }
 
@@ -2639,7 +2642,7 @@ const nextPage = () => {
 .edges-icon-btn {
   width: 30px;
   height: 30px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--app-border);
   background: var(--app-surface);
   color: var(--app-text-muted);
@@ -2705,7 +2708,7 @@ const nextPage = () => {
   border: 1px solid var(--app-border-strong);
   background: var(--app-surface);
   color: var(--app-text);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   padding: 6px 10px;
   font-size: 12px;
   font-weight: 650;
@@ -2737,7 +2740,7 @@ const nextPage = () => {
   right: 0;
   min-width: 148px;
   padding: 6px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   border: 1px solid var(--app-border);
   background: var(--app-surface-elevated, var(--app-surface));
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
@@ -2751,7 +2754,7 @@ const nextPage = () => {
   border: none;
   background: transparent;
   color: var(--app-text);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   padding: 8px 10px;
   font-size: 12.5px;
   cursor: pointer;
@@ -2810,7 +2813,7 @@ const nextPage = () => {
 .content-card {
   background: var(--app-surface);
   backdrop-filter: blur(20px);
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   box-shadow: 0 4px 20px var(--app-shadow);
   border: 0.5px solid var(--app-border);
 }
@@ -2928,10 +2931,10 @@ const nextPage = () => {
 
 .edge-wizard-kicker {
   margin: 0 0 2px;
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
-  font-size: 10px;
+  font-family: var(--font-label);
+  font-size: var(--type-label);
   font-weight: 650;
-  letter-spacing: 0.1em;
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--dorian-viper-400, var(--app-accent));
 }
@@ -2957,7 +2960,7 @@ const nextPage = () => {
   gap: 8px;
   min-width: 0;
   padding: 8px 10px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   border: 1px solid var(--app-border);
   background: color-mix(in srgb, var(--app-surface-elevated) 80%, transparent);
   color: var(--app-text-muted);
@@ -2997,7 +3000,7 @@ const nextPage = () => {
   width: 22px;
   height: 22px;
   flex-shrink: 0;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   border: 1px solid currentColor;
   font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
   font-size: 11px;
@@ -3023,7 +3026,7 @@ const nextPage = () => {
 .edge-wizard-guide {
   margin: 12px 16px 0;
   padding: 12px 14px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   border: 1px solid rgba(46, 158, 108, 0.24);
   background: rgba(46, 158, 108, 0.08);
   flex-shrink: 0;
@@ -3059,10 +3062,10 @@ const nextPage = () => {
 
 .edge-panel-kicker {
   margin: 0 0 3px;
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
-  font-size: 10px;
+  font-family: var(--font-label);
+  font-size: var(--type-label);
   font-weight: 650;
-  letter-spacing: 0.1em;
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--dorian-viper-400, var(--app-accent));
 }
@@ -3089,7 +3092,7 @@ const nextPage = () => {
   min-width: 0;
   padding: 12px;
   border: 1px solid var(--app-border);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: var(--app-surface-elevated, var(--app-surface));
 }
 
@@ -3193,7 +3196,7 @@ const nextPage = () => {
   gap: 10px;
   margin: 0;
   padding: 12px 14px;
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   background: var(--app-accent-soft);
   border: 1px solid rgba(46, 158, 108, 0.25);
   color: var(--app-accent);
@@ -3213,7 +3216,7 @@ const nextPage = () => {
   flex-direction: column;
   gap: 12px;
   padding: 12px 14px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   border: 1px solid var(--app-border);
   background: color-mix(in srgb, var(--app-surface-elevated) 70%, transparent);
 }
@@ -3249,8 +3252,8 @@ const nextPage = () => {
   padding: 2px 8px;
   border-radius: 999px;
   border: 1px solid var(--app-border);
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
-  font-size: 10px;
+  font-family: var(--font-label);
+  font-size: var(--type-label);
   font-weight: 650;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -3286,17 +3289,17 @@ const nextPage = () => {
 .upgrade-fact {
   min-width: 0;
   padding: 8px 10px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   border: 1px solid var(--app-border);
   background: var(--app-surface);
 }
 
 .upgrade-fact dt {
   margin: 0 0 3px;
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
-  font-size: 9.5px;
+  font-family: var(--font-label);
+  font-size: var(--type-label);
   font-weight: 650;
-  letter-spacing: 0.08em;
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--app-text-muted);
 }
@@ -3317,7 +3320,7 @@ const nextPage = () => {
   align-items: center;
   gap: 10px;
   padding: 12px 14px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   border: 1px solid color-mix(in srgb, var(--dorian-viper-500, var(--app-accent)) 28%, var(--app-border));
   background: color-mix(in srgb, var(--dorian-viper-500, var(--app-accent)) 7%, var(--app-surface));
 }
@@ -3335,10 +3338,10 @@ const nextPage = () => {
 }
 
 .upgrade-path__label {
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
-  font-size: 9.5px;
+  font-family: var(--font-label);
+  font-size: var(--type-label);
   font-weight: 650;
-  letter-spacing: 0.08em;
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--app-text-muted);
 }
@@ -3402,7 +3405,7 @@ const nextPage = () => {
 .dialog-card--upgrade .upgrade-version-panels {
   margin-top: 0;
   padding: 10px;
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   border: 1px solid var(--app-border);
   background: color-mix(in srgb, var(--app-surface-elevated) 55%, transparent);
   max-height: min(42vh, 360px);
@@ -3432,7 +3435,7 @@ const nextPage = () => {
 .upgrade-error {
   margin: 0;
   padding: 12px 14px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: rgba(239, 68, 68, 0.12);
   border: 1px solid rgba(239, 68, 68, 0.35);
   color: #f87171;
@@ -3594,7 +3597,7 @@ const nextPage = () => {
   gap: 2px;
   min-width: 0;
   padding: 10px 12px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   border: 1px solid var(--app-border);
   background: var(--app-surface);
   text-align: left;
@@ -3715,9 +3718,9 @@ const nextPage = () => {
 }
 
 .filter-field label {
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
   font-size: var(--type-label);
-  letter-spacing: 0.06em;
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--app-text-muted);
   font-weight: 500;
@@ -3726,7 +3729,7 @@ const nextPage = () => {
 .filter-field input,
 .filter-field select {
   border: 0.5px solid var(--app-input-border);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   padding: 7px 10px;
   font-size: var(--type-base);
   background: var(--app-input-bg);
@@ -3748,7 +3751,7 @@ const nextPage = () => {
 .table-wrap {
   overflow-x: auto;
   overflow-y: visible;
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   border: 1px solid var(--app-border);
   flex: 1;
 }
@@ -3773,7 +3776,7 @@ const nextPage = () => {
 }
 
 .servers-table th {
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
   font-size: var(--type-caption);
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -3852,7 +3855,7 @@ const nextPage = () => {
 .icon-btn {
   width: 36px;
   height: 36px;
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   border: 1px solid var(--app-border-strong);
   background: var(--app-surface-elevated);
   color: var(--app-text-muted);
@@ -3893,7 +3896,7 @@ const nextPage = () => {
   min-width: 168px;
   background: var(--app-surface-solid);
   border: 1px solid var(--app-border);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   box-shadow: 0 12px 32px var(--app-shadow);
   padding: 6px;
   z-index: 50;
@@ -3903,7 +3906,7 @@ const nextPage = () => {
   width: 100%;
   text-align: left;
   padding: 8px 10px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   border: none;
   background: transparent;
   font-size: var(--type-base);
@@ -4016,9 +4019,9 @@ const nextPage = () => {
 }
 
 .dialog-field label {
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
   font-size: var(--type-label);
-  letter-spacing: 0.06em;
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--app-text-muted);
   font-weight: 500;
@@ -4026,7 +4029,7 @@ const nextPage = () => {
 
 .dialog-field input {
   border: 0.5px solid var(--app-input-border);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   padding: 7px 10px;
   font-size: var(--type-base);
   color: var(--app-text);
@@ -4042,7 +4045,7 @@ const nextPage = () => {
 
 .dialog-field textarea {
   border: 0.5px solid var(--app-input-border);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   padding: 7px 10px;
   font-family: var(--font-mono);
   font-size: var(--type-caption);
@@ -4068,9 +4071,9 @@ const nextPage = () => {
 }
 
 .dialog-field__label {
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
   font-size: var(--type-label);
-  letter-spacing: 0.06em;
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--app-text-muted);
   font-weight: 500;
@@ -4082,13 +4085,13 @@ const nextPage = () => {
   padding: 2px;
   gap: 2px;
   border: 0.5px solid var(--app-input-border);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: var(--app-input-bg);
 }
 
 .auth-type-toggle button {
   border: none;
-  border-radius: 4px;
+  border-radius: var(--radius-xs);
   padding: 5px 14px;
   font-size: var(--type-base);
   color: var(--app-text-muted);
@@ -4115,7 +4118,7 @@ const nextPage = () => {
 
 .dialog-field select {
   border: 0.5px solid var(--app-input-border);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   padding: 7px 10px;
   font-size: var(--type-base);
   background: var(--app-input-bg);
@@ -4154,7 +4157,7 @@ const nextPage = () => {
   right: 0;
   background: var(--app-surface-solid);
   border: 1px solid var(--app-border);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   box-shadow: 0 12px 32px var(--app-shadow);
   padding: 6px;
   max-height: 200px;
@@ -4168,7 +4171,7 @@ const nextPage = () => {
   align-items: center;
   gap: 10px;
   padding: 8px 10px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   font-size: var(--type-base);
   color: var(--app-text);
   cursor: pointer;
@@ -4200,7 +4203,7 @@ const nextPage = () => {
   display: inline-flex;
   align-items: center;
   padding: 4px 8px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: rgba(46, 158, 108, 0.12);
   color: var(--dorian-viper-400, var(--app-accent));
   font-size: 12px;

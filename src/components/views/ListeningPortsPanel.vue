@@ -398,7 +398,7 @@ watch(
   height: 36px;
   display: grid;
   place-items: center;
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   color: var(--lpp-tone);
   background: color-mix(in srgb, var(--lpp-tone) 13%, transparent);
   border: 0.5px solid color-mix(in srgb, var(--lpp-tone) 30%, transparent);
@@ -408,10 +408,10 @@ watch(
 
 .cfg-head__kicker {
   margin: 0 0 2px;
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
-  font-size: 10px;
+  font-family: var(--font-label);
+  font-size: var(--type-label);
   font-weight: 650;
-  letter-spacing: 0.1em;
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--dorian-viper-400, var(--app-accent));
 }
@@ -429,7 +429,7 @@ watch(
   flex-shrink: 0;
   display: grid;
   place-items: center;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   border: 0.5px solid var(--app-border-strong);
   background: transparent;
   color: var(--app-text-muted);
@@ -444,7 +444,7 @@ watch(
 
 .lpp__stat {
   padding: 11px 14px;
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   border: 0.5px solid var(--app-border);
   background: var(--app-surface-muted);
 }
@@ -462,7 +462,7 @@ watch(
 .lpp__stat strong.ok { color: var(--dorian-viper-400, #3fbd85); }
 
 .lpp__card {
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   border: 0.5px solid var(--app-border);
   background: var(--app-surface-muted);
   overflow: hidden;
@@ -523,7 +523,7 @@ watch(
   display: inline-block;
   min-width: 52px;
   padding: 3px 8px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   text-align: center;
   font-size: 13px;
   font-weight: 650;
@@ -534,7 +534,7 @@ watch(
 
 .lpp__proto {
   padding: 2px 8px;
-  border-radius: 5px;
+  border-radius: var(--radius-sm);
   font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
   font-size: 10.5px;
   font-weight: 650;
@@ -561,7 +561,7 @@ watch(
   display: inline-grid;
   place-items: center;
   border: 0;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: transparent;
   color: var(--app-text-muted);
   cursor: pointer;
@@ -585,7 +585,7 @@ watch(
   gap: 10px;
   min-width: 0;
   padding: 8px 10px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   border: 0.5px solid var(--app-border);
   background: var(--app-surface);
 }
@@ -593,7 +593,7 @@ watch(
 .lpp__chip strong {
   min-width: 44px;
   padding: 2px 6px;
-  border-radius: 5px;
+  border-radius: var(--radius-sm);
   text-align: center;
   font-size: 12.5px;
   font-weight: 650;
@@ -638,7 +638,7 @@ watch(
   flex-direction: column;
   gap: 14px;
   padding: 18px;
-  border-radius: 14px;
+  border-radius: var(--radius-xl);
   border: 0.5px solid var(--app-border-strong);
   background: var(--app-surface-solid, var(--app-surface));
   box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.7);
@@ -656,7 +656,7 @@ watch(
   align-items: center;
   gap: 1px;
   padding: 8px 6px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   border: 0.5px solid var(--app-border);
   background: var(--app-surface-muted);
   color: var(--app-text-muted);
@@ -689,7 +689,7 @@ watch(
 
 .lpp-dialog__field input {
   padding: 9px 11px;
-  border-radius: 7px;
+  border-radius: var(--radius-md);
   border: 1px solid var(--app-input-border);
   background: var(--app-input-bg);
   color: var(--app-text);
@@ -704,7 +704,7 @@ watch(
 .lpp-dialog__segment {
   display: flex;
   padding: 3px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   border: 1px solid var(--app-input-border);
   background: var(--app-input-bg);
 }
@@ -713,7 +713,7 @@ watch(
   flex: 1;
   padding: 6px 10px;
   border: 0;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: transparent;
   color: var(--app-text-muted);
   font: inherit;

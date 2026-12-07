@@ -250,7 +250,7 @@ watch(
 
 .content-card {
   background: var(--app-surface-muted);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   padding: 18px;
   border: 1px solid var(--app-border-strong);
   overflow: visible;
@@ -323,7 +323,7 @@ watch(
   gap: 10px;
   min-height: 44px;
   padding: 10px 12px;
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   border: 1px solid var(--app-border-strong);
   background: var(--app-surface-elevated);
   color: var(--app-text-secondary);
@@ -374,7 +374,7 @@ watch(
   justify-content: center;
   width: 18px;
   height: 18px;
-  border-radius: 5px;
+  border-radius: var(--radius-sm);
   border: 1.5px solid #94a3b8;
   background: var(--app-surface-solid);
   color: transparent;
@@ -450,7 +450,7 @@ watch(
   max-height: 280px;
   overflow: auto;
   padding: 10px 12px;
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   border: 1px solid var(--app-border-strong);
   background: var(--app-surface-solid);
   box-shadow: 0 10px 24px rgba(15, 23, 42, 0.16);

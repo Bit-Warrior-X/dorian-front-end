@@ -292,7 +292,7 @@ const featuresForPlan = (plan) => {
   gap: 16px;
   width: 100%;
   padding: 14px 18px;
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   border: 0.5px solid var(--app-border-strong);
   background:
     linear-gradient(90deg, rgba(107, 159, 212, 0.08) 0%, transparent 55%),
@@ -327,16 +327,16 @@ const featuresForPlan = (plan) => {
 
 .trial-banner__badge {
   flex-shrink: 0;
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
-  font-size: 10px;
+  font-family: var(--font-label);
+  font-size: var(--type-label);
   font-weight: 650;
-  letter-spacing: 0.06em;
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: #6b9fd4;
   background: rgba(107, 159, 212, 0.14);
   border: 0.5px solid rgba(107, 159, 212, 0.35);
   padding: 4px 8px;
-  border-radius: 4px;
+  border-radius: var(--radius-xs);
 }
 
 .trial-banner__copy {
@@ -439,7 +439,7 @@ const featuresForPlan = (plan) => {
   font-size: var(--type-base);
   font-weight: 600;
   padding: 8px 16px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   cursor: pointer;
   transition: background 0.18s ease, color 0.18s ease;
 }
@@ -468,7 +468,7 @@ const featuresForPlan = (plan) => {
   color: var(--dorian-gold-500, #c9a24a);
   background: rgba(201, 162, 74, 0.16);
   padding: 2px 7px;
-  border-radius: 4px;
+  border-radius: var(--radius-xs);
 }
 
 .billing-option.active .billing-save {
@@ -491,7 +491,7 @@ const featuresForPlan = (plan) => {
   min-height: 380px;
   padding: 0;
   min-width: 0;
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   border: 0.5px solid var(--tier-card-border, var(--app-border-strong));
   background: var(--tier-card-bg, var(--app-surface-elevated));
   cursor: pointer;
@@ -566,31 +566,31 @@ const featuresForPlan = (plan) => {
 .tier-badge {
   flex-shrink: 0;
   white-space: nowrap;
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
+  font-family: var(--font-label);
   font-size: var(--type-small);
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: var(--tracking-label);
   color: var(--dorian-gold-500, #c9a24a);
   background: rgba(201, 162, 74, 0.14);
   border: 0.5px solid rgba(201, 162, 74, 0.35);
   padding: 3px 8px;
-  border-radius: 4px;
+  border-radius: var(--radius-xs);
 }
 
 .tier-current {
   flex-shrink: 0;
   white-space: nowrap;
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
-  font-size: 10px;
+  font-family: var(--font-label);
+  font-size: var(--type-label);
   font-weight: 650;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: var(--tracking-label);
   color: var(--dorian-viper-700, #1f6e4a);
   background: color-mix(in srgb, var(--dorian-viper-400, var(--app-accent)) 16%, transparent);
   border: 0.5px solid color-mix(in srgb, var(--dorian-viper-400, var(--app-accent)) 35%, var(--app-border));
   padding: 3px 8px;
-  border-radius: 4px;
+  border-radius: var(--radius-xs);
 }
 
 :global([data-theme='dark']) .tier-current {
@@ -649,11 +649,11 @@ const featuresForPlan = (plan) => {
 
 .plan-section-label {
   margin: 0 0 8px;
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
+  font-family: var(--font-label);
   font-size: var(--type-small);
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: var(--tracking-label);
   color: var(--app-text-muted);
 }
 
@@ -666,7 +666,7 @@ const featuresForPlan = (plan) => {
   flex-direction: column;
   gap: 6px;
   padding: 12px 14px;
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   background: var(--tier-pricing-bg, var(--app-surface-muted));
   border: 0.5px solid var(--app-border);
 }
@@ -718,7 +718,7 @@ const featuresForPlan = (plan) => {
   color: var(--dorian-viper-700, #1f6e4a);
   background: rgba(46, 158, 108, 0.14);
   padding: 3px 8px;
-  border-radius: 4px;
+  border-radius: var(--radius-xs);
 }
 
 :global([data-theme='dark']) .savings-pill {
@@ -736,7 +736,7 @@ const featuresForPlan = (plan) => {
   list-style: none;
   margin: 0;
   padding: 10px 12px;
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   background: transparent;
   border: 0.5px solid var(--app-border);
   display: flex;
