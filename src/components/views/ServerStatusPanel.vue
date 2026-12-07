@@ -203,6 +203,7 @@
       />
 
       <ServiceStatusCard
+        v-if="spartaIncluded"
         title="L4 firewall"
         service="sparta"
         :server="localServer"
@@ -216,6 +217,7 @@
       />
 
       <ServiceStatusCard
+        v-if="athensIncluded"
         title="L7 proxy"
         service="athens"
         :server="localServer"
@@ -276,6 +278,7 @@ import {
 import { notifyError, notifySuccess } from '@/utils/notify'
 import {
   angelosStatusLabel,
+  isLayerIncluded,
   resolveAngelosRuntimeStatus,
   resolveLayerStatus,
   runtimeStatusLabel,
@@ -320,11 +323,16 @@ const props = defineProps({
 const emit = defineEmits(['updated'])
 
 const statusTitle = computed(() => (props.variant === 'snapshot' ? 'Edge details' : 'Monitor Status'))
-const serviceLogOptions = [
-  { id: 'angelos', label: 'Edge agent' },
-  { id: 'sparta', label: 'L4 firewall' },
-  { id: 'athens', label: 'L7 proxy' },
-]
+// Services of a layer the edge's license leaves out are not shown at all.
+const spartaIncluded = computed(() => isLayerIncluded(localServer.value, 'l4'))
+const athensIncluded = computed(() => isLayerIncluded(localServer.value, 'l7'))
+const serviceLogOptions = computed(() =>
+  [
+    { id: 'angelos', label: 'Edge agent' },
+    spartaIncluded.value && { id: 'sparta', label: 'L4 firewall' },
+    athensIncluded.value && { id: 'athens', label: 'L7 proxy' },
+  ].filter(Boolean),
+)
 const logService = ref('sparta')
 const serviceLogLines = ref([])
 const serviceLogError = ref('')
@@ -333,13 +341,13 @@ let serviceLogBusy = false
 let serviceLogPicked = false
 
 const serviceLogTitle = computed(() => {
-  const match = serviceLogOptions.find((option) => option.id === logService.value)
+  const match = serviceLogOptions.value.find((option) => option.id === logService.value)
   return `${match?.label || 'L4 firewall'} log`
 })
 
 const selectServiceLog = (service) => {
   const next = String(service || '').toLowerCase()
-  if (!serviceLogOptions.some((option) => option.id === next)) return
+  if (!serviceLogOptions.value.some((option) => option.id === next)) return
   serviceLogPicked = true
   if (logService.value === next) return
   logService.value = next
@@ -395,12 +403,12 @@ const athensStatusLabelText = computed(() => runtimeStatusLabel(athensStatus.val
 
 const preferServiceLog = () => {
   const candidates = [
-    { id: 'sparta', status: spartaStatus.value },
-    { id: 'athens', status: athensStatus.value },
+    spartaIncluded.value && { id: 'sparta', status: spartaStatus.value },
+    athensIncluded.value && { id: 'athens', status: athensStatus.value },
     { id: 'angelos', status: angelosStatus.value },
-  ]
+  ].filter(Boolean)
   const unhealthy = candidates.find((item) => item.status === 'stopped')
-  return unhealthy?.id || 'sparta'
+  return unhealthy?.id || candidates[0].id
 }
 
 const hostAliveStatus = computed(() => {

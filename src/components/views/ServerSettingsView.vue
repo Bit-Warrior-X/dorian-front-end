@@ -91,8 +91,16 @@
       </section>
 
       <nav class="edge-cfg__tabs" aria-label="Edge configuration sections" role="tablist">
+        <div
+          v-for="group in visibleTabGroups"
+          :key="group.id"
+          class="edge-cfg__tab-group"
+          :class="`edge-cfg__tab-group--${group.id}`"
+          role="presentation"
+        >
+        <span class="edge-cfg__tab-group-label" :title="group.hint">{{ group.label }}</span>
         <button
-          v-for="tab in tabs"
+          v-for="tab in group.tabs"
           :key="tab.id"
           type="button"
           role="tab"
@@ -117,9 +125,8 @@
           </svg>
           <span class="edge-cfg__tab-label">{{ tab.label }}</span>
           <svg v-if="isTabLocked(tab.id)" class="edge-cfg__tab-lock" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5" /><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" /></svg>
-          <span v-else-if="tab.requiresL4" class="edge-cfg__tab-tag">L4</span>
-          <span v-else-if="tab.requiresL7" class="edge-cfg__tab-tag">L7</span>
         </button>
+        </div>
       </nav>
 
       <section
@@ -140,7 +147,7 @@
           @updated="onServerStatusUpdated"
         />
         <ListeningPortsPanel
-          v-else-if="activeTab === 'listening-ports'"
+          v-else-if="activeTab === 'listening-ports' && l7LicenseValid"
           :key="`listening-ports-${selectedServer}`"
           :server-id="selectedServer"
         />
@@ -212,6 +219,7 @@ import {
   angelosStatusLabel,
   isL4LicenseValid,
   isL7LicenseValid,
+  isLayerIncluded,
   l4LicenseBlockMessage,
   l7LicenseBlockMessage,
   layerDotDescription,
@@ -286,11 +294,20 @@ const reloadServers = async () => {
 const tabs = [
   { id: 'basic-info', label: 'Basic info', hint: 'Edge name, IP, SSH credentials and assigned users.' },
   { id: 'server-status', label: 'Monitor', hint: 'Host metrics and health of the edge agent, L4 firewall and L7 proxy services.' },
-  { id: 'listening-ports', label: 'Ports', hint: 'Ports that accept client traffic on this edge.' },
-  { id: 'l7-guard', label: 'L7 Guard', hint: 'Per-IP L7 abuse detector thresholds and XDP escalation.', requiresL7: true },
   { id: 'l4-config', label: 'L4 firewall', hint: 'How the XDP firewall attaches to the NIC and reacts to L4 floods.', requiresL4: true },
   { id: 'l4-blacklist', label: 'Blocked IPs', hint: 'Source IPs dropped by this edge’s L4 firewall.', requiresL4: true },
-  { id: 'l4-whitelist', label: 'Allowed IPs', hint: 'Trusted source IPs that bypass L4 blocking.', requiresL4: true },
+  { id: 'l4-whitelist', label: 'Allowed IPs', hint: 'Trusted source IPs that bypass L4 blocking. L7 has its own allow list in L7 Guard.', requiresL4: true },
+  { id: 'listening-ports', label: 'Ports', hint: 'HTTP/HTTPS ports the L7 proxy serves sites on.', requiresL7: true },
+  { id: 'l7-guard', label: 'L7 Guard', hint: 'Per-IP L7 abuse detector thresholds, its allow list and XDP escalation.', requiresL7: true },
+]
+
+// The edge is a machine with two optional modules; each module's settings sit
+// in their own group, and a module the edge's license does not include is
+// hidden rather than shown locked.
+const TAB_GROUPS = [
+  { id: 'edge', label: 'Edge', hint: 'The machine and its agent', tabIds: ['basic-info', 'server-status'] },
+  { id: 'l4', label: 'L4 · Sparta', hint: 'Network firewall (XDP)', layer: 'l4', tabIds: ['l4-config', 'l4-blacklist', 'l4-whitelist'] },
+  { id: 'l7', label: 'L7 · Athens', hint: 'HTTP proxy and site protection', layer: 'l7', tabIds: ['listening-ports', 'l7-guard'] },
 ]
 
 const L4_TAB_IDS = new Set(tabs.filter((tab) => tab.requiresL4).map((tab) => tab.id))
@@ -299,6 +316,21 @@ const L7_TAB_IDS = new Set(tabs.filter((tab) => tab.requiresL7).map((tab) => tab
 const l4LicenseValid = computed(() => isL4LicenseValid(selectedServerData.value))
 const l7LicenseValid = computed(() => isL7LicenseValid(selectedServerData.value))
 
+/** Whether the edge's license includes the layer at all (expired still counts). */
+const layerIncluded = (layer) => isLayerIncluded(selectedServerData.value, layer)
+
+const visibleTabGroups = computed(() =>
+  TAB_GROUPS.filter((group) => !group.layer || layerIncluded(group.layer)).map((group) => ({
+    ...group,
+    tabs: group.tabIds.map((id) => tabs.find((tab) => tab.id === id)),
+  })),
+)
+
+const isTabHidden = (tabId) =>
+  (L4_TAB_IDS.has(tabId) && !layerIncluded('l4'))
+  || (L7_TAB_IDS.has(tabId) && !layerIncluded('l7'))
+
+// Locked: the layer is included but its license is no longer valid (expired).
 const isTabLocked = (tabId) =>
   (L4_TAB_IDS.has(tabId) && !l4LicenseValid.value)
   || (L7_TAB_IDS.has(tabId) && !l7LicenseValid.value)
@@ -337,6 +369,12 @@ const activeConfigRows = computed(() => {
 })
 
 const selectTab = (tabId) => {
+  if (isTabHidden(tabId)) {
+    // e.g. a link to L4 settings on an L7-only edge.
+    notifyLicenseBlocked(tabId)
+    activeTab.value = 'server-status'
+    return
+  }
   if (isTabLocked(tabId)) {
     notifyLicenseBlocked(tabId)
     if (isTabLocked(activeTab.value)) activeTab.value = 'server-status'
@@ -378,6 +416,14 @@ const applyRouteQuery = () => {
     selectTab('l4-config')
   }
 }
+
+// Switching to an edge without the open tab's layer (or with it expired)
+// falls back to Monitor instead of leaving an empty panel.
+watch(selectedServerData, () => {
+  if (isTabHidden(activeTab.value) || isTabLocked(activeTab.value)) {
+    activeTab.value = 'server-status'
+  }
+})
 
 const onServerStatusUpdated = (updated) => {
   if (!updated?.id) return
@@ -709,6 +755,35 @@ onMounted(() => {
 
 .edge-cfg__tabs::-webkit-scrollbar { display: none; }
 
+.edge-cfg__tab-group {
+  flex: 1 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding-left: 10px;
+  border-left: 0.5px solid var(--app-border);
+}
+
+.edge-cfg__tab-group:first-child {
+  padding-left: 6px;
+  border-left: 0;
+}
+
+.edge-cfg__tab-group-label {
+  flex-shrink: 0;
+  margin-right: 2px;
+  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--app-text-muted);
+  white-space: nowrap;
+}
+
+.edge-cfg__tab-group--l4 .edge-cfg__tab-group-label { color: var(--dorian-l4, #6b9fd4); }
+.edge-cfg__tab-group--l7 .edge-cfg__tab-group-label { color: var(--dorian-l7, #b48ce0); }
+
 .edge-cfg__tab {
   flex: 1 0 auto;
   display: inline-flex;
@@ -755,17 +830,6 @@ onMounted(() => {
 }
 
 .edge-cfg__tab-lock { width: 12px; height: 12px; }
-
-.edge-cfg__tab-tag {
-  padding: 1px 5px;
-  border-radius: var(--radius-xs);
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  color: var(--dorian-l4, #6b9fd4);
-  background: color-mix(in srgb, var(--dorian-l4, #6b9fd4) 14%, transparent);
-}
 
 .edge-cfg__panel {
   border: 0.5px solid var(--app-border);

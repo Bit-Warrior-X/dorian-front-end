@@ -10,6 +10,16 @@ export function isLayerLicensed(license, layer) {
   return false
 }
 
+/**
+ * Whether the edge runs this layer at all, so its settings and service are
+ * shown. A license that leaves the layer out hides it; an edge with no license
+ * recorded keeps both (their controls stay locked until it is licensed).
+ */
+export function isLayerIncluded(server, layer) {
+  const license = String(server?.license || '').trim()
+  return !license || isLayerLicensed(license, layer)
+}
+
 function isLicenseExpired(server) {
   const raw = server?.expiredDate ?? server?.expired_date
   if (!raw || raw === '—') return false
@@ -62,6 +72,8 @@ export function normalizeRuntimeStatus(value) {
     return 'stopped'
   }
   if (status === 'deployed') return 'deployed'
+  // The edge has no systemd unit for this component (e.g. Sparta on an L7-only edge).
+  if (status === 'not_installed') return 'not_installed'
   if (status === 'unknown' || status === '') return 'unknown'
   return 'unknown'
 }
@@ -71,6 +83,7 @@ const RUNTIME_LABELS = {
   stopped: 'Stopped',
   deployed: 'Deployed',
   unknown: 'Unknown',
+  not_installed: 'Not installed',
   na: 'Not licensed',
 }
 
@@ -81,7 +94,9 @@ export function runtimeStatusLabel(status) {
 
 export function runtimeStatusClass(status) {
   if (String(status ?? '').trim().toLowerCase() === 'na') return 'na'
-  return normalizeRuntimeStatus(status)
+  const normalized = normalizeRuntimeStatus(status)
+  // Drawn like "not licensed": the component is not on the edge at all.
+  return normalized === 'not_installed' ? 'na' : normalized
 }
 
 /** Angelos orchestrator runtime status from persisted deploy probe fields. */
@@ -105,7 +120,7 @@ export function angelosStatusClass(server) {
   return resolveAngelosRuntimeStatus(server)
 }
 
-/** Resolve L4/L7 runtime status for indicator dots (running | stopped | deployed | unknown | na). */
+/** Resolve L4/L7 runtime status for indicator dots (running | stopped | deployed | not_installed | unknown | na). */
 export function resolveLayerStatus(server, layer) {
   const license = String(server?.license || '').trim()
   if (license && !isLayerLicensed(license, layer)) {
@@ -153,6 +168,7 @@ const STATUS_COPY = {
   stopped: 'is stopped',
   deployed: 'is deployed (artifacts present; service may be idle)',
   unknown: 'status is unknown — use Refresh status or redeploy to update',
+  not_installed: 'is licensed but not installed on this edge — redeploy the edge to install it',
   na: 'is disabled because this license does not include it',
 }
 

@@ -44,6 +44,8 @@ export const LICENSE_STATUS = {
   cancelled: { label: 'Cancelled', tone: 'muted' },
 }
 
+// Edge licenses are one row per layer (L4, L7). Unified only appears on rows
+// from before the per-layer split.
 export const LICENSE_KIND_LABEL = {
   L4: 'Edge · L4',
   L7: 'Edge · L7',
