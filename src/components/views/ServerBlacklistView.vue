@@ -71,6 +71,7 @@
               <th>IP address</th>
               <th>URL</th>
               <th>GeoLocation</th>
+              <th>Layer</th>
               <th>Trigger Rule</th>
               <th>Blocked At</th>
               <th>TTL</th>
@@ -82,13 +83,13 @@
           </thead>
           <tbody>
             <tr v-if="isLoading">
-              <td class="table-status" colspan="11">
+              <td class="table-status" colspan="12">
                 <span class="table-status__spinner" aria-hidden="true"></span>
                 Loading temporary blocks…
               </td>
             </tr>
             <tr v-else-if="!filteredEntries.length">
-              <td class="table-status table-status--empty" colspan="11">
+              <td class="table-status table-status--empty" colspan="12">
                 No temporary blocks match the current filters.
               </td>
             </tr>
@@ -98,6 +99,11 @@
                 <td>{{ entry.ipAddress }}</td>
                 <td>{{ entry.url || '-' }}</td>
                 <td>{{ entry.geolocation }}</td>
+                <td>
+                  <span class="layer-badge" :class="`layer-badge--${entry.layer}`" :title="entry.layer === 'l4' ? 'Enforced by the L4 firewall (Sparta XDP)' : 'Enforced by the L7 proxy (Athens)'">
+                    {{ entry.layer === 'l4' ? 'L4' : 'L7' }}
+                  </span>
+                </td>
                 <td>{{ triggerLabel(entry) }}</td>
                 <td>{{ formatTimestamp(entry.createdAt) }}</td>
                 <td>{{ formatTtl(entry.ttl) }}</td>
@@ -518,6 +524,8 @@ const loadBlacklist = async () => {
         server: entry.server || "",
         ttl: entry.ttl || "",
         triggerRule: entry.triggerRule || "",
+        // The panel reports which data plane enforces the block; older panels did not.
+        layer: entry.layer || (entry.triggerRule === "l4ddos" ? "l4" : "l7"),
         remainingSeconds,
         // Anchor countdown to local receipt time using server-reported remaining.
         expiresAtMs: fetchedAt + Math.max(0, remainingSeconds) * 1000,
@@ -723,6 +731,26 @@ onBeforeUnmount(() => {
 </script>
 
 <style scoped>
+.layer-badge {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: var(--radius-xs, 4px);
+  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.layer-badge--l4 {
+  color: var(--dorian-l4, #6b9fd4);
+  background: color-mix(in srgb, var(--dorian-l4, #6b9fd4) 14%, transparent);
+}
+
+.layer-badge--l7 {
+  color: var(--dorian-l7, #b48ce0);
+  background: color-mix(in srgb, var(--dorian-l7, #b48ce0) 14%, transparent);
+}
+
 .servers-view {
   display: flex;
   flex-direction: column;

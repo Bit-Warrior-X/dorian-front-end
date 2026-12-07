@@ -957,8 +957,14 @@ const customerLicenses = computed(() =>
     (l) => l.userId === customerId.value && l.scope === 'server' && !['expired', 'cancelled'].includes(l.status),
   ),
 )
+// One license per edge layer: L7 rows are the edges that can host sites; those
+// without a current L4 row can take the L4 add-on.
 const hostingEdges = computed(() => customerLicenses.value.filter((l) => l.kind === 'L7' || l.kind === 'Unified'))
-const upgradeableEdges = computed(() => customerLicenses.value.filter((l) => l.kind === 'L7'))
+const upgradeableEdges = computed(() =>
+  customerLicenses.value.filter(
+    (l) => l.kind === 'L7' && !customerLicenses.value.some((o) => o.targetId === l.targetId && o.kind === 'L4'),
+  ),
+)
 const upgradeNames = computed(() =>
   form.upgradeServerIds.map((id) => upgradeableEdges.value.find((l) => l.targetId === id)?.targetName || `Edge #${id}`),
 )

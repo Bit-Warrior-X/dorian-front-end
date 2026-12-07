@@ -229,7 +229,7 @@
                       <div v-if="menuFor === license.id" class="lic-menu__pop" role="menu" :style="menuStyle" @click.stop>
                         <router-link role="menuitem" :to="targetRoute(license)">Open {{ license.scope === 'site' ? 'site' : 'edge' }} settings</router-link>
                         <router-link
-                          v-if="license.kind === 'L7' && license.scope === 'server' && license.status === 'active'"
+                          v-if="license.kind === 'L7' && license.scope === 'server' && license.status === 'active' && !edgeHasCurrentL4(license.targetId)"
                           role="menuitem"
                           :to="addL4Route(license)"
                         >Add L4 protection</router-link>
@@ -373,7 +373,18 @@ const unitPrice = (code, period) => {
   if (!item) return 0
   return Number(period === 'month' ? item.monthlyPrice : item.annualPrice) || 0
 }
-const priceFor = (license, period) => (KIND_CODES[license.kind] || []).reduce((sum, code) => sum + unitPrice(code, period), 0)
+// An edge holds one license per layer. Its L4 layer renews at the add-on price
+// when the same edge also has L7 (matches the server's renewal pricing).
+const edgeLayer = (targetId, kind, statuses) =>
+  licenses.value.some((l) => l.scope === 'server' && l.targetId === targetId && l.kind === kind && statuses.includes(l.status))
+const edgeHasCurrentL4 = (targetId) => edgeLayer(targetId, 'L4', ['active', 'past_due'])
+const codesFor = (license) => {
+  if (license.scope === 'server' && license.kind === 'L4' && edgeLayer(license.targetId, 'L7', ['active', 'past_due', 'expired'])) {
+    return ['L4_ADDON']
+  }
+  return KIND_CODES[license.kind] || []
+}
+const priceFor = (license, period) => codesFor(license).reduce((sum, code) => sum + unitPrice(code, period), 0)
 const renewalPrice = (license) => priceFor(license, license.period)
 
 const inCustomer = (license) => !customerFilter.value || license.userId === customerFilter.value

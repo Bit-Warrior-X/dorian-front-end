@@ -59,10 +59,17 @@
   border-color: #64748b;
 }
 
-.layer-dot--na {
+.layer-dot--na,
+.layer-dot--not_installed {
   background: transparent;
   border-color: #cbd5e1;
   opacity: 0.55;
+}
+
+/* Licensed but not installed: dashed so it reads differently from "not licensed". */
+.layer-dot--not_installed {
+  border-style: dashed;
+  border-color: #94a3b8;
 }
 
 @keyframes runtime-status-shimmer {
@@ -144,6 +151,10 @@
 
 [data-theme='dark'] .layer-dot--na {
   border-color: #404040;
+}
+
+[data-theme='dark'] .layer-dot--not_installed {
+  border-color: #737373;
 }
 
 .layer-dot-tooltip {
