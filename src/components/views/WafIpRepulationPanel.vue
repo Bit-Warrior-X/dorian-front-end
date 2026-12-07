@@ -467,7 +467,7 @@ const confirmBatchRemove = () => {
 .waf-preview-note {
   margin: 6px 0 0;
   padding: 6px 10px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   border: 0.5px solid color-mix(in srgb, var(--app-warning, #d9a441) 45%, transparent);
   background: color-mix(in srgb, var(--app-warning, #d9a441) 10%, transparent);
   color: var(--app-text);
@@ -535,7 +535,7 @@ const confirmBatchRemove = () => {
 
 .secondary-btn {
   border: 1px solid var(--app-border-strong);
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   padding: 9px 14px;
   font-size: var(--type-base);
   font-weight: 600;
@@ -555,7 +555,7 @@ const confirmBatchRemove = () => {
 
 .waf-table-wrapper {
   overflow: auto;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   border: 1px solid var(--app-border-strong);
   width: 100%;
   flex: 1;
@@ -612,7 +612,7 @@ const confirmBatchRemove = () => {
   background: var(--app-surface-solid);
   width: 34px;
   height: 34px;
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -673,7 +673,7 @@ const confirmBatchRemove = () => {
   width: min(720px, 100%);
   max-height: 80vh;
   background: var(--app-surface-solid);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   box-shadow: 0 20px 50px rgba(15, 23, 42, 0.3);
   display: flex;
   flex-direction: column;
@@ -705,7 +705,7 @@ const confirmBatchRemove = () => {
   color: var(--app-text-secondary);
   width: 32px;
   height: 32px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   cursor: pointer;
   font-size: var(--type-section-title);
 }
@@ -747,7 +747,7 @@ const confirmBatchRemove = () => {
 
 .form-input {
   border: 1px solid var(--app-border-strong);
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   padding: 10px 12px;
   font-size: var(--type-base);
   color: var(--app-heading);

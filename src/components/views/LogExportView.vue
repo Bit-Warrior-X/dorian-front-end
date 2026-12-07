@@ -1083,7 +1083,7 @@ onUnmounted(() => {
   display: inline-flex;
   padding: 3px;
   gap: 2px;
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   border: 0.5px solid var(--app-border);
   background: var(--app-surface);
 }
@@ -1092,7 +1092,7 @@ onUnmounted(() => {
   height: 34px;
   padding: 0 14px;
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: transparent;
   color: var(--app-text-muted);
   font: inherit;
@@ -1127,7 +1127,7 @@ onUnmounted(() => {
   align-self: flex-end;
   height: 36px;
   padding: 0 12px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   border: 0.5px solid var(--app-border);
   background: var(--app-surface);
   color: var(--app-text-muted);
@@ -1152,7 +1152,7 @@ onUnmounted(() => {
 .export-banner {
   margin: 0 0 12px;
   padding: 10px 14px;
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   border: 0.5px solid var(--app-border);
   font-size: 13px;
   line-height: 1.4;
@@ -1254,7 +1254,7 @@ onUnmounted(() => {
   height: 30px;
   padding: 0 11px;
   border: 0;
-  border-radius: 7px;
+  border-radius: var(--radius-md);
   background: transparent;
   color: var(--app-text-muted);
   font: inherit;
@@ -1459,7 +1459,7 @@ onUnmounted(() => {
   height: min(860px, calc(100vh - 40px));
   overflow: hidden;
   border: 1px solid var(--app-border);
-  border-radius: 14px;
+  border-radius: var(--radius-xl);
   background: var(--app-bg, var(--app-surface));
   box-shadow: 0 18px 48px color-mix(in srgb, #000 35%, transparent);
 }
@@ -1503,7 +1503,7 @@ onUnmounted(() => {
   height: 32px;
   padding: 0 10px;
   border: 1px solid var(--app-border);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: var(--app-surface-muted, transparent);
   color: var(--app-text-secondary, var(--app-text));
   font: inherit;
@@ -1530,7 +1530,7 @@ onUnmounted(() => {
   flex-direction: column;
   gap: 4px;
   padding: 10px 12px;
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   border: 0.5px solid var(--app-border);
   background: var(--app-surface);
 }
@@ -1570,7 +1570,7 @@ onUnmounted(() => {
   min-width: 180px;
   height: 34px;
   padding: 0 12px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   border: 0.5px solid var(--app-border-strong);
   background: var(--app-input-bg, var(--app-surface));
   color: var(--app-text);
@@ -1656,7 +1656,7 @@ onUnmounted(() => {
   color: var(--app-text);
   font-size: var(--type-caption);
   padding: 8px 10px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   width: 100%;
 }
 
@@ -1679,9 +1679,9 @@ onUnmounted(() => {
 
 .export-summary-inline dt {
   margin: 0 0 6px;
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
-  font-size: 10px;
-  letter-spacing: 0.06em;
+  font-family: var(--font-label);
+  font-size: var(--type-label);
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--app-text-muted);
 }
@@ -1713,7 +1713,7 @@ onUnmounted(() => {
 .dialog-content {
   width: min(420px, 100%);
   border: 1px solid var(--app-border);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   background: var(--app-bg, var(--app-surface));
   box-shadow: 0 18px 48px color-mix(in srgb, #000 35%, transparent);
 }
@@ -1769,7 +1769,7 @@ onUnmounted(() => {
 .dialog-btn {
   height: 34px;
   padding: 0 12px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   border: 1px solid var(--app-border);
   background: var(--app-surface-muted, transparent);
   color: var(--app-text);

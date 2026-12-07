@@ -108,7 +108,7 @@ const handleConfirm = () => {
   font-size: var(--type-base);
   cursor: pointer;
   padding: 6px 8px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   transition: all 0.2s ease;
 }
 

@@ -1727,7 +1727,7 @@ watch(srcFilter, () => {
   max-height: calc(100vh - 32px);
   overflow: hidden;
   border: 1px solid var(--app-border-strong);
-  border-radius: 16px;
+  border-radius: var(--radius-xl);
   background: var(--app-surface-solid);
   color: var(--app-text);
   box-shadow: 0 24px 80px var(--app-shadow);
@@ -1813,7 +1813,7 @@ watch(srcFilter, () => {
 .icon,
 footer button {
   border: 1px solid var(--app-btn-surface-border);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: var(--app-btn-surface-bg);
   color: var(--app-btn-surface-fg);
   cursor: pointer;
@@ -1967,7 +1967,7 @@ footer button {
 .kpis article,
 .panel {
   border: 1px solid var(--app-border);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   background: var(--app-surface-elevated);
 }
 
@@ -2009,7 +2009,7 @@ footer button {
   height: 8px;
   margin-top: 8px;
   overflow: hidden;
-  border-radius: 4px;
+  border-radius: var(--radius-xs);
 }
 
 .vector-legend {
@@ -2052,7 +2052,7 @@ footer button {
   min-width: 44px;
   padding: 0 12px;
   border: 0;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: transparent;
   color: var(--app-text-muted);
   font: inherit;
@@ -2090,7 +2090,7 @@ footer button {
   height: 36px;
   padding: 0 12px;
   border: 1px solid var(--app-border);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: var(--app-input-bg);
 }
 .search input {
@@ -2139,7 +2139,7 @@ footer button {
   align-items: center;
   height: 22px;
   padding: 0 8px;
-  border-radius: 5px;
+  border-radius: var(--radius-sm);
   background: var(--dorian-gold-dim);
   color: var(--dorian-warn);
   font-size: 11px;
@@ -2157,7 +2157,7 @@ footer button {
 
 .console {
   border: 1px solid var(--app-border);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   background: var(--app-bg);
   overflow: hidden;
 }
@@ -2191,7 +2191,7 @@ footer button {
   align-items: center;
   padding: 0 8px;
   border: 1px solid var(--app-border);
-  border-radius: 5px;
+  border-radius: var(--radius-sm);
   background: var(--app-surface-muted);
   color: var(--app-text-secondary);
   font-family: var(--font-mono, ui-monospace, monospace);
@@ -2206,7 +2206,7 @@ footer button {
   height: 20px;
   padding: 0 7px;
   border: 1px solid var(--app-border);
-  border-radius: 4px;
+  border-radius: var(--radius-xs);
   background: var(--app-surface-elevated);
   color: var(--app-text);
 }
@@ -2257,7 +2257,7 @@ footer button {
   max-height: calc(100vh - 40px);
   overflow: hidden;
   border: 1px solid var(--app-border);
-  border-radius: 14px;
+  border-radius: var(--radius-xl);
   background: var(--app-bg);
   box-shadow: 0 18px 48px color-mix(in srgb, #000 35%, transparent);
 }
@@ -2279,7 +2279,7 @@ footer button {
   height: 32px;
   padding: 0 10px;
   border: 1px solid var(--app-border);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: var(--app-surface-muted, transparent);
   color: var(--app-text-secondary);
   font: inherit;

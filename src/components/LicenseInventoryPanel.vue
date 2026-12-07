@@ -743,7 +743,7 @@ onBeforeUnmount(() => {
   flex-direction: column;
   gap: 3px;
   padding: 14px 16px;
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   border: 0.5px solid var(--app-border);
   background: var(--app-surface);
   font: inherit;
@@ -769,9 +769,9 @@ onBeforeUnmount(() => {
 }
 
 .lic-stat__label {
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
-  font-size: 10px;
-  letter-spacing: 0.07em;
+  font-family: var(--font-label);
+  font-size: var(--type-label);
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--app-text-muted);
 }
@@ -1083,7 +1083,7 @@ onBeforeUnmount(() => {
   display: flex;
   flex-direction: column;
   padding: 5px;
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   border: 0.5px solid var(--app-border-strong);
   background: var(--app-surface);
   box-shadow: 0 14px 34px -12px rgb(0 0 0 / 55%);
@@ -1096,7 +1096,7 @@ onBeforeUnmount(() => {
   width: 100%;
   padding: 7px 10px;
   border: none;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: none;
   font: inherit;
   font-size: 12.5px;
@@ -1135,7 +1135,7 @@ onBeforeUnmount(() => {
   gap: 10px;
   flex-wrap: wrap;
   padding: 10px 12px 10px 16px;
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   border: 0.5px solid color-mix(in srgb, var(--lic-accent) 45%, var(--app-border));
   background: color-mix(in srgb, var(--lic-accent) 8%, var(--app-surface));
   box-shadow: 0 12px 30px -16px rgb(0 0 0 / 60%);
@@ -1193,7 +1193,7 @@ onBeforeUnmount(() => {
 .lic-empty__icon {
   width: 44px;
   height: 44px;
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   display: grid;
   place-items: center;
   color: var(--lic-accent);

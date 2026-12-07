@@ -150,7 +150,7 @@ onMounted(scrollToHash)
   height: 34px;
   padding: 0 10px;
   border: 0.5px solid var(--app-input-border, var(--app-border));
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: var(--app-input-bg, var(--app-surface));
   color: var(--app-text);
   font-size: var(--type-caption);
@@ -171,9 +171,9 @@ onMounted(scrollToHash)
 .docs-sidebar__group {
   margin: 12px 0 4px;
   padding: 0 10px;
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
+  font-family: var(--font-label);
   font-size: var(--type-label);
-  letter-spacing: 0.06em;
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--app-text-muted);
 }
@@ -185,7 +185,7 @@ onMounted(scrollToHash)
 .docs-sidebar__link {
   display: block;
   padding: 8px 10px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   font-size: var(--type-caption);
   font-weight: 500;
   color: var(--app-text-muted);
@@ -237,7 +237,7 @@ onMounted(scrollToHash)
   flex-direction: column;
   gap: 4px;
   padding: 14px 16px;
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   border: 0.5px solid var(--app-border);
   background: var(--app-surface);
   text-decoration: none;
@@ -255,7 +255,7 @@ onMounted(scrollToHash)
 }
 
 .docs-pager__label {
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
+  font-family: var(--font-label);
   font-size: 11px;
   letter-spacing: 0.04em;
   text-transform: uppercase;

@@ -543,9 +543,9 @@ onMounted(() => {
 }
 
 .audit-detail dt {
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
-  font-size: 10px;
-  letter-spacing: 0.06em;
+  font-family: var(--font-label);
+  font-size: var(--type-label);
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--app-text-muted);
   margin-bottom: 2px;

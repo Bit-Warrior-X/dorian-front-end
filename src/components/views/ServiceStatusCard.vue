@@ -104,7 +104,7 @@ const roleHint = computed(() => serviceStatusRoleHint(props.service))
   flex-direction: column;
   min-height: 0;
   border: 0.5px solid var(--app-border);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   background:
     linear-gradient(180deg, color-mix(in srgb, var(--svc-tone) 7%, transparent) 0%, transparent 42%),
     var(--app-surface-muted);
@@ -195,7 +195,7 @@ const roleHint = computed(() => serviceStatusRoleHint(props.service))
   align-items: center;
   justify-content: center;
   gap: 6px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   padding: 6px 12px;
   font: inherit;
   font-size: 12px;

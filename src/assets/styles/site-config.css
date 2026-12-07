@@ -23,7 +23,7 @@
   height: 36px;
   display: grid;
   place-items: center;
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   color: var(--dorian-viper-400, #3fbd85);
   background: color-mix(in srgb, var(--dorian-viper-400, #3fbd85) 13%, transparent);
   border: 0.5px solid color-mix(in srgb, var(--dorian-viper-400, #3fbd85) 30%, transparent);
@@ -33,10 +33,10 @@
 
 [data-theme] .site-cfg .cfg-head__kicker {
   margin: 0 0 2px;
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
-  font-size: 10px;
+  font-family: var(--font-label);
+  font-size: var(--type-label);
   font-weight: 650;
-  letter-spacing: 0.1em;
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--dorian-viper-400, var(--app-accent));
 }
@@ -77,7 +77,7 @@
   gap: 12px;
   padding: 8px;
   border: 0.5px solid var(--app-border);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   background: var(--app-surface-muted);
   max-height: none;
   overflow: visible;
@@ -88,10 +88,10 @@
 [data-theme] .site-cfg .cfg-subnav__group-label {
   margin: 2px 0 4px;
   padding: 0 8px;
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
-  font-size: 9.5px;
+  font-family: var(--font-label);
+  font-size: var(--type-label);
   font-weight: 650;
-  letter-spacing: 0.1em;
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--app-text-muted);
 }
@@ -104,7 +104,7 @@
   width: 100%;
   padding: 7px 10px;
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: transparent;
   box-shadow: none;
   text-align: left;
@@ -135,7 +135,7 @@
   flex-shrink: 0;
   display: grid;
   place-items: center;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   color: var(--app-text-muted);
   background: var(--app-surface);
   border: 0.5px solid var(--app-border);
@@ -160,7 +160,7 @@
 
 [data-theme] .site-cfg .cfg-subpanel__empty {
   border: 0.5px dashed var(--app-border-strong);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
 }
 
 @media (max-width: 900px) {
@@ -288,7 +288,7 @@
 
 [data-theme] .site-cfg .waf-table-wrapper,
 [data-theme] .site-cfg .table-wrap {
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   border: 0.5px solid var(--app-border) !important;
   background: var(--app-surface-muted) !important;
 }
@@ -413,7 +413,7 @@
   max-width: 100%;
   gap: 3px;
   padding: 3px;
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   border: 0.5px solid var(--app-border);
   background: var(--app-surface-muted);
 }
@@ -482,7 +482,7 @@
   gap: 2px;
   min-width: 170px;
   padding: 9px 12px;
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   border: 0.5px solid var(--app-border);
   background: var(--app-surface-muted);
   box-shadow: none;
@@ -713,7 +713,7 @@
   align-items: stretch;
   gap: 0;
   border: 1px solid var(--app-input-border);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: var(--app-input-bg);
   overflow: hidden;
 }
@@ -763,7 +763,7 @@
 [data-theme] .site-cfg .file-type-tag,
 [data-theme] .site-cfg .port-tag {
   padding: 3px 6px 3px 8px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: color-mix(in srgb, var(--dorian-viper-400, #3fbd85) 13%, transparent) !important;
   border: 0.5px solid color-mix(in srgb, var(--dorian-viper-400, #3fbd85) 35%, transparent) !important;
   color: var(--dorian-viper-400, #3fbd85) !important;
@@ -777,11 +777,11 @@
 [data-theme] .site-cfg .combobox-menu {
   background: var(--app-surface) !important;
   border: 0.5px solid var(--app-border-strong) !important;
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5) !important;
 }
 
-[data-theme] .site-cfg .combobox-option { padding: 7px 10px; font-size: 12.5px; border-radius: 7px; }
+[data-theme] .site-cfg .combobox-option { padding: 7px 10px; font-size: 12.5px; border-radius: var(--radius-md); }
 
 [data-theme] .site-cfg .combobox-option:hover,
 [data-theme] .site-cfg .combobox-option.selected {

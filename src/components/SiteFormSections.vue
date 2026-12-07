@@ -672,7 +672,7 @@ const getServerLabelById = (serverId) => {
   gap: 12px;
   padding: 14px;
   border: 1px solid var(--app-border);
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   background: var(--app-surface-muted);
 }
 
@@ -693,7 +693,7 @@ const getServerLabelById = (serverId) => {
   gap: 10px;
   padding: 12px;
   border: 1px solid var(--app-border);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   background: var(--app-surface-solid);
 }
 
@@ -730,7 +730,7 @@ const getServerLabelById = (serverId) => {
   min-height: 40px;
   padding: 0 12px;
   border: 1px solid var(--app-border-strong);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   background: var(--app-surface-muted);
   color: var(--app-heading);
   font: inherit;
@@ -766,7 +766,7 @@ const getServerLabelById = (serverId) => {
 .ports-empty {
   padding: 12px;
   border: 1px dashed var(--app-border);
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   color: var(--app-text-muted);
   font-size: 13px;
   text-align: center;
@@ -803,7 +803,7 @@ const getServerLabelById = (serverId) => {
   width: 32px;
   height: 32px;
   flex-shrink: 0;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   border: 1px solid var(--app-border);
   background: var(--app-accent-soft);
   color: var(--app-accent);
@@ -870,7 +870,7 @@ const getServerLabelById = (serverId) => {
 .site-form__field select,
 .site-form__field textarea {
   border: 1px solid var(--app-input-border);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   padding: 8px 10px;
   font-size: var(--type-base);
   color: var(--app-text);
@@ -907,7 +907,7 @@ const getServerLabelById = (serverId) => {
   gap: 6px;
   min-height: 108px;
   padding: 12px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   border: 1px solid var(--app-border);
   background: var(--app-surface-solid);
   color: var(--app-text);
@@ -932,7 +932,7 @@ const getServerLabelById = (serverId) => {
   justify-content: center;
   width: 28px;
   height: 28px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: var(--app-surface-muted);
   color: var(--app-text-muted);
 }
@@ -961,7 +961,7 @@ const getServerLabelById = (serverId) => {
 
 .site-form__subpanel {
   padding: 10px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   border: 1px dashed var(--app-border);
   background: var(--app-surface-solid);
 }
@@ -1002,7 +1002,7 @@ const getServerLabelById = (serverId) => {
   flex: 1 1 auto;
   min-height: 34px;
   padding: 0 12px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   border: 1px solid var(--app-border);
   background: var(--app-surface-solid);
   color: var(--app-text);
@@ -1035,7 +1035,7 @@ const getServerLabelById = (serverId) => {
   justify-content: space-between;
   gap: 12px;
   padding: 12px 14px;
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   border: 1px solid var(--app-border);
   background: var(--app-surface-muted);
 }
@@ -1074,7 +1074,7 @@ const getServerLabelById = (serverId) => {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   padding: 6px 12px;
   font-size: var(--type-caption);
   font-weight: 650;
@@ -1144,7 +1144,7 @@ const getServerLabelById = (serverId) => {
   flex-direction: column;
   gap: 12px;
   padding: 12px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   border: 1px solid var(--app-border);
   background: var(--app-surface-solid);
 }
@@ -1173,7 +1173,7 @@ const getServerLabelById = (serverId) => {
   font-weight: 600;
   cursor: pointer;
   padding: 5px 10px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
 }
 
 .origin-remove-btn:hover:not(:disabled) {
@@ -1198,7 +1198,7 @@ const getServerLabelById = (serverId) => {
 .origin-empty {
   margin: 0;
   padding: 12px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   border: 1px dashed var(--app-border);
   background: var(--app-surface-solid);
   color: var(--app-text-muted);
@@ -1216,7 +1216,7 @@ const getServerLabelById = (serverId) => {
   align-items: center;
   gap: 6px;
   padding: 6px 10px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: var(--app-accent-soft);
   color: var(--dorian-viper-400, #3fbd85);
   font-size: var(--type-caption);
@@ -1274,7 +1274,7 @@ const getServerLabelById = (serverId) => {
   right: 0;
   background: var(--app-surface-solid);
   border: 1px solid var(--app-border);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   box-shadow: 0 12px 28px var(--app-shadow);
   padding: 4px;
   max-height: 160px;
@@ -1288,7 +1288,7 @@ const getServerLabelById = (serverId) => {
   align-items: center;
   padding: 8px 10px;
   border: none;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: transparent;
   color: var(--app-text);
   font-size: var(--type-caption);
@@ -1316,7 +1316,7 @@ const getServerLabelById = (serverId) => {
   min-height: 38px;
   padding: 8px 10px;
   border: 1px solid var(--app-input-border);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: var(--app-input-bg);
   color: var(--app-text);
   cursor: pointer;
@@ -1370,7 +1370,7 @@ const getServerLabelById = (serverId) => {
   display: inline-flex;
   align-items: center;
   flex-shrink: 0;
-  border-radius: 4px;
+  border-radius: var(--radius-xs);
   padding: 3px 7px;
   font-size: var(--type-small);
   font-weight: 600;

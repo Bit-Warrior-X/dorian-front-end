@@ -1122,10 +1122,10 @@ onBeforeUnmount(() => {
 .waf-kicker,
 .dialog-kicker {
   margin: 0 0 3px;
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
-  font-size: 10px;
+  font-family: var(--font-label);
+  font-size: var(--type-label);
   font-weight: 650;
-  letter-spacing: 0.1em;
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--dorian-viper-400, var(--app-accent));
 }
@@ -1176,7 +1176,7 @@ onBeforeUnmount(() => {
   display: flex;
   flex-direction: column;
   min-height: 0;
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   border: 0.5px solid var(--app-border);
   background: var(--app-surface);
 }
@@ -1212,7 +1212,7 @@ onBeforeUnmount(() => {
   height: 34px;
   padding: 0 12px 0 32px;
   border: 1px solid var(--app-input-border);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   font-size: 13px;
   background: var(--app-input-bg);
   color: var(--app-text);
@@ -1241,7 +1241,7 @@ onBeforeUnmount(() => {
 
 .waf-filter-field select {
   border: 1px solid var(--app-input-border);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   padding: 8px 11px;
   font-size: 13px;
   background: var(--app-input-bg);
@@ -1328,7 +1328,7 @@ onBeforeUnmount(() => {
   place-items: center;
   width: 32px;
   height: 32px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   border: 0.5px solid color-mix(in srgb, var(--dorian-viper-400, #3fbd85) 32%, transparent);
   background: color-mix(in srgb, var(--dorian-viper-400, #3fbd85) 10%, transparent);
   color: var(--dorian-viper-400, #3fbd85);
@@ -1456,7 +1456,7 @@ onBeforeUnmount(() => {
   border: 0.5px solid var(--app-border-strong);
   background: transparent;
   color: var(--app-text);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   padding: 0 11px;
   font-size: 12px;
   font-weight: 600;
@@ -1480,7 +1480,7 @@ onBeforeUnmount(() => {
   place-items: center;
   width: 30px;
   height: 30px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   border: 0.5px solid transparent;
   background: transparent;
   color: var(--app-text-muted);
@@ -1517,7 +1517,7 @@ onBeforeUnmount(() => {
   width: 38px;
   height: 38px;
   margin: 0 auto 10px;
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   border: 0.5px solid var(--app-border);
   background: var(--app-surface-muted);
 }
@@ -1566,7 +1566,7 @@ onBeforeUnmount(() => {
   border: 0.5px solid var(--app-border-strong);
   background: var(--app-surface);
   color: var(--app-text);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   padding: 0 12px;
   font-size: 12px;
   font-weight: 600;
@@ -1608,7 +1608,7 @@ onBeforeUnmount(() => {
   width: min(480px, 100%);
   max-height: calc(100vh - 48px);
   overflow: hidden;
-  border-radius: 14px;
+  border-radius: var(--radius-xl);
   border: 0.5px solid var(--app-border-strong);
   background: var(--app-surface);
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
@@ -1647,7 +1647,7 @@ onBeforeUnmount(() => {
   place-items: center;
   width: 36px;
   height: 36px;
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   border: 0.5px solid color-mix(in srgb, var(--dorian-viper-400, #3fbd85) 32%, transparent);
   background: color-mix(in srgb, var(--dorian-viper-400, #3fbd85) 10%, transparent);
   color: var(--dorian-viper-400, #3fbd85);
@@ -1691,7 +1691,7 @@ onBeforeUnmount(() => {
   width: 30px;
   height: 30px;
   padding: 0;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   border: 0.5px solid transparent;
   background: transparent;
   color: var(--app-text-muted);
@@ -1786,7 +1786,7 @@ onBeforeUnmount(() => {
   gap: 7px;
   min-width: 0;
   padding: 12px 14px;
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   border: 0.5px solid var(--app-border);
   background: var(--app-surface-muted);
 }
@@ -1835,7 +1835,7 @@ onBeforeUnmount(() => {
   list-style: none;
   max-height: 340px;
   overflow: auto;
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   border: 0.5px solid var(--app-border);
   background: var(--app-surface-muted);
 }
@@ -1910,7 +1910,7 @@ onBeforeUnmount(() => {
 .rules-summary {
   margin: 0;
   padding: 18px 16px;
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   border: 0.5px dashed var(--app-border-strong);
   text-align: center;
   font-size: 13px;
@@ -1944,7 +1944,7 @@ onBeforeUnmount(() => {
   height: 32px;
   padding: 0 11px;
   border: 1px solid var(--app-input-border);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   font-size: 13px;
   background: var(--app-input-bg);
   color: var(--app-text);
@@ -1959,7 +1959,7 @@ onBeforeUnmount(() => {
 .workspace-name__save {
   height: 32px;
   padding: 0 12px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   border: 0.5px solid var(--app-border-strong);
   background: transparent;
   color: var(--app-text);
@@ -2083,7 +2083,7 @@ onBeforeUnmount(() => {
   height: 36px;
   padding: 0 12px;
   border: 1px solid var(--app-input-border);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   font-size: 13px;
   background: var(--app-input-bg);
   color: var(--app-text);
@@ -2107,7 +2107,7 @@ onBeforeUnmount(() => {
   flex-direction: column;
   gap: 4px;
   padding: 14px 14px 14px 40px;
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   border: 0.5px solid var(--app-border-strong);
   background: var(--app-surface-muted);
   cursor: pointer;

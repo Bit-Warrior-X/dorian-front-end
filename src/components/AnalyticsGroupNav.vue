@@ -55,7 +55,7 @@ const group = computed(() =>
   align-items: center;
   height: 28px;
   padding: 0 10px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   color: var(--app-text-secondary);
   font-size: 12px;
   font-weight: 600;

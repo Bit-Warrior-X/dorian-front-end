@@ -17,7 +17,7 @@ a.ord-cta-btn,
   flex-shrink: 0;
   box-sizing: border-box;
   border: none;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   padding: 9px 14px;
   background: var(--dorian-viper-500, var(--app-accent));
   color: #08120e;
@@ -51,9 +51,9 @@ a.ord-cta-btn:active,
 
 .ord-kicker {
   margin: 0 0 4px;
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
-  font-size: 10px;
-  letter-spacing: 0.08em;
+  font-family: var(--font-label);
+  font-size: var(--type-label);
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--app-text-muted);
 }
@@ -116,10 +116,10 @@ a.ord-cta-btn:active,
   padding: 8px 10px;
   background: transparent;
   text-align: left;
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
-  font-size: 10px;
+  font-family: var(--font-label);
+  font-size: var(--type-label);
   font-weight: 500;
-  letter-spacing: 0.06em;
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--app-text-muted);
   border-bottom: 0.5px solid var(--app-border);
@@ -216,9 +216,9 @@ a.ord-cta-btn:active,
 
 .ord-field > span,
 .ord-label {
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
-  font-size: 10px;
-  letter-spacing: 0.06em;
+  font-family: var(--font-label);
+  font-size: var(--type-label);
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--app-text-muted);
 }
@@ -234,7 +234,7 @@ a.ord-cta-btn:active,
   font: inherit;
   font-size: 13px;
   padding: 8px 10px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   outline: none;
   transition: border-color 0.12s ease;
 }
@@ -283,7 +283,7 @@ a.ord-cta-btn:active,
   display: inline-flex;
   gap: 3px;
   padding: 3px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: var(--app-bg);
   border: 0.5px solid var(--app-border-strong);
 }
@@ -293,7 +293,7 @@ a.ord-cta-btn:active,
   font-size: 12px;
   font-weight: 600;
   padding: 6px 12px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   border: none;
   background: transparent;
   color: var(--app-text-muted);
@@ -307,7 +307,7 @@ a.ord-cta-btn:active,
 
 .ord-error {
   padding: 10px 12px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   font-size: 12.5px;
   line-height: 1.45;
   color: var(--dorian-danger, #e15241);
@@ -317,7 +317,7 @@ a.ord-cta-btn:active,
 
 .ord-note {
   padding: 10px 12px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   font-size: 12.5px;
   line-height: 1.45;
   color: var(--app-text);
@@ -408,7 +408,7 @@ a.ord-cta-btn:active,
   flex-direction: column;
   gap: 14px;
   padding: 18px;
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   background: var(--app-surface);
   border: 0.5px solid var(--app-border-strong);
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);

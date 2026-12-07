@@ -1845,7 +1845,7 @@ onMounted(async () => {
   display: flex;
   flex-direction: column;
   border: 0.5px solid var(--app-border-strong);
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   overflow: hidden;
   background: var(--app-surface-muted);
 }
@@ -1878,7 +1878,7 @@ onMounted(async () => {
 .co-option__icon {
   width: 34px;
   height: 34px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   display: grid;
   place-items: center;
   color: var(--co-accent);
@@ -1949,7 +1949,7 @@ onMounted(async () => {
 .co-bill__units {
   margin: 0;
   border: 0.5px solid var(--app-border);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   overflow: hidden;
   background: var(--app-surface);
 }
@@ -2085,7 +2085,7 @@ onMounted(async () => {
   flex: none;
   width: 30px;
   height: 30px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   display: grid;
   place-items: center;
   font-size: 13px;
@@ -2193,7 +2193,7 @@ onMounted(async () => {
   align-items: flex-start;
   gap: 10px;
   padding: 12px;
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   border: 1px solid var(--app-border);
   background: var(--app-surface-muted);
   cursor: pointer;
@@ -2263,7 +2263,7 @@ onMounted(async () => {
 .co-origin__num {
   width: 24px;
   height: 24px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   display: grid;
   place-items: center;
   font-size: 11px;
@@ -2300,7 +2300,7 @@ onMounted(async () => {
   justify-content: center;
   gap: 8px;
   padding: 16px;
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   border: 1px dashed var(--app-border-strong);
   background: transparent;
   font: inherit;
@@ -2373,7 +2373,7 @@ onMounted(async () => {
   align-items: center;
   gap: 12px;
   padding: 16px;
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   border: 1px solid var(--app-border);
   background: var(--app-surface-muted);
   font: inherit;
@@ -2436,7 +2436,7 @@ onMounted(async () => {
   display: flex;
   flex-direction: column;
   border: 0.5px solid var(--app-border);
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   overflow: hidden;
 }
 
@@ -2509,7 +2509,7 @@ onMounted(async () => {
   flex-direction: column;
   gap: 4px;
   padding: 14px;
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   background: var(--app-surface-muted);
   border: 0.5px solid var(--app-border);
   font-size: 12px;
@@ -2540,7 +2540,7 @@ onMounted(async () => {
   align-items: flex-start;
   gap: 10px;
   padding: 12px 14px;
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   border: 1px solid var(--app-border);
   font-size: 12.5px;
   color: var(--app-text);
@@ -2600,7 +2600,7 @@ onMounted(async () => {
   flex-direction: column;
   gap: 2px;
   padding: 12px;
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   background: var(--app-surface-muted);
   border: 0.5px solid var(--app-border);
 }

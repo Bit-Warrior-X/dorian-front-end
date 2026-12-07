@@ -759,9 +759,9 @@ onBeforeUnmount(() => {
 }
 
 .policy-facts dt {
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
-  font-size: 10px;
-  letter-spacing: 0.06em;
+  font-family: var(--font-label);
+  font-size: var(--type-label);
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--app-text-muted);
   padding-top: 2px;
@@ -799,7 +799,7 @@ onBeforeUnmount(() => {
 
 .team-edge {
   padding: 2px 7px;
-  border-radius: 4px;
+  border-radius: var(--radius-xs);
   font-size: 11px;
   color: var(--app-text-secondary);
   background: var(--app-surface-muted);
@@ -830,7 +830,7 @@ onBeforeUnmount(() => {
   display: flex;
   flex-direction: column;
   padding: 4px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   border: 0.5px solid var(--app-border-strong);
   background: var(--app-surface-solid, var(--app-surface));
   box-shadow: 0 12px 28px var(--app-shadow, rgba(0, 0, 0, 0.4));
@@ -839,7 +839,7 @@ onBeforeUnmount(() => {
 .team-menu__list button {
   padding: 7px 10px;
   border: none;
-  border-radius: 5px;
+  border-radius: var(--radius-sm);
   background: transparent;
   color: var(--app-text);
   font-size: 12.5px;

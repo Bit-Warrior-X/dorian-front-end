@@ -981,7 +981,7 @@ watch(
 
 .content-card {
   background: var(--app-surface-muted);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   padding: 18px;
   border: 1px solid var(--app-border-strong);
 }
@@ -1101,7 +1101,7 @@ watch(
 .cache-input {
   width: 100%;
   border: 1px solid var(--app-input-border);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   padding: 10px 12px;
   font-size: var(--type-base);
   color: var(--app-text);
@@ -1139,13 +1139,13 @@ watch(
   padding: 2px;
   gap: 2px;
   border: 1px solid var(--app-border-strong);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: var(--app-surface-muted);
 }
 
 .segment-btn {
   border: none;
-  border-radius: 4px;
+  border-radius: var(--radius-xs);
   background: transparent;
   color: var(--app-text-secondary);
   padding: 6px 12px;
@@ -1172,7 +1172,7 @@ watch(
   gap: 6px;
   min-height: 42px;
   border: 1px solid var(--app-input-border);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   padding: 6px 36px 6px 8px;
   background: var(--app-input-bg);
   cursor: text;
@@ -1194,7 +1194,7 @@ watch(
   align-items: center;
   gap: 4px;
   padding: 4px 8px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: #1e3a8a;
   color: #fff;
   border: 1px solid #1e3a8a;
@@ -1253,7 +1253,7 @@ watch(
   right: 0;
   background: var(--app-surface-solid);
   border: 1px solid var(--app-border);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   box-shadow: 0 12px 32px var(--app-shadow);
   padding: 6px;
   max-height: 240px;
@@ -1280,7 +1280,7 @@ watch(
   align-items: center;
   gap: 10px;
   padding: 10px 12px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   font-size: var(--type-base);
   color: var(--app-text);
   cursor: pointer;
@@ -1350,7 +1350,7 @@ watch(
   width: 100%;
   max-width: 720px;
   background: var(--app-surface-solid);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   box-shadow: 0 24px 48px var(--app-shadow);
   border: 1px solid var(--app-border-strong);
   padding: 20px 24px 24px;
@@ -1376,7 +1376,7 @@ watch(
   color: var(--app-text-muted);
   width: 32px;
   height: 32px;
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   cursor: pointer;
   display: inline-flex;
   align-items: center;
@@ -1400,7 +1400,7 @@ watch(
   border: 1px solid var(--app-border-strong);
   background: var(--app-surface-solid);
   color: var(--app-text-secondary);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   padding: 8px 12px;
   font-size: var(--type-caption);
   cursor: pointer;
@@ -1444,7 +1444,7 @@ watch(
 }
 
 .table-wrap {
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   border: 1px solid var(--app-border-strong);
   overflow-x: auto;
 }
@@ -1497,7 +1497,7 @@ watch(
   display: inline-flex;
   align-items: center;
   padding: 3px 8px;
-  border-radius: 4px;
+  border-radius: var(--radius-xs);
   background: rgba(34, 197, 94, 0.14);
   color: #15803d;
   border: 1px solid rgba(34, 197, 94, 0.32);
@@ -1558,7 +1558,7 @@ watch(
 .icon-action-btn {
   width: 34px;
   height: 34px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   border: 1px solid var(--app-border-strong);
   background: var(--app-surface-solid);
   color: var(--app-text-secondary);

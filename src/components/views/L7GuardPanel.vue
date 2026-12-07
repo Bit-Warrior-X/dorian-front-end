@@ -500,7 +500,7 @@ onMounted(() => {
   justify-content: center;
   width: 36px;
   height: 36px;
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   background: var(--app-accent-soft);
   color: var(--app-accent);
   flex-shrink: 0;
@@ -566,7 +566,7 @@ onMounted(() => {
   min-width: 0;
   padding: 14px 16px 16px;
   border: 0.5px solid var(--app-border);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   background: var(--app-surface-muted, var(--app-surface-elevated));
   transition: border-color 0.15s ease;
 }
@@ -691,7 +691,7 @@ onMounted(() => {
 .l7g-input,
 .l7g-textarea {
   border: 1px solid var(--app-input-border, var(--app-border-strong));
-  border-radius: 7px;
+  border-radius: var(--radius-md);
   padding: 8px 10px;
   font-size: 12.5px;
   color: var(--app-text, var(--app-heading));
@@ -797,7 +797,7 @@ onMounted(() => {
   flex-wrap: wrap;
   margin-top: 2px;
   padding: 10px 14px;
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   border: 0.5px solid var(--app-border);
   background: color-mix(in srgb, var(--app-surface) 92%, transparent);
   backdrop-filter: blur(6px);
@@ -830,7 +830,7 @@ onMounted(() => {
   border: 1px solid var(--app-border-strong);
   background: var(--app-surface-solid);
   color: var(--app-text-secondary);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   padding: 8px 12px;
   font-size: 12.5px;
   font-weight: 650;

@@ -1067,7 +1067,7 @@ onMounted(async () => {
 }
 
 .mfa-qr {
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: #fff;
   padding: 6px;
 }
@@ -1084,7 +1084,7 @@ onMounted(async () => {
 .mfa-codes code {
   display: block;
   padding: 6px 8px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: var(--app-bg);
   border: 0.5px solid var(--app-border);
   font-family: var(--font-mono);

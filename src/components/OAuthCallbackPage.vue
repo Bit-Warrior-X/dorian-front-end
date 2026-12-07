@@ -128,7 +128,7 @@ onMounted(async () => {
   align-items: center;
   gap: 18px;
   padding: 36px 28px 32px;
-  border-radius: 16px;
+  border-radius: var(--radius-xl);
   border: 0.5px solid #333f38;
   background: rgba(18, 24, 21, 0.88);
   backdrop-filter: blur(12px);
@@ -142,9 +142,9 @@ onMounted(async () => {
 
 .oauth-bridge__kicker {
   margin: 0;
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-family: var(--font-label);
   font-size: 11px;
-  letter-spacing: 0.14em;
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: #8b978f;
 }

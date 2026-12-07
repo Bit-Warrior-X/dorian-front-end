@@ -481,7 +481,7 @@ onBeforeUnmount(() => document.removeEventListener('click', onDocClick))
   height: 36px;
   display: grid;
   place-items: center;
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   color: var(--dorian-viper-400, #3fbd85);
   background: color-mix(in srgb, var(--dorian-viper-400, #3fbd85) 13%, transparent);
   border: 0.5px solid color-mix(in srgb, var(--dorian-viper-400, #3fbd85) 30%, transparent);
@@ -491,10 +491,10 @@ onBeforeUnmount(() => document.removeEventListener('click', onDocClick))
 
 .cfg-head__kicker {
   margin: 0 0 2px;
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
-  font-size: 10px;
+  font-family: var(--font-label);
+  font-size: var(--type-label);
   font-weight: 650;
-  letter-spacing: 0.1em;
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--dorian-viper-400, var(--app-accent));
 }
@@ -518,7 +518,7 @@ onBeforeUnmount(() => document.removeEventListener('click', onDocClick))
 
 .basic-cfg__card {
   padding: 16px;
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   border: 0.5px solid var(--app-border);
   background: var(--app-surface-muted);
 }
@@ -590,7 +590,7 @@ onBeforeUnmount(() => document.removeEventListener('click', onDocClick))
   width: 100%;
   box-sizing: border-box;
   padding: 9px 11px;
-  border-radius: 7px;
+  border-radius: var(--radius-md);
   border: 1px solid var(--app-input-border);
   background: var(--app-input-bg);
   color: var(--app-text);
@@ -612,7 +612,7 @@ onBeforeUnmount(() => document.removeEventListener('click', onDocClick))
 
 .basic-cfg__stored {
   padding: 1px 6px;
-  border-radius: 4px;
+  border-radius: var(--radius-xs);
   font-style: normal;
   font-size: 9.5px;
   letter-spacing: 0.04em;
@@ -624,7 +624,7 @@ onBeforeUnmount(() => document.removeEventListener('click', onDocClick))
   display: inline-flex;
   align-self: flex-start;
   padding: 3px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   border: 1px solid var(--app-input-border);
   background: var(--app-input-bg);
 }
@@ -632,7 +632,7 @@ onBeforeUnmount(() => document.removeEventListener('click', onDocClick))
 .basic-cfg__segment button {
   padding: 6px 14px;
   border: 0;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: transparent;
   color: var(--app-text-muted);
   font: inherit;
@@ -656,7 +656,7 @@ onBeforeUnmount(() => document.removeEventListener('click', onDocClick))
   transform: translateY(-50%);
   padding: 4px 8px;
   border: 0;
-  border-radius: 5px;
+  border-radius: var(--radius-sm);
   background: transparent;
   color: var(--app-text-muted);
   font: inherit;
@@ -672,7 +672,7 @@ onBeforeUnmount(() => document.removeEventListener('click', onDocClick))
   align-items: flex-start;
   gap: 10px;
   padding: 10px 12px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   border: 0.5px solid var(--app-border);
   background: var(--app-surface);
   font-size: 12.5px;
@@ -691,7 +691,7 @@ onBeforeUnmount(() => document.removeEventListener('click', onDocClick))
 
 .basic-cfg__note--warn {
   padding: 8px 10px;
-  border-radius: 7px;
+  border-radius: var(--radius-md);
   color: var(--dorian-warn, #e0a83f);
   background: color-mix(in srgb, var(--dorian-warn, #e0a83f) 10%, transparent);
   border: 0.5px solid color-mix(in srgb, var(--dorian-warn, #e0a83f) 30%, transparent);
@@ -709,7 +709,7 @@ onBeforeUnmount(() => document.removeEventListener('click', onDocClick))
   max-height: 260px;
   overflow-y: auto;
   padding: 5px;
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   border: 0.5px solid var(--app-border-strong);
   background: var(--app-surface-elevated, var(--app-surface));
   box-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.55);
@@ -722,7 +722,7 @@ onBeforeUnmount(() => document.removeEventListener('click', onDocClick))
   width: 100%;
   padding: 7px 8px;
   border: 0;
-  border-radius: 7px;
+  border-radius: var(--radius-md);
   background: transparent;
   color: var(--app-text);
   font: inherit;
@@ -786,7 +786,7 @@ onBeforeUnmount(() => document.removeEventListener('click', onDocClick))
   align-items: center;
   gap: 10px;
   padding: 7px 8px 7px 10px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   border: 0.5px solid var(--app-border);
   background: var(--app-surface);
 }
@@ -797,7 +797,7 @@ onBeforeUnmount(() => document.removeEventListener('click', onDocClick))
 
 .basic-cfg__tag {
   padding: 1px 6px;
-  border-radius: 4px;
+  border-radius: var(--radius-xs);
   font-size: 10px;
   font-weight: 650;
   color: var(--dorian-l4, #6b9fd4);
@@ -810,7 +810,7 @@ onBeforeUnmount(() => document.removeEventListener('click', onDocClick))
   display: grid;
   place-items: center;
   border: 0;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: transparent;
   color: var(--app-text-muted);
   cursor: pointer;
@@ -826,7 +826,7 @@ onBeforeUnmount(() => document.removeEventListener('click', onDocClick))
 .basic-cfg__empty {
   margin: 12px 0 0;
   padding: 18px 12px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   border: 0.5px dashed var(--app-border-strong);
   text-align: center;
   font-size: 12px;
@@ -842,7 +842,7 @@ onBeforeUnmount(() => document.removeEventListener('click', onDocClick))
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1px;
   margin: 0;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   overflow: hidden;
   background: var(--app-border);
   border: 0.5px solid var(--app-border);
@@ -886,7 +886,7 @@ onBeforeUnmount(() => document.removeEventListener('click', onDocClick))
   justify-content: space-between;
   gap: 12px;
   padding: 10px 14px;
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   border: 0.5px solid var(--app-border);
   background: color-mix(in srgb, var(--app-surface) 92%, transparent);
   backdrop-filter: blur(6px);

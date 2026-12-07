@@ -1922,9 +1922,9 @@ watch(selectedSite, scheduleFilterReload)
 
 .dash-kicker {
   margin: 0 0 4px;
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
-  font-size: 10.5px;
-  letter-spacing: 0.1em;
+  font-family: var(--font-label);
+  font-size: var(--type-label);
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--dorian-viper-400, var(--app-accent));
 }
@@ -1988,7 +1988,7 @@ watch(selectedSite, scheduleFilterReload)
   display: inline-flex;
   align-items: center;
   padding: 6px 10px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   border: 0.5px solid var(--app-border);
   background: var(--app-surface);
   color: var(--app-text-muted);
@@ -2011,7 +2011,7 @@ watch(selectedSite, scheduleFilterReload)
   gap: 14px;
   align-items: stretch;
   padding: 14px 16px;
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   border: 0.5px solid var(--app-border);
   background:
     radial-gradient(ellipse at 0% 0%, rgba(46, 158, 108, 0.12) 0%, transparent 55%),
@@ -2053,9 +2053,9 @@ watch(selectedSite, scheduleFilterReload)
 
 .dash-hero__ring-label {
   margin-top: 2px;
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
-  font-size: 9.5px;
-  letter-spacing: 0.06em;
+  font-family: var(--font-label);
+  font-size: var(--type-label);
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--app-text-muted);
 }
@@ -2081,13 +2081,13 @@ watch(selectedSite, scheduleFilterReload)
 }
 
 .dash-kpi {
-  --kpi-tone: var(--app-border);
+  --kpi-tone: transparent;
   position: relative;
   display: flex;
   flex-direction: column;
   justify-content: center;
   padding: 11px 12px 11px 14px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   border: 0.5px solid var(--app-border);
   background: var(--app-surface-muted);
   min-width: 0;
@@ -2095,14 +2095,7 @@ watch(selectedSite, scheduleFilterReload)
 }
 
 .dash-kpi::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 10px;
-  bottom: 10px;
-  width: 2px;
-  border-radius: 2px;
-  background: var(--kpi-tone);
+  content: none;
 }
 
 .dash-kpi.tone-signal { --kpi-tone: var(--dorian-viper-400, var(--app-accent)); }
@@ -2122,9 +2115,9 @@ a.dash-kpi:hover {
 
 .dash-kpi__label {
   display: block;
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
-  font-size: 10px;
-  letter-spacing: 0.06em;
+  font-family: var(--font-label);
+  font-size: var(--type-label);
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--app-text-muted);
   margin-bottom: 4px;
@@ -2132,7 +2125,7 @@ a.dash-kpi:hover {
 
 .dash-kpi__value {
   display: block;
-  font-size: 18px;
+  font-size: 20px;
   font-weight: 650;
   color: var(--app-heading);
   line-height: 1.1;
@@ -2196,7 +2189,7 @@ a.dash-kpi:hover {
   flex-direction: column;
   gap: 6px;
   padding: 14px 14px 12px;
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   border: 0.5px solid var(--app-border);
   background: var(--app-surface);
   text-decoration: none;
@@ -2210,14 +2203,14 @@ a.dash-kpi:hover {
   background: color-mix(in srgb, var(--dorian-viper-500, var(--app-accent)) 6%, var(--app-surface));
 }
 
-.dash-threat-tile.tone-l4 { border-top: 2px solid #6b9fd4; }
-.dash-threat-tile.tone-l7 { border-top: 2px solid #8fa3b8; }
-.dash-threat-tile.tone-danger { border-top: 2px solid #d95b4e; }
+.dash-threat-tile.tone-l4 { --kpi-tone: #6b9fd4; }
+.dash-threat-tile.tone-l7 { --kpi-tone: #8fa3b8; }
+.dash-threat-tile.tone-danger { --kpi-tone: #d95b4e; }
 
 .dash-threat-tile__label {
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
-  font-size: 10px;
-  letter-spacing: 0.06em;
+  font-family: var(--font-label);
+  font-size: var(--type-label);
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--app-text-muted);
 }
@@ -2297,7 +2290,7 @@ a.dash-kpi:hover {
   flex-wrap: wrap;
   background: var(--app-surface);
   border: 0.5px solid var(--app-border);
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   padding: 12px 14px;
 }
 
@@ -2308,10 +2301,10 @@ a.dash-kpi:hover {
 }
 
 .dash-filter-field label {
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
+  font-family: var(--font-label);
   font-size: var(--type-label);
   color: var(--app-text-muted);
-  letter-spacing: 0.06em;
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
 }
 
@@ -2321,7 +2314,7 @@ a.dash-kpi:hover {
   color: var(--app-text);
   font-size: var(--type-caption);
   padding: 7px 10px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   min-width: 170px;
 }
 
@@ -2331,7 +2324,7 @@ a.dash-kpi:hover {
   flex-wrap: wrap;
   background: var(--app-bg);
   border: 0.5px solid var(--app-border-strong);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   padding: 3px;
 }
 
@@ -2339,7 +2332,7 @@ a.dash-kpi:hover {
   font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
   font-size: var(--type-small);
   padding: 5px 8px;
-  border-radius: 4px;
+  border-radius: var(--radius-xs);
   color: var(--app-text-muted);
   border: none;
   background: transparent;
@@ -2369,7 +2362,7 @@ a.dash-kpi:hover {
   justify-content: center;
   background: var(--app-surface-elevated);
   border: 0.5px solid var(--app-border-strong);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   color: var(--app-text-muted);
   cursor: pointer;
 }
@@ -2410,7 +2403,7 @@ a.dash-kpi:hover {
 .dash-panel {
   background: var(--app-surface);
   border: 0.5px solid var(--app-border);
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   min-width: 0;
   overflow: hidden;
   padding: 16px;
@@ -2471,9 +2464,9 @@ a.dash-kpi:hover {
 .dash-traffic-swatch.resp { background: #6b9fd4; }
 
 .dash-traffic-count__label {
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
-  font-size: 10px;
-  letter-spacing: 0.06em;
+  font-family: var(--font-label);
+  font-size: var(--type-label);
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--app-text-muted);
 }
@@ -2620,7 +2613,7 @@ a.dash-kpi:hover {
 
 .dash-table thead th {
   text-align: left;
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
+  font-family: var(--font-label);
   font-size: var(--type-small);
   color: var(--app-text-muted);
   letter-spacing: 0.05em;
@@ -2742,7 +2735,7 @@ a.dash-kpi:hover {
   font-size: var(--type-small);
   text-align: center;
   padding: 3px 8px;
-  border-radius: 4px;
+  border-radius: var(--radius-xs);
   display: inline-block;
   text-transform: lowercase;
 }
@@ -2842,7 +2835,7 @@ a.dash-bar-row--link {
   display: block;
   text-decoration: none;
   color: inherit;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   margin: 0 -4px;
   padding: 2px 4px;
   transition: background 0.15s ease;
@@ -2901,7 +2894,7 @@ a.dash-bar-row--link:hover {
   --icon-tone: var(--app-accent);
   width: 20px;
   height: 20px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   display: inline-grid;
   place-items: center;
   color: var(--icon-tone);
@@ -2927,7 +2920,7 @@ a.dash-bar-row--link:hover {
   display: grid;
   grid-template-columns: 1.2fr repeat(3, minmax(0, 1fr));
   border: 0.5px solid var(--app-border);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: var(--app-surface-muted);
   margin-bottom: 8px;
 }
@@ -2948,9 +2941,9 @@ a.dash-bar-row--link:hover {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
-  font-size: 10px;
-  letter-spacing: 0.06em;
+  font-family: var(--font-label);
+  font-size: var(--type-label);
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--app-text-muted);
 }
@@ -2993,7 +2986,7 @@ a.dash-bar-row--link:hover {
   display: flex;
   gap: 2px;
   height: 10px;
-  border-radius: 5px;
+  border-radius: var(--radius-sm);
   overflow: hidden;
   margin-bottom: 10px;
   background: var(--app-border);
@@ -3044,7 +3037,7 @@ a.dash-bar-row--link:hover {
 .dash-status-code {
   justify-self: start;
   padding: 1px 6px;
-  border-radius: 5px;
+  border-radius: var(--radius-sm);
   font-size: 11px;
   font-weight: 650;
   color: var(--status-tone);
@@ -3077,7 +3070,7 @@ a.dash-bar-row--link:hover {
   gap: 10px;
   padding: 7px 6px;
   margin: 0 -6px;
-  border-radius: 7px;
+  border-radius: var(--radius-md);
   color: inherit;
   text-decoration: none;
   transition: background 0.15s ease;
@@ -3099,7 +3092,7 @@ a.dash-bar-row--link:hover {
 .dash-site-rank {
   width: 20px;
   height: 20px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   display: grid;
   place-items: center;
   font-size: 10.5px;
@@ -3198,7 +3191,7 @@ a.dash-bar-row--link:hover {
 .dash-nic-dir {
   width: 20px;
   height: 20px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   display: inline-grid;
   place-items: center;
   color: var(--dorian-viper-400, var(--app-accent));
@@ -3270,7 +3263,7 @@ a.dash-bar-row--link:hover {
   flex-direction: column;
   gap: 14px;
   padding: 16px;
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   border: 0.5px solid var(--app-border);
   background:
     linear-gradient(160deg, color-mix(in srgb, var(--card-tone) 9%, transparent) 0%, transparent 45%),
@@ -3349,7 +3342,7 @@ a.dash-bar-row--link:hover {
   height: 24px;
   display: inline-grid;
   place-items: center;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   border: 0.5px solid var(--app-border);
   background: transparent;
   color: var(--app-text-muted);
@@ -3370,7 +3363,7 @@ a.dash-bar-row--link:hover {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
   border: 0.5px solid var(--app-border);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: var(--app-surface);
 }
 
@@ -3387,9 +3380,9 @@ a.dash-bar-row--link:hover {
 }
 
 .dash-nic-card__label {
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
-  font-size: 10.5px;
-  letter-spacing: 0.06em;
+  font-family: var(--font-label);
+  font-size: var(--type-label);
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--app-text-muted);
 }
@@ -3427,9 +3420,9 @@ a.dash-bar-row--link:hover {
 }
 
 .dash-nic-card__facts dt {
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
-  font-size: 9.5px;
-  letter-spacing: 0.06em;
+  font-family: var(--font-label);
+  font-size: var(--type-label);
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--app-text-muted);
 }

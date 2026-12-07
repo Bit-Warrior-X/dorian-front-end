@@ -182,7 +182,7 @@ const submit = async () => {
 .readonly-note {
   margin: 0;
   padding: 10px 12px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   border: 0.5px solid var(--app-border);
   background: var(--app-surface-muted);
   color: var(--app-text-secondary);
@@ -221,7 +221,7 @@ const submit = async () => {
   gap: 14px;
   flex-wrap: wrap;
   padding: 12px 14px;
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   border: 0.5px solid var(--app-border);
   background: var(--app-surface-muted);
 }
@@ -253,7 +253,7 @@ const submit = async () => {
 
 .btn-primary,
 .btn-secondary {
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   padding: 10px 18px;
   font-size: var(--type-base);
   font-weight: 600;

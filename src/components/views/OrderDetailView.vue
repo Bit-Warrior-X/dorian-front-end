@@ -853,7 +853,7 @@ onBeforeUnmount(() => clearInterval(pollTimer))
 
 .od-invoice {
   padding: 10px 12px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   text-align: center;
   font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
   font-size: 18px;

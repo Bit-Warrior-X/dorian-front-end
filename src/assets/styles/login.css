@@ -161,8 +161,8 @@
 }
 
 .showcase-pills span {
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
-  font-size: 10px;
+  font-family: var(--font-label);
+  font-size: var(--type-label);
   letter-spacing: 0.05em;
   text-transform: uppercase;
   padding: 4px 9px;
@@ -186,7 +186,7 @@
   align-items: center;
   gap: 12px;
   padding: 10px 12px;
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   background: var(--showcase-panel);
   border: 0.5px solid var(--showcase-hairline);
 }
@@ -195,7 +195,7 @@
   width: 40px;
   height: 40px;
   min-width: 40px;
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -268,9 +268,9 @@
 
 .showcase-stat__label {
   display: block;
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
-  font-size: 10px;
-  letter-spacing: 0.06em;
+  font-family: var(--font-label);
+  font-size: var(--type-label);
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--showcase-text-faint);
 }
@@ -305,7 +305,7 @@
   max-width: none;
   min-height: min(540px, 88vh);
   height: 100%;
-  border-radius: 14px;
+  border-radius: var(--radius-xl);
   border: 0.5px solid var(--showcase-hairline-strong);
   background: rgba(10, 13, 16, 0.88);
   backdrop-filter: blur(20px);
@@ -350,10 +350,10 @@
 
 .showcase-console__brand span {
   display: block;
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
-  font-size: 9px;
+  font-family: var(--font-label);
+  font-size: var(--type-label);
   color: var(--showcase-text-faint);
-  letter-spacing: 0.06em;
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   margin-top: 1px;
 }
@@ -369,7 +369,7 @@
   align-items: center;
   gap: 8px;
   padding: 7px 8px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   font-size: 11.5px;
   color: var(--showcase-text-dim);
 }
@@ -448,7 +448,7 @@
   font-weight: 600;
   letter-spacing: 0.08em;
   padding: 3px 7px;
-  border-radius: 4px;
+  border-radius: var(--radius-xs);
   background: rgba(63, 224, 176, 0.12);
   color: var(--showcase-signal);
   border: 0.5px solid rgba(63, 224, 176, 0.25);
@@ -467,18 +467,18 @@
 
 .showcase-console__kpi {
   padding: 8px 10px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: var(--showcase-panel);
   border: 0.5px solid var(--showcase-hairline);
 }
 
 .showcase-console__kpi > span {
   display: block;
-  font-size: 9px;
+  font-size: var(--type-label);
   text-transform: uppercase;
   letter-spacing: 0.05em;
   color: var(--showcase-text-faint);
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
+  font-family: var(--font-label);
   margin-bottom: 3px;
 }
 
@@ -503,7 +503,7 @@
 
 .showcase-console__scope-wrap {
   position: relative;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: rgba(0, 0, 0, 0.35);
   border: 0.5px solid var(--showcase-hairline);
   overflow: hidden;
@@ -526,8 +526,8 @@
   justify-content: space-between;
   padding: 4px 10px;
   background: linear-gradient(transparent, rgba(10, 13, 16, 0.85));
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
-  font-size: 9px;
+  font-family: var(--font-label);
+  font-size: var(--type-label);
   text-transform: uppercase;
   letter-spacing: 0.05em;
   color: var(--showcase-text-faint);
@@ -541,7 +541,7 @@
 .showcase-console__traffic {
   margin-bottom: 10px;
   padding: 8px 10px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: rgba(0, 0, 0, 0.28);
   border: 0.5px solid var(--showcase-hairline);
 }
@@ -575,8 +575,8 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
-  font-size: 9px;
+  font-family: var(--font-label);
+  font-size: var(--type-label);
   text-transform: uppercase;
   letter-spacing: 0.05em;
   color: var(--showcase-text-faint);
@@ -588,7 +588,7 @@
 }
 
 .showcase-console__mesh {
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: rgba(255, 255, 255, 0.02);
   border: 0.5px solid var(--showcase-hairline);
   padding: 4px 6px;
@@ -629,7 +629,7 @@
   min-height: 0;
   display: flex;
   flex-direction: column;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: var(--showcase-panel);
   border: 0.5px solid var(--showcase-hairline);
   overflow: hidden;
@@ -715,7 +715,7 @@
   position: absolute;
   z-index: 3;
   padding: 12px 14px;
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   border: 0.5px solid rgba(63, 224, 176, 0.25);
   background: rgba(18, 22, 27, 0.94);
   backdrop-filter: blur(14px);
@@ -796,7 +796,7 @@
 .showcase-float {
   position: absolute;
   padding: 8px 12px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   border: 0.5px solid var(--showcase-hairline-strong);
   background: rgba(18, 22, 27, 0.92);
   backdrop-filter: blur(8px);
@@ -967,7 +967,7 @@
 .form-input {
   width: 100%;
   padding: 11px 12px 11px 36px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   border: 0.5px solid var(--signin-hairline-strong);
   background: var(--signin-panel);
   color: var(--signin-text);
@@ -1052,7 +1052,7 @@
   gap: 8px;
   padding: 12px 16px;
   border: none;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: var(--dorian-viper-500);
   color: #08120e;
   font-size: 14.5px;
@@ -1119,7 +1119,7 @@
   justify-content: center;
   gap: 7px;
   padding: 9px 8px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   border: 0.5px solid var(--signin-hairline-strong);
   background: var(--signin-panel);
   color: var(--signin-text-dim);
@@ -1156,7 +1156,7 @@
 .login-alert {
   margin: 0 0 16px;
   padding: 11px 12px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   font-size: 0.8125rem;
   line-height: 1.45;
 }
