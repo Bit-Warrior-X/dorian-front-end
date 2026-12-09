@@ -20,6 +20,11 @@
   flex-wrap: wrap;
 }
 
+.dash-topbar__left {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
 .dash-topbar__left h2,
 .main-view .view-content .dash-topbar__left h2 {
   margin: 0 0 3px;

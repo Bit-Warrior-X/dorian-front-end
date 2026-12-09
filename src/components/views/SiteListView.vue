@@ -2557,4 +2557,42 @@ onBeforeUnmount(() => {
     justify-content: space-between;
   }
 }
+
+/* Phones: keep Domain, Live and Actions; the rest is one tap away in Configure site. */
+@media (max-width: 640px) {
+  .sites-table {
+    min-width: 0;
+  }
+
+  .sites-table th:nth-child(n + 3):nth-child(-n + 7),
+  .sites-table td:nth-child(n + 3):nth-child(-n + 7) {
+    display: none;
+  }
+  .sites-table th,
+  .sites-table td {
+    padding: 12px 10px;
+  }
+
+  /* Domain takes the remaining width and truncates. */
+  .sites-table td:first-child {
+    width: 100%;
+    max-width: 0;
+  }
+
+  .sites-domain__copy {
+    min-width: 0;
+  }
+
+  .sites-domain__avatar {
+    display: none;
+  }
+
+  .sites-domain__name,
+  .sites-domain__meta {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
 </style>
