@@ -175,7 +175,7 @@
 
 .cfg-statusbar--active,
 .edge-cfg__statusbar--running { --status-tone: var(--dorian-viper-400, #3fbd85); }
-.cfg-statusbar--idle { --status-tone: var(--dorian-warn, #e0a83f); }
+.cfg-statusbar--idle { --status-tone: var(--app-label, #7f8c84); }
 .edge-cfg__statusbar--deployed { --status-tone: var(--dorian-l4, #5b9df0); }
 .edge-cfg__statusbar--stopped { --status-tone: var(--dorian-danger, #e15241); }
 
@@ -301,7 +301,7 @@
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--dorian-viper-400, #3fbd85) 20%, transparent);
   animation: cfg-pulse 1.8s ease-in-out infinite;
 }
-.cfg-activity--idle { color: var(--dorian-warn, #e0a83f); }
+.cfg-activity--idle { color: var(--app-label, #7f8c84); }
 .cfg-activity--offline { color: var(--app-text-muted); }
 
 .edge-cfg__angelos strong {

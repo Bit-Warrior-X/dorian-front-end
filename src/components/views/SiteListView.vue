@@ -13,6 +13,7 @@
           </svg>
           {{ isAdminUser ? 'New Site' : 'Order sites' }}
         </button>
+        <AppTopbarActions />
       </div>
     </header>
 
@@ -457,9 +458,10 @@
 
 <script setup>
 import { computed, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
-import { useRouter } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import { useAuth } from '@/stores/auth'
 import ConfirmDialog from '../ConfirmDialog.vue'
+import AppTopbarActions from '../AppTopbarActions.vue'
 import SiteFormSections from '../SiteFormSections.vue'
 import { createSite, deleteSite, fetchSites, renewSiteCertificate, updateSite } from '@/api/sites'
 import { fetchServers } from '@/api/servers'
@@ -489,6 +491,7 @@ const notifySitesChanged = () => {
 }
 
 const router = useRouter()
+const route = useRoute()
 const auth = useAuth()
 const isAdminUser = computed(() => String(auth.state.user?.role || '').toLowerCase() === 'admin')
 
@@ -1577,6 +1580,13 @@ const onVisibilityChange = () => {
 }
 
 onMounted(() => {
+  // ?new=1 (command palette "Add a site/edge") opens the create dialog once.
+  if (route.query.new) {
+    const query = { ...route.query }
+    delete query.new
+    void router.replace({ query })
+    openNewSiteDialog()
+  }
   document.addEventListener('click', handleClickOutsideMenu)
   document.addEventListener('visibilitychange', onVisibilityChange)
   void loadSites()
@@ -1854,7 +1864,7 @@ onBeforeUnmount(() => {
 
 .sites-domain__avatar svg { width: 16px; height: 16px; }
 .sites-domain__avatar--active { --tone: var(--dorian-viper-400, #3fbd85); }
-.sites-domain__avatar--idle { --tone: var(--dorian-warn, #e0a83f); }
+.sites-domain__avatar--idle { --tone: var(--app-label, #8b949e); }
 
 .sites-domain__copy {
   display: flex;
@@ -1904,7 +1914,7 @@ onBeforeUnmount(() => {
 
 .sites-live-badge--active { --tone: var(--dorian-viper-400, #3fbd85); }
 .sites-live-badge--active .sites-live-badge__dot { animation: sites-live-pulse 1.8s ease-in-out infinite; }
-.sites-live-badge--idle { --tone: var(--dorian-warn, #e0a83f); }
+.sites-live-badge--idle { --tone: var(--app-label, #8b949e); }
 
 .sites-cert {
   display: flex;

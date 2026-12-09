@@ -249,6 +249,7 @@
       </div>
     </main>
     <AttackAlertHost />
+    <CommandPalette />
   </div>
 </template>
 
@@ -259,6 +260,7 @@ import { logout } from '@/api/auth'
 import { useAuth } from '@/stores/auth'
 import AppTopbarActions from './AppTopbarActions.vue'
 import AttackAlertHost from './AttackAlertHost.vue'
+import CommandPalette from './CommandPalette.vue'
 import DorianBrandMark from './DorianBrandMark.vue'
 import InfoHint from './InfoHint.vue'
 import LicenseStatusBanner from './LicenseStatusBanner.vue'

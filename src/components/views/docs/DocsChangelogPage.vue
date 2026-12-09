@@ -21,6 +21,17 @@ const RELEASES = [
   {
     date: '2026-12-09',
     label: '9 Dec 2026',
+    title: 'Search and jump anywhere',
+    items: [
+      'Press Ctrl K (⌘K on Mac), or / when you are not typing, to open the command bar. Search sites, edges, pages and docs, or jump straight to a site\'s Delivery, Protect, Proxy Shield, Origin or Certificates tab.',
+      'Quick actions from the command bar: add a site or an edge, order an add-on, switch between light and dark.',
+      'Sites and Configure site have one header instead of two, with search, alerts and theme beside the page actions.',
+      'Idle sites (enabled, no traffic in the latest sample) are shown in grey rather than amber, so amber means something needs a look.',
+    ],
+  },
+  {
+    date: '2026-12-09',
+    label: '9 Dec 2026',
     title: 'Proxy Shield is ordered per site',
     items: [
       'Proxy Shield is now ordered per site as a paid add-on (Orders → Add-on, or Order Proxy Shield on the site). It has no request quota, is billed in the site\'s period and renews with the site. When the add-on ends, Shield turns off and the site stays online.',

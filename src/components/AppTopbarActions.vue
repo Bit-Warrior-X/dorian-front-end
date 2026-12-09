@@ -1,5 +1,19 @@
 <template>
   <div ref="rootRef" class="app-topbar-actions">
+    <button
+      type="button"
+      class="app-topbar-search"
+      :title="`Search and jump (${shortcut})`"
+      aria-label="Search sites, edges and pages"
+      @click="palette.open()"
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7" />
+        <path d="M20 20l-3.5-3.5" />
+      </svg>
+      <span class="app-topbar-search__label">Search or jump to…</span>
+      <kbd class="app-topbar-search__kbd">{{ shortcut }}</kbd>
+    </button>
     <AlarmBell />
     <ThemeToggleButton variant="icon-btn" />
     <div class="app-topbar-user">
@@ -32,12 +46,15 @@ import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { logout } from '@/api/auth'
 import { useAuth } from '@/stores/auth'
+import { paletteShortcutLabel, useCommandPalette } from '@/stores/commandPalette'
 import AlarmBell from './AlarmBell.vue'
 import ThemeToggleButton from './ThemeToggleButton.vue'
 
 const auth = useAuth()
 const router = useRouter()
 const rootRef = ref(null)
+const palette = useCommandPalette()
+const shortcut = paletteShortcutLabel()
 const isUserMenuOpen = ref(false)
 
 const displayName = computed(() => auth.state.user?.name || auth.state.user?.email || 'User')

@@ -909,7 +909,7 @@
 
 <script setup>
 import { ref, computed, reactive, onMounted, onBeforeUnmount, watch, nextTick } from 'vue'
-import { useRouter } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import ConfirmDialog from '../ConfirmDialog.vue'
 import DeployErrorPanel from '../DeployErrorPanel.vue'
 import LayerStatusDot from '../LayerStatusDot.vue'
@@ -959,6 +959,7 @@ import { notifyError, notifySuccess } from '@/utils/notify'
 let createServerSyncLock = false
 
 const router = useRouter()
+const route = useRoute()
 const isNewServerDialogOpen = ref(false)
 const newServerStep = ref(1)
 const edgeWizardSteps = [
@@ -1709,6 +1710,13 @@ const loadUsers = async () => {
 }
 
 onMounted(() => {
+  // ?new=1 (command palette "Add a site/edge") opens the create dialog once.
+  if (route.query.new) {
+    const query = { ...route.query }
+    delete query.new
+    void router.replace({ query })
+    openNewServerDialog()
+  }
   document.addEventListener('click', handleClickOutsideMenu)
   void loadServers()
   void loadUsers()
