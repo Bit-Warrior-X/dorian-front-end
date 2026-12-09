@@ -26,6 +26,7 @@
             </option>
           </select>
         </div>
+        <AppTopbarActions />
       </div>
     </header>
 
@@ -450,6 +451,7 @@ import { notifyError, notifySuccess } from '@/utils/notify'
 import { notifySiteEdgeSync } from '@/utils/siteEdgeSync'
 import { certStatusClass, certStatusDetail, formatCertExpiry, formatCertStatus, isCertIssuing } from '@/utils/certificate'
 import { PROTECTION_PROFILE_META, resolveSiteProtectionKey } from '@/utils/protectionProfiles'
+import AppTopbarActions from '@/components/AppTopbarActions.vue'
 import InfoHint from '../InfoHint.vue'
 import SiteOriginPanel from './SiteOriginPanel.vue'
 import SiteProtectPanel from './SiteProtectPanel.vue'
