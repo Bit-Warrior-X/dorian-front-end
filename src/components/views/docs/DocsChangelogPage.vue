@@ -28,6 +28,8 @@ const RELEASES = [
       'Scanner traps and smart detection are off for new sites (traps banned visitors of /wp-admin and /wp-login.php on every site).',
       'Timed user blocks and sharing closures now end on time on the edge.',
       'Attack mode is now enforced per site on the edges: Auto arms above the threshold or the multiple of the learned normal rate, Always stays armed. While armed, IPs new to the site get 60 requests per 10 s; visitors who already had answers keep going. Start, peaks and end raise an alarm.',
+      'Concurrent stream limits count streams (channels, movies), not connections, and no longer drift after a stream plays for more than two minutes.',
+      'Smart detection scores floods, error rates, 404 scanning, failed sign-ins, User-Agent switching and device-ID scans together; 50 points trips it.',
       'Edges: L4 and L7 are licensed per layer; an L7 guard block falls back to nftables when Sparta is not running.',
     ],
   },
