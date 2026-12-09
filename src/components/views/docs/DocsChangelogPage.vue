@@ -21,6 +21,15 @@ const RELEASES = [
   {
     date: '2026-12-09',
     label: '9 Dec 2026',
+    title: 'Webhooks: alerts in Slack, Discord and Telegram',
+    items: [
+      'Account → Webhooks sends attacks (L4 and L7 floods on your edges, Proxy Shield attack mode), license and order events to Slack, Discord, Telegram or signed JSON on any HTTPS URL. Alerts arrive even when nobody has the console open.',
+      'Each webhook picks its events, can be paused, and shows its recent deliveries. Send test checks the channel. JSON requests are signed with HMAC-SHA256; see Docs → Account & team → Webhooks.',
+    ],
+  },
+  {
+    date: '2026-12-09',
+    label: '9 Dec 2026',
     title: 'Search and jump anywhere',
     items: [
       'Press Ctrl K (⌘K on Mac), or / when you are not typing, to open the command bar. Search sites, edges, pages and docs, or jump straight to a site\'s Delivery, Protect, Proxy Shield, Origin or Certificates tab.',

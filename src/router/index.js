@@ -475,6 +475,16 @@ const routes = [
         }
       },
       {
+        path: 'users/webhooks',
+        name: 'users-webhooks',
+        component: () => import('@/components/views/WebhooksView.vue'),
+        meta: {
+          title: 'Webhooks',
+          section: 'users',
+          description: 'Send attacks, license and order events to Slack, Discord, Telegram or any HTTPS endpoint.',
+        }
+      },
+      {
         path: 'users/list',
         name: 'users',
         component: () => import('@/components/views/UsersView.vue'),

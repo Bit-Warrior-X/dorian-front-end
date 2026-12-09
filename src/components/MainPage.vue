@@ -170,6 +170,9 @@
               <li :class="['nav-subitem', isRouteActive('users-information') ? 'active' : '']">
                 <RouterLink to="/app/users/information">Profile</RouterLink>
               </li>
+              <li :class="['nav-subitem', isRouteActive('users-webhooks') ? 'active' : '']">
+                <RouterLink to="/app/users/webhooks">Webhooks</RouterLink>
+              </li>
               <li v-if="isAdmin" :class="['nav-subitem', isRouteActive('users') ? 'active' : '']">
                 <RouterLink to="/app/users/list">Team</RouterLink>
               </li>

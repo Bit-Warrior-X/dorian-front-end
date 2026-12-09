@@ -29,6 +29,7 @@ export const AUDIT_ACTIONS = [
 export const AUDIT_CATEGORIES = [
   { value: 'auth', label: 'Authentication' },
   { value: 'api_token', label: 'API tokens' },
+  { value: 'webhook', label: 'Webhooks' },
   { value: 'user', label: 'Users' },
   { value: 'edge', label: 'Edges' },
   { value: 'listening_port', label: 'Listening ports' },
