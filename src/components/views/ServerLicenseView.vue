@@ -438,7 +438,7 @@ onMounted(() => {
   font-size: var(--type-label);
   letter-spacing: var(--tracking-label);
   text-transform: uppercase;
-  color: var(--app-text-muted);
+  color: var(--dorian-viper-400, var(--app-accent));
 }
 
 .license-filter-summary {

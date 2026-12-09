@@ -27,6 +27,8 @@ const RELEASES = [
       'Quick actions from the command bar: add a site or an edge, order an add-on, switch between light and dark.',
       'Sites and Configure site have one header instead of two, with search, alerts and theme beside the page actions.',
       'Idle sites (enabled, no traffic in the latest sample) are shown in grey rather than amber, so amber means something needs a look.',
+      'WAF rules has the search, alerts and theme controls like every other page; Services keeps its buttons on one row.',
+      'Phones: the Sites list shows domain, status and actions without scrolling sideways.',
     ],
   },
   {

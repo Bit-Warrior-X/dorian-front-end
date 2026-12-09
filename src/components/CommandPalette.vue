@@ -10,6 +10,7 @@
             </svg>
             <input
               ref="inputRef"
+              class="cmdk-input"
               v-model="query"
               type="text"
               placeholder="Search sites, edges, pages and actions…"
@@ -422,8 +423,9 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onGlobalKeydown))
   font-size: 15px;
 }
 
-.cmdk-search input:focus,
-.cmdk-search input:focus-visible {
+/* Doubled class: must outrank the global input:not(...):focus ring in refresh.css. */
+.cmdk .cmdk-search input.cmdk-input.cmdk-input:focus,
+.cmdk .cmdk-search input.cmdk-input.cmdk-input:focus-visible {
   outline: none !important;
   border: 0 !important;
   box-shadow: none !important;
@@ -606,6 +608,13 @@ kbd,
   }
 
   .cmdk-foot span:not(.cmdk-foot__right) {
+    display: none;
+  }
+}
+
+/* Touch screens have no keyboard hints to show. */
+@media (hover: none) and (pointer: coarse) {
+  .cmdk-foot {
     display: none;
   }
 }

@@ -13,6 +13,7 @@
           </svg>
           New rule set
         </button>
+        <AppTopbarActions />
       </div>
     </header>
 
@@ -523,6 +524,7 @@
 </template>
 
 <script setup>
+import AppTopbarActions from '@/components/AppTopbarActions.vue'
 import { computed, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import ConfirmDialog from '../ConfirmDialog.vue'
@@ -1128,6 +1130,14 @@ onBeforeUnmount(() => {
   letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--dorian-viper-400, var(--app-accent));
+}
+
+.waf-topbar__right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
 }
 
 .waf-view .waf-topbar__left h2 {
