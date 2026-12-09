@@ -410,7 +410,7 @@ import {
 } from '@/api/shield'
 import { formatRelativeTime } from '@/utils/auditFormat'
 import { shieldDecisionLabel, shieldRefusalEntries } from '@/utils/shieldDecisions'
-import { shieldServiceUsesDeviceIds } from '@/utils/shieldService'
+import { shieldUsesXtream } from '@/utils/shieldService'
 import { notifyError, notifySuccess } from '@/utils/notify'
 
 const TITLE = 'Proxy Shield'
@@ -455,8 +455,8 @@ const topIps = ref([])
 const closedUsers = ref([])
 const sharingEvents = ref([])
 const macScans = ref([])
-const serviceType = ref('general')
-const showDevicePanel = computed(() => macScans.value.length > 0 || shieldServiceUsesDeviceIds(serviceType.value))
+const shieldSettingsSnapshot = ref(null)
+const showDevicePanel = computed(() => macScans.value.length > 0 || shieldUsesXtream(shieldSettingsSnapshot.value))
 const reopeningId = ref(null)
 
 const decisions = ref([])
@@ -582,7 +582,7 @@ const refresh = async () => {
     closedUsers.value = Array.isArray(closed) ? closed : []
     sharingEvents.value = Array.isArray(events) ? events : []
     macScans.value = Array.isArray(macs) ? macs : []
-    serviceType.value = settings?.serviceType || 'general'
+    shieldSettingsSnapshot.value = settings || null
   } catch (error) {
     loadError.value = error?.message || 'Shield activity could not be loaded.'
   } finally {

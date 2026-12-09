@@ -46,6 +46,10 @@
                     />
                   </h5>
                   <p>Arms stricter blocking when request rate spikes. Existing connections stay open.</p>
+                  <p class="shield-note">
+                    Flood detection runs per edge (Edge settings → L7 Guard). This site setting is saved,
+                    but edges do not apply a per-site attack mode yet.
+                  </p>
                 </div>
               </div>
               <p class="shield-section__label info-hint-heading">
@@ -335,10 +339,11 @@
         </template>
 
         <!-- Access -->
-        <template v-else-if="activeSection === 'access'">
+        <!-- gate: access mode (general rule) · access: Xtream limits and user blocks -->
+        <template v-else-if="activeSection === 'access' || activeSection === 'gate'">
           <div v-if="!form" class="shield-empty">Loading…</div>
           <form v-else class="shield-form" @submit.prevent="saveSettings">
-            <section class="shield-card">
+            <section v-if="activeSection === 'gate'" class="shield-card">
               <div class="shield-card__head">
                 <div>
                   <h5 class="info-hint-heading">
@@ -411,7 +416,7 @@
               </label>
             </section>
 
-            <section class="shield-card">
+            <section v-if="activeSection === 'access'" class="shield-card">
               <div class="shield-card__head">
                 <div>
                   <h5 class="info-hint-heading">
@@ -486,7 +491,7 @@
               </div>
             </section>
 
-            <section class="shield-card shield-card--full">
+            <section v-if="activeSection === 'access'" class="shield-card shield-card--full">
               <div class="shield-card__head">
                 <div>
                   <h5 class="info-hint-heading">
@@ -640,7 +645,7 @@
               </div>
             </section>
 
-            <section v-if="usesDeviceIds" class="shield-card">
+            <section class="shield-card">
               <div class="shield-card__head">
                 <div>
                   <h5 class="info-hint-heading">
@@ -901,7 +906,6 @@ import {
   updateShieldSettings,
 } from '@/api/shield'
 import { notifyError, notifySuccess } from '@/utils/notify'
-import { shieldServiceUsesDeviceIds } from '@/utils/shieldService'
 
 const props = defineProps({
   siteId: {
@@ -928,7 +932,8 @@ const goProtect = (target) => {
 
 const navItems = [
   { id: 'protection', label: 'Protection', hint: 'Attack, network, filters' },
-  { id: 'access', label: 'Access', hint: 'Gate, limits, blocks' },
+  { id: 'gate', label: 'Access mode', hint: 'Maintenance, whitelist only' },
+  { id: 'access', label: 'Limits & users', hint: 'Xtream limits, user blocks' },
   { id: 'sharing', label: 'Sharing', hint: 'Multi-IP & devices' },
   { id: 'tools', label: 'Tools', hint: 'Ask, CLI, backups' },
 ]
@@ -1557,9 +1562,8 @@ const MAC_SCAN_HELP = [
   '• Watches one IP trying many device IDs (MAC addresses) in a short Window.',
   '• Typical attack against MAG / Stalker / set-top-box portals.',
   '',
-  'When it shows',
-  '• Only for service types General and Streaming (Essentials).',
-  '• Hidden for Website and API — those services do not use device IDs this way.',
+  'When it applies',
+  '• Part of the Xtream / IPTV profile of the Proxy Shield add-on.',
   '',
   'vs Account sharing',
   '• Sharing watches one username across many IPs.',
@@ -1713,7 +1717,6 @@ const cliBusy = ref(false)
 const cliHistory = ref([])
 const cliHistoryIdx = ref(-1)
 
-const usesDeviceIds = computed(() => shieldServiceUsesDeviceIds(form.value?.serviceType))
 
 const activeLabel = computed(() => navItems.find((n) => n.id === activeSection.value)?.label || '')
 
@@ -1863,9 +1866,8 @@ const saveSettings = async () => {
   saving.value = true
   try {
     const payload = {
+      // The plan (tier) is set by an admin; the API keeps it on a customer save.
       ...form.value,
-      // Plan (Full/Limited) is deferred — always save as full so Attack & Network stay editable.
-      tier: 'full',
       asnAllow: parseAsnList(asnAllowText.value),
       asnDeny: parseAsnList(asnDenyText.value),
     }
@@ -2174,6 +2176,11 @@ watch(activeSection, loadSection)
   font-size: 12.5px;
   line-height: 1.45;
   color: var(--app-text-muted);
+}
+
+.shield-card__head p.shield-note {
+  margin-top: 6px;
+  font-style: italic;
 }
 
 .shield-toggle-list {

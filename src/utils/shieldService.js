@@ -1,42 +1,42 @@
-export const SHIELD_SERVICE_TYPES = [
+// Proxy Shield is an opt-in add-on per site. With it off, the site still has
+// the WAF and its general rules (access mode, scanner traps, network and
+// request filters). With it on, the chosen profile adds application checks.
+
+export const SHIELD_PROFILES = [
   {
-    value: 'general',
-    label: 'General',
-    hint: 'Any HTTP service. Every Shield control is available.',
-  },
-  {
-    value: 'website',
-    label: 'Website',
-    hint: 'Sites and web apps visited in a browser. Device-ID scan protection is hidden.',
-  },
-  {
-    value: 'api',
-    label: 'API',
-    hint: 'REST, GraphQL and app back-ends. Device-ID scan protection is hidden.',
-  },
-  {
-    value: 'streaming',
-    label: 'Streaming',
-    hint: 'Video, audio and IPTV/OTT delivery, including set-top-box portals.',
+    value: 'xtream',
+    label: 'Xtream / IPTV panel',
+    hint: 'Xtream Codes or XUI: account sharing, user blocks, device-ID (MAG) scans, stream and API limits.',
   },
 ]
 
-export const normalizeShieldService = (value) => {
+/** Choices for the add-on picker: Off plus every profile. */
+export const SHIELD_ADDON_CHOICES = [
+  {
+    value: 'off',
+    label: 'Off',
+    hint: 'The WAF and its general rules protect this site. Right for websites, APIs and most apps.',
+  },
+  ...SHIELD_PROFILES,
+]
+
+export const normalizeShieldProfile = (value) => {
   const v = String(value || '').toLowerCase()
-  return SHIELD_SERVICE_TYPES.some((t) => t.value === v) ? v : 'general'
+  return SHIELD_PROFILES.some((p) => p.value === v) ? v : SHIELD_PROFILES[0].value
 }
 
-export const shieldServiceLabel = (value) =>
-  SHIELD_SERVICE_TYPES.find((t) => t.value === normalizeShieldService(value))?.label || 'General'
+/** 'off' or the active profile id. */
+export const shieldAddonChoice = (settings) =>
+  settings?.enabled ? normalizeShieldProfile(settings.profile) : 'off'
 
-/** Device-ID (MAC) scans only exist on set-top-box style portals. */
-export const shieldServiceUsesDeviceIds = (value) => {
-  const v = normalizeShieldService(value)
-  return v === 'general' || v === 'streaming'
-}
+export const shieldAddonLabel = (settings) =>
+  SHIELD_ADDON_CHOICES.find((c) => c.value === shieldAddonChoice(settings))?.label || 'Off'
 
-/** Settings patch applied when the service type changes. */
-export const shieldServicePatch = (value) => {
-  const serviceType = normalizeShieldService(value)
-  return shieldServiceUsesDeviceIds(serviceType) ? { serviceType } : { serviceType, macScanEnabled: false }
-}
+/** Settings patch for a picker choice. */
+export const shieldAddonPatch = (choice, settings) =>
+  choice === 'off'
+    ? { enabled: false, profile: normalizeShieldProfile(settings?.profile) }
+    : { enabled: true, profile: normalizeShieldProfile(choice) }
+
+/** Xtream checks (sharing, user blocks, device-ID scans, streams) are active. */
+export const shieldUsesXtream = (settings) => shieldAddonChoice(settings) === 'xtream'
