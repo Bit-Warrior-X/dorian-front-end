@@ -54,6 +54,7 @@ export const shellTopbarHiddenRouteNames = [
   'server-settings',
   'server-license',
   'users-information',
+  'users-webhooks',
   'users',
   'users-history',
 ]

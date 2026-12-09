@@ -177,6 +177,67 @@
         </li>
       </ul>
 
+      <h2 id="webhooks" class="docs-subhead docs-anchor">Webhooks</h2>
+      <p class="docs-lead">
+        Webhooks post events to your own channel within seconds: Slack (and Mattermost or Rocket.Chat), Discord,
+        Telegram, or signed JSON to any HTTPS URL. Add them under Account → <strong>Webhooks</strong>; every account
+        can keep up to 10, and each one picks the events it wants.
+      </p>
+      <div class="docs-table-wrap">
+        <table class="docs-table">
+          <thead>
+            <tr>
+              <th>Events</th>
+              <th>Types</th>
+              <th>Sent when</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Attacks</strong></td>
+              <td><code class="nowrap">attack.started</code> <code class="nowrap">attack.ended</code> <code class="nowrap">attack.active</code> <code class="nowrap">attack.resolved</code></td>
+              <td>An edge you manage reports an L4 or L7 flood starting or stopping, or Proxy Shield arms or ends attack mode on your site. Admins get attacks on every edge.</td>
+            </tr>
+            <tr>
+              <td><strong>Licenses</strong></td>
+              <td><code class="nowrap">license.past_due</code> <code class="nowrap">license.expired</code> <code class="nowrap">license.cancelled</code> <code class="nowrap">license.cancel_scheduled</code> <code class="nowrap">license.active</code></td>
+              <td>A license of yours is past due, expires or ends, is set not to renew, or is current again.</td>
+            </tr>
+            <tr>
+              <td><strong>Orders</strong></td>
+              <td><code class="nowrap">order.&lt;status&gt;</code></td>
+              <td>An order of yours is paid, set up or cancelled; admins also get new orders to review.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="docs-lead">A JSON webhook receives a <code>POST</code> like this:</p>
+      <pre class="docs-code">{{ webhookExample }}</pre>
+      <p class="docs-lead">
+        Check the signature before trusting a request: compute HMAC-SHA256 over
+        <code>X-Dorian-Timestamp</code>, a dot, and the raw body, with the signing secret shown when you created the
+        webhook, and compare it with <code>X-Dorian-Signature</code>. Reject timestamps older than five minutes.
+      </p>
+      <pre class="docs-code">{{ verifyExample }}</pre>
+      <ul class="docs-bullets">
+        <li>
+          Each event is sent once per webhook. A timeout, <code>408</code>, <code>429</code> or <code>5xx</code> is
+          retried twice (after 20 seconds and 2 minutes); other answers are final. Answer with any <code>2xx</code>.
+        </li>
+        <li>
+          A webhook sends at most 30 events a minute; extra events in that minute are skipped and listed as such
+          under <strong>Deliveries</strong>, which keeps 30 days of history.
+        </li>
+        <li>
+          URLs must be HTTPS and reach a public address; the panel refuses private, loopback and link-local
+          addresses, also after DNS. Redirects are not followed.
+        </li>
+        <li>
+          URLs and bot tokens are stored encrypted and never shown again; the list shows only the host and the last
+          characters. <strong>Send test</strong> posts a sample event so you can check the channel.
+        </li>
+      </ul>
+
       <h2 id="audit-log" class="docs-subhead docs-anchor">Audit log</h2>
       <ul class="docs-bullets">
         <li>
@@ -208,4 +269,36 @@ curl -H "Authorization: Bearer dorian_pat_..." ${origin}/servers
 
 # Same request with the alternative header
 curl -H "X-API-Key: dorian_pat_..." ${origin}/servers`
+
+const webhookExample = `POST /your/hook HTTP/1.1
+Content-Type: application/json
+User-Agent: Dorian-Webhooks/1
+X-Dorian-Event: attack.started
+X-Dorian-Delivery: 1842
+X-Dorian-Timestamp: 1765280400
+X-Dorian-Signature: sha256=5d1f…
+
+{
+  "id": 1842,
+  "type": "attack.started",
+  "category": "attack",
+  "severity": "critical",
+  "title": "L7 attack on edge-20",
+  "body": "Edge edge-20 reports a L7 flood. Mitigation is running. peak 900 req/s · sites: shop.example.com.",
+  "edge": "edge-20",
+  "site": "",
+  "occurredAt": "2026-12-09T10:00:00Z",
+  "data": { "layer": "L7", "reqId": "…", "peakRps": 900, "sites": ["shop.example.com"] }
+}`
+
+const verifyExample = `// Node.js
+const crypto = require('crypto')
+
+function verify(req, rawBody, secret) {
+  const ts = req.headers['x-dorian-timestamp']
+  if (Math.abs(Date.now() / 1000 - Number(ts)) > 300) return false
+  const want = 'sha256=' + crypto.createHmac('sha256', secret).update(ts + '.' + rawBody).digest('hex')
+  const got = req.headers['x-dorian-signature'] || ''
+  return got.length === want.length && crypto.timingSafeEqual(Buffer.from(got), Buffer.from(want))
+}`
 </script>

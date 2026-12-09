@@ -39,6 +39,14 @@
   color: var(--app-text-muted);
 }
 
+/* Section labels above page titles; the rule above would grey them out. */
+.dash-topbar__left p.acct-kicker,
+.dash-topbar__left p.ord-kicker {
+  margin: 0 0 4px;
+  font-size: var(--type-label);
+  color: var(--dorian-viper-400, var(--app-accent));
+}
+
 .dash-topbar__right {
   display: flex;
   align-items: center;
