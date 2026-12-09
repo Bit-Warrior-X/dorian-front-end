@@ -227,7 +227,7 @@
                         <svg viewBox="0 0 16 16" fill="currentColor"><circle cx="3.5" cy="8" r="1.3" /><circle cx="8" cy="8" r="1.3" /><circle cx="12.5" cy="8" r="1.3" /></svg>
                       </button>
                       <div v-if="menuFor === license.id" class="lic-menu__pop" role="menu" :style="menuStyle" @click.stop>
-                        <router-link role="menuitem" :to="targetRoute(license)">Open {{ license.scope === 'site' ? 'site' : 'edge' }} settings</router-link>
+                        <router-link role="menuitem" :to="targetRoute(license)">Open {{ isSiteScope(license.scope) ? 'site' : 'edge' }} settings</router-link>
                         <router-link
                           v-if="license.kind === 'L7' && license.scope === 'server' && license.status === 'active' && !edgeHasCurrentL4(license.targetId)"
                           role="menuitem"
@@ -315,7 +315,12 @@ import {
   formatDate,
   formatMoney,
   periodLabel,
+  isSiteScope,
+  licenseTargetRoute,
 } from '@/utils/orders'
+
+// Proxy Shield add-ons are listed with the sites they belong to.
+const groupOf = (license) => (isSiteScope(license.scope) ? 'site' : 'server')
 
 const SOON_DAYS = 14
 const KIND_CODES = {
@@ -324,6 +329,7 @@ const KIND_CODES = {
   Unified: ['EDGE_L7', 'L4_ADDON'],
   SITE_PLATFORM: ['SITE_PLATFORM'],
   SITE_OWN: ['SITE_OWN'],
+  SHIELD: ['SHIELD_ADDON'],
 }
 
 const router = useRouter()
@@ -405,13 +411,13 @@ const attentionCount = computed(() => counts.value.attention)
 const scopeCounts = computed(() => {
   const out = { server: 0, site: 0 }
   for (const l of scoped.value) {
-    if (l.status !== 'cancelled' && l.status !== 'expired') out[l.scope] = (out[l.scope] || 0) + 1
+    if (l.status !== 'cancelled' && l.status !== 'expired') out[groupOf(l)] = (out[groupOf(l)] || 0) + 1
   }
   return out
 })
 
 const edgeAttention = computed(() => scoped.value.filter((l) => l.scope === 'server' && needsAttention(l)).length)
-const siteAttention = computed(() => scoped.value.filter((l) => l.scope === 'site' && needsAttention(l)).length)
+const siteAttention = computed(() => scoped.value.filter((l) => isSiteScope(l.scope) && needsAttention(l)).length)
 
 const statusChips = computed(() => [
   { id: '', label: 'All', count: scoped.value.length, tone: 'neutral' },
@@ -442,7 +448,7 @@ const customerOptions = computed(() => {
   return [...map.values()].sort((a, b) => a.name.localeCompare(b.name))
 })
 
-const targetLabel = (license) => license.targetName || `${license.scope === 'site' ? 'Site' : 'Edge'} #${license.targetId}`
+const targetLabel = (license) => license.targetName || `${isSiteScope(license.scope) ? 'Site' : 'Edge'} #${license.targetId}`
 
 const matchesStatus = (l) => {
   switch (statusFilter.value) {
@@ -473,7 +479,7 @@ const filteredOf = (scope) => {
   const needle = search.value.toLowerCase()
   return sortedRows(
     scoped.value.filter((l) => {
-      if (l.scope !== scope) return false
+      if (groupOf(l) !== scope) return false
       if (!matchesStatus(l)) return false
       if (!needle) return true
       return [l.targetName, l.userName, `#${l.targetId}`].filter(Boolean).join(' ').toLowerCase().includes(needle)
@@ -481,7 +487,7 @@ const filteredOf = (scope) => {
   )
 }
 
-const hasScope = (scope) => licenses.value.some((l) => l.scope === scope && inCustomer(l))
+const hasScope = (scope) => licenses.value.some((l) => groupOf(l) === scope && inCustomer(l))
 
 const licenseGroups = computed(() => {
   const groups = []
@@ -562,10 +568,7 @@ const periodProgress = (license) => {
   return Math.min(100, Math.max(2, Math.round(pct)))
 }
 
-const targetRoute = (license) =>
-  license.scope === 'site'
-    ? { name: 'site-settings', query: { siteId: String(license.targetId) } }
-    : { name: 'server-settings', query: { server: String(license.targetId) } }
+const targetRoute = licenseTargetRoute
 
 const canRenew = (license) => !license.renewalOrderId && license.status !== 'cancelled'
 

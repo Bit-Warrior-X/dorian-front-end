@@ -3,7 +3,7 @@
     <h1 class="docs-article__title">What's new</h1>
     <p class="docs-article__lead">Changes to the console, newest first.</p>
     <div class="docs-article__body">
-      <template v-for="release in RELEASES" :key="release.date">
+      <template v-for="release in RELEASES" :key="`${release.date}-${release.title}`">
         <div class="docs-version">
           <h2>{{ release.title }}</h2>
           <time :datetime="release.date">{{ release.label }}</time>
@@ -18,6 +18,15 @@
 
 <script setup>
 const RELEASES = [
+  {
+    date: '2026-12-09',
+    label: '9 Dec 2026',
+    title: 'Proxy Shield is ordered per site',
+    items: [
+      'Proxy Shield is now ordered per site as a paid add-on (Orders → Add-on, or Order Proxy Shield on the site). It has no request quota, is billed in the site\'s period and renews with the site. When the add-on ends, Shield turns off and the site stays online.',
+      'Customers turn Shield on once the add-on is licensed; admins can still turn it on for trials and support.',
+    ],
+  },
   {
     date: '2026-12-09',
     label: '9 Dec 2026',

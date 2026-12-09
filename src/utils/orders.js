@@ -52,6 +52,18 @@ export const LICENSE_KIND_LABEL = {
   Unified: 'Edge · L4 + L7',
   SITE_OWN: 'Site · own edge',
   SITE_PLATFORM: 'Site · platform',
+  SHIELD: 'Site · Proxy Shield add-on',
+}
+
+// A Proxy Shield add-on (scope "shield") belongs to a site: it is listed,
+// named and opened like the site's own license.
+export const isSiteScope = (scope) => scope === 'site' || scope === 'shield'
+
+// licenseTargetRoute opens the site (on its Shield tab for the add-on) or the edge.
+export const licenseTargetRoute = (license) => {
+  if (license?.scope === 'shield') return { name: 'site-settings', query: { siteId: String(license.targetId), tab: 'shield' } }
+  if (license?.scope === 'site') return { name: 'site-settings', query: { siteId: String(license.targetId) } }
+  return { name: 'server-settings', query: { server: String(license?.targetId) } }
 }
 
 export const purposeTitle = (purpose) => {
@@ -103,6 +115,7 @@ export const orderSummary = (order) => {
   const siteList = order?.details?.sites || []
   const upgrades = order?.details?.upgradeServerIds?.length || 0
   const renewals = order?.details?.renewLicenseIds?.length || 0
+  const shields = order?.details?.shieldSiteIds?.length || 0
   const parts = []
   if (edgeList.length) {
     const registered = edgeList.filter((e) => e.serverId).length
@@ -119,6 +132,7 @@ export const orderSummary = (order) => {
     else parts.push(`${siteList.length} site${siteList.length === 1 ? '' : 's'}`)
   }
   if (upgrades) parts.push(`${upgrades} L4 upgrade${upgrades === 1 ? '' : 's'}`)
+  if (shields) parts.push(`Proxy Shield on ${shields} site${shields === 1 ? '' : 's'}`)
   if (renewals) parts.push(`${renewals} license${renewals === 1 ? '' : 's'}`)
   return parts.join(' · ') || '—'
 }

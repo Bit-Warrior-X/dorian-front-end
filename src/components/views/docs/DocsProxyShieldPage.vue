@@ -27,6 +27,16 @@
         WAF. Saving a setting pushes it to the edge.
       </p>
 
+      <h2 class="docs-subhead">Billing</h2>
+      <p class="docs-lead">
+        Proxy Shield is a paid add-on per site, with no request quota. Order it under
+        <strong>Orders → Add-on</strong> (or <strong>Order Proxy Shield</strong> on the site's Proxy Shield card) for a
+        site that already has a site license. It is billed in the site's period, prorated to the site's renewal
+        date, and renews with the site. If the add-on expires or is cancelled, Shield is turned off and the site
+        keeps being served; your Shield settings are kept for when you order it again. If the site license ends,
+        the add-on ends with it.
+      </p>
+
       <h2 class="docs-subhead">Profiles</h2>
       <div class="docs-table-wrap">
         <table class="docs-table">
@@ -48,6 +58,7 @@
       <h2 class="docs-subhead">Quick start</h2>
       <ol class="docs-list">
         <li>Assign an edge to the site (Delivery / site assignment).</li>
+        <li>Order the Proxy Shield add-on for the site (see Billing).</li>
         <li>Open <strong>Configure sites → Protect</strong> and find the <strong>Proxy Shield</strong> card.</li>
         <li>Under <strong>Proxy Shield → Setup</strong>, choose the profile, then turn on the protections you want — each switch saves instantly and pushes to the edge.</li>
         <li>Use <strong>Tune</strong> (or <strong>Show Shield settings</strong>) to adjust thresholds. Leave <strong>Access → Maintenance</strong> off unless you want a 503 page.</li>
