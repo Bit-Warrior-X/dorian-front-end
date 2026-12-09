@@ -18,7 +18,8 @@
         Every site gets the WAF: IP lists, countries, rate limits, header rules, plus general edge rules —
         access mode (maintenance, whitelist only), scanner traps, deny direct IP, VPN / Tor / datacenter and
         ASN blocking, and request filters with dry-run. These work for any website and are all off until you
-        turn them on, under <strong>Protect → WAF</strong>.
+        turn them on, under <strong>Protect → WAF</strong>. Attack mode is the exception: it is on (Auto) for
+        every site.
       </p>
       <p class="docs-lead">
         Proxy Shield is off by default. Turn it on under <strong>Protect → Proxy Shield → Setup</strong> and pick
@@ -53,6 +54,20 @@
         <li>Point DNS at the proxy IP; allow only that IP on the origin firewall.</li>
         <li>Watch <strong>Analytics → Proxy Shield</strong> for refusals, dry-run matches and closed accounts.</li>
       </ol>
+
+      <h2 class="docs-subhead">Attack mode</h2>
+      <p class="docs-lead">
+        Each edge counts the requests every site gets per minute and learns the site's normal level over its
+        first 10 minutes of traffic. <strong>Auto</strong> arms when the rate passes the threshold (default
+        3,000 a minute) or the multiple of normal (default 5×, never below 300 a minute), and disarms after a
+        minute back under half that level. <strong>Always</strong> stays armed; <strong>Off</strong> never arms.
+      </p>
+      <ul class="docs-list">
+        <li>While armed, an IP that has not had a successful answer from the site may send 60 requests per 10 s; more are refused, and an IP reaching 180 is banned from the site for 10 minutes.</li>
+        <li>Visitors and viewers who already had answers are not limited, so open streams keep playing.</li>
+        <li>Start, new peaks and end raise a panel alarm for the site's owner and admins, and appear in the decision log.</li>
+        <li>L7 Guard (Edge settings) runs on top for every site on the edge; the two do not replace each other.</li>
+      </ul>
 
       <h2 class="docs-subhead">Accounts</h2>
       <p class="docs-lead">

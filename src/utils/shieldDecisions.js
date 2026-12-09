@@ -17,7 +17,8 @@ const SHIELD_DECISION_LABELS = {
   user_block: 'Blocked user',
   sharing: 'Account sharing',
   mac_scan: 'Device-ID scan',
-  attack: 'Attack mode',
+  attack: 'Attack mode (new IP limit)',
+  attack_state: 'Attack mode on / off',
   allow: 'Allowed',
 }
 
@@ -27,10 +28,13 @@ export const shieldDecisionLabel = (decision) =>
     .replace(/[_-]+/g, ' ')
     .replace(/^\w/, (c) => c.toUpperCase())
 
-/** Sorted `[decision, count]` pairs, excluding `allow`. */
+/** Decisions that record something other than a refused request. */
+const NOT_REFUSALS = new Set(['allow', 'attack_state'])
+
+/** Sorted `[decision, count]` pairs, excluding `allow` and Attack mode on/off events. */
 export const shieldRefusalEntries = (summary) =>
   Object.entries(summary && typeof summary === 'object' ? summary : {})
-    .filter(([key]) => key !== 'allow')
+    .filter(([key]) => !NOT_REFUSALS.has(key))
     .map(([key, count]) => [key, Number(count) || 0])
     .filter(([, count]) => count > 0)
     .sort((a, b) => b[1] - a[1])
