@@ -1122,10 +1122,11 @@ const BLOCK_NET_TYPES_HELP = [
 ].join('\n')
 
 const BLOCK_VPN_HELP = [
-  'VPN — block known VPN exit nodes',
+  'VPN — block VPN and proxy providers',
   '',
   'What it does',
-  '• Refuses clients whose IP matches known commercial / public VPN exits.',
+  '• Refuses clients whose network is a VPN or proxy provider (for example NordVPN): a public list of VPN ASNs, refreshed hourly on each edge, plus the network name in the edge GeoIP data.',
+  '• VPNs that rent ordinary hosting look like Datacenter instead; turn that on too to catch them.',
   '',
   'When to use',
   '• On when you want to stop anonymized browsing and credential stuffing from VPNs.',
@@ -1139,7 +1140,8 @@ const BLOCK_TOR_HELP = [
   'Tor — block Tor exit relays',
   '',
   'What it does',
-  '• Refuses clients coming from the public Tor exit-relay list.',
+  '• Refuses clients coming from the Tor Project exit-relay list.',
+  '• Each edge refreshes the list hourly; the Bad IP lists chip shows how many exits it holds.',
   '',
   'When to use',
   '• On for most commercial sites — Tor exits are a common abuse source.',
@@ -1150,7 +1152,7 @@ const BLOCK_DATACENTER_HELP = [
   'Datacenter — block hosting / cloud ranges',
   '',
   'What it does',
-  '• Refuses IPs owned by hosting providers and cloud networks (AWS, GCP, Hetzner, etc.).',
+  '• Refuses IPs owned by hosting providers and cloud networks (AWS, GCP, Hetzner, etc.): a public list of about 950 hosting ASNs, refreshed hourly on each edge, plus the network name in the edge GeoIP data.',
   '• Home / mobile / business broadband is usually unaffected.',
   '',
   'When to use',
