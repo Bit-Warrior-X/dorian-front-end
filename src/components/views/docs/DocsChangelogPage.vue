@@ -24,6 +24,7 @@ const RELEASES = [
     title: 'Block Tor uses the real exit list',
     items: [
       'Block Tor now refuses addresses on the Tor Project exit-relay list, refreshed hourly on every edge. Before, it only caught networks with "tor" in their name.',
+      'Block VPN and Block datacenter now use public lists of VPN and hosting networks (ASNs), refreshed hourly on every edge.',
       'VPN and datacenter detection match whole words in the network name, so viewers on carriers such as Colombia Movil, Telstra Victoria or Google Fiber are no longer refused.',
       'The Bad IP lists chip shows the Tor exit count and warns when an edge has not synced its lists for 3 hours.',
     ],
