@@ -16,7 +16,7 @@
 [data-theme='dark'] .dialog-card {
   background: var(--app-surface) !important;
   border-color: var(--app-border) !important;
-  box-shadow: 0 4px 24px var(--app-shadow), 0 0 0 1px var(--app-border) !important;
+  box-shadow: var(--app-shadow-md) !important;
   color: var(--app-text) !important;
 }
 
@@ -633,7 +633,7 @@ button.danger-btn.confirm-action {
 [data-theme='dark'] .tab-btn.active {
   color: var(--app-accent) !important;
   background: var(--app-accent-soft) !important;
-  border-color: rgba(168, 85, 247, 0.4) !important;
+  border-color: color-mix(in srgb, var(--dorian-viper-400, var(--app-accent)) 40%, transparent) !important;
 }
 
 [data-theme='dark'] .tabs-body,
@@ -759,7 +759,7 @@ button.danger-btn.confirm-action {
 [data-theme='dark'] .user-chip {
   background: var(--app-accent-soft) !important;
   color: var(--app-accent) !important;
-  border: 1px solid rgba(168, 85, 247, 0.25);
+  border: 1px solid color-mix(in srgb, var(--dorian-viper-400, var(--app-accent)) 25%, transparent);
 }
 
 /* Text label badges — subtle corners instead of full pill */
@@ -853,7 +853,7 @@ button.danger-btn.confirm-action {
 [data-theme='dark'] .l4-item.active {
   background: var(--app-accent-soft) !important;
   color: var(--app-accent) !important;
-  border-color: rgba(168, 85, 247, 0.35) !important;
+  border-color: color-mix(in srgb, var(--dorian-viper-400, var(--app-accent)) 35%, transparent) !important;
 }
 
 [data-theme='dark'] .l4-settings-header h4,
@@ -882,12 +882,12 @@ button.danger-btn.confirm-action {
 [data-theme='dark'] .meta-pill.license {
   background: var(--app-accent-soft) !important;
   color: var(--app-accent) !important;
-  border-color: rgba(168, 85, 247, 0.35) !important;
+  border-color: color-mix(in srgb, var(--dorian-viper-400, var(--app-accent)) 35%, transparent) !important;
 }
 
 [data-theme='dark'] .value-pill.on {
-  color: #4ade80 !important;
-  background: rgba(34, 197, 94, 0.2) !important;
+  color: var(--dorian-viper-400, #3fbd85) !important;
+  background: color-mix(in srgb, var(--dorian-viper-500, #2e9e6c) 20%, transparent) !important;
 }
 
 [data-theme='dark'] .waf-table-wrapper,
@@ -972,7 +972,7 @@ button.danger-btn.confirm-action {
 [data-theme='dark'] .continent-btn.active,
 [data-theme='dark'] .country-chip {
   background: var(--app-accent-soft) !important;
-  border-color: rgba(168, 85, 247, 0.35) !important;
+  border-color: color-mix(in srgb, var(--dorian-viper-400, var(--app-accent)) 35%, transparent) !important;
   color: var(--app-accent) !important;
 }
 
@@ -1205,14 +1205,14 @@ button.danger-btn.confirm-action {
 }
 
 [data-theme='dark'] .tier-card:hover:not(.disabled):not(.selected) {
-  border-color: rgba(168, 85, 247, 0.4) !important;
-  box-shadow: 0 8px 24px rgba(168, 85, 247, 0.12) !important;
+  border-color: color-mix(in srgb, var(--dorian-viper-400, var(--app-accent)) 40%, transparent) !important;
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--dorian-viper-400, var(--app-accent)) 12%, transparent) !important;
 }
 
 [data-theme='dark'] .tier-card.selected {
   border-color: var(--app-accent) !important;
   box-shadow:
-    0 0 0 1px rgba(168, 85, 247, 0.4),
+    0 0 0 1px color-mix(in srgb, var(--dorian-viper-400, var(--app-accent)) 40%, transparent),
     0 12px 32px rgba(0, 0, 0, 0.6) !important;
 }
 
@@ -1235,8 +1235,8 @@ button.danger-btn.confirm-action {
 }
 
 [data-theme='dark'] .tier-card.selected .pricing-rows {
-  background: linear-gradient(180deg, #0f0a1a 0%, #1a0a2e 100%) !important;
-  border-color: rgba(168, 85, 247, 0.35) !important;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--dorian-viper-dim, #17352a) 55%, #0a0a0a) 0%, var(--dorian-bg, #0b0f0d) 100%) !important;
+  border-color: color-mix(in srgb, var(--dorian-viper-400, var(--app-accent)) 35%, transparent) !important;
 }
 
 [data-theme='dark'] .pricing-val {
@@ -1275,14 +1275,14 @@ button.danger-btn.confirm-action {
 }
 
 [data-theme='dark'] .version-card:hover:not(.disabled):not(.selected) {
-  border-color: rgba(168, 85, 247, 0.4) !important;
-  box-shadow: 0 8px 24px rgba(168, 85, 247, 0.12) !important;
+  border-color: color-mix(in srgb, var(--dorian-viper-400, var(--app-accent)) 40%, transparent) !important;
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--dorian-viper-400, var(--app-accent)) 12%, transparent) !important;
 }
 
 [data-theme='dark'] .version-card.selected {
   border-color: var(--app-accent) !important;
   box-shadow:
-    0 0 0 1px rgba(168, 85, 247, 0.4),
+    0 0 0 1px color-mix(in srgb, var(--dorian-viper-400, var(--app-accent)) 40%, transparent),
     0 12px 32px rgba(0, 0, 0, 0.6) !important;
 }
 
@@ -1303,8 +1303,8 @@ button.danger-btn.confirm-action {
 }
 
 [data-theme='dark'] .version-card.selected .release-block {
-  background: linear-gradient(180deg, #0f0a1a 0%, #1a0a2e 100%) !important;
-  border-color: rgba(168, 85, 247, 0.35) !important;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--dorian-viper-dim, #17352a) 55%, #0a0a0a) 0%, var(--dorian-bg, #0b0f0d) 100%) !important;
+  border-color: color-mix(in srgb, var(--dorian-viper-400, var(--app-accent)) 35%, transparent) !important;
 }
 
 [data-theme='dark'] .version-radio {
@@ -1318,9 +1318,9 @@ button.danger-btn.confirm-action {
 }
 
 [data-theme='dark'] .version-badge {
-  background: rgba(168, 85, 247, 0.15) !important;
-  border-color: rgba(168, 85, 247, 0.35) !important;
-  color: #c4b5fd !important;
+  background: color-mix(in srgb, var(--dorian-viper-400, var(--app-accent)) 15%, transparent) !important;
+  border-color: color-mix(in srgb, var(--dorian-viper-400, var(--app-accent)) 35%, transparent) !important;
+  color: var(--dorian-viper-400, var(--app-accent)) !important;
 }
 
 [data-theme='dark'] .version-card--installed {
@@ -1363,9 +1363,9 @@ button.danger-btn.confirm-action {
 }
 
 [data-theme='dark'] .tier-badge {
-  background: rgba(168, 85, 247, 0.15) !important;
-  border-color: rgba(168, 85, 247, 0.35) !important;
-  color: #c084fc !important;
+  background: color-mix(in srgb, var(--dorian-viper-400, var(--app-accent)) 15%, transparent) !important;
+  border-color: color-mix(in srgb, var(--dorian-viper-400, var(--app-accent)) 35%, transparent) !important;
+  color: var(--dorian-viper-400, var(--app-accent)) !important;
 }
 
 [data-theme='dark'] .savings-pill {

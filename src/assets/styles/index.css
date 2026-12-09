@@ -12,6 +12,7 @@
 @import './topbar.css';
 @import './login.css';
 @import './dashboard-shell.css';
+@import './cfg-shell.css';
 @import './account.css';
 @import './orders.css';
 @import './refresh.css';
