@@ -567,9 +567,8 @@
 
 .floating-toggle-btn:hover {
   width: 48px;
-  box-shadow: 6px 0 30px rgba(102, 126, 234, 0.5);
   background: var(--app-accent-gradient);
-  box-shadow: 4px 0 20px rgba(46, 158, 108, 0.35);
+  box-shadow: 4px 0 20px color-mix(in srgb, var(--dorian-viper-500, #2e9e6c) 35%, transparent);
   transform: translateY(-50%) translateX(4px);
 }
 

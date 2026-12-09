@@ -838,8 +838,8 @@ onBeforeUnmount(() => {
 
 .filter-field input:focus,
 .filter-field select:focus {
-  border-color: rgba(102, 126, 234, 0.6);
-  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.15);
+  border-color: color-mix(in srgb, var(--dorian-viper-400, var(--app-accent)) 60%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--dorian-viper-400, var(--app-accent)) 15%, transparent);
 }
 
 .filter-field {
@@ -984,8 +984,8 @@ onBeforeUnmount(() => {
 
 .dialog-field input:focus,
 .dialog-field select:focus {
-  border-color: rgba(102, 126, 234, 0.6);
-  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.15);
+  border-color: color-mix(in srgb, var(--dorian-viper-400, var(--app-accent)) 60%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--dorian-viper-400, var(--app-accent)) 15%, transparent);
 }
 
 .custom-rule-row {
