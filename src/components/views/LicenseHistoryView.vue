@@ -31,7 +31,7 @@
           <span>{{ actionHint }}</span>
         </div>
         <div class="ord-actions ord-actions--end">
-          <router-link class="secondary-btn" :to="targetRoute">Open {{ license.scope === 'site' ? 'site' : 'edge' }}</router-link>
+          <router-link class="secondary-btn" :to="targetRoute">Open {{ isSiteScope(license.scope) ? 'site' : 'edge' }}</router-link>
           <router-link
             v-if="license.orderId"
             class="ghost-btn"
@@ -79,7 +79,7 @@
             <p class="lh-intro">
               One timeline for this service: orders, renewals, payments, and cancel/resume events.
             </p>
-            <p v-if="!timeline.length" class="ord-muted">No billing activity recorded for this {{ license.scope === 'site' ? 'site' : 'edge' }} yet.</p>
+            <p v-if="!timeline.length" class="ord-muted">No billing activity recorded for this {{ isSiteScope(license.scope) ? 'site' : 'edge' }} yet.</p>
             <ol v-else class="lh-timeline">
               <li v-for="entry in timeline" :key="entry.id" :class="`is-${entry.eventType}`">
                 <span class="lh-timeline__dot" aria-hidden="true" />
@@ -238,6 +238,8 @@ import {
   formatDateTime,
   formatMoney,
   periodLabel,
+  isSiteScope,
+  licenseTargetRoute,
 } from '@/utils/orders'
 
 const EVENT_TYPE_LABEL = {
@@ -272,19 +274,23 @@ const cancelImmediate = ref(false)
 
 const statusMeta = computed(() => LICENSE_STATUS[license.value?.status] || { label: license.value?.status || '', tone: 'muted' })
 const targetLabel = computed(() =>
-  license.value?.targetName || `${license.value?.scope === 'site' ? 'Site' : 'Edge'} #${license.value?.targetId || licenseId.value}`,
+  license.value?.targetName || `${isSiteScope(license.value?.scope) ? 'Site' : 'Edge'} #${license.value?.targetId || licenseId.value}`,
 )
-const scopeLabel = computed(() => (license.value?.scope === 'site' ? 'Site service' : 'Edge service'))
-const targetRoute = computed(() =>
-  license.value?.scope === 'site'
-    ? { name: 'site-settings', query: { siteId: String(license.value.targetId) } }
-    : { name: 'server-settings', query: { server: String(license.value.targetId) } },
-)
+const scopeLabel = computed(() => {
+  if (license.value?.scope === 'shield') return 'Site add-on'
+  return license.value?.scope === 'site' ? 'Site service' : 'Edge service'
+})
+const targetRoute = computed(() => licenseTargetRoute(license.value))
 const reorderRoute = computed(() => {
   const l = license.value
   if (!l) return { name: 'order-new' }
   const query = {}
   if (isAdmin.value && l.userId !== auth.state.user?.id) query.customer = String(l.userId)
+  if (l.scope === 'shield') {
+    query.addon = '1'
+    query.shield = String(l.targetId)
+    return { name: 'order-new', query }
+  }
   if (l.scope === 'site') query.purpose = l.kind === 'SITE_OWN' ? 'site_own' : 'site_platform'
   else if (l.kind === 'L4') query.purpose = 'edge'
   else if (l.kind === 'L7') query.purpose = 'site_own'
@@ -311,7 +317,7 @@ const actionHint = computed(() => {
   const l = license.value
   if (!l) return ''
   if (l.status === 'cancelled') {
-    return `Ended ${formatDate(l.currentPeriodEnd)}. Re-order to restore protection on this ${l.scope === 'site' ? 'site' : 'edge'}.`
+    return `Ended ${formatDate(l.currentPeriodEnd)}. Re-order to restore protection on this ${isSiteScope(l.scope) ? 'site' : 'edge'}.`
   }
   if (l.status === 'expired') return `Period ended ${formatDate(l.currentPeriodEnd)}. Renew or re-order to continue.`
   if (l.cancelAtPeriodEnd) return `Active until ${formatDate(l.currentPeriodEnd)}. It will not renew unless you keep renewing.`

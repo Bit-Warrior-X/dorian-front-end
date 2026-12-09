@@ -302,6 +302,34 @@
 
         <!-- Sites -->
         <template v-if="stepId === 'sites'">
+          <section v-if="isAddon && shieldableSites.length" class="dash-panel co-panel">
+            <header class="co-panel__head">
+              <div>
+                <h3>Add Proxy Shield to existing sites</h3>
+                <p>
+                  Xtream / IPTV protection: per-line limits, sharing and scan detection, bad-IP feeds.
+                  {{ priceOf('SHIELD_ADDON') }} per site, prorated to the site's renewal date. No request quota.
+                </p>
+              </div>
+            </header>
+            <div class="co-tiles">
+              <label
+                v-for="license in shieldableSites"
+                :key="license.id"
+                :class="['co-tile', { active: form.shieldSiteIds.includes(license.targetId), disabled: license.period !== form.period }]"
+              >
+                <input v-model="form.shieldSiteIds" type="checkbox" :value="license.targetId" :disabled="license.period !== form.period" />
+                <span class="co-tile__body">
+                  <strong>{{ license.targetName || `Site #${license.targetId}` }}</strong>
+                  <small v-if="license.period !== form.period">Billed {{ license.period === 'month' ? 'monthly' : 'annually' }} · switch the billing period to add it</small>
+                  <small v-else>Renews with the site · {{ formatDate(license.currentPeriodEnd) }}</small>
+                </span>
+              </label>
+            </div>
+          </section>
+
+          <p v-if="isAddon && shieldableSites.length" class="co-section-title">New sites <span>optional</span></p>
+
           <section v-for="(site, index) in form.sites" :key="site.key" class="dash-panel co-panel co-item">
             <header class="co-item__head">
               <span class="co-item__index">{{ index + 1 }}</span>
@@ -524,6 +552,17 @@
                 <strong>{{ name }}</strong>
                 <span>existing edge</span>
                 <span class="co-item__tags"><span class="co-tag tone-l4">+ L4</span></span>
+              </div>
+            </div>
+            <div v-if="form.shieldSiteIds.length" class="co-review">
+              <div class="co-review__head">
+                <span>Proxy Shield</span>
+                <button type="button" class="ghost-btn" @click="goToId('sites')">Edit</button>
+              </div>
+              <div v-for="name in shieldNames" :key="name" class="co-review__row">
+                <strong>{{ name }}</strong>
+                <span>existing site</span>
+                <span class="co-item__tags"><span class="co-tag">+ Shield</span></span>
               </div>
             </div>
             <div v-if="form.sites.length" class="co-review">
@@ -766,6 +805,7 @@ const form = reactive({
   edges: [],
   sites: [],
   upgradeServerIds: [],
+  shieldSiteIds: [],
   platformServerIds: [],
 })
 
@@ -821,7 +861,12 @@ const steps = computed(() => {
     })
   }
   if (!form.purpose || showSites.value) {
-    list.push({ id: 'sites', label: 'Sites', sub: form.sites.length ? `${form.sites.length} domain${form.sites.length === 1 ? '' : 's'}` : 'Domains & origins' })
+    const picked = form.sites.length + (isAddon.value ? form.shieldSiteIds.length : 0)
+    list.push({
+      id: 'sites',
+      label: isAddon.value ? 'Sites & Shield' : 'Sites',
+      sub: picked ? `${picked} selected` : 'Domains & origins',
+    })
   }
   list.push({ id: 'checkout', label: 'Checkout', sub: 'Review & pay' })
   return list
@@ -836,7 +881,7 @@ const pageTitle = computed(() => {
 })
 const pageHint = computed(() =>
   isAddon.value
-    ? 'Add sites, edges or L4 to what you already have. Pricing is prorated to your current billing period.'
+    ? 'Add sites, edges, L4 or Proxy Shield to what you already have. Pricing is prorated to your current billing period.'
     : 'Pick a plan, tell us about your servers and sites, and check out. Save a draft any time.',
 )
 
@@ -964,6 +1009,15 @@ const upgradeableEdges = computed(() =>
   customerLicenses.value.filter(
     (l) => l.kind === 'L7' && !customerLicenses.value.some((o) => o.targetId === l.targetId && o.kind === 'L4'),
   ),
+)
+// The customer's current site licenses without a current Proxy Shield add-on.
+const shieldableSites = computed(() => {
+  const mine = licenses.value.filter((l) => l.userId === customerId.value && ['active', 'past_due'].includes(l.status))
+  const shielded = new Set(mine.filter((l) => l.scope === 'shield').map((l) => l.targetId))
+  return mine.filter((l) => l.scope === 'site' && !shielded.has(l.targetId))
+})
+const shieldNames = computed(() =>
+  form.shieldSiteIds.map((id) => shieldableSites.value.find((l) => l.targetId === id)?.targetName || `Site #${id}`),
 )
 const upgradeNames = computed(() =>
   form.upgradeServerIds.map((id) => upgradeableEdges.value.find((l) => l.targetId === id)?.targetName || `Edge #${id}`),
@@ -1348,6 +1402,7 @@ const buildPayload = (submit, period = form.period) => ({
       return out
     }),
     upgradeServerIds: isAddon.value ? form.upgradeServerIds : [],
+    shieldSiteIds: isAddon.value ? form.shieldSiteIds : [],
     platformServerIds: needsPlatformEdgePick.value ? [...form.platformServerIds] : [],
   },
 })
@@ -1405,6 +1460,7 @@ watch(
     form.edges.map((e) => [e.source, e.serverId, e.l4, e.l7]),
     form.sites.map((s) => [s.source, s.siteId, s.target, Boolean(s.domain || s.origins.some((o) => o.address))]),
     form.upgradeServerIds.length,
+    form.shieldSiteIds.length,
   ],
   refreshQuote,
   { deep: true },
@@ -1437,9 +1493,19 @@ watch(
       if (site.source === 'existing') setSiteSource(site, 'new')
     }
     form.upgradeServerIds = []
+    form.shieldSiteIds = []
     form.platformServerIds = []
   },
   { flush: 'sync' },
+)
+
+// The Shield add-on is billed in its site's period: drop sites billed otherwise.
+watch(
+  () => form.period,
+  (period) => {
+    const ok = new Set(shieldableSites.value.filter((l) => l.period === period).map((l) => l.targetId))
+    form.shieldSiteIds = form.shieldSiteIds.filter((id) => ok.has(id))
+  },
 )
 
 const save = async (submit) => {
@@ -1522,6 +1588,7 @@ const hydrateFromOrder = (order) => {
     }
   })
   form.upgradeServerIds = [...(order.details?.upgradeServerIds || [])]
+  form.shieldSiteIds = [...(order.details?.shieldSiteIds || [])]
   form.platformServerIds = [...(order.details?.platformServerIds || [])]
 }
 
@@ -1573,7 +1640,15 @@ onMounted(async () => {
       if (route.query.customer && isAdmin.value) form.userId = Number(route.query.customer)
       if (route.query.upgrade) form.upgradeServerIds = [Number(route.query.upgrade)]
       if (route.query.period) form.period = route.query.period === 'year' ? 'year' : 'month'
-      if (!route.query.upgrade) addSite()
+      if (route.query.shield) {
+        const siteId = Number(route.query.shield)
+        const license = shieldableSites.value.find((l) => l.targetId === siteId)
+        if (license) {
+          form.period = license.period === 'year' ? 'year' : 'month'
+          form.shieldSiteIds = [siteId]
+        }
+      }
+      if (!route.query.upgrade && !route.query.shield) addSite()
       step.value = route.query.upgrade ? 0 : 1
       maxVisited.value = step.value
     } else if (route.query.purpose && ORDER_PURPOSES.some((p) => p.id === route.query.purpose)) {
@@ -2213,6 +2288,11 @@ onMounted(async () => {
 .co-tile.active {
   border-color: var(--co-accent);
   background: linear-gradient(180deg, var(--co-accent-soft), transparent), var(--app-surface-muted);
+}
+
+.co-tile.disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
 }
 
 .co-tile input {

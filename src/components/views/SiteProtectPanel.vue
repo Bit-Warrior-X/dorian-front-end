@@ -705,6 +705,19 @@
                   </div>
                   <span class="cfg-pill" :class="pillClass(shieldGroupTone)">{{ shieldGroupState }}</span>
                 </div>
+                <div v-if="shieldNeedsAddon" class="protect-addon-cta" role="note">
+                  <p>
+                    <strong>Proxy Shield is a paid add-on for this site.</strong>
+                    <template v-if="shieldAddon?.status === 'expired' || shieldAddon?.status === 'cancelled'">
+                      The add-on {{ shieldAddon.status === 'expired' ? 'expired' : 'was cancelled' }}, so Shield is off.
+                    </template>
+                    Order it to turn on Xtream / IPTV protection. It is billed per site and renews with the site — no request quota.
+                  </p>
+                  <RouterLink class="primary-btn" :to="{ name: 'order-new', query: { addon: '1', shield: String(siteId) } }">Order Proxy Shield</RouterLink>
+                </div>
+                <p v-else-if="shieldAddonUnlicensedAdmin" class="protect-muted">
+                  No Proxy Shield add-on license on this site. As an admin you can still turn it on (trial or support).
+                </p>
                 <div class="protect-options" role="radiogroup" aria-label="Proxy Shield profile">
                   <button
                     v-for="type in SHIELD_ADDON_CHOICES"
@@ -714,7 +727,7 @@
                     role="radio"
                     :class="{ 'is-active': shieldChoice === type.value }"
                     :aria-checked="shieldChoice === type.value ? 'true' : 'false'"
-                    :disabled="shieldBusy"
+                    :disabled="shieldBusy || (shieldNeedsAddon && type.value !== 'off')"
                     @click="onShieldAddonChange(type.value)"
                   >
                     <span class="protect-option__radio" aria-hidden="true"></span>
@@ -796,6 +809,7 @@
 <script setup>
 import { computed, nextTick, onMounted, reactive, ref, watch } from 'vue'
 import { RouterLink } from 'vue-router'
+import { useAuth } from '@/stores/auth'
 import {
   fetchShieldDecisionSummary,
   fetchShieldOverview,
@@ -1247,7 +1261,15 @@ const shieldIntentItems = [
   },
 ]
 
+const auth = useAuth()
+const isAdmin = computed(() => String(auth.state.user?.role || '').toLowerCase() === 'admin')
 const shieldChoice = computed(() => shieldAddonChoice(shieldSettings.value))
+// The overview carries the add-on license when the panel bills it (absent: not billed).
+const shieldAddon = computed(() => shieldOverview.value?.addon || null)
+const shieldAddonUnlicensed = computed(() => Boolean(shieldAddon.value && !shieldAddon.value.licensed))
+// A customer needs the add-on to turn Shield on; one already on can stay on or be turned off.
+const shieldNeedsAddon = computed(() => shieldAddonUnlicensed.value && !isAdmin.value && shieldChoice.value === 'off')
+const shieldAddonUnlicensedAdmin = computed(() => shieldAddonUnlicensed.value && isAdmin.value)
 const shieldAddonOn = computed(() => shieldChoice.value !== 'off')
 // Setup page: the add-on's own switches. General rules live under WAF · Edge rules.
 const visibleShieldIntents = computed(() => (shieldAddonOn.value ? shieldIntentItems.filter((item) => item.addon) : []))
@@ -2382,6 +2404,34 @@ defineExpose({ refresh })
   flex-direction: column;
   gap: 12px;
   min-width: 0;
+}
+
+.protect-addon-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--app-border);
+  border-radius: 10px;
+  background: var(--app-surface-muted);
+}
+
+.protect-addon-cta p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--app-text-muted);
+}
+
+.protect-addon-cta strong {
+  display: block;
+  color: var(--app-text);
+}
+
+.protect-addon-cta .primary-btn {
+  flex: none;
+  text-decoration: none;
 }
 
 .protect-muted {

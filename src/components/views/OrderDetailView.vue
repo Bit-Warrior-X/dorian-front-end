@@ -107,7 +107,7 @@
                         class="ord-strong od-link"
                       >{{ licenseTargetLabel(license) }}</router-link>
                       <span v-else class="ord-strong">{{ licenseTargetLabel(license) }}</span>
-                      <span class="ord-sub">{{ license.scope === 'site' ? 'Site' : 'Edge' }} #{{ license.targetId }}</span>
+                      <span class="ord-sub">{{ isSiteScope(license.scope) ? 'Site' : 'Edge' }} #{{ license.targetId }}</span>
                     </td>
                     <td>{{ LICENSE_KIND_LABEL[license.kind] || license.kind }}</td>
                     <td>
@@ -172,6 +172,15 @@
             <div class="od-upgrades">
               <span v-for="id in order.details.upgradeServerIds" :key="id" class="ord-chip" :class="upgradeDone(id) ? 'tone-ok' : 'tone-muted'">
                 Edge #{{ id }} · {{ upgradeDone(id) ? 'L4 added' : 'pending' }}
+              </span>
+            </div>
+          </section>
+
+          <section v-if="order.details?.shieldSiteIds?.length" class="dash-panel">
+            <div class="dash-panel-head"><h3>Proxy Shield add-on</h3></div>
+            <div class="od-upgrades">
+              <span v-for="id in order.details.shieldSiteIds" :key="id" class="ord-chip" :class="shieldDone(id) ? 'tone-ok' : 'tone-muted'">
+                Site #{{ id }} · {{ shieldDone(id) ? 'Shield licensed' : 'pending' }}
               </span>
             </div>
           </section>
@@ -397,6 +406,8 @@ import {
   orderStatusMeta,
   periodLabel,
   purposeTitle,
+  isSiteScope,
+  licenseTargetRoute as targetRouteOf,
 } from '@/utils/orders'
 import { useAlarms } from '@/stores/alarms'
 
@@ -439,6 +450,7 @@ const siteOrigins = (site) =>
   site.origins?.length ? site.origins : site.origin ? [{ address: site.origin, protocol: site.originProtocol || 'http' }] : []
 
 const upgradeDone = (id) => (order.value?.details?.upgradesDone || []).includes(id)
+const shieldDone = (id) => (order.value?.details?.shieldDone || []).includes(id)
 
 // Registered edges are selected with serverId and never get a deploy versionUuid.
 // New installs receive versionUuid at approve time, then serverId after create.
@@ -483,6 +495,7 @@ const contentsSummary = computed(() => {
   if (d.edges?.length) parts.push(`${d.edges.length} edge${d.edges.length === 1 ? '' : 's'}`)
   if (d.sites?.length) parts.push(`${d.sites.length} site${d.sites.length === 1 ? '' : 's'}`)
   if (d.upgradeServerIds?.length) parts.push(`${d.upgradeServerIds.length} L4 upgrade${d.upgradeServerIds.length === 1 ? '' : 's'}`)
+  if (d.shieldSiteIds?.length) parts.push(`Proxy Shield on ${d.shieldSiteIds.length} site${d.shieldSiteIds.length === 1 ? '' : 's'}`)
   if (d.renewLicenseIds?.length) parts.push(`${d.renewLicenseIds.length} renewal${d.renewLicenseIds.length === 1 ? '' : 's'}`)
   if (orderLicenses.value.length) parts.push(`${orderLicenses.value.length} license${orderLicenses.value.length === 1 ? '' : 's'}`)
   return parts.join(' · ') || '—'
@@ -503,6 +516,7 @@ const purchaseSummary = computed(() => {
       parts.push(`${name} (${layers})`)
     }
     for (const id of d.upgradeServerIds || []) parts.push(`L4 upgrade on edge #${id}`)
+    for (const id of d.shieldSiteIds || []) parts.push(`Proxy Shield on site #${id}`)
     for (const site of d.sites || []) {
       const domain = site.domain || (site.siteId ? `Site #${site.siteId}` : 'Site')
       parts.push(site.placement === 'platform' ? `${domain} on platform` : domain)
@@ -515,13 +529,9 @@ const purchaseSummary = computed(() => {
 })
 
 const licenseTargetLabel = (license) =>
-  license?.targetName || `${license?.scope === 'site' ? 'Site' : 'Edge'} #${license?.targetId || '?'}`
+  license?.targetName || `${isSiteScope(license?.scope) ? 'Site' : 'Edge'} #${license?.targetId || '?'}`
 
-const licenseTargetRoute = (license) => {
-  if (!license?.targetId) return null
-  if (license.scope === 'site') return { name: 'site-settings', query: { siteId: String(license.targetId) } }
-  return { name: 'server-settings', query: { server: String(license.targetId) } }
-}
+const licenseTargetRoute = (license) => (license?.targetId ? targetRouteOf(license) : null)
 
 const announceCompletion = (next) => {
   if (!next) return
