@@ -107,6 +107,16 @@ const routes = [
         }
       },
       {
+        path: 'l7-guard',
+        name: 'l7-guard',
+        component: () => import('@/components/views/L7GuardView.vue'),
+        meta: {
+          title: 'L7 Guard',
+          section: 'waf',
+          description: 'Per-edge detector that blocks client IPs abusing HTTP.',
+        }
+      },
+      {
         path: 'license',
         name: 'server-license',
         component: () => import('@/components/views/ServerLicenseView.vue'),

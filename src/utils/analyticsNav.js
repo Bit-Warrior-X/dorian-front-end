@@ -49,6 +49,7 @@ export const shellTopbarHiddenRouteNames = [
     group.items.filter((item) => item.ownTopbar !== false).map((item) => item.name),
   ),
   'waf-rules',
+  'l7-guard',
   'site-list',
   'site-settings',
   'server-settings',

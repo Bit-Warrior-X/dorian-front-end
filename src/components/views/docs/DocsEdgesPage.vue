@@ -95,13 +95,6 @@
               <td>Edge listening ports (HTTP/HTTPS) and system-bound ports</td>
             </tr>
             <tr>
-              <td>L7 Guard</td>
-              <td>
-                Per-IP L7 abuse detector: Rapid Reset / 444 / malformed / request thresholds, block TTL,
-                optional XDP escalation, and allow-listed IPv4 addresses
-              </td>
-            </tr>
-            <tr>
               <td>L4 firewall</td>
               <td>
                 XDP firewall (Sparta): protection mode, sensitivity, NIC, attach mode, block duration; TCP
@@ -122,7 +115,13 @@
       <p class="docs-lead">
         Time-limited bans from Drop + Block rules, L7 Guard and manual entries live under
         <RouterLink :to="{ name: 'temp-blocks' }">Temporary blocks</RouterLink>. L4 firewall, Blocked IPs and
-        Allowed IPs need a valid L4 license; L7 Guard needs L7.
+        Allowed IPs need a valid L4 license.
+      </p>
+      <p class="docs-lead">
+        <RouterLink :to="{ name: 'l7-guard' }">L7 Guard</RouterLink> (Security → L7 Guard) is the per-IP HTTP abuse
+        detector for an edge: Rapid Reset / 444 / malformed / request thresholds, block TTL, optional XDP escalation
+        and allow-listed IPv4 addresses. Each edge has its own settings, they cover every site on that edge, and they
+        need a valid L7 license.
       </p>
     </div>
   </div>

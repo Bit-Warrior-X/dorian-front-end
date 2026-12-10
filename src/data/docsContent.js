@@ -298,6 +298,7 @@ export const cheatSheet = [
   { label: 'All sites', path: '/app/sites/list', to: { name: 'site-list' } },
   { label: 'Configure sites', path: '/app/sites/settings', to: { name: 'site-settings' } },
   { label: 'WAF rules', path: '/app/waf', to: { name: 'waf-rules' } },
+  { label: 'L7 Guard', path: '/app/l7-guard', to: { name: 'l7-guard' } },
   ...analyticsNavGroups.flatMap((group) =>
     group.items.map((item) => ({ label: item.label, path: item.path, to: { name: item.name } })),
   ),

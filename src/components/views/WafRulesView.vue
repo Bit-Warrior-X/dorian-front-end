@@ -197,8 +197,7 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 3v5.5c0 4.4-3.2 8.3-7.5 9.5-4.3-1.2-7.5-5.1-7.5-9.5V6L12 3z" /><path d="M9 12l2 2 4-4" /></svg>
             </span>
             <div class="dialog-head__copy">
-              <p class="dialog-kicker">WAF rule set</p>
-              <h3 class="dialog-title">{{ loadedRule.name }}</h3>
+              <h3 class="dialog-title">{{ displayRuleSetName(loadedRule.name) }}</h3>
             </div>
           </div>
           <button class="dialog-close" type="button" aria-label="Close dialog" @click="closeRuleDialog">
@@ -284,8 +283,7 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 3v5.5c0 4.4-3.2 8.3-7.5 9.5-4.3-1.2-7.5-5.1-7.5-9.5V6L12 3z" /><path d="M9 12l2 2 4-4" /></svg>
             </span>
             <div class="dialog-head__copy">
-              <p class="dialog-kicker">Configure WAF rule set</p>
-              <h3 class="dialog-title">{{ loadedRule.name }}</h3>
+              <h3 class="dialog-title">{{ displayRuleSetName(loadedRule.name) }}</h3>
             </div>
             <span class="role-pill" :class="rolePillClass(loadedRule.role)">{{ formatRole(loadedRule.role) }}</span>
             <span class="dialog-head__meta num">
@@ -335,7 +333,6 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2" /><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" /></svg>
             </span>
             <div class="dialog-head__copy">
-              <p class="dialog-kicker">WAF rule set</p>
               <h3 class="dialog-title">Duplicate rule set</h3>
             </div>
           </div>
@@ -402,7 +399,6 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 3v5.5c0 4.4-3.2 8.3-7.5 9.5-4.3-1.2-7.5-5.1-7.5-9.5V6L12 3z" /><path d="M12 9v6M9 12h6" /></svg>
             </span>
             <div class="dialog-head__copy">
-              <p class="dialog-kicker">New WAF rule set</p>
               <h3 class="dialog-title">{{ createStep === 2 && createForm.name.trim() ? createForm.name.trim() : 'Create rule set' }}</h3>
             </div>
           </div>
@@ -512,7 +508,7 @@
 
     <ConfirmDialog
       v-model="isDeleteConfirmOpen"
-      title="Delete WAF Rule Set"
+      title="Delete rule set"
       :message="deleteConfirmMessage"
       confirm-text="Delete"
       cancel-text="Cancel"
@@ -1626,6 +1622,12 @@ onBeforeUnmount(() => {
 
 .dialog-card--detail {
   width: min(720px, 100%);
+}
+
+/* Header, body and footer pad themselves; the shared .dialog-card padding
+   (utilities.css) would inset their dividers and the footer band. */
+.waf-view .dialog-card {
+  padding: 0 !important;
 }
 
 .dialog-card.dialog-card--workspace {

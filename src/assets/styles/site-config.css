@@ -555,19 +555,6 @@
   color: var(--app-heading) !important;
 }
 
-[data-theme] .site-cfg .dialog-header h4::before {
-  content: '';
-  width: 8px;
-  height: 8px;
-  border-radius: 3px;
-  background: var(--dorian-viper-400, #3fbd85);
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--dorian-viper-400, #3fbd85) 16%, transparent);
-}
-
-[data-theme] .site-cfg .dialog-confirm .dialog-header h4::before {
-  background: var(--dorian-danger, #e15241);
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--dorian-danger, #e15241) 16%, transparent);
-}
 
 [data-theme] .site-cfg .dialog-body,
 [data-theme] .site-cfg .cache-form {

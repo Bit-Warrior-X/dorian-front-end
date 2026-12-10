@@ -3,10 +3,10 @@
     <div class="waf-section-header">
       <div>
         <h4 class="info-hint-heading">
-          <span>Response Freq</span>
+          <span>Response freq</span>
           <InfoHint
             text="Track response rates and block when response thresholds are exceeded."
-            aria-label="Response Freq help"
+            aria-label="Response freq help"
           />
         </h4>
       </div>
@@ -17,10 +17,10 @@
           :disabled="!hasSelection"
           @click="openBatchConfirm"
         >
-          Batch Removal
+          Delete selected
         </button>
         <button type="button" class="primary-btn" @click="openCreateDialog">
-          Add Rule
+          Add rule
         </button>
       </div>
     </div>
@@ -30,11 +30,11 @@
           <tr>
             <th class="checkbox-col"></th>
             <th>URL</th>
-            <th>Response Code</th>
+            <th>Response code</th>
             <th>Time (s)</th>
-            <th>Response Count</th>
+            <th>Response count</th>
             <th>Behavior</th>
-            <th>Yes / No</th>
+            <th>Enabled</th>
             <th>Action</th>
           </tr>
         </thead>
@@ -95,7 +95,7 @@
     <div v-if="isDialogOpen" class="dialog-overlay" @click.self="closeDialog">
       <div class="dialog-card" role="dialog" aria-modal="true" aria-label="Add response freq rule">
         <div class="dialog-header">
-          <h4>Add Response Freq Rule</h4>
+          <h4>{{ isEditing ? 'Edit response freq rule' : 'Add response freq rule' }}</h4>
           <button type="button" class="icon-btn" @click="closeDialog" aria-label="Close dialog">
             ✕
           </button>
@@ -210,8 +210,8 @@
           </div>
           <div class="form-field">
             <label class="info-hint-heading">
-              <span>Yes / No</span>
-              <InfoHint wide :text="WAF_ENABLED_HELP" aria-label="Yes / No help" />
+              <span>Enabled</span>
+              <InfoHint wide :text="WAF_ENABLED_HELP" aria-label="Enabled help" />
             </label>
             <div class="field-control">
               <button
@@ -238,7 +238,7 @@
             Cancel
           </button>
           <button type="button" class="primary-btn" :disabled="isSubmitDisabled" @click="saveRule">
-            {{ isEditing ? "Update Rule" : "Save Rule" }}
+            {{ isEditing ? "Save changes" : "Save rule" }}
           </button>
         </div>
       </div>
@@ -246,14 +246,14 @@
     <div v-if="deleteTarget" class="dialog-overlay" @click.self="closeDeleteDialog">
       <div class="dialog-card dialog-confirm" role="dialog" aria-modal="true" aria-label="Delete response rule">
         <div class="dialog-header">
-          <h4>Delete Rule</h4>
+          <h4>Delete rule</h4>
           <button type="button" class="icon-btn" @click="closeDeleteDialog" aria-label="Close dialog">
             ✕
           </button>
         </div>
         <div class="dialog-body">
           <p class="confirm-text">
-            Are you sure you want to delete this response freq rule?
+            Delete this response freq rule? This cannot be undone.
           </p>
         </div>
         <div class="dialog-footer">
@@ -261,7 +261,7 @@
             Cancel
           </button>
           <button type="button" class="primary-btn danger-btn" @click="confirmDeleteRule">
-            Confirm
+            Delete
           </button>
         </div>
       </div>
@@ -269,14 +269,14 @@
     <div v-if="isBatchConfirmOpen" class="dialog-overlay" @click.self="closeBatchConfirm">
       <div class="dialog-card dialog-confirm" role="dialog" aria-modal="true" aria-label="Batch delete response rules">
         <div class="dialog-header">
-          <h4>Batch Removal</h4>
+          <h4>Delete selected rules</h4>
           <button type="button" class="icon-btn" @click="closeBatchConfirm" aria-label="Close dialog">
             ✕
           </button>
         </div>
         <div class="dialog-body">
           <p class="confirm-text">
-            Are you sure you want to delete the selected response freq rules?
+            Delete the selected response freq rules? This cannot be undone.
           </p>
         </div>
         <div class="dialog-footer">
@@ -284,7 +284,7 @@
             Cancel
           </button>
           <button type="button" class="primary-btn danger-btn" @click="confirmBatchRemove">
-            Confirm
+            Delete selected
           </button>
         </div>
       </div>
