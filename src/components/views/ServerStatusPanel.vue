@@ -1164,6 +1164,11 @@ onBeforeUnmount(() => {
   color: var(--app-text-muted);
 }
 
+/* Host facts are labels, not KPIs: beat typography.css's large .metric-value. */
+.main-view .view-content .server-facts .metric-value {
+  font-size: 15px !important;
+}
+
 .metric-value,
 .status-value {
   font-size: 13px;

@@ -4,56 +4,37 @@
     <p class="temp-blocks-guide">
       Runtime bans from Drop+Block / L7 Guard. Not the same as WAF Blacklist/Whitelist packs or edge XDP Block IP / Allow IP under Configure edges.
     </p>
-    <div class="content-card filter-card">
-      <div class="filter-header">
-        <h3>Filters</h3>
-        <div class="filter-actions">
-          <button class="primary-btn" type="button" @click="blockIp" style="display: none;">Block IP</button>
-          <button class="danger-btn" type="button" @click="flushAll">{{ serverFilter ? 'Flush edge' : 'Flush all' }}</button>
-        </div>
-      </div>
-      <div class="filter-row">
-        <div class="filter-field">
-          <label for="blacklist-server">Edge</label>
-          <select id="blacklist-server" v-model="serverFilter">
-            <option value="">All</option>
-            <option v-for="server in serverOptions" :key="server.id" :value="String(server.id)">
-              {{ server.name }}
-            </option>
-          </select>
-        </div>
-        <div class="filter-field">
-          <label for="blacklist-site">Site</label>
-          <select id="blacklist-site" v-model="siteFilter">
-            <option value="">All</option>
-            <option v-for="site in siteOptions" :key="site.id" :value="String(site.id)">
-              {{ site.domain || `Site ${site.id}` }}
-            </option>
-          </select>
-        </div>
-        <div class="filter-field">
-          <label for="blacklist-search">Identify Search</label>
-          <div class="search-group">
-            <input
-              id="blacklist-search"
-              v-model="searchQuery"
-              type="text"
-              placeholder="Search by IP"
-            />
-            <select id="blacklist-rule" v-model="ruleFilter">
-              <option value="">All trigger rules</option>
-              <option
-                v-for="rule in availableTriggerRules"
-                :key="rule.value"
-                :value="rule.value"
-              >
-                {{ rule.label }}
-              </option>
-            </select>
-            <button class="success-btn" type="button" @click="applySearch">Search</button>
-          </div>
-        </div>
-      </div>
+    <div class="content-card tb-toolbar" role="search">
+      <input
+        id="blacklist-search"
+        v-model="searchQuery"
+        class="tb-toolbar__search"
+        type="search"
+        placeholder="Search by IP…"
+        aria-label="Search by IP"
+        @keydown.enter="applySearch"
+      />
+      <select id="blacklist-server" v-model="serverFilter" aria-label="Edge">
+        <option value="">All edges</option>
+        <option v-for="server in serverOptions" :key="server.id" :value="String(server.id)">
+          {{ server.name }}
+        </option>
+      </select>
+      <select id="blacklist-site" v-model="siteFilter" aria-label="Site">
+        <option value="">All sites</option>
+        <option v-for="site in siteOptions" :key="site.id" :value="String(site.id)">
+          {{ site.domain || `Site ${site.id}` }}
+        </option>
+      </select>
+      <select id="blacklist-rule" v-model="ruleFilter" aria-label="Trigger rule">
+        <option value="">All trigger rules</option>
+        <option v-for="rule in availableTriggerRules" :key="rule.value" :value="rule.value">
+          {{ rule.label }}
+        </option>
+      </select>
+      <button class="tb-btn" type="button" @click="applySearch">Search</button>
+      <span class="tb-toolbar__spacer" aria-hidden="true"></span>
+      <button class="tb-btn tb-btn--danger" type="button" @click="flushAll">{{ serverFilter ? 'Flush edge' : 'Flush all' }}</button>
     </div>
 
     <div class="content-card table-card">
@@ -70,9 +51,9 @@
               <th class="col-index">#</th>
               <th>IP address</th>
               <th>URL</th>
-              <th>GeoLocation</th>
+              <th>Geolocation</th>
               <th>Layer</th>
-              <th>Trigger Rule</th>
+              <th>Trigger rule</th>
               <th>Blocked At</th>
               <th>TTL</th>
               <th>Remaining Time</th>
@@ -1092,10 +1073,6 @@ onBeforeUnmount(() => {
   font-size: var(--type-base);
 }
 
-.table-status--empty {
-  font-style: italic;
-}
-
 .table-status__spinner {
   display: inline-block;
   width: 14px;
@@ -1116,6 +1093,63 @@ onBeforeUnmount(() => {
 
 .table-wrap.is-loading {
   min-height: 120px;
+}
+
+.tb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
+}
+
+.tb-toolbar input,
+.tb-toolbar select {
+  height: 34px;
+  min-width: 0;
+}
+
+.tb-toolbar__search {
+  flex: 1 1 220px;
+}
+
+.tb-toolbar select {
+  flex: 0 1 170px;
+}
+
+.tb-toolbar__spacer {
+  flex: 1 1 auto;
+}
+
+.tb-btn {
+  height: 34px;
+  padding: 0 14px;
+  border-radius: var(--radius-md, 8px);
+  border: 0.5px solid var(--app-border-strong, var(--app-border));
+  background: var(--app-surface);
+  color: var(--app-text);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tb-btn:hover {
+  background: var(--app-surface-muted);
+}
+
+.tb-btn--danger {
+  color: var(--dorian-danger, #e15241);
+}
+
+@media (max-width: 640px) {
+  .tb-toolbar select,
+  .tb-toolbar__search {
+    flex: 1 1 100%;
+  }
+
+  .tb-toolbar__spacer {
+    display: none;
+  }
 }
 </style>
 

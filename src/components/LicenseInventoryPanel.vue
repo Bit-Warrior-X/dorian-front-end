@@ -769,9 +769,8 @@ onBeforeUnmount(() => {
 .lic-stat--edge { --stat-tone: var(--lic-edge); }
 .lic-stat--site { --stat-tone: var(--lic-site); }
 
-.lic-stat--edge::before,
-.lic-stat--site::before,
-.lic-stat--attention::before {
+/* Only a real problem gets the side strip. */
+.lic-stat--attention.is-bad::before {
   content: '';
   position: absolute;
   left: 0;

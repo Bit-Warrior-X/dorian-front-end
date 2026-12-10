@@ -2212,16 +2212,8 @@ const nextPage = () => {
 }
 
 .edges-metric::before {
-  /* status dot (was a coloured side bar) */
-  content: '';
-  position: absolute;
-  top: 14px;
-  right: 14px;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--metric-accent, var(--dorian-viper-500, var(--app-accent)));
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--metric-accent, var(--dorian-viper-500)) 18%, transparent);
+  /* No corner dot: the value's colour carries any status. */
+  content: none;
 }
 
 .edges-metric--viper { --metric-accent: var(--dorian-viper-500, #2e9e6c); }

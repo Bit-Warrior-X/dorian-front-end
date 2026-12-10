@@ -275,7 +275,7 @@
           <p v-else-if="sessionsLoading && !sessions.length" class="acct-hint">Loading sessions…</p>
           <p v-else-if="!sessions.length" class="acct-empty">No active sessions found.</p>
           <ul v-else class="acct-list">
-            <li v-for="item in sessions" :key="item.id" class="acct-list__item">
+            <li v-for="item in visibleSessions" :key="item.id" class="acct-list__item">
               <span class="acct-list__icon" aria-hidden="true">
                 <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="1.5" y="3" width="13" height="8.5" rx="1.2" /><path d="M5.5 14h5" /></svg>
               </span>
@@ -301,6 +301,14 @@
               </button>
             </li>
           </ul>
+          <button
+            v-if="sessions.length > SESSIONS_PREVIEW"
+            class="acct-btn acct-btn--sm acct-list__more"
+            type="button"
+            @click="showAllSessions = !showAllSessions"
+          >
+            {{ showAllSessions ? 'Show fewer' : `Show all ${sessions.length} sessions` }}
+          </button>
         </section>
       </div>
     </div>
@@ -819,6 +827,14 @@ const sessions = ref([])
 const sessionsLoading = ref(false)
 const sessionsBusy = ref(false)
 const sessionsError = ref('')
+// Long session lists push the rest of the page down; show the newest few.
+const SESSIONS_PREVIEW = 6
+const showAllSessions = ref(false)
+// The current device first, then the rest in API order (most recent first).
+const visibleSessions = computed(() => {
+  const list = [...sessions.value].sort((x, y) => Number(Boolean(y.current)) - Number(Boolean(x.current)))
+  return showAllSessions.value ? list : list.slice(0, SESSIONS_PREVIEW)
+})
 const otherSessions = computed(() => sessions.value.filter((item) => !item.current))
 
 const loadSessions = async () => {
@@ -1145,5 +1161,9 @@ onMounted(async () => {
   height: 1px;
   overflow: hidden;
   clip: rect(0 0 0 0);
+}
+
+.acct-list__more {
+  margin-top: 10px;
 }
 </style>

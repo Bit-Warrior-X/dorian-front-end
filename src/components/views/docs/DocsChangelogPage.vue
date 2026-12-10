@@ -23,6 +23,10 @@ const RELEASES = [
     label: '10 Dec 2026',
     title: 'Quieter, easier-to-read panel',
     items: [
+      'Stat cards across Analytics, Edges, Services, Team and Profile show numbers in one neutral colour; only real problems (for example services needing attention) are highlighted.',
+      'Charts label their axes in the panel font, and chart and edge cards no longer have tinted backgrounds.',
+      'Configure edge and Configure site titles match the other pages, and the edge host details are easier to scan.',
+      'Temporary blocks has a single filter bar like the other lists, and Profile shows your six latest sessions with a "Show all" button.',
       'Numbers, times and counters use the regular panel font with even-width digits instead of a code font. IPs, request IDs, logs and code keep the code font.',
       'Page and card headings no longer repeat the menu section above them (for example "Delivery" over Sites), and the decorative dots and tints on stat cards are gone.',
       'Rule sets read "Standard protection" and "Strict protection · example.com" instead of "Protection — Standard - example.com". Stored names and the API are unchanged.',

@@ -103,16 +103,8 @@
 }
 
 .acct-kpi::before {
-  /* status dot (was a coloured side bar) */
-  content: '';
-  position: absolute;
-  top: 14px;
-  right: 14px;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--kpi-tone);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--kpi-tone) 18%, transparent);
+  /* No corner dot: the value's colour carries any status. */
+  content: none;
 }
 
 .acct-kpi.tone-signal { --kpi-tone: var(--dorian-viper-400, var(--app-accent)); }

@@ -2134,8 +2134,6 @@ a.dash-kpi:hover {
   color: var(--app-text-muted);
 }
 
-.dash-kpi__value.signal { color: var(--dorian-viper-400, var(--app-accent)); }
-.dash-kpi__value.warn { color: var(--dorian-warn, #e0a83f); }
 
 .dash-kpi__hint {
   display: block;
@@ -2413,9 +2411,7 @@ a.dash-kpi:hover {
 
 .dash-panel--hero-chart {
   height: 100%;
-  background:
-    linear-gradient(180deg, rgba(46, 158, 108, 0.04) 0%, transparent 42%),
-    var(--app-surface);
+  background: var(--app-surface);
 }
 
 .dash-count-tag--live {
@@ -2874,9 +2870,7 @@ a.dash-bar-row--link:hover {
 .dash-traffic-panel,
 .dash-status-panel,
 .dash-sites-panel {
-  background:
-    linear-gradient(180deg, color-mix(in srgb, var(--panel-tone) 6%, transparent) 0%, transparent 34%),
-    var(--app-surface);
+  background: var(--app-surface);
 }
 
 .dash-traffic-panel { --panel-tone: var(--dorian-viper-400, var(--app-accent)); }
@@ -3177,9 +3171,7 @@ a.dash-bar-row--link:hover {
 
 .dash-nic-fleet {
   gap: 10px;
-  background:
-    linear-gradient(180deg, color-mix(in srgb, var(--dorian-viper-400, var(--app-accent)) 6%, transparent) 0%, transparent 40%),
-    var(--app-surface);
+  background: var(--app-surface);
 }
 
 .dash-nic-fleet .dash-panel-head {
@@ -3271,9 +3263,7 @@ a.dash-bar-row--link:hover {
   padding: 16px;
   border-radius: var(--radius-lg);
   border: 0.5px solid var(--app-border);
-  background:
-    linear-gradient(160deg, color-mix(in srgb, var(--card-tone) 9%, transparent) 0%, transparent 45%),
-    var(--app-surface-muted);
+  background: var(--app-surface-muted);
   min-width: 0;
 }
 

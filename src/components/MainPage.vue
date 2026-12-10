@@ -222,19 +222,6 @@
       <NotificationToastStack />
       <header v-if="!hideShellTopbar" class="view-header app-topbar">
         <div class="app-topbar__left">
-          <button
-            v-if="isPanelOpen"
-            class="menu-toggle-btn"
-            type="button"
-            @click="togglePanel"
-            title="Hide Panel"
-          >
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="3" y1="12" x2="21" y2="12"></line>
-              <line x1="3" y1="6" x2="21" y2="6"></line>
-              <line x1="3" y1="18" x2="21" y2="18"></line>
-            </svg>
-          </button>
           <div class="app-topbar__titles">
             <h1 class="info-hint-heading">
               <span>{{ currentViewTitle }}</span>

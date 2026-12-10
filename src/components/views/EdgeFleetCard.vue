@@ -352,9 +352,7 @@ const services = computed(() => {
   min-width: 0;
   border-radius: var(--radius-xl);
   border: 0.5px solid var(--app-border);
-  background:
-    radial-gradient(120% 70% at 0% 0%, color-mix(in srgb, var(--efc-tone) 9%, transparent) 0%, transparent 55%),
-    var(--app-surface);
+  background: var(--app-surface);
   overflow: visible;
   transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
 }

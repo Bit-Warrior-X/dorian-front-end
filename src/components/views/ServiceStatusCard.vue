@@ -105,9 +105,7 @@ const roleHint = computed(() => serviceStatusRoleHint(props.service))
   min-height: 0;
   border: 0.5px solid var(--app-border);
   border-radius: var(--radius-lg);
-  background:
-    linear-gradient(180deg, color-mix(in srgb, var(--svc-tone) 7%, transparent) 0%, transparent 42%),
-    var(--app-surface-muted);
+  background: var(--app-surface-muted);
   overflow: hidden;
 }
 
