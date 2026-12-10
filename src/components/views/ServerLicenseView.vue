@@ -12,7 +12,12 @@
           </svg>
           New order
         </router-link>
-        <router-link class="secondary-btn license-head-btn" :to="{ name: 'order-new', query: { addon: '1' } }">+ Add-on</router-link>
+        <router-link class="secondary-btn license-head-btn" :to="{ name: 'order-new', query: { addon: '1' } }">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 5v14M5 12h14" />
+          </svg>
+          Add-on
+        </router-link>
         <AppTopbarActions />
       </div>
     </header>
@@ -44,8 +49,17 @@ onMounted(() => {
 
 <style scoped>
 .license-head-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   text-decoration: none;
   white-space: nowrap;
+}
+
+.license-head-btn svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
 }
 
 .license-view {

@@ -825,6 +825,7 @@ onBeforeUnmount(() => {
 
 .lic-toolbar {
   display: flex;
+  flex-direction: row;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
@@ -1229,7 +1230,11 @@ onBeforeUnmount(() => {
 }
 
 @media (max-width: 640px) {
-  .lic-summary { grid-template-columns: 1fr; }
+  .lic-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lic-stat { padding: 12px 14px; }
+  .lic-stat__value { font-size: 18px; }
+  .lic-stat__hint { white-space: normal; }
+  .lic-toolbar__right { width: 100%; }
   .lic-search,
   .lic-customer { width: 100%; }
 }
