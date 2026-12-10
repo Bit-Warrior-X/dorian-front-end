@@ -42,14 +42,14 @@
           </button>
         </div>
       </div>
-      <div class="dash-filter-summary">
-        <span class="dash-live-dot" aria-hidden="true"></span>
-        {{ filters.rangeLabel }}
+      <div class="afb-actions">
+        <!-- Preset ranges are already shown by the active pill; spell out custom ones. -->
+        <span v-if="filters.isCustomRange" class="afb-range-label">{{ filters.rangeLabel }}</span>
+        <button type="button" class="dash-filter-apply" :disabled="loading" @click="filters.apply()">
+          <span v-if="loading" class="dash-spinner dash-spinner--btn" aria-hidden="true"></span>
+          {{ loading ? 'Loading…' : 'Apply' }}
+        </button>
       </div>
-      <button type="button" class="dash-filter-apply" :disabled="loading" @click="filters.apply()">
-        <span v-if="loading" class="dash-spinner dash-spinner--btn" aria-hidden="true"></span>
-        {{ loading ? 'Loading…' : 'Apply' }}
-      </button>
 
       <div v-if="filters.showCustomDialog" class="afb-overlay" @click.self="filters.showCustomDialog = false">
         <div class="afb-dialog" role="dialog" aria-modal="true" aria-label="Custom time range">
@@ -108,6 +108,56 @@ const pickerConfig = { enableTime: true, time_24hr: true, dateFormat: 'Y-m-d H:i
   display: flex;
   flex-direction: column;
   gap: 8px;
+}
+
+.afb-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
+
+.afb-range-label {
+  font-family: var(--font-num);
+  font-size: var(--type-caption);
+  color: var(--app-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.afb-actions .dash-filter-apply {
+  min-height: 34px;
+}
+
+@media (max-width: 768px) {
+  .afb-root :deep(.dash-filter-field) {
+    width: 100%;
+  }
+
+  .afb-root :deep(.dash-select) {
+    width: 100%;
+  }
+
+  /* An even grid, so "Custom" doesn't wrap onto a row of its own. */
+  .afb-root :deep(.dash-range-pills) {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .afb-root :deep(.dash-range-pill--custom) {
+    grid-column: span 2;
+    margin-left: 0;
+    border-left: 0;
+    padding-left: 8px;
+  }
+
+  .afb-actions {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .afb-actions .dash-filter-apply {
+    flex: 1;
+  }
 }
 
 .afb-overlay {
