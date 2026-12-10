@@ -61,7 +61,7 @@ const routes = [
         name: 'server-list',
         component: () => import('@/components/views/ServerListView.vue'),
         meta: {
-          title: 'All edges',
+          title: 'Edges',
           section: 'servers',
           description: 'Inventory of edge nodes with agent, L4 firewall and L7 proxy runtime status.\nHover L4/L7 dots for layer details.',
         }
@@ -81,7 +81,7 @@ const routes = [
         name: 'site-list',
         component: () => import('@/components/views/SiteListView.vue'),
         meta: {
-          title: 'All sites',
+          title: 'Sites',
           section: 'sites',
           description: 'Domains protected by your edges, with SSL and WAF assignment.',
         }
