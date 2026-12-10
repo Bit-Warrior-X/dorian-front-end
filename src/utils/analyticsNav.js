@@ -25,7 +25,7 @@ export const analyticsNavGroups = [
       { name: 'ddos-analytics', label: 'DDoS (L4)', path: '/app/analytics/ddos', ownTopbar: true },
       { name: 'shield-analytics', label: 'Proxy Shield', path: '/app/analytics/shield', ownTopbar: true },
       // Runtime bans from Drop+Block / L7 Guard — not WAF authoring.
-      { name: 'temp-blocks', label: 'Temporary blocks', path: '/app/analytics/temp-blocks', ownTopbar: false },
+      { name: 'temp-blocks', label: 'Temporary blocks', path: '/app/analytics/temp-blocks', ownTopbar: true },
     ],
   },
   {
@@ -51,6 +51,7 @@ export const shellTopbarHiddenRouteNames = [
   'waf-rules',
   'l7-guard',
   'site-list',
+  'server-list',
   'site-settings',
   'server-settings',
   'server-license',
