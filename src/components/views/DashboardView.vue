@@ -273,9 +273,9 @@
                   <path d="M2 8h12M8 2c2 2 2 10 0 12M8 2c-2 2-2 10 0 12" />
                 </svg>
               </span>
-              Top sites
+              Top hosts
             </h3>
-            <RouterLink class="dash-panel-link" :to="{ name: 'site-list' }">All sites</RouterLink>
+            <RouterLink class="dash-panel-link" :to="{ name: 'site-list' }">Sites</RouterLink>
           </div>
           <p v-if="!topSiteRows.length" class="dash-empty">No site traffic in this range.</p>
           <RouterLink
@@ -287,7 +287,10 @@
             <span class="dash-site-rank num">{{ index + 1 }}</span>
             <span class="dash-site-main">
               <span class="dash-site-top">
-                <span class="dash-site-name" :title="row.label">{{ row.label }}</span>
+                <span class="dash-site-name" :class="{ 'is-unmatched': !row.siteId }" :title="row.title">
+                  {{ row.label }}
+                  <small v-if="row.tag" class="dash-site-tag">{{ row.tag }}</small>
+                </span>
                 <span class="dash-site-count num">{{ formatNumber(row.count) }}</span>
               </span>
               <span class="dash-site-bar" aria-hidden="true"><span :style="{ width: `${row.percent}%` }"></span></span>
@@ -1018,11 +1021,24 @@ const topSiteRows = computed(() => {
     sitesList.value.map((site) => [String(site.domain || '').toLowerCase(), site]),
   )
   return list.map((row) => {
-    const domain = row.domain || 'Unknown'
-    const site = sitesByDomain.get(String(domain).toLowerCase())
+    const raw = String(row.domain || '').trim()
+    const domain = /[a-z0-9]/i.test(raw) ? raw : ''
+    const site = domain ? sitesByDomain.get(domain.toLowerCase()) : null
     const ratio = Number(site?.cacheRatio)
+    const isIp = /^(\d{1,3}\.){3}\d{1,3}(:\d+)?$/.test(domain) || (domain.match(/:/g) || []).length > 1
+    let tag = ''
+    let title = domain
+    if (!domain) {
+      tag = ''
+      title = 'Requests without a Host header'
+    } else if (!site) {
+      tag = isIp ? 'direct IP' : 'no site'
+      title = isIp ? `${domain}: requests sent straight to the edge IP` : `${domain}: no site is configured for this host`
+    }
     return {
-      label: domain,
+      label: domain || 'No Host header',
+      tag,
+      title,
       count: Number(row.count) || 0,
       percent: Math.round(((Number(row.count) || 0) / total) * 100),
       siteId: site?.id,
@@ -3129,6 +3145,20 @@ a.dash-bar-row--link:hover {
   text-overflow: ellipsis;
 }
 
+.dash-site-name.is-unmatched {
+  color: var(--app-text-secondary, var(--app-text-muted));
+}
+
+.dash-site-tag {
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--app-surface-muted);
+  color: var(--app-text-muted);
+  font-size: 10.5px;
+  font-weight: 500;
+}
+
 .dash-site-count {
   font-size: 11px;
   color: var(--app-text-muted);
@@ -3481,9 +3511,12 @@ a.dash-bar-row--link:hover {
     width: 100%;
   }
 
+  /* Summary and refresh share the last row instead of the button sitting alone. */
   .dash-filter-summary {
     margin-left: 0;
-    width: 100%;
+    width: auto;
+    flex: 1 1 0;
+    min-width: 0;
   }
 
   .dash-threat-grid,
