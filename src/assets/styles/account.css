@@ -626,42 +626,74 @@
   align-items: center;
   justify-content: center;
   padding: 24px;
-  background: var(--app-overlay, rgba(0, 0, 0, 0.55));
+  background: rgba(8, 12, 10, 0.55);
+  backdrop-filter: blur(2px);
 }
 
 .acct-modal {
   width: 100%;
   max-width: 520px;
   max-height: calc(100vh - 48px);
-  overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 18px;
-  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border-radius: var(--radius-xl, 14px);
   border: 0.5px solid var(--app-border-strong);
   background: var(--app-surface-solid, var(--app-surface));
-  box-shadow: 0 24px 48px var(--app-shadow, rgba(0, 0, 0, 0.4));
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
 }
 
 .acct-modal__head {
+  flex-shrink: 0;
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
+  padding: 14px 16px 14px 20px;
+  border-bottom: 0.5px solid var(--app-border);
 }
 
 .acct-modal__head h3 {
   margin: 0;
-  font-size: var(--type-section-title);
-  font-weight: 600;
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
   color: var(--app-heading);
 }
 
 .acct-modal__head p {
   margin: 3px 0 0;
-  font-size: 12px;
+  font-size: 12.5px;
+  line-height: 1.45;
   color: var(--app-text-muted);
+}
+
+.acct-modal__head .acct-icon-btn {
+  flex: none;
+  margin-top: -2px;
+}
+
+.acct-modal__body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 18px 20px 20px;
+}
+
+.acct-modal__foot {
+  flex-shrink: 0;
+  padding: 12px 20px;
+  border-top: 0.5px solid var(--app-border);
+  background: var(--app-surface-muted);
+}
+
+.acct-modal .acct-input,
+.acct-modal .acct-select {
+  min-height: 36px;
 }
 
 .acct-icon-btn {

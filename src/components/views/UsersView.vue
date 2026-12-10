@@ -207,7 +207,7 @@
     </section>
 
     <Teleport to="body">
-      <div v-if="isAddDialogOpen" class="acct-modal-backdrop" @click.self="closeAddDialog">
+      <div v-if="isAddDialogOpen" class="acct-modal-backdrop" @click.self="closeAddDialog" @keydown.esc="closeAddDialog">
         <form class="acct-modal" role="dialog" aria-modal="true" @submit.prevent="submitUser">
           <div class="acct-modal__head">
             <div>
@@ -219,6 +219,7 @@
             </button>
           </div>
 
+          <div class="acct-modal__body">
           <div class="acct-form-grid">
             <div class="acct-field">
               <label for="member-first-name">First name</label>
@@ -286,7 +287,8 @@
           </div>
 
           <p v-if="dialogError" class="acct-error">{{ dialogError }}</p>
-          <div class="acct-form-actions">
+          </div>
+          <div class="acct-form-actions acct-modal__foot">
             <button class="acct-btn" type="button" @click="closeAddDialog">Cancel</button>
             <button class="acct-btn acct-btn--primary" type="submit" :disabled="dialogBusy">
               {{ dialogBusy ? 'Saving…' : isEditMode ? 'Save changes' : newUser.mode === 'invite' ? 'Create and invite' : 'Add member' }}
@@ -295,7 +297,7 @@
         </form>
       </div>
 
-      <div v-if="linkResult" class="acct-modal-backdrop" @click.self="linkResult = null">
+      <div v-if="linkResult" class="acct-modal-backdrop" @click.self="linkResult = null" @keydown.esc="linkResult = null">
         <div class="acct-modal" role="dialog" aria-modal="true">
           <div class="acct-modal__head">
             <div>
@@ -306,6 +308,7 @@
               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8" /></svg>
             </button>
           </div>
+          <div class="acct-modal__body">
           <div v-if="linkResult.emailed" class="acct-banner tone-signal">
             <span><strong>Email sent.</strong> You can also share the link below directly.</span>
           </div>
@@ -319,7 +322,8 @@
               <button class="acct-btn" type="button" @click="copyLink">{{ linkCopied ? 'Copied' : 'Copy' }}</button>
             </div>
           </div>
-          <div class="acct-form-actions">
+          </div>
+          <div class="acct-form-actions acct-modal__foot">
             <button class="acct-btn acct-btn--primary" type="button" @click="linkResult = null">Done</button>
           </div>
         </div>
