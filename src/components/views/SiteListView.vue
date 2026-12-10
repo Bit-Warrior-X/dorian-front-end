@@ -374,7 +374,7 @@
     <div class="dialog-card dialog-card--site dialog-card--site-edit" @click.stop>
       <div class="dialog-header">
         <div class="dialog-header__copy">
-          <h3>Edit Site</h3>
+          <h3>Edit site</h3>
           <p>Update domain, SSL, origins, and edge assignment for this site.</p>
         </div>
         <button class="dialog-close" type="button" aria-label="Close dialog" @click="cancelEditSiteDialog">

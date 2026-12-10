@@ -137,7 +137,7 @@
           </div>
           <div class="form-field">
             <label for="interval-count" class="info-hint-heading">
-              <span>Request Count <span class="required">*</span></span>
+              <span>Request count <span class="required">*</span></span>
               <InfoHint wide :text="WAF_INTERVAL_COUNT_HELP" aria-label="Request Count help" />
             </label>
             <div class="field-control">

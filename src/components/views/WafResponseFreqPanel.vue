@@ -121,7 +121,7 @@
           </div>
           <div class="form-field">
             <label for="response-code" class="info-hint-heading">
-              <span>Response Code <span class="required">*</span></span>
+              <span>Response code <span class="required">*</span></span>
               <InfoHint wide :text="WAF_RESPONSE_CODE_HELP" aria-label="Response Code help" />
             </label>
             <div class="field-control">
@@ -157,7 +157,7 @@
           </div>
           <div class="form-field">
             <label for="response-count" class="info-hint-heading">
-              <span>Response Count <span class="required">*</span></span>
+              <span>Response count <span class="required">*</span></span>
               <InfoHint wide :text="WAF_RESPONSE_COUNT_HELP" aria-label="Response Count help" />
             </label>
             <div class="field-control">

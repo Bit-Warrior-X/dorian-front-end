@@ -169,7 +169,7 @@
           </div>
           <div class="form-field">
             <label class="info-hint-heading">
-              <span>Block Mode <span class="required">*</span></span>
+              <span>Block mode <span class="required">*</span></span>
               <InfoHint wide :text="WAF_HEADER_BLOCK_MODE_HELP" aria-label="Block Mode help" />
             </label>
             <div class="field-control">

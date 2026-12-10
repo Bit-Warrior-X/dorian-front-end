@@ -30,7 +30,7 @@
           <tr>
             <th class="checkbox-col"></th>
             <th>URL</th>
-            <th>User Agent</th>
+            <th>User agent</th>
             <th>Match</th>
             <th>Behavior</th>
             <th>Enabled</th>
@@ -119,7 +119,7 @@
           </div>
           <div class="form-field">
             <label for="ua-agent" class="info-hint-heading">
-              <span>User Agent <span class="required">*</span></span>
+              <span>User agent <span class="required">*</span></span>
               <InfoHint wide :text="WAF_UA_AGENT_HELP" aria-label="User Agent help" />
             </label>
             <div class="field-control">

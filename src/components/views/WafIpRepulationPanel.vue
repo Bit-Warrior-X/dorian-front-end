@@ -120,7 +120,7 @@
           </div>
           <div class="form-field">
             <label for="iprep-score" class="info-hint-heading">
-              <span>Risk Score <span class="required">*</span></span>
+              <span>Risk score <span class="required">*</span></span>
               <InfoHint wide :text="WAF_IPREP_SCORE_HELP" aria-label="Risk Score help" />
             </label>
             <div class="field-control">
