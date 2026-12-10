@@ -745,9 +745,7 @@ watch([availableHttpPorts, availableHttpsPorts], () => {
 .oroutes__card {
   border: 1px solid var(--app-border);
   border-radius: var(--radius-xl);
-  background:
-    linear-gradient(180deg, color-mix(in srgb, #ffffff 3%, transparent), transparent 42%),
-    var(--app-surface-muted);
+  background: var(--app-surface-muted);
   padding: 14px;
 }
 

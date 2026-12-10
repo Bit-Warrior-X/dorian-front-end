@@ -400,17 +400,7 @@
   line-height: 1.1;
 }
 
-.dash-kpi--ok .dash-kpi__value,
-.l4-kpi--ok .l4-kpi__value,
-.access-stat-card--ok .access-stat-value { color: var(--dorian-viper-400, var(--app-accent)); }
-.dash-kpi--danger .dash-kpi__value,
-.l4-kpi--danger .l4-kpi__value,
-.access-stat-card--danger .access-stat-value { color: var(--dorian-danger, #e15241); }
-.dash-kpi--warn .dash-kpi__value,
-.l4-kpi--warn .l4-kpi__value,
-.access-stat-card--warn .access-stat-value { color: var(--dorian-warn, #e0a83f); }
-.dash-kpi--info .dash-kpi__value,
-.access-stat-card--info .access-stat-value { color: #6b9fd4; }
+/* KPI values stay in the heading colour whatever the card's tone. */
 
 .dash-kpi__hint,
 .dash-kpi__delta,
@@ -458,10 +448,6 @@
   line-height: 1.1;
 }
 
-.dash-metric-card--ok .dash-metric-value { color: var(--dorian-viper-400, var(--app-accent)); }
-.dash-metric-card--danger .dash-metric-value { color: var(--dorian-danger, #e15241); }
-.dash-metric-card--warn .dash-metric-value { color: var(--dorian-warn, #e0a83f); }
-.dash-metric-card--info .dash-metric-value { color: #6b9fd4; }
 
 .dash-metric-delta {
   font-size: 11px;
@@ -503,22 +489,16 @@
 
 .dash-chart-panel,
 .l4-chart-panel {
-  background:
-    linear-gradient(180deg, rgba(46, 158, 108, 0.05) 0%, transparent 42%),
-    var(--app-surface);
+  background: var(--app-surface);
 }
 
 .dash-chart-panel--danger,
 .l4-chart-panel:not(.l4-chart-panel--protocols) {
-  background:
-    linear-gradient(180deg, rgba(217, 91, 78, 0.05) 0%, transparent 42%),
-    var(--app-surface);
+  background: var(--app-surface);
 }
 
 .dash-chart-panel--info {
-  background:
-    linear-gradient(180deg, rgba(107, 159, 212, 0.06) 0%, transparent 42%),
-    var(--app-surface);
+  background: var(--app-surface);
 }
 
 .dash-panel-head {

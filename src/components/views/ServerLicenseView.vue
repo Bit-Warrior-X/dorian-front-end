@@ -537,16 +537,8 @@ onMounted(() => {
 }
 
 .license-kpi::before {
-  /* status dot (was a coloured side bar) */
-  content: '';
-  position: absolute;
-  top: 14px;
-  right: 14px;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--kpi-tone);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--kpi-tone) 18%, transparent);
+  /* No corner dot: the value's colour carries any status. */
+  content: none;
 }
 
 .license-kpi.tone-signal { --kpi-tone: var(--dorian-viper-400, var(--app-accent)); }
@@ -711,9 +703,7 @@ onMounted(() => {
 }
 
 .license-plans-panel {
-  background:
-    linear-gradient(180deg, color-mix(in srgb, var(--dorian-viper-400, var(--app-accent)) 6%, transparent) 0%, transparent 34%),
-    var(--app-surface);
+  background: var(--app-surface);
 }
 
 .license-plans-panel .dash-panel-head {

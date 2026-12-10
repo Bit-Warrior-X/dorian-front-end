@@ -60,7 +60,8 @@ watch(parsed, async () => {
   padding: 10px 12px;
   border-radius: 9px;
   border: 0.5px solid var(--app-border);
-  background: color-mix(in srgb, var(--app-bg, #070b09) 85%, #000);
+  /* A terminal in both themes (mixing with a light page bg gave muddy grey). */
+  background: #0e1311;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 12px;
   line-height: 1.55;
@@ -76,10 +77,13 @@ watch(parsed, async () => {
   color: #3fbd85;
 }
 
-.sparta-line.event .sparta-body,
+.sparta-line.event .sparta-body {
+  color: #3fbd85;
+}
+
 .sparta-wait,
 .sparta-log__error {
-  color: #3fbd85;
+  color: #8f9a95;
 }
 
 .sparta-wait,

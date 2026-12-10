@@ -1,6 +1,5 @@
 <template>
   <nav v-if="group" class="analytics-group-nav" :aria-label="`${group.label} sections`">
-    <span class="analytics-group-nav__label">{{ group.label }}</span>
     <div class="analytics-group-nav__links">
       <RouterLink
         v-for="item in group.items"
@@ -36,13 +35,6 @@ const group = computed(() =>
   min-height: 28px;
 }
 
-.analytics-group-nav__label {
-  font-size: 10px;
-  font-weight: 650;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--app-text-muted);
-}
 
 .analytics-group-nav__links {
   display: flex;

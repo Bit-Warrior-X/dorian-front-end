@@ -175,7 +175,7 @@ export function getApexAxisLabelStyle(fontSize = '11px') {
   return {
     colors: getApexChartColors().label,
     fontSize,
-    fontFamily: getApexMonoFontFamily(),
+    fontFamily: getApexFontFamily(),
     fontWeight: 450,
   }
 }
@@ -249,7 +249,7 @@ export function getApexThemePatch() {
       axisTicks: { color: colors.axis },
     },
     yaxis: {
-      labels: { style: { colors: colors.label, fontFamily: getApexMonoFontFamily() } },
+      labels: { style: { colors: colors.label, fontFamily: getApexFontFamily() } },
     },
     // Keep theme patches aware of brand series for consumers that merge shallowly.
     __seriesColors: series,

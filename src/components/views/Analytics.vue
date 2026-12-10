@@ -1809,15 +1809,11 @@ onBeforeUnmount(() => {
 }
 
 .analytics-view .dash-panel--hero-chart {
-  background:
-    linear-gradient(180deg, rgba(46, 158, 108, 0.04) 0%, transparent 42%),
-    var(--app-surface);
+  background: var(--app-surface);
 }
 
 .analytics-view .dash-panel--hero-chart-info {
-  background:
-    linear-gradient(180deg, rgba(107, 159, 212, 0.06) 0%, transparent 42%),
-    var(--app-surface);
+  background: var(--app-surface);
 }
 
 .analytics-view .dash-panel--hero-chart .dash-panel-head {

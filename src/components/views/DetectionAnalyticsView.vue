@@ -880,12 +880,7 @@ onBeforeUnmount(() => {
 }
 
 .detect-timeline-panel {
-  background:
-    linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--dorian-viper-500, var(--app-accent)) 6%, var(--app-surface)) 0%,
-      var(--app-surface) 42%
-    );
+  background: var(--app-surface);
   border-color: color-mix(in srgb, var(--dorian-viper-500, var(--app-accent)) 18%, var(--app-border));
 }
 
@@ -1369,7 +1364,8 @@ a.dash-kpi {
   color: var(--app-text-muted);
 }
 
-.dash-panel-link {
+/* In-panel links only; the header shortcuts keep the shared button style. */
+.dash-panel-link:not(.dash-topbar__links *) {
   font-size: 12px;
   color: var(--dorian-viper-400, var(--app-accent));
   text-decoration: none;

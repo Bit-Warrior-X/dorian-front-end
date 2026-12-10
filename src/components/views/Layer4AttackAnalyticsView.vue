@@ -1027,9 +1027,6 @@ onBeforeUnmount(() => {
   line-height: 1.1;
 }
 
-.l4-kpi--ok .l4-kpi__value { color: var(--dorian-viper-400, var(--app-accent)); }
-.l4-kpi--danger .l4-kpi__value { color: var(--dorian-danger, #e15241); }
-.l4-kpi--warn .l4-kpi__value { color: var(--dorian-warn, #e0a83f); }
 
 .l4-kpi__hint {
   font-size: 11px;
@@ -1037,15 +1034,11 @@ onBeforeUnmount(() => {
 }
 
 .l4-chart-panel {
-  background:
-    linear-gradient(180deg, rgba(217, 91, 78, 0.05) 0%, transparent 42%),
-    var(--app-surface);
+  background: var(--app-surface);
 }
 
 .l4-chart-panel--protocols {
-  background:
-    linear-gradient(180deg, rgba(46, 158, 108, 0.05) 0%, transparent 42%),
-    var(--app-surface);
+  background: var(--app-surface);
 }
 
 .l4-chart-readouts {
@@ -1148,9 +1141,7 @@ onBeforeUnmount(() => {
   padding: 14px 16px;
   border-radius: var(--radius-lg);
   border: 0.5px solid var(--app-border);
-  background:
-    linear-gradient(180deg, color-mix(in srgb, var(--dorian-danger, #e15241) 6%, transparent) 0%, transparent 70%),
-    var(--app-surface);
+  background: var(--app-surface);
 }
 
 .l4-attack-summary__label {

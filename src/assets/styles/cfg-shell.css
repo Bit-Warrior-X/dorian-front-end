@@ -42,9 +42,12 @@
 }
 
 .cfg-topbar__left h2,
-.edge-cfg__topbar-left h2 {
+.edge-cfg__topbar-left h2,
+.main-view .view-content .cfg-topbar__left h2,
+.main-view .view-content .edge-cfg__topbar-left h2 {
   margin: 0 0 3px;
-  font-size: 1.4rem;
+  /* Same size as every other page title (typography.css would shrink it). */
+  font-size: var(--type-page-title) !important;
   font-weight: 650;
   letter-spacing: -0.02em;
   color: var(--app-heading);
@@ -388,8 +391,6 @@
   font-variant-numeric: tabular-nums;
 }
 
-.edge-cfg__tab-group--l4 .edge-cfg__tab-group-label { color: var(--dorian-l4, #5b9df0); }
-.edge-cfg__tab-group--l7 .edge-cfg__tab-group-label { color: var(--dorian-l7, #b08cf0); }
 
 .cfg-tab,
 .edge-cfg__tab {
