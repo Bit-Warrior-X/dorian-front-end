@@ -1804,9 +1804,10 @@ watch(srcFilter, () => {
   border-color: var(--app-border);
   background: var(--app-surface-elevated);
   color: var(--app-text-secondary);
-  font-family: var(--font-mono, ui-monospace, monospace);
+  font-family: var(--font-num);
   letter-spacing: 0;
   text-transform: none;
+  font-variant-numeric: tabular-nums;
 }
 
 .ghost,
@@ -1932,8 +1933,9 @@ footer button {
 
 .track__mark b {
   color: var(--app-text-muted);
-  font-family: var(--font-mono, ui-monospace, monospace);
+  font-family: var(--font-num);
   font-weight: 500;
+  font-variant-numeric: tabular-nums;
 }
 
 .attack-console__error { margin: 12px 28px 0; color: var(--dorian-danger); }
@@ -2034,7 +2036,9 @@ footer button {
 .panel h3 { color: var(--app-heading); font-size: 15px; font-weight: 600; }
 .panel__head p { margin: 2px 0 0; color: var(--app-text-muted); font-size: 12px; }
 .legend { gap: 16px; color: var(--app-text-secondary); font-size: 12px; }
-.legend b { font-family: var(--font-mono, ui-monospace, monospace); font-weight: 500; }
+.legend b { font-family: var(--font-num); font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
 .sq { display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 2px; vertical-align: middle; }
 .drop { background: var(--dorian-danger); }
 .pass { background: var(--dorian-viper-400); }
@@ -2194,9 +2198,10 @@ footer button {
   border-radius: var(--radius-sm);
   background: var(--app-surface-muted);
   color: var(--app-text-secondary);
-  font-family: var(--font-mono, ui-monospace, monospace);
+  font-family: var(--font-num);
   font-size: 11px;
   font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 .counters { display: flex; flex-wrap: wrap; gap: 6px; }
 .counters span {

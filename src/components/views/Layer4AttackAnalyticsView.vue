@@ -1109,9 +1109,10 @@ onBeforeUnmount(() => {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
+  font-family: var(--font-num);
   font-size: 11px;
   color: var(--app-text-muted);
+  font-variant-numeric: tabular-nums;
 }
 
 .l4-proto-legend__swatch {
@@ -1464,7 +1465,7 @@ onBeforeUnmount(() => {
 }
 
 .num {
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
+  font-family: var(--font-num);
   font-variant-numeric: tabular-nums;
 }
 

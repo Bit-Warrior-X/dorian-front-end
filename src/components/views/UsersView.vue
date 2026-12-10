@@ -2,7 +2,6 @@
   <div class="dashboard-view acct-view">
     <header class="dash-topbar">
       <div class="dash-topbar__left">
-        <p class="acct-kicker">Account</p>
         <h2>Team</h2>
         <p>Who can sign in, what they can manage, and how their accounts are protected.</p>
       </div>

@@ -2,7 +2,6 @@
   <div class="cfg-view edge-cfg">
     <header class="edge-cfg__topbar">
       <div class="edge-cfg__topbar-left">
-        <p class="edge-cfg__kicker">Infrastructure</p>
         <h2 class="info-hint-heading">
           <span>Configure edge</span>
           <InfoHint

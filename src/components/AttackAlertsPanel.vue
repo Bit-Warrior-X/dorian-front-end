@@ -463,7 +463,7 @@ onBeforeUnmount(() => {
 
 <style scoped>
 .num {
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
+  font-family: var(--font-num);
   font-variant-numeric: tabular-nums;
 }
 
@@ -670,12 +670,13 @@ onBeforeUnmount(() => {
   height: 22px;
   padding: 0 8px;
   border-radius: var(--radius-sm);
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
+  font-family: var(--font-num);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.04em;
   line-height: 1;
   white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }
 
 .dash-attack-layer.l4 {

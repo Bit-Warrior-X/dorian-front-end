@@ -519,9 +519,10 @@ onBeforeUnmount(() => {
   background: rgba(46, 158, 108, 0.12);
   border: 1px solid rgba(46, 158, 108, 0.24);
   color: var(--dorian-viper-400, var(--app-accent));
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
+  font-family: var(--font-num);
   font-size: 12px;
   font-weight: 650;
+  font-variant-numeric: tabular-nums;
 }
 
 .port-tag-remove {

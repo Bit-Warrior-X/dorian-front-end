@@ -53,7 +53,6 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5-6 5 12 2.5-6h4" /></svg>
         </span>
         <div>
-          <p class="cfg-head__kicker">Runtime</p>
           <h4>Monitor</h4>
           <p class="cfg-head__desc">Live host vitals, interface traffic and the health of the edge agent, L4 firewall and L7 proxy.</p>
         </div>

@@ -148,7 +148,7 @@ a.ord-cta-btn:active,
 }
 
 .ord-table .num {
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
+  font-family: var(--font-num);
   font-variant-numeric: tabular-nums;
   text-align: right;
   white-space: nowrap;

@@ -44,7 +44,11 @@ h6 {
   font-family: var(--font-sans, 'Inter', system-ui, sans-serif);
 }
 
-.num,
+.num {
+  font-family: var(--font-num);
+  font-variant-numeric: tabular-nums;
+}
+
 .mono,
 .ip-mono,
 code,

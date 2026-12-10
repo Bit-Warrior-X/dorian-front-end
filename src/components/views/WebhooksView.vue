@@ -2,7 +2,6 @@
   <div class="dashboard-view acct-view wh-view">
     <header class="dash-topbar">
       <div class="dash-topbar__left">
-        <p class="acct-kicker">Account</p>
         <h2>Webhooks</h2>
         <p>Send attacks, edge outages, license and order events to Slack, Discord, Telegram or your own endpoint.</p>
       </div>

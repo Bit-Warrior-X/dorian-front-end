@@ -2167,7 +2167,7 @@ const nextPage = () => {
 }
 
 .num {
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
+  font-family: var(--font-num);
   font-variant-numeric: tabular-nums;
 }
 
@@ -2373,9 +2373,10 @@ const nextPage = () => {
   padding: 2px 8px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--app-border);
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
+  font-family: var(--font-num);
   font-size: 11px;
   color: var(--app-text-muted);
+  font-variant-numeric: tabular-nums;
 }
 
 .edges-card-grid {
@@ -2614,8 +2615,9 @@ const nextPage = () => {
 
 .edges-expiry span {
   font-size: 10px;
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
+  font-family: var(--font-num);
   opacity: 0.82;
+  font-variant-numeric: tabular-nums;
 }
 
 .edges-expiry--ok {
@@ -3010,9 +3012,10 @@ const nextPage = () => {
   flex-shrink: 0;
   border-radius: var(--radius-sm);
   border: 1px solid currentColor;
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
+  font-family: var(--font-num);
   font-size: 11px;
   font-weight: 650;
+  font-variant-numeric: tabular-nums;
 }
 
 .edge-wizard-step.is-active .edge-wizard-step__index,
@@ -3169,10 +3172,11 @@ const nextPage = () => {
 }
 
 .edge-wizard-progress {
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
+  font-family: var(--font-num);
   font-size: 11px;
   font-weight: 650;
   color: var(--app-text-muted);
+  font-variant-numeric: tabular-nums;
 }
 
 .dialog-section--license .license-tier-hint {

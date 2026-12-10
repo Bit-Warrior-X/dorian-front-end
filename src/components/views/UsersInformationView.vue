@@ -2,7 +2,6 @@
   <div class="dashboard-view acct-view">
     <header class="dash-topbar">
       <div class="dash-topbar__left">
-        <p class="acct-kicker">Account</p>
         <h2>Profile</h2>
         <p>Your identity, sign-in security, active sessions, and API tokens.</p>
       </div>

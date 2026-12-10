@@ -73,7 +73,7 @@
                 :class="{ active: String(form.wafId) === String(rule.id) }"
                 @click="selectWafRule(rule.id)"
               >
-                <span class="waf-rule-option__name">{{ rule.name }}</span>
+                <span class="waf-rule-option__name">{{ displayRuleSetName(rule.name) }}</span>
                 <span class="role-pill" :class="wafRolePillClass(rule.role)">
                   {{ formatWafRole(rule.role) }}
                 </span>
@@ -393,6 +393,7 @@
 </template>
 
 <script setup>
+import { displayRuleSetName } from '@/utils/protectionProfiles'
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import InfoHint from './InfoHint.vue'
 import SiteOriginRoutesPanel from './views/SiteOriginRoutesPanel.vue'

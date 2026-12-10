@@ -6,7 +6,6 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 3v5.5c0 4.4-3.2 8.3-7.5 9.5-4.3-1.2-7.5-5.1-7.5-9.5V6L12 3z" /><path d="M9 12l2 2 4-4" /></svg>
         </span>
         <div>
-          <p class="cfg-head__kicker">Protect</p>
           <h4>WAF and Proxy Shield</h4>
           <p class="cfg-head__desc">
             Two layers guard this site. WAF rules filter requests; Proxy Shield stops abusive clients at the edge.
@@ -116,7 +115,7 @@
                 </div>
                 <div class="cfg-detail">
                   <span class="cfg-detail__label">Rule pack</span>
-                  <span class="cfg-detail__value">{{ site?.wafName || 'Not assigned' }}</span>
+                  <span class="cfg-detail__value">{{ displayRuleSetName(site?.wafName) || 'Not assigned' }}</span>
                 </div>
                 <div v-for="item in intentItems" :key="item.key" class="cfg-detail">
                   <span class="cfg-detail__label">{{ item.short }}</span>
@@ -840,6 +839,7 @@ import {
   behaviorToBlockStyle,
   blockStyleToBehavior,
   resolveSiteProtectionKey,
+  displayRuleSetName,
 } from '@/utils/protectionProfiles'
 import InfoHint from '../InfoHint.vue'
 import SiteShieldPanel from './SiteShieldPanel.vue'
@@ -2445,7 +2445,7 @@ defineExpose({ refresh })
 }
 
 .num {
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
+  font-family: var(--font-num);
   font-variant-numeric: tabular-nums;
 }
 
@@ -2464,9 +2464,7 @@ defineExpose({ refresh })
   padding: 13px 14px;
   border-radius: var(--radius-lg);
   border: 0.5px solid var(--app-border);
-  background:
-    radial-gradient(120% 120% at 100% 0%, color-mix(in srgb, var(--metric-accent) 8%, transparent) 0%, transparent 55%),
-    var(--app-surface-muted);
+  background: var(--app-surface-muted);
   overflow: hidden;
 }
 
@@ -2485,11 +2483,7 @@ defineExpose({ refresh })
 }
 
 .cfg-metric__label::before {
-  content: '';
-  width: 6px;
-  height: 6px;
-  border-radius: 2px;
-  background: var(--metric-accent);
+  content: none;
 }
 
 .cfg-metric__value {
@@ -2615,9 +2609,10 @@ defineExpose({ refresh })
   border-radius: 999px;
   font-size: 11px;
   font-weight: 650;
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
+  font-family: var(--font-num);
   border: 0.5px solid transparent;
   white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }
 
 .cfg-pill--muted {

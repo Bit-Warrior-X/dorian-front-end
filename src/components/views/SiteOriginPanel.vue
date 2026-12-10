@@ -9,7 +9,6 @@
           </svg>
         </span>
         <div>
-          <p class="cfg-head__kicker">{{ introKicker }}</p>
           <h4>{{ introTitle }}</h4>
           <p class="cfg-head__desc">{{ introHint }}</p>
         </div>
@@ -270,7 +269,6 @@ const showDomain = computed(() => props.focus !== 'certificate')
 const showSsl = computed(() => props.focus !== 'origin')
 const showServers = computed(() => props.focus !== 'certificate')
 
-const introKicker = computed(() => (props.focus === 'certificate' ? 'HTTPS' : 'Site origin'))
 const introTitle = computed(() => {
   if (props.focus === 'certificate') return 'Certificates'
   if (props.focus === 'origin') return 'Hostname and origin routing'
@@ -763,10 +761,11 @@ onUnmounted(stopCertPoll)
   background: color-mix(in srgb, var(--dorian-viper-400, #3fbd85) 13%, transparent);
   border: 0.5px solid color-mix(in srgb, var(--dorian-viper-400, #3fbd85) 30%, transparent);
   color: var(--dorian-viper-400, var(--app-accent));
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
+  font-family: var(--font-num);
   font-size: 11px;
   font-weight: 700;
   flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
 }
 
 .origin-card__head h5 {
@@ -968,7 +967,7 @@ onUnmounted(stopCertPoll)
   width: fit-content;
   padding: 3px 8px;
   border-radius: var(--radius-sm);
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
+  font-family: var(--font-num);
   font-size: 11px;
   font-weight: 650;
   border: 1px solid transparent;

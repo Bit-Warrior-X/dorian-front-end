@@ -767,8 +767,9 @@
   background: color-mix(in srgb, var(--dorian-viper-400, #3fbd85) 13%, transparent) !important;
   border: 0.5px solid color-mix(in srgb, var(--dorian-viper-400, #3fbd85) 35%, transparent) !important;
   color: var(--dorian-viper-400, #3fbd85) !important;
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
+  font-family: var(--font-num);
   font-size: 11px;
+  font-variant-numeric: tabular-nums;
 }
 
 [data-theme] .site-cfg .file-type-tag-remove { color: inherit !important; opacity: 0.75; font-size: 13px; }
@@ -824,7 +825,8 @@
   min-height: 32px;
   padding: 0 10px;
   font-size: 12px;
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
+  font-family: var(--font-num);
+  font-variant-numeric: tabular-nums;
 }
 
 [data-theme] .site-cfg .option-group .option-btn {

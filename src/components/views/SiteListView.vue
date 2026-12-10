@@ -2,7 +2,6 @@
   <div class="sites-view">
     <header class="sites-topbar">
       <div class="sites-topbar__left">
-        <p class="sites-kicker">Delivery</p>
         <h2>Sites</h2>
         <p>{{ sitesSubtitle }}</p>
       </div>
@@ -144,7 +143,7 @@
               <td>
                 <span class="sites-waf" :class="{ 'sites-waf--none': !site.wafName }" :title="site.wafName || 'No WAF rule'">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.4-3.2 8.3-7.5 9.5-4.3-1.2-7.5-5.1-7.5-9.5V6L12 3z" /></svg>
-                  {{ site.wafName || 'No WAF' }}
+                  {{ displayRuleSetName(site.wafName) || 'No WAF' }}
                 </span>
               </td>
               <td>
@@ -457,6 +456,7 @@
 </template>
 
 <script setup>
+import { displayRuleSetName } from '@/utils/protectionProfiles'
 import { computed, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useAuth } from '@/stores/auth'
@@ -1616,7 +1616,7 @@ onBeforeUnmount(() => {
 }
 
 .num {
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
+  font-family: var(--font-num);
   font-variant-numeric: tabular-nums;
 }
 
@@ -1930,7 +1930,7 @@ onBeforeUnmount(() => {
   align-items: center;
   padding: 3px 9px;
   border-radius: 999px;
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
+  font-family: var(--font-num);
   font-size: 11px;
   font-weight: 650;
   color: var(--tone);
@@ -2360,9 +2360,10 @@ onBeforeUnmount(() => {
   flex-shrink: 0;
   border-radius: var(--radius-sm);
   border: 1px solid currentColor;
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
+  font-family: var(--font-num);
   font-size: 11px;
   font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 
 .site-wizard-step.is-active .site-wizard-step__index,

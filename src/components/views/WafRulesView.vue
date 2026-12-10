@@ -2,7 +2,6 @@
   <div class="waf-view">
     <header class="waf-topbar">
       <div class="waf-topbar__left">
-        <p class="waf-kicker">Security</p>
         <h2>WAF rules</h2>
         <p>{{ wafSubtitle }}</p>
       </div>
@@ -111,7 +110,7 @@
                   </span>
                   <span class="waf-name__copy">
                     <button type="button" class="waf-name-link" @click.stop="openRuleDialog(rule)">
-                      {{ rule.name }}
+                      {{ displayRuleSetName(rule.name) }}
                     </button>
                     <span class="waf-name__sub">Created {{ formatShortDate(rule.createdAt) }}</span>
                   </span>
@@ -524,6 +523,7 @@
 </template>
 
 <script setup>
+import { displayRuleSetName } from '@/utils/protectionProfiles'
 import AppTopbarActions from '@/components/AppTopbarActions.vue'
 import { computed, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
@@ -1107,7 +1107,7 @@ onBeforeUnmount(() => {
 }
 
 .num {
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
+  font-family: var(--font-num);
   font-variant-numeric: tabular-nums;
 }
 

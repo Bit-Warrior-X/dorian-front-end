@@ -7,7 +7,6 @@
           <svg v-else viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 3v5.5c0 4.4-3.2 8.3-7.5 9.5-4.3-1.2-7.5-5.1-7.5-9.5V6L12 3z" /><path d="M8.5 12l2.5 2.5 4.5-5" /></svg>
         </span>
         <div>
-          <p class="cfg-head__kicker">L4 defense</p>
           <h4>{{ copy.title }}</h4>
           <p class="cfg-head__desc">{{ copy.description }}</p>
         </div>
@@ -363,7 +362,7 @@ watch(() => props.serverId, loadEntries)
 .ipl--allow { --ipl-tone: var(--dorian-viper-400, #3fbd85); }
 
 .num {
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
+  font-family: var(--font-num);
   font-variant-numeric: tabular-nums;
 }
 

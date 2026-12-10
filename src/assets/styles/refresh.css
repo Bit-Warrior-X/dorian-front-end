@@ -157,16 +157,8 @@ body {
 .access-stat-card::after,
 .dash-metric-card::after,
 .dash-threat-tile::after {
-  content: '';
-  position: absolute;
-  top: 14px;
-  right: 14px;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--kpi-tone);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--kpi-tone) 18%, transparent);
-  pointer-events: none;
+  /* No corner dot: the value's own colour already carries the tone. */
+  content: none;
 }
 
 .dash-kpi__value,
