@@ -68,6 +68,10 @@
                 v-else-if="item.kind === 'order'"
                 class="alarm-bell__layer alarm-bell__layer--order"
               >Order</span>
+              <span
+                v-else-if="item.kind === 'edge'"
+                class="alarm-bell__layer alarm-bell__layer--edge"
+              >Edge</span>
               {{ kindLabel(item) }}
               <span v-if="item.status === 'ongoing'" class="alarm-bell__live-tag">Live</span>
               <span v-else-if="item.status === 'ended'" class="alarm-bell__ended-tag">Ended</span>
@@ -134,6 +138,8 @@ const kindLabel = (item) => {
     if (status === 'awaiting_setup' || status === 'provisioning') return 'Order in progress'
     return 'Order update'
   }
+  if (item.kind === 'edge') return item.status === 'ended' ? 'Edge recovered' : 'Edge offline'
+  if (item.kind === 'license') return 'License'
   return item.kind || 'Alarm'
 }
 
@@ -165,6 +171,10 @@ const openItem = (item) => {
     if (Number.isFinite(id) && id > 0) {
       void router.push({ name: 'order-detail', params: { id: String(id) } })
     }
+  } else if (item.kind === 'edge' && item.serverId) {
+    void router.push({ name: 'server-settings', query: { server: String(item.serverId) } })
+  } else if (item.kind === 'license') {
+    void router.push({ name: 'server-license' })
   }
   close()
 }

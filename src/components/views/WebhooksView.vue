@@ -4,7 +4,7 @@
       <div class="dash-topbar__left">
         <p class="acct-kicker">Account</p>
         <h2>Webhooks</h2>
-        <p>Send attacks, license and order events to Slack, Discord, Telegram or your own endpoint.</p>
+        <p>Send attacks, edge outages, license and order events to Slack, Discord, Telegram or your own endpoint.</p>
       </div>
       <div class="dash-topbar__right">
         <button
@@ -43,7 +43,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 16.98h-5.99c-1.1 0-1.95.94-2.48 1.9A4 4 0 0 1 2 17c.01-.7.2-1.4.57-2" /><path d="m6 17 3.13-5.78c.53-.97.1-2.18-.5-3.1a4 4 0 1 1 6.89-4.06" /><path d="m12 6 3.13 5.73C15.66 12.7 16.9 13 18 13a4 4 0 0 1 0 8" /></svg>
         </span>
         <h3>Get alerts where your team already is</h3>
-        <p>An attack starts, a license falls past due, an order is paid: Dorian posts it to your channel within seconds. Pick where to send it.</p>
+        <p>An attack starts, an edge goes quiet, a license falls past due: Dorian posts it to your channel within seconds. Pick where to send it.</p>
       </div>
       <div class="wh-kinds">
         <button v-for="kind in KINDS" :key="kind.id" type="button" class="wh-kind" @click="openCreate(kind.id)">
@@ -286,6 +286,7 @@ const KINDS = [
 
 const EVENTS = [
   { id: 'attack', label: 'Attacks', tone: 'tone-danger', description: 'L4 and L7 floods starting and ending on your edges; Proxy Shield attack mode.' },
+  { id: 'edge', label: 'Edge health', tone: 'tone-violet', description: 'An edge stops reporting for 5 minutes, and when it is back.' },
   { id: 'license', label: 'Licenses', tone: 'tone-warn', description: 'Past due, expired, ended or set not to renew; current again after payment.' },
   { id: 'order', label: 'Orders', tone: 'tone-info', description: 'Orders paid, set up or cancelled.' },
 ]
@@ -316,7 +317,7 @@ const emptyForm = () => ({
   botToken: '',
   chatId: '',
   endpointHint: '',
-  events: ['attack', 'license'],
+  events: ['attack', 'edge', 'license'],
   enabled: true,
   saving: false,
   error: '',

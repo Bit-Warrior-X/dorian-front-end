@@ -19,6 +19,16 @@
 <script setup>
 const RELEASES = [
   {
+    date: '2026-12-10',
+    label: '10 Dec 2026',
+    title: 'Edge offline alerts',
+    items: [
+      'When an edge sends no report for 5 minutes, admins and the edge\'s users get an "Edge offline" alarm in the bell; it turns into "Edge back online" with the outage length when the edge reports again. Click it to open the edge.',
+      'Webhooks can send these too: tick Edge health on a webhook (Account → Webhooks).',
+      'The Edges page loads faster with several people watching it: edge readings are shared for 10 seconds, and an edge that refuses the panel\'s SSH login is retried once a minute instead of on every refresh.',
+    ],
+  },
+  {
     date: '2026-12-09',
     label: '9 Dec 2026',
     title: 'Webhooks: alerts in Slack, Discord and Telegram',
