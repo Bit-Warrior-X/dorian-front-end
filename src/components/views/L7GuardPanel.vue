@@ -1,6 +1,6 @@
 <template>
   <div class="l7g-panel edge-subpanel">
-    <header class="cfg-head">
+    <header v-if="!hideHeader" class="cfg-head">
       <div class="cfg-head__copy">
         <span class="cfg-head__icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -273,6 +273,11 @@ const props = defineProps({
   serverId: {
     type: [Number, String],
     default: null,
+  },
+  /** The L7 Guard page has its own title and description. */
+  hideHeader: {
+    type: Boolean,
+    default: false,
   },
 })
 

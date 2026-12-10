@@ -77,7 +77,7 @@
         <li>While armed, an IP that has not had a successful answer from the site may send 60 requests per 10 s; more are refused, and an IP reaching 180 is banned from the site for 10 minutes.</li>
         <li>Visitors and viewers who already had answers are not limited, so open streams keep playing.</li>
         <li>Start, new peaks and end raise a panel alarm for the site's owner and admins, and appear in the decision log.</li>
-        <li>L7 Guard (Edge settings) runs on top for every site on the edge; the two do not replace each other.</li>
+        <li>L7 Guard (Security → L7 Guard) runs on top for every site on the edge; the two do not replace each other.</li>
       </ul>
 
       <h2 class="docs-subhead">Accounts</h2>

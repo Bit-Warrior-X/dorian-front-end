@@ -54,17 +54,23 @@
   letter-spacing: 0.01em;
   text-align: left;
   white-space: pre-line;
-  overflow-x: hidden;
-  overflow-y: auto;
   overflow-wrap: anywhere;
   word-break: break-word;
   pointer-events: auto;
   user-select: text;
   -webkit-user-select: text;
   cursor: text;
-  scrollbar-width: thin;
   box-shadow: var(--app-tooltip-shadow);
   transform: translate(-50%, calc(-100% - 10px));
+}
+
+/* The text scrolls only when it is taller than the window; the arrow (::after)
+   sits on the outer box so it is never clipped. */
+.info-hint-tooltip__body {
+  display: block;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: thin;
 }
 
 .info-hint-tooltip--wide {
@@ -80,7 +86,7 @@
   content: '';
   position: absolute;
   top: 100%;
-  left: 50%;
+  left: var(--arrow-x, 50%);
   margin-left: -5px;
   border: 5px solid transparent;
   border-top-color: var(--app-tooltip-bg);

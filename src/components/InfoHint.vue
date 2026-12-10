@@ -23,14 +23,14 @@
         ref="tipRef"
         class="info-hint-tooltip"
         :class="{
-          'info-hint-tooltip--wide': wide,
+          'info-hint-tooltip--wide': wide || text.length > 240,
           'info-hint-tooltip--bottom': placement === 'bottom',
         }"
         :style="tooltipStyle"
         role="tooltip"
         @mouseenter="onTipEnter"
         @mouseleave="onTipLeave"
-      >{{ text }}</span>
+      ><span class="info-hint-tooltip__body" :style="bodyStyle">{{ text }}</span></span>
     </Teleport>
   </span>
 </template>
@@ -59,6 +59,7 @@ const tipRef = ref(null)
 const visible = ref(false)
 const placement = ref('top')
 const tooltipStyle = ref({})
+const bodyStyle = ref({})
 
 let repositionHandler = null
 let hideTimer = null
@@ -77,7 +78,7 @@ const updatePosition = () => {
   const tip = tipRef.value
   const gap = 10
   const pad = 8
-  const tipW = tip?.offsetWidth || (props.wide ? 420 : 280)
+  const tipW = tip?.offsetWidth || (props.wide || props.text.length > 240 ? 420 : 280)
   const tipH = tip?.offsetHeight || 120
   const viewH = window.innerHeight
 
@@ -86,9 +87,11 @@ const updatePosition = () => {
   const preferBottom = spaceAbove < Math.min(tipH + gap, spaceBelow) && spaceBelow >= spaceAbove
   placement.value = preferBottom ? 'bottom' : 'top'
 
-  let left = rect.left + rect.width / 2
+  const anchorX = rect.left + rect.width / 2
   const halfW = tipW / 2
-  left = Math.min(Math.max(left, halfW + pad), window.innerWidth - halfW - pad)
+  const left = Math.min(Math.max(anchorX, halfW + pad), window.innerWidth - halfW - pad)
+  // Keep the arrow on the icon when the box is pushed in from a window edge.
+  const arrowX = Math.min(Math.max(anchorX - (left - halfW), 14), tipW - 14)
 
   // Keep the box fully in view when possible (no forced inner scrollbar).
   let top = preferBottom ? rect.bottom : rect.top
@@ -106,8 +109,11 @@ const updatePosition = () => {
   tooltipStyle.value = {
     left: `${left}px`,
     top: `${top}px`,
-    maxHeight: `${Math.max(120, viewH - pad * 2)}px`,
+    '--arrow-x': `${arrowX}px`,
   }
+  // Only the text scrolls, and only when it cannot fit the window; the arrow
+  // stays outside the scroll box so it is never clipped.
+  bodyStyle.value = { maxHeight: `${Math.max(96, viewH - pad * 2 - 28)}px` }
 }
 
 const bindReposition = () => {

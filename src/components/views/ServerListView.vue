@@ -81,7 +81,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M12 5v14M5 12h14" />
           </svg>
-          {{ isAdminUser ? 'New Edge' : 'Order edge' }}
+          {{ isAdminUser ? 'New edge' : 'Order edge' }}
         </button>
       </div>
 
@@ -152,8 +152,7 @@
     >
       <div class="dialog-header">
         <div class="dialog-header-text">
-          <p class="edge-wizard-kicker">Infrastructure</p>
-          <h3>New Edge</h3>
+          <h3>New edge</h3>
           <p class="wizard-step-label">
             Step {{ newServerStep }} of {{ edgeWizardSteps.length }} — {{ currentEdgeWizardStep.label }}
           </p>
@@ -204,8 +203,7 @@
       <div class="dialog-body">
         <div v-show="newServerStep === 1" class="new-server-step-basic">
         <div class="new-server-basic-panel dialog-section">
-          <p class="edge-panel-kicker">Host</p>
-          <h4>Connection</h4>
+          <h4>Host</h4>
           <div class="new-server-basic-fields">
             <div class="dialog-field">
               <label for="new-server-name">Name</label>
@@ -235,7 +233,6 @@
         </div>
 
         <div class="new-server-basic-panel dialog-section">
-          <p class="edge-panel-kicker">Access</p>
           <h4>SSH</h4>
           <div class="new-server-basic-fields">
             <div class="dialog-field">
@@ -316,7 +313,6 @@
         </div>
 
         <div class="new-server-basic-panel dialog-section">
-          <p class="edge-panel-kicker">Access control</p>
           <h4>Management users</h4>
           <div class="new-server-basic-fields">
             <div v-if="selectedUsers.length" class="selected-users">
@@ -367,7 +363,6 @@
 
         <div v-show="newServerStep === 2">
         <div class="dialog-section edge-wizard-section">
-          <p class="edge-panel-kicker">Deploy</p>
           <h4>Product version</h4>
           <p class="license-tier-hint">
             <template v-if="isLoadingCreateVersions">
@@ -403,7 +398,6 @@
 
         <div v-show="newServerStep === 3" class="new-server-step-license">
         <div class="dialog-section dialog-section--license dialog-section--license-full edge-wizard-section">
-          <p class="edge-panel-kicker">Entitlement</p>
           <h4>License</h4>
           <DeployErrorPanel
             v-if="createSubmitError"
@@ -472,9 +466,6 @@
           {{ newServerStep === 1 ? 'Cancel' : 'Back' }}
         </button>
         <div class="dialog-footer__actions">
-          <span class="edge-wizard-progress">
-            Step {{ newServerStep }} of {{ edgeWizardSteps.length }}
-          </span>
           <button
             v-if="newServerStep < 3"
             class="primary-btn"
@@ -679,7 +670,7 @@
       </div>
       <div class="dialog-footer">
         <button class="secondary-btn" @click="closeEditServerDialog">Cancel</button>
-        <button class="primary-btn" :disabled="!canSaveEditServer" @click="requestEditConfirm">Confirm</button>
+        <button class="primary-btn" :disabled="!canSaveEditServer" @click="requestEditConfirm">Save changes</button>
       </div>
     </div>
   </div>
@@ -706,7 +697,6 @@
     >
       <div class="dialog-header">
         <div class="dialog-header-text">
-          <p class="edge-wizard-kicker">Edge software</p>
           <h3>Upgrade edge</h3>
           <p class="wizard-step-label">
             Deploy a newer Dorian build to this host. License and SSH settings stay unchanged.

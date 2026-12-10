@@ -117,7 +117,6 @@
             <template v-if="tab.id === 'basic-info'"><circle cx="12" cy="8" r="3.5" /><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5" /></template>
             <template v-else-if="tab.id === 'server-status'"><path d="M3 12h4l2.5-6 5 12 2.5-6h4" /></template>
             <template v-else-if="tab.id === 'listening-ports'"><rect x="4" y="4" width="16" height="16" rx="3" /><path d="M9 9v6M15 9v6M9 12h6" /></template>
-            <template v-else-if="tab.id === 'l7-guard'"><path d="M12 3l7.5 3v5.5c0 4.4-3.2 8.3-7.5 9.5-4.3-1.2-7.5-5.1-7.5-9.5V6L12 3z" /><path d="M9.5 12.2l1.8 1.8 3.4-3.6" /></template>
             <template v-else-if="tab.id === 'l4-config'"><path d="M12 3l7.5 3v5.5c0 4.4-3.2 8.3-7.5 9.5-4.3-1.2-7.5-5.1-7.5-9.5V6L12 3z" /></template>
             <template v-else-if="tab.id === 'l4-blacklist'"><circle cx="12" cy="12" r="8.5" /><path d="M6 6l12 12" /></template>
             <template v-else><circle cx="12" cy="12" r="8.5" /><path d="M8.5 12l2.5 2.5 4.5-5" /></template>
@@ -148,11 +147,6 @@
         <ListeningPortsPanel
           v-else-if="activeTab === 'listening-ports' && l7LicenseValid"
           :key="`listening-ports-${selectedServer}`"
-          :server-id="selectedServer"
-        />
-        <L7GuardPanel
-          v-else-if="activeTab === 'l7-guard' && l7LicenseValid"
-          :key="`l7-guard-${selectedServer}`"
           :server-id="selectedServer"
         />
         <L4DdosDefensePanel
@@ -205,7 +199,6 @@ import { fetchServers } from '@/api/servers'
 import L4DdosDefensePanel from './L4DdosDefensePanel.vue'
 import L4BlacklistPanel from './L4BlacklistPanel.vue'
 import L4WhitelistPanel from './L4WhitelistPanel.vue'
-import L7GuardPanel from './L7GuardPanel.vue'
 import LayerStatusDot from '../LayerStatusDot.vue'
 import InfoHint from '../InfoHint.vue'
 import AppTopbarActions from '@/components/AppTopbarActions.vue'
@@ -297,7 +290,6 @@ const tabs = [
   { id: 'l4-blacklist', label: 'Blocked IPs', hint: 'Source IPs dropped by this edge’s L4 firewall.', requiresL4: true },
   { id: 'l4-whitelist', label: 'Allowed IPs', hint: 'Trusted source IPs that bypass L4 blocking. L7 has its own allow list in L7 Guard.', requiresL4: true },
   { id: 'listening-ports', label: 'Ports', hint: 'HTTP/HTTPS ports the L7 proxy serves sites on.', requiresL7: true },
-  { id: 'l7-guard', label: 'L7 Guard', hint: 'Per-IP L7 abuse detector thresholds, its allow list and XDP escalation.', requiresL7: true },
 ]
 
 // The edge is a machine with two optional modules; each module's settings sit
@@ -306,7 +298,7 @@ const tabs = [
 const TAB_GROUPS = [
   { id: 'edge', label: 'Edge', hint: 'The machine and its agent', tabIds: ['basic-info', 'server-status'] },
   { id: 'l4', label: 'L4 · Sparta', hint: 'Network firewall (XDP)', layer: 'l4', tabIds: ['l4-config', 'l4-blacklist', 'l4-whitelist'] },
-  { id: 'l7', label: 'L7 · Athens', hint: 'HTTP proxy and site protection', layer: 'l7', tabIds: ['listening-ports', 'l7-guard'] },
+  { id: 'l7', label: 'L7 · Athens', hint: 'HTTP proxy and site protection', layer: 'l7', tabIds: ['listening-ports'] },
 ]
 
 const L4_TAB_IDS = new Set(tabs.filter((tab) => tab.requiresL4).map((tab) => tab.id))
@@ -357,7 +349,6 @@ const activeConfigRows = computed(() => {
     active.id === 'basic-info'
     || active.id === 'server-status'
     || active.id === 'listening-ports'
-    || active.id === 'l7-guard'
     || active.id === 'l4-config'
     || active.id === 'l4-blacklist'
     || active.id === 'l4-whitelist'
@@ -406,7 +397,8 @@ const applyRouteQuery = () => {
   } else if (tab === 'listening-ports') {
     selectTab('listening-ports')
   } else if (tab === 'l7-guard' || tab === 'l7guard' || tab === 'guard') {
-    selectTab('l7-guard')
+    // L7 Guard moved to its own page under Security.
+    void router.replace({ name: 'l7-guard', query: requested != null ? { server: String(requested) } : {} })
   } else if (tab === 'l4-blacklist' || tab === 'blacklist') {
     selectTab('l4-blacklist')
   } else if (tab === 'l4-whitelist' || tab === 'whitelist') {

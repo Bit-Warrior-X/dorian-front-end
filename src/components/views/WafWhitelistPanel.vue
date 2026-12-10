@@ -17,10 +17,10 @@
           :disabled="!hasSelection"
           @click="openBatchConfirm"
         >
-          Batch Removal
+          Delete selected
         </button>
         <button type="button" class="primary-btn" @click="openCreateDialog">
-          Add Rule
+          Add rule
         </button>
       </div>
     </div>
@@ -87,7 +87,7 @@
     <div v-if="isDialogOpen" class="dialog-overlay" @click.self="closeDialog">
       <div class="dialog-card" role="dialog" aria-modal="true" aria-label="Add whitelist rule">
         <div class="dialog-header">
-          <h4>Add Whitelist Rule</h4>
+          <h4>{{ isEditing ? 'Edit whitelist rule' : 'Add whitelist rule' }}</h4>
           <button type="button" class="icon-btn" @click="closeDialog" aria-label="Close dialog">
             ✕
           </button>
@@ -95,8 +95,8 @@
         <div class="dialog-body">
           <div class="form-field">
             <label for="whitelist-ips" class="info-hint-heading">
-              <span>White IP Lists <span class="required">*</span></span>
-              <InfoHint wide :text="WAF_WHITELIST_IPS_HELP" aria-label="White IP Lists help" />
+              <span>IP addresses <span class="required">*</span></span>
+              <InfoHint wide :text="WAF_WHITELIST_IPS_HELP" aria-label="IP addresses help" />
             </label>
             <div class="field-control">
               <textarea
@@ -170,7 +170,7 @@
             Cancel
           </button>
           <button type="button" class="primary-btn" :disabled="!isFormValid" @click="saveRule">
-            {{ isEditing ? "Update Rule" : "Save Rule" }}
+            {{ isEditing ? "Save changes" : "Save rule" }}
           </button>
         </div>
       </div>
@@ -178,14 +178,14 @@
     <div v-if="deleteTarget" class="dialog-overlay" @click.self="closeDeleteDialog">
       <div class="dialog-card dialog-confirm" role="dialog" aria-modal="true" aria-label="Delete whitelist rule">
         <div class="dialog-header">
-          <h4>Delete Rule</h4>
+          <h4>Delete rule</h4>
           <button type="button" class="icon-btn" @click="closeDeleteDialog" aria-label="Close dialog">
             ✕
           </button>
         </div>
         <div class="dialog-body">
           <p class="confirm-text">
-            Are you sure you want to delete this whitelist rule?
+            Delete this whitelist rule? This cannot be undone.
           </p>
         </div>
         <div class="dialog-footer">
@@ -193,7 +193,7 @@
             Cancel
           </button>
           <button type="button" class="primary-btn danger-btn" @click="confirmDeleteRule">
-            Confirm
+            Delete
           </button>
         </div>
       </div>
@@ -201,14 +201,14 @@
     <div v-if="isBatchConfirmOpen" class="dialog-overlay" @click.self="closeBatchConfirm">
       <div class="dialog-card dialog-confirm" role="dialog" aria-modal="true" aria-label="Batch delete whitelist rules">
         <div class="dialog-header">
-          <h4>Batch Removal</h4>
+          <h4>Delete selected rules</h4>
           <button type="button" class="icon-btn" @click="closeBatchConfirm" aria-label="Close dialog">
             ✕
           </button>
         </div>
         <div class="dialog-body">
           <p class="confirm-text">
-            Are you sure you want to delete the selected whitelist rules?
+            Delete the selected whitelist rules? This cannot be undone.
           </p>
         </div>
         <div class="dialog-footer">
@@ -216,7 +216,7 @@
             Cancel
           </button>
           <button type="button" class="primary-btn danger-btn" @click="confirmBatchRemove">
-            Confirm
+            Delete selected
           </button>
         </div>
       </div>

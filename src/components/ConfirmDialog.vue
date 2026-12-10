@@ -1,9 +1,14 @@
 <template>
   <Teleport to="body">
     <div v-if="modelValue" class="confirm-backdrop" @click.self="handleCancel">
-      <div class="confirm-card" role="dialog" aria-modal="true" @click.stop>
+      <div class="confirm-card" role="alertdialog" aria-modal="true" :aria-labelledby="titleId" @click.stop>
         <div class="confirm-header">
-          <h3>{{ title }}</h3>
+          <h3 :id="titleId">{{ title }}</h3>
+          <button class="confirm-close" type="button" aria-label="Close" @click="handleCancel">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+              <path d="M18 6 6 18M6 6l12 12" />
+            </svg>
+          </button>
         </div>
         <p class="confirm-message">{{ message }}</p>
         <div class="confirm-actions">
@@ -11,8 +16,9 @@
             {{ cancelText }}
           </button>
           <button
+            ref="confirmBtn"
             class="primary-btn"
-            :class="{ 'primary-btn--danger': danger }"
+            :class="{ 'primary-btn--danger': isDanger }"
             type="button"
             @click="handleConfirm"
           >
@@ -25,6 +31,8 @@
 </template>
 
 <script setup>
+import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
+
 const props = defineProps({
   modelValue: {
     type: Boolean,
@@ -54,6 +62,14 @@ const props = defineProps({
 
 const emit = defineEmits(['update:modelValue', 'confirm', 'cancel'])
 
+const titleId = `confirm-title-${Math.random().toString(36).slice(2, 9)}`
+const confirmBtn = ref(null)
+
+// Destructive verbs get the red button even when a caller forgot `danger`
+// (several callers pass a computed label such as "Delete" or "Flush").
+const DESTRUCTIVE = /^(delete|remove|flush|purge|revoke|reset|restore|disable|stop|clear|uninstall)\b/i
+const isDanger = computed(() => props.danger || DESTRUCTIVE.test(String(props.confirmText || '').trim()))
+
 const handleCancel = () => {
   emit('update:modelValue', false)
   emit('cancel')
@@ -63,101 +79,112 @@ const handleConfirm = () => {
   emit('update:modelValue', false)
   emit('confirm')
 }
+
+const onKey = (event) => {
+  if (event.key === 'Escape') handleCancel()
+}
+
+watch(
+  () => props.modelValue,
+  async (open) => {
+    if (open) {
+      window.addEventListener('keydown', onKey)
+      await nextTick()
+      confirmBtn.value?.focus()
+    } else {
+      window.removeEventListener('keydown', onKey)
+    }
+  },
+  { immediate: true }
+)
+
+onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
 </script>
 
 <style scoped>
 .confirm-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(15, 23, 42, 0.45);
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 24px;
-  z-index: 1100;
+  background: rgba(8, 12, 10, 0.55);
+  backdrop-filter: blur(2px);
+  z-index: 1200;
 }
 
 .confirm-card {
+  display: flex;
+  flex-direction: column;
   width: 100%;
-  max-width: 420px;
-  background: var(--app-surface-solid);
-  border-radius: 18px;
-  box-shadow: 0 24px 48px var(--app-shadow);
-  border: 1px solid var(--app-border);
-  padding: 22px;
+  max-width: 440px;
+  overflow: hidden;
+  border-radius: var(--radius-xl, 14px);
+  border: 0.5px solid var(--app-border-strong, var(--app-border));
+  background: var(--app-surface-solid, var(--app-surface));
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
 }
 
 .confirm-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 12px;
-}
-
-.confirm-header-actions {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.confirm-cancel {
-  border: none;
-  background: transparent;
-  color: #b91c1c;
-  font-weight: 600;
-  font-size: var(--type-base);
-  cursor: pointer;
-  padding: 6px 8px;
-  border-radius: var(--radius-md);
-  transition: all 0.2s ease;
-}
-
-.confirm-cancel:hover {
-  color: #991b1b;
-  background: rgba(239, 68, 68, 0.15);
+  gap: 12px;
+  padding: 14px 16px 14px 20px;
+  border-bottom: 0.5px solid var(--app-border);
 }
 
 .confirm-header h3 {
   margin: 0;
-  font-size: var(--type-metric-value);
-  font-weight: 600;
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
   color: var(--app-heading);
 }
 
 .confirm-close {
-  border: 1px solid transparent;
-  background: transparent;
-  color: var(--app-text-muted, #64748b);
-  width: 30px;
-  height: 30px;
-  border-radius: 999px;
-  cursor: pointer;
+  flex: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: var(--radius-md, 8px);
+  background: transparent;
+  color: var(--app-text-muted);
+  cursor: pointer;
+}
+
+.confirm-close svg {
+  width: 15px;
+  height: 15px;
 }
 
 .confirm-close:hover {
-  background: color-mix(in srgb, var(--app-text, #0f172a) 8%, transparent);
-  border-color: color-mix(in srgb, var(--app-border, #cbd5e1) 80%, transparent);
-  color: var(--app-heading, #0f172a);
-}
-
-.confirm-close:active {
-  transform: scale(0.94);
+  background: color-mix(in srgb, var(--app-text) 8%, transparent);
+  color: var(--app-heading);
 }
 
 .confirm-message {
-  margin: 0 0 20px 0;
-  color: var(--app-text-secondary);
-  font-size: var(--type-base);
+  margin: 0;
+  padding: 18px 20px 20px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--app-text-secondary, var(--app-text));
+  white-space: pre-line;
+  overflow-wrap: anywhere;
 }
 
 .confirm-actions {
   display: flex;
   justify-content: flex-end;
-  gap: 12px;
+  gap: 8px;
+  padding: 12px 20px;
+  border-top: 0.5px solid var(--app-border);
+  background: var(--app-surface-muted);
 }
 
 .primary-btn,
@@ -172,14 +199,12 @@ const handleConfirm = () => {
 }
 
 .primary-btn--danger {
-  background: #dc2626;
-  border-color: #dc2626;
-  color: #fff;
+  background: var(--dorian-danger, #dc2626) !important;
+  border-color: var(--dorian-danger, #dc2626) !important;
+  color: #fff !important;
 }
 
 .primary-btn--danger:hover {
-  background: #b91c1c;
-  border-color: #b91c1c;
+  filter: brightness(0.92);
 }
 </style>
-

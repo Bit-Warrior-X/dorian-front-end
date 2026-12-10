@@ -3,10 +3,10 @@
     <div class="waf-section-header">
       <div>
         <h4 class="info-hint-heading">
-          <span>GEO Locations</span>
+          <span>GEO locations</span>
           <InfoHint
             text="Configure country-based access rules to allow or block traffic by location."
-            aria-label="GEO Locations help"
+            aria-label="GEO locations help"
           />
         </h4>
       </div>
@@ -17,10 +17,10 @@
           :disabled="!hasSelection"
           @click="openBatchConfirm"
         >
-          Batch Removal
+          Delete selected
         </button>
         <button type="button" class="primary-btn" @click="openCreateDialog">
-          Add Rule
+          Add rule
         </button>
       </div>
     </div>
@@ -29,11 +29,11 @@
         <thead>
           <tr>
             <th class="checkbox-col"></th>
-            <th>Black/White</th>
+            <th>Mode</th>
             <th>URL</th>
             <th>Country</th>
             <th>Behavior</th>
-            <th>Yes / No</th>
+            <th>Enabled</th>
             <th>Action</th>
           </tr>
         </thead>
@@ -93,7 +93,7 @@
     <div v-if="isDialogOpen" class="dialog-overlay" @click.self="closeDialog">
       <div class="dialog-card" role="dialog" aria-modal="true" aria-label="Add geo location rule">
         <div class="dialog-header">
-          <h4>Add GEO Location Rule</h4>
+          <h4>{{ isEditing ? 'Edit GEO location rule' : 'Add GEO location rule' }}</h4>
           <button type="button" class="icon-btn" @click="closeDialog" aria-label="Close dialog">
             ✕
           </button>
@@ -101,8 +101,8 @@
         <div class="dialog-body">
           <div class="form-field">
             <label class="info-hint-heading">
-              <span>Black/White <span class="required">*</span></span>
-              <InfoHint wide :text="WAF_GEO_LIST_TYPE_HELP" aria-label="Black/White help" />
+              <span>Mode <span class="required">*</span></span>
+              <InfoHint wide :text="WAF_GEO_LIST_TYPE_HELP" aria-label="Mode help" />
             </label>
             <div class="field-control">
               <div class="option-group">
@@ -235,8 +235,8 @@
           </div>
           <div class="form-field">
             <label class="info-hint-heading">
-              <span>Yes / No</span>
-              <InfoHint wide :text="WAF_ENABLED_HELP" aria-label="Yes/No help" />
+              <span>Enabled</span>
+              <InfoHint wide :text="WAF_ENABLED_HELP" aria-label="Enabled help" />
             </label>
             <div class="field-control">
               <button
@@ -263,7 +263,7 @@
             Cancel
           </button>
           <button type="button" class="primary-btn" :disabled="isSubmitDisabled" @click="saveRule">
-            {{ isEditing ? "Update Rule" : "Save Rule" }}
+            {{ isEditing ? "Save changes" : "Save rule" }}
           </button>
         </div>
       </div>
@@ -271,14 +271,14 @@
     <div v-if="deleteTarget" class="dialog-overlay" @click.self="closeDeleteDialog">
       <div class="dialog-card dialog-confirm" role="dialog" aria-modal="true" aria-label="Delete geo location rule">
         <div class="dialog-header">
-          <h4>Delete Rule</h4>
+          <h4>Delete rule</h4>
           <button type="button" class="icon-btn" @click="closeDeleteDialog" aria-label="Close dialog">
             ✕
           </button>
         </div>
         <div class="dialog-body">
           <p class="confirm-text">
-            Are you sure you want to delete this geo location rule?
+            Delete this GEO location rule? This cannot be undone.
           </p>
         </div>
         <div class="dialog-footer">
@@ -286,7 +286,7 @@
             Cancel
           </button>
           <button type="button" class="primary-btn danger-btn" @click="confirmDeleteRule">
-            Confirm
+            Delete
           </button>
         </div>
       </div>
@@ -294,14 +294,14 @@
     <div v-if="isBatchConfirmOpen" class="dialog-overlay" @click.self="closeBatchConfirm">
       <div class="dialog-card dialog-confirm" role="dialog" aria-modal="true" aria-label="Batch delete geo location rules">
         <div class="dialog-header">
-          <h4>Batch Removal</h4>
+          <h4>Delete selected rules</h4>
           <button type="button" class="icon-btn" @click="closeBatchConfirm" aria-label="Close dialog">
             ✕
           </button>
         </div>
         <div class="dialog-body">
           <p class="confirm-text">
-            Are you sure you want to delete the selected geo location rules?
+            Delete the selected GEO location rules? This cannot be undone.
           </p>
         </div>
         <div class="dialog-footer">
@@ -309,7 +309,7 @@
             Cancel
           </button>
           <button type="button" class="primary-btn danger-btn" @click="confirmBatchRemove">
-            Confirm
+            Delete selected
           </button>
         </div>
       </div>

@@ -446,7 +446,7 @@
 
   <ConfirmDialog
     v-model="isCustomWafWarningOpen"
-    title="Custom WAF Rule"
+    title="Custom WAF rule set"
     :message="customWafWarningMessage"
     confirm-text="Continue"
     cancel-text="Cancel"

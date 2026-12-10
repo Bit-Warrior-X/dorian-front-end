@@ -981,7 +981,10 @@
 }
 
 .form-input::placeholder {
-  color: var(--signin-text-faint);
+  /* --signin-text-faint only exists on the sign-in page; elsewhere fall back to muted text
+     so a placeholder never looks like a filled-in value. */
+  color: var(--signin-text-faint, var(--app-text-muted));
+  opacity: 0.8;
 }
 
 .form-input:focus {

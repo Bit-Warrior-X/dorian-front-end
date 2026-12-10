@@ -18,10 +18,10 @@
           :disabled="!hasSelection"
           @click="openBatchConfirm"
         >
-          Batch Removal
+          Delete selected
         </button>
         <button type="button" class="primary-btn" @click="openCreateDialog">
-          Add Rule
+          Add rule
         </button>
       </div>
     </div>
@@ -31,10 +31,10 @@
           <tr>
             <th class="checkbox-col"></th>
             <th>IP / CIDR</th>
-            <th>Risk Score</th>
+            <th>Risk score</th>
             <th>Category</th>
             <th>Behavior</th>
-            <th>Yes / No</th>
+            <th>Enabled</th>
             <th>Action</th>
           </tr>
         </thead>
@@ -94,7 +94,7 @@
     <div v-if="isDialogOpen" class="dialog-overlay" @click.self="closeDialog">
       <div class="dialog-card" role="dialog" aria-modal="true" aria-label="Add IP reputation rule">
         <div class="dialog-header">
-          <h4>Add IP Reputation Rule</h4>
+          <h4>{{ isEditing ? 'Edit IP reputation rule' : 'Add IP reputation rule' }}</h4>
           <button type="button" class="icon-btn" @click="closeDialog" aria-label="Close dialog">
             ✕
           </button>
@@ -190,8 +190,8 @@
           </div>
           <div class="form-field">
             <label class="info-hint-heading">
-              <span>Yes / No</span>
-              <InfoHint wide :text="WAF_ENABLED_HELP" aria-label="Yes / No help" />
+              <span>Enabled</span>
+              <InfoHint wide :text="WAF_ENABLED_HELP" aria-label="Enabled help" />
             </label>
             <div class="field-control">
               <button
@@ -218,7 +218,7 @@
             Cancel
           </button>
           <button type="button" class="primary-btn" :disabled="!isFormValid" @click="saveRule">
-            {{ isEditing ? "Update Rule" : "Save Rule" }}
+            {{ isEditing ? "Save changes" : "Save rule" }}
           </button>
         </div>
       </div>
@@ -226,14 +226,14 @@
     <div v-if="deleteTarget" class="dialog-overlay" @click.self="closeDeleteDialog">
       <div class="dialog-card dialog-confirm" role="dialog" aria-modal="true" aria-label="Delete IP reputation rule">
         <div class="dialog-header">
-          <h4>Delete Rule</h4>
+          <h4>Delete rule</h4>
           <button type="button" class="icon-btn" @click="closeDeleteDialog" aria-label="Close dialog">
             ✕
           </button>
         </div>
         <div class="dialog-body">
           <p class="confirm-text">
-            Are you sure you want to delete this IP reputation rule?
+            Delete this IP reputation rule? This cannot be undone.
           </p>
         </div>
         <div class="dialog-footer">
@@ -241,7 +241,7 @@
             Cancel
           </button>
           <button type="button" class="primary-btn danger-btn" @click="confirmDeleteRule">
-            Confirm
+            Delete
           </button>
         </div>
       </div>
@@ -249,14 +249,14 @@
     <div v-if="isBatchConfirmOpen" class="dialog-overlay" @click.self="closeBatchConfirm">
       <div class="dialog-card dialog-confirm" role="dialog" aria-modal="true" aria-label="Batch delete IP reputation rules">
         <div class="dialog-header">
-          <h4>Batch Removal</h4>
+          <h4>Delete selected rules</h4>
           <button type="button" class="icon-btn" @click="closeBatchConfirm" aria-label="Close dialog">
             ✕
           </button>
         </div>
         <div class="dialog-body">
           <p class="confirm-text">
-            Are you sure you want to delete the selected IP reputation rules?
+            Delete the selected IP reputation rules? This cannot be undone.
           </p>
         </div>
         <div class="dialog-footer">
@@ -264,7 +264,7 @@
             Cancel
           </button>
           <button type="button" class="primary-btn danger-btn" @click="confirmBatchRemove">
-            Confirm
+            Delete selected
           </button>
         </div>
       </div>
