@@ -5,13 +5,29 @@
     <p v-if="!canManage" class="readonly-note">
       Only an Admin can change the license tier. Ask an Admin on your team to switch or renew this edge.
     </p>
+    <p v-if="note" class="note-line">
+      Set by hand{{ note.setBy ? ` by ${note.setBy}` : '' }} on {{ noteDate }}: “{{ note.reason }}”
+    </p>
     <LicenseTierSelector
       v-model="selectedTier"
       v-model:billing-period="billingPeriod"
       :current-tier="initialTier"
+      compact
+      no-charge
       :disabled="isSubmitting || !canManage"
       :aria-label="'License type for ' + (server?.name || 'server')"
     />
+    <label class="reason-field">
+      <span>Reason <em>required</em></span>
+      <input
+        v-model="reason"
+        type="text"
+        maxlength="255"
+        :disabled="isSubmitting || !canManage"
+        placeholder="For example: outage credit, trial extension, fixing a wrong tier"
+      />
+      <small>No order is created and nobody is billed. The reason is kept on the edge and in the audit log until an order sets its license again.</small>
+    </label>
     <p v-if="isSubmitting" class="status-line" role="status">
       <span class="spinner" aria-hidden="true"></span>
       Regenerating license and deploying to the host… This may take several minutes.
@@ -34,7 +50,7 @@
         <button
           type="button"
           class="btn-primary"
-          :disabled="isSubmitting || !canSubmit || !canManage"
+          :disabled="isSubmitting || !canSubmit || !canManage || !reason.trim()"
           @click="confirmOpen = true"
         >
           {{ okLabel }}
@@ -76,6 +92,11 @@ const props = defineProps({
     type: String,
     default: 'OK',
   },
+  /** Current by-hand tier note for this edge, if any ({ reason, setBy, setAt }). */
+  note: {
+    type: Object,
+    default: null,
+  },
 })
 
 const emit = defineEmits(['close', 'success', 'pending'])
@@ -85,6 +106,13 @@ const billingPeriod = ref(BILLING_PERIODS.ANNUAL)
 const isSubmitting = ref(false)
 const errorMessage = ref('')
 const confirmOpen = ref(false)
+const reason = ref('')
+const noteDate = computed(() => {
+  const time = Date.parse(props.note?.setAt || '')
+  return Number.isFinite(time)
+    ? new Date(time).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
+    : '—'
+})
 const auth = useAuth()
 const canManage = computed(() => auth.state.user?.role === 'Admin')
 
@@ -98,7 +126,7 @@ const confirmMessage = computed(() => {
     selectedTier.value === initialTier.value
       ? `Renew ${edge} on ${selectedTier.value}`
       : `Move ${edge} from ${initialTier.value} to ${selectedTier.value}`
-  return `${change} with ${billingPeriod.value} billing (${licenseDurationLabel(selectedTier.value, billingPeriod.value)}). A new license is generated and pushed with a license-only deploy, which can take several minutes. Protection services on the edge may restart while it applies.`
+  return `${change} with ${billingPeriod.value} billing (${licenseDurationLabel(selectedTier.value, billingPeriod.value)}), free of charge. A new license is generated and pushed with a license-only deploy, which can take several minutes. Protection services on the edge may restart while it applies.`
 })
 
 watch(
@@ -107,6 +135,7 @@ watch(
     selectedTier.value = normalizeLicenseTier(props.server?.license)
     billingPeriod.value = BILLING_PERIODS.ANNUAL
     errorMessage.value = ''
+    reason.value = ''
   }
 )
 
@@ -141,6 +170,7 @@ const submit = async () => {
     updated = await upgradeServerLicense(props.server.id, {
       licenseType: selectedTier.value,
       billingPeriod: billingPeriod.value,
+      reason: reason.value.trim(),
     })
   } catch (e) {
     errorMessage.value = e?.message || 'License upgrade failed.'
@@ -188,6 +218,53 @@ const submit = async () => {
   color: var(--app-text-secondary);
   font-size: 12px;
   line-height: 1.45;
+}
+
+.note-line {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  border: 0.5px solid var(--app-border);
+  background: var(--app-surface-muted);
+  color: var(--app-text-secondary);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.reason-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.reason-field span {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--app-heading);
+}
+
+.reason-field em {
+  margin-left: 4px;
+  font-style: normal;
+  font-weight: 500;
+  color: var(--app-text-muted);
+}
+
+.reason-field input {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  border: 0.5px solid var(--app-border-strong);
+  background: var(--app-input-bg);
+  color: var(--app-text);
+  font: inherit;
+  font-size: 13px;
+}
+
+.reason-field small {
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--app-text-muted);
 }
 
 .status-line {

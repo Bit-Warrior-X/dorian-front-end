@@ -101,7 +101,7 @@
           that hold your active L7 license, and platform sites are placed by the operator.
         </li>
         <li>Deleting an edge or a site is always allowed, whatever its license state.</li>
-        <li>Admins can place orders for customers and override an edge's tier directly on Licensing.</li>
+        <li>Admins can place orders for customers, and change an edge's tier free of charge from Edges → ⋯ → Change tier (no charge). A reason is required; the edge shows “Set by admin” until an order sets its license again.</li>
       </ul>
     </div>
   </div>

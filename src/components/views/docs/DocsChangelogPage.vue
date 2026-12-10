@@ -34,6 +34,7 @@ const RELEASES = [
       'The Security events list loads about three times faster.',
       'Security events: the summary under the title counts attack periods, as the timeline does, and lists refused requests separately. The timeline ruler shows one short label per mark (dates only where the day changes), and the charts use the same L4 and L7 colours as the timeline. An empty chart says so instead of drawing a flat line.',
       'Analytics filters: the Apply button sits level with the fields, and on phones the fields and time ranges use the full width.',
+      'Admins: changing an edge\'s tier without an order moved from the Services page to Edges → ⋯ → Change tier (no charge). It now asks for a reason, which goes into the audit log, and the edge card shows “Set by admin” until an order sets its license again. Customers no longer see a License item they could not use.',
     ],
   },
   {
