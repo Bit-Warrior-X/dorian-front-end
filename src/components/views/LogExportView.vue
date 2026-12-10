@@ -522,12 +522,12 @@ const resolvePresetWindow = (preset) => {
 }
 
 const timeRanges = [
-  { value: '1h', label: '1h' },
-  { value: '6h', label: '6h' },
-  { value: '24h', label: '24h' },
+  { value: '1h', label: '1H' },
+  { value: '6h', label: '6H' },
+  { value: '24h', label: '24H' },
   { value: 'today', label: 'Today' },
   { value: 'yesterday', label: 'Yesterday' },
-  { value: '7d', label: '7d' },
+  { value: '7d', label: '7D' },
 ]
 
 const selectedTimeRange = ref('24h')
@@ -1066,6 +1066,26 @@ onUnmounted(() => {
 </script>
 
 <style scoped>
+/* Keep the range on one row; the long date summary wraps instead. */
+.log-export-view .dash-range-pills {
+  flex-wrap: nowrap;
+}
+
+.log-export-view .dash-filter-field--grow {
+  flex: 0 0 auto;
+}
+
+.log-export-view .dash-filter-summary {
+  flex: 1 1 150px;
+  min-width: 0;
+  white-space: normal;
+  text-align: right;
+}
+
+.log-export-view .dash-filter-apply {
+  margin-left: auto;
+}
+
 .log-export-view {
   max-width: 1680px;
   margin: 0 auto;
