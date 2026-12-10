@@ -1,9 +1,16 @@
 <template>
   <div class="servers-view">
+    <header class="dash-topbar">
+      <div class="dash-topbar__left">
+        <h2>Temporary blocks</h2>
+        <p>Client IPs banned for a while by Drop+Block rules and L7 Guard. Permanent lists live in WAF rules and on each edge.</p>
+      </div>
+      <div class="dash-topbar__right dash-topbar__links">
+        <RouterLink class="dash-panel-link" :to="{ name: 'l7-guard' }">L7 Guard</RouterLink>
+        <AppTopbarActions />
+      </div>
+    </header>
     <AnalyticsGroupNav />
-    <p class="temp-blocks-guide">
-      Runtime bans from Drop+Block / L7 Guard. Not the same as WAF Blacklist/Whitelist packs or edge XDP Block IP / Allow IP under Configure edges.
-    </p>
     <div class="content-card tb-toolbar" role="search">
       <input
         id="blacklist-search"
@@ -54,12 +61,12 @@
               <th>Geolocation</th>
               <th>Layer</th>
               <th>Trigger rule</th>
-              <th>Blocked At</th>
+              <th>Blocked at</th>
               <th>TTL</th>
-              <th>Remaining Time</th>
-              <th>Source</th>
+              <th>Remaining</th>
+              <th>Edge</th>
               <th>Site</th>
-              <th>Action</th>
+              <th><span class="sr-only">Actions</span></th>
             </tr>
           </thead>
           <tbody>
@@ -219,6 +226,7 @@
 <script setup>
 import { ref, computed, onMounted, onBeforeUnmount, watch } from "vue";
 import AnalyticsGroupNav from "@/components/AnalyticsGroupNav.vue";
+import AppTopbarActions from "@/components/AppTopbarActions.vue";
 import ConfirmDialog from "../ConfirmDialog.vue";
 import { fetchServers } from "@/api/servers";
 import { fetchSites } from "@/api/sites";
@@ -735,23 +743,15 @@ onBeforeUnmount(() => {
 .servers-view {
   display: flex;
   flex-direction: column;
-  gap: 24px;
-}
-
-.temp-blocks-guide {
-  margin: 0;
-  color: var(--app-text-muted, #718096);
-  font-size: 13px;
-  line-height: 1.45;
+  gap: 16px;
 }
 
 .content-card {
-  background: rgba(255, 255, 255, 0.9);
-  backdrop-filter: blur(20px);
-  border-radius: var(--radius-xl);
-  padding: 28px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(255, 255, 255, 0.5);
-  border: 1px solid rgba(226, 232, 240, 0.8);
+  background: var(--app-surface);
+  border: 0.5px solid var(--app-border);
+  border-radius: var(--radius-lg, 12px);
+  box-shadow: none;
+  padding: 0;
 }
 
 .content-card h2 {
@@ -996,38 +996,38 @@ onBeforeUnmount(() => {
 .table-card {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  overflow: hidden;
 }
 
 .card-title {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 0;
+  gap: 12px;
+  padding: 14px 16px;
+  border-bottom: 0.5px solid var(--app-border);
 }
 
 .card-title h3 {
   margin: 0;
   font-size: var(--type-section-title);
   font-weight: 600;
-  color: #1f2937;
+  color: var(--app-heading);
 }
 
 .count-pill {
   display: inline-flex;
   align-items: center;
-  padding: 4px 10px;
+  padding: 3px 9px;
   border-radius: 999px;
-  font-size: var(--type-caption);
+  font-size: 11.5px;
   font-weight: 600;
-  background: rgba(148, 163, 184, 0.18);
-  color: #475569;
+  background: var(--app-surface-muted);
+  color: var(--app-text-muted);
 }
 
 .table-wrap {
-  border-radius: var(--radius-lg);
-  border: 1px solid rgba(226, 232, 240, 0.9);
-  overflow: hidden;
+  overflow-x: auto;
 }
 
 .blacklist-table {
@@ -1036,24 +1036,27 @@ onBeforeUnmount(() => {
   min-width: 760px;
 }
 
-.blacklist-table thead {
-  background: rgba(248, 250, 252, 0.9);
+.blacklist-table thead,
+.blacklist-table thead th {
+  background: transparent !important;
 }
 
 .blacklist-table th,
 .blacklist-table td {
   text-align: left;
-  padding: 12px 16px;
-  font-size: var(--type-base);
-  color: #1f2937;
-  border-bottom: 1px solid rgba(226, 232, 240, 0.9);
+  padding: 10px 16px;
+  font-size: 13px;
+  color: var(--app-text);
+  border-bottom: 0.5px solid var(--app-border);
+  white-space: nowrap;
 }
 
 .blacklist-table th {
-  font-size: var(--type-caption);
+  font-family: var(--font-label);
+  font-size: var(--type-label, 10px);
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: #64748b;
+  color: var(--app-text-muted);
   font-weight: 600;
 }
 
@@ -1107,6 +1110,44 @@ onBeforeUnmount(() => {
 .tb-toolbar select {
   height: 34px;
   min-width: 0;
+  padding: 0 10px;
+  border: 0.5px solid var(--app-border-strong);
+  border-radius: var(--radius-sm, 6px);
+  background: var(--app-input-bg, var(--app-surface));
+  color: var(--app-text);
+  font: inherit;
+  font-size: 13px;
+  outline: none;
+}
+
+.tb-toolbar input:focus,
+.tb-toolbar select:focus {
+  border-color: var(--dorian-viper-400, var(--app-accent));
+}
+
+.tb-toolbar input::placeholder {
+  color: var(--app-text-muted);
+}
+
+.blacklist-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.servers-view .content-card.table-card {
+  padding: 0 !important;
+}
+
+.servers-view .content-card.tb-toolbar {
+  padding: 12px 14px !important;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
 
 .tb-toolbar__search {

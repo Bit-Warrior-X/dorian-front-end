@@ -1,5 +1,21 @@
 <template>
   <div class="edges-view">
+    <header class="dash-topbar">
+      <div class="dash-topbar__left">
+        <h2>Edges</h2>
+        <p>{{ edgesSubtitle }}</p>
+      </div>
+      <div class="dash-topbar__right">
+        <button class="edges-primary-btn" type="button" @click="openNewServerDialog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 5v14M5 12h14" />
+          </svg>
+          {{ isAdminUser ? 'New edge' : 'Order edge' }}
+        </button>
+        <AppTopbarActions />
+      </div>
+    </header>
+
     <section v-if="edgeMetricCards.length" class="edges-metrics" aria-label="Edge fleet metrics">
       <article
         v-for="metric in edgeMetricCards"
@@ -77,12 +93,6 @@
           <h3>Edge nodes</h3>
           <span class="edges-count-tag">{{ filteredServers.length }}</span>
         </div>
-        <button class="edges-primary-btn" type="button" @click="openNewServerDialog">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 5v14M5 12h14" />
-          </svg>
-          {{ isAdminUser ? 'New edge' : 'Order edge' }}
-        </button>
       </div>
 
       <div v-if="serversLoading && !servers.length" class="edges-empty edges-empty--panel">Loading edges…</div>
@@ -904,6 +914,7 @@
 import { ref, computed, reactive, onMounted, onBeforeUnmount, watch, nextTick } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import ConfirmDialog from '../ConfirmDialog.vue'
+import AppTopbarActions from '../AppTopbarActions.vue'
 import DeployErrorPanel from '../DeployErrorPanel.vue'
 import LayerStatusDot from '../LayerStatusDot.vue'
 import EdgeFleetCard from './EdgeFleetCard.vue'
@@ -1200,6 +1211,13 @@ const filteredServers = computed(() => {
     if (filters.license && String(server.license || '') !== filters.license) return false
     return true
   })
+})
+
+const edgesSubtitle = computed(() => {
+  const total = servers.value.length
+  if (!total) return 'Edge nodes run the L4 firewall and L7 proxy in front of your sites.'
+  const online = servers.value.filter((server) => resolveAngelosRuntimeStatus(server) === 'running').length
+  return `${total} ${total === 1 ? 'edge' : 'edges'} · ${online} online · L4 firewall and L7 proxy on each`
 })
 
 const edgeMetricCards = computed(() => {

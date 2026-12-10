@@ -3,7 +3,7 @@
     <header class="dash-topbar">
       <div class="dash-topbar__left">
         <h2>DDoS (L4)</h2>
-        <p>Network-layer flood rates, allowed vs dropped traffic, protocol mix, and attacking IPs.</p>
+        <p>Network-layer flood rates, allowed vs dropped traffic, protocol mix, and attacking IPs. Counters are per edge, not per site.</p>
       </div>
       <div class="dash-topbar__right dash-topbar__links">
         <RouterLink class="dash-panel-link" :to="{ name: 'l4-traffic-analytics' }">L4 Traffic</RouterLink>
@@ -14,7 +14,6 @@
     <AnalyticsGroupNav />
 
     <AnalyticsFilterBar :filters="filters" :loading="isLoading" id-prefix="ddos" hide-site />
-    <p class="dash-filter-note">L4 counters are per edge, not per site.</p>
 
     <nav class="dash-tabbar" aria-label="DDoS sections" role="tablist">
       <button
