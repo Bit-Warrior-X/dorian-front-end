@@ -123,7 +123,7 @@
     </template>
 
     <Teleport to="body">
-      <div v-if="form.open" class="acct-modal-backdrop" @click.self="closeForm">
+      <div v-if="form.open" class="acct-modal-backdrop" @click.self="closeForm" @keydown.esc="closeForm">
         <form class="acct-modal wh-modal" role="dialog" aria-modal="true" :aria-label="form.id ? 'Edit webhook' : 'Add webhook'" @submit.prevent="saveForm">
           <div class="acct-modal__head">
             <div>
@@ -135,6 +135,7 @@
             </button>
           </div>
 
+          <div class="acct-modal__body">
           <div v-if="!form.id" class="wh-kind-pick" role="radiogroup" aria-label="Type">
             <button
               v-for="kind in KINDS"
@@ -199,12 +200,13 @@
 
           <label v-if="form.id" class="acct-check">
             <input v-model="form.enabled" type="checkbox" />
-            <span>On<small>Turn off to pause this webhook without deleting it.</small></span>
+            <span>Enabled<small>Turn off to pause this webhook without deleting it.</small></span>
           </label>
 
           <p v-if="form.error" class="acct-error">{{ form.error }}</p>
+          </div>
 
-          <div class="acct-form-actions">
+          <div class="acct-form-actions acct-modal__foot">
             <button class="acct-btn" type="button" @click="closeForm">Cancel</button>
             <button class="acct-btn acct-btn--primary" type="submit" :disabled="form.saving || !form.events.length">
               {{ form.saving ? 'Saving…' : form.id ? 'Save' : 'Add webhook' }}
@@ -945,7 +947,7 @@ onMounted(async () => {
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
 }
 
 @media (max-width: 760px) {
