@@ -170,7 +170,7 @@
         <div class="dash-panel c-12">
           <div class="dash-panel-head">
             <div>
-              <h3>Status Code Summary</h3>
+              <h3>Status code summary</h3>
               <p class="dash-panel-desc">Pie distribution and table summary</p>
             </div>
           </div>
@@ -182,7 +182,7 @@
               </div>
             </div>
             <div class="table-card table-card--compact">
-              <div class="table-title">Status Codes</div>
+              <div class="table-title">Status codes</div>
               <div class="table-wrap">
                 <table class="ip-table">
                   <thead>
@@ -309,7 +309,7 @@
         <div class="dash-panel c-12">
           <div class="dash-panel-head">
             <div>
-              <h3>Referer Summary</h3>
+              <h3>Referer summary</h3>
               <p class="dash-panel-desc">Pie distribution and table summary</p>
             </div>
           </div>

@@ -8,16 +8,16 @@
           </span>
           <div>
             <h4 class="info-hint-heading">
-              <span>XDP config</span>
+              <span>L4 firewall (XDP)</span>
               <InfoHint
                 text="The L4 firewall detects Attack with adaptive shadow statistics (EWMA / CUSUM), not fixed host-wide flood thresholds.
 Detection Level (1–10) sets how quickly those signals raise Attack. Alert Hold delays episode START so short spikes do not flap.
 While under Attack, per-class burst and fixed limits mitigate floods, and blocked sources use Block Initial TTL that can double up to Block Max TTL.
 NULL and XMAS scans are dropped immediately; other unusual TCP flags use the SOCKET limits."
-                aria-label="XDP config help"
+                aria-label="L4 firewall help"
               />
             </h4>
-            <p class="cfg-head__desc">Tune how the L4 firewall attaches to the NIC and reacts under Attack. Changes apply when you confirm.</p>
+            <p class="cfg-head__desc">Tune how the L4 firewall attaches to the NIC and reacts under attack. Changes apply when you confirm.</p>
           </div>
         </div>
       </header>
@@ -26,7 +26,7 @@ NULL and XMAS scans are dropped immediately; other unusual TCP flags use the SOC
           <div class="l4-config-row l4-config-row--global-tcp">
             <section class="l4-config-section">
               <div class="l4-config-title">
-                <h5>Global config</h5>
+                <h5>Global</h5>
               </div>
               <div class="l4-form">
                 <div class="l4-form-sections">
@@ -46,7 +46,7 @@ NULL and XMAS scans are dropped immediately; other unusual TCP flags use the SOC
                           class="l4-input"
                           :disabled="!globalForm.enabled"
                         >
-                          <option value="Always On">Always On</option>
+                          <option value="Always On">Always on</option>
                           <option value="Monitor">Monitor</option>
                         </select>
                       </div>
@@ -220,7 +220,7 @@ Dampens short spikes. Recommended range 3–10."
                       </div>
                       <div class="l4-field l4-inline-toggle">
                         <h5 class="info-hint-heading">
-                          <span>GRE Tunnels</span>
+                          <span>GRE tunnels</span>
                           <InfoHint
                             text="Service profile: treat GRE tunnel traffic as expected on this edge."
                             aria-label="GRE Tunnels help"
@@ -238,13 +238,13 @@ Dampens short spikes. Recommended range 3–10."
             </section>
             <section class="l4-config-section">
               <div class="l4-config-title">
-                <h5>TCP detailed config</h5>
+                <h5>TCP details</h5>
               </div>
               <div class="l4-form">
                 <div class="l4-form-sections">
                   <div class="l4-section">
                     <div class="l4-section-header">
-                      <h5>TCP Connection Limit</h5>
+                      <h5>TCP connection limit</h5>
                       <div class="l4-yn" role="group" aria-label="Enable">
                           <button
                             type="button"
@@ -285,10 +285,10 @@ Helps stop slow connection exhaustion."
                   </div>
                   <div class="l4-section l4-inline-toggle">
                     <h5 class="info-hint-heading">
-                          <span>TCP Segmentation Check</span>
+                          <span>TCP segmentation check</span>
                           <InfoHint
                             text="Validates TCP segment patterns to catch malformed or abusive segmentation often used to evade filters."
-                            aria-label="TCP Segmentation Check help"
+                            aria-label="TCP segmentation check help"
                           />
                         </h5>
                     <div class="l4-yn" role="group" aria-label="Enable">
@@ -315,7 +315,7 @@ Helps stop slow connection exhaustion."
           <div class="l4-config-row l4-config-row--tcp-floods">
             <section class="l4-config-section">
               <div class="l4-config-title">
-                <h5>SYN — Limits while under Attack</h5>
+                <h5>SYN limits under attack</h5>
                 <div class="l4-yn" role="group" aria-label="Enable">
                     <button
                       type="button"
@@ -433,7 +433,7 @@ Incomplete handshakes are dropped after this timeout."
             </section>
             <section class="l4-config-section">
           <div class="l4-config-title">
-            <h5>ACK — Limits while under Attack</h5>
+            <h5>ACK limits under attack</h5>
             <div class="l4-yn" role="group" aria-label="Enable">
                 <button
                   type="button"
@@ -530,7 +530,7 @@ Incomplete handshakes are dropped after this timeout."
         </section>
         <section class="l4-config-section">
           <div class="l4-config-title">
-            <h5>RST — Limits while under Attack</h5>
+            <h5>RST limits under attack</h5>
             <div class="l4-yn" role="group" aria-label="Enable">
                 <button
                   type="button"
@@ -627,7 +627,7 @@ Incomplete handshakes are dropped after this timeout."
         </section>
         <section class="l4-config-section">
           <div class="l4-config-title">
-            <h5>STOMP — Limits while under Attack</h5>
+            <h5>STOMP limits under attack</h5>
             <div class="l4-yn" role="group" aria-label="Enable">
                 <button
                   type="button"
@@ -725,12 +725,12 @@ Incomplete handshakes are dropped after this timeout."
         <section class="l4-config-section">
           <div class="l4-config-title">
             <h5 class="info-hint-heading">
-              <span>SOCKET</span>
+              <span>Socket limits</span>
               <InfoHint
                 text="NULL and XMAS scans are dropped immediately.
 FIN without acknowledgement on a non-established flow blocks above the FIN threshold.
 Every other unusual flag combination blocks above the fixed threshold in the same window."
-                aria-label="SOCKET help"
+                aria-label="Socket limits help"
               />
             </h5>
             <div class="l4-yn" role="group" aria-label="Enable">
@@ -811,7 +811,7 @@ NULL and XMAS scans are always dropped immediately and do not use this threshold
         <div class="l4-config-row">
         <section class="l4-config-section">
           <div class="l4-config-title">
-            <h5>ICMP — Limits while under Attack</h5>
+            <h5>ICMP limits under attack</h5>
             <div class="l4-yn" role="group" aria-label="Enable">
                 <button
                   type="button"
@@ -909,7 +909,7 @@ NULL and XMAS scans are always dropped immediately and do not use this threshold
         </div>
         <section class="l4-config-section">
           <div class="l4-config-title">
-            <h5>UDP — Limits while under Attack</h5>
+            <h5>UDP limits under attack</h5>
             <div class="l4-yn" role="group" aria-label="Enable">
                 <button
                   type="button"
@@ -1006,7 +1006,7 @@ NULL and XMAS scans are always dropped immediately and do not use this threshold
         </section>
         <section class="l4-config-section">
           <div class="l4-config-title">
-            <h5>GRE — Limits while under Attack</h5>
+            <h5>GRE limits under attack</h5>
             <div class="l4-yn" role="group" aria-label="Enable">
                 <button
                   type="button"
@@ -1104,7 +1104,7 @@ NULL and XMAS scans are always dropped immediately and do not use this threshold
         </div>
         <section class="l4-config-section">
           <div class="l4-config-title">
-            <h5>Geo IP Check</h5>
+            <h5>Geo IP check</h5>
             <div class="l4-yn" role="group" aria-label="Enable">
                 <button
                   type="button"

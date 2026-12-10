@@ -182,9 +182,9 @@
             />
           </div>
           <div class="dialog-field">
-            <label for="block-rule">Trigger Rule</label>
+            <label for="block-rule">Trigger rule</label>
             <select id="block-rule" v-model="newBlock.triggerRule">
-              <option value="" disabled>Select Trigger Rule</option>
+              <option value="" disabled>Select trigger rule</option>
               <option value="waf-bruteforce">WAF-BruteForce</option>
               <option value="rate-limit">RateLimit</option>
               <option value="geo-block">GeoBlock</option>

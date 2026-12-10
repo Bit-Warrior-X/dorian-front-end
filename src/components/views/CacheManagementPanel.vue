@@ -3,7 +3,7 @@
     <div class="waf-section-header">
       <div>
         <h4 class="info-hint-heading">
-          <span>Cache Management</span>
+          <span>Cache management</span>
           <InfoHint
             text="Configure L7 cache rules for static files and URL patterns on every edge serving this site."
             aria-label="Cache Management help"
@@ -11,15 +11,15 @@
         </h4>
       </div>
       <div class="header-actions">
-        <button class="primary-btn" type="button" @click="openAddDialog">Add Rule</button>
-        <button class="primary-btn danger-btn" type="button" @click="openClearCacheConfirm">Clear Cache</button>
-        <button class="primary-btn danger-btn" type="button" @click="openClearUrlCacheDialog">Clear URL Cache</button>
+        <button class="primary-btn" type="button" @click="openAddDialog">Add rule</button>
+        <button class="primary-btn danger-btn" type="button" @click="openClearCacheConfirm">Clear cache</button>
+        <button class="primary-btn danger-btn" type="button" @click="openClearUrlCacheDialog">Clear URL cache</button>
       </div>
     </div>
 
     <div class="content-card list-card">
       <div class="list-header">
-        <h4>Cache Rules</h4>
+        <h4>Cache rules</h4>
         <button class="ghost-btn" type="button" @click="refreshRules">Refresh</button>
       </div>
       <div class="table-wrap">
@@ -27,13 +27,13 @@
           <thead>
             <tr>
               <th>Status</th>
-              <th>Rule Name</th>
+              <th>Rule name</th>
               <th>Target</th>
-              <th>Cache Time</th>
-              <th>Cache Slice</th>
+              <th>Cache time</th>
+              <th>Cache slice</th>
               <th>Priority</th>
-              <th>Without Parameter</th>
-              <th>Force Caching</th>
+              <th>Without parameter</th>
+              <th>Force caching</th>
               <th>Action</th>
             </tr>
           </thead>
@@ -170,7 +170,7 @@
                   :class="{ active: newRule.ruleType === 'file' }"
                   @click="newRule.ruleType = 'file'"
                 >
-                  File Types
+                  File types
                 </button>
                 <button
                   type="button"
@@ -185,7 +185,7 @@
           </div>
 
           <div class="cache-form-row">
-            <label class="cache-form-label required" for="cache-rule-name">Rule Name</label>
+            <label class="cache-form-label required" for="cache-rule-name">Rule name</label>
             <div class="cache-form-control">
               <input
                 id="cache-rule-name"
@@ -199,7 +199,7 @@
           </div>
 
           <div class="cache-form-row">
-            <label class="cache-form-label" for="cache-caching-time">Caching Time</label>
+            <label class="cache-form-label" for="cache-caching-time">Caching time</label>
             <div class="cache-form-control">
               <div class="input-with-unit">
                 <input
@@ -217,7 +217,7 @@
           </div>
 
           <div v-if="newRule.ruleType === 'file'" class="cache-form-row">
-            <label class="cache-form-label required" for="cache-file-types">File Types</label>
+            <label class="cache-form-label required" for="cache-file-types">File types</label>
             <div class="cache-form-control">
               <div class="combobox combobox--tags" @click.stop="toggleFileTypeDropdown">
                 <div class="combobox-input-wrap" @click.stop="openFileTypeDropdown">
@@ -309,7 +309,7 @@
           </div>
 
           <div class="cache-form-row">
-            <label class="cache-form-label" for="cache-slice">Cache Slices</label>
+            <label class="cache-form-label" for="cache-slice">Cache slices</label>
             <div class="cache-form-control">
               <div class="input-with-unit">
                 <input
@@ -335,7 +335,7 @@
                   v-model="withoutParameterChecked"
                   type="checkbox"
                 />
-                <span>Without Parameter</span>
+                <span>Without parameter</span>
               </label>
             </div>
           </div>
@@ -366,7 +366,7 @@
                   :class="{ active: newRule.cacheMode === 'force' }"
                   @click="newRule.cacheMode = 'force'"
                 >
-                  Force Caching
+                  Force caching
                 </button>
               </div>
             </div>
@@ -409,7 +409,7 @@
     <div v-if="isClearUrlCacheDialogOpen" class="dialog-backdrop" @click="closeClearUrlCacheDialog">
       <div class="dialog-card cache-dialog" @click.stop>
         <div class="dialog-header">
-          <h4>Clear URL Cache</h4>
+          <h4>Clear URL cache</h4>
           <button class="dialog-close" type="button" aria-label="Close dialog" @click="closeClearUrlCacheDialog">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <line x1="18" y1="6" x2="6" y2="18"></line>
@@ -420,7 +420,7 @@
 
         <div class="cache-form">
           <div class="cache-form-row">
-            <label class="cache-form-label required">Match Type</label>
+            <label class="cache-form-label required">Match type</label>
             <div class="cache-form-control">
               <div class="segment-toggle">
                 <button
@@ -452,7 +452,7 @@
           </div>
 
           <div class="cache-form-row">
-            <label class="cache-form-label required" for="clear-url-match-content">Match Content</label>
+            <label class="cache-form-label required" for="clear-url-match-content">Match content</label>
             <div class="cache-form-control">
               <input
                 id="clear-url-match-content"
@@ -481,7 +481,7 @@
             :disabled="!canClearUrlCache"
             @click="submitClearUrlCache"
           >
-            Clear URL Cache
+            Clear URL cache
           </button>
         </div>
       </div>

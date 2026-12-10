@@ -12,7 +12,7 @@
           </span>
           <div class="site-form__section-copy">
             <h4 class="info-hint-heading">
-              <span>Basic Setting</span>
+              <span>Basic setting</span>
               <InfoHint
                 text="Domain name and the WAF rule that protects this site."
                 aria-label="Basic Setting help"
@@ -140,7 +140,7 @@
       </div>
 
       <div v-if="certificateMode === 'automatic'" class="site-form__subpanel">
-        <div class="site-form__subpanel-label">Automatic Provider</div>
+        <div class="site-form__subpanel-label">Automatic provider</div>
         <p class="site-form__hint">
           Let's Encrypt uses DNS-01. Create a DNS-only (not proxied) CNAME
           <code>_acme-challenge.&lt;domain&gt;</code> → <code>acme-validation.dorian.center</code> before saving.
@@ -174,7 +174,7 @@
           ></textarea>
         </div>
         <div class="site-form__field">
-          <label :for="`${fieldPrefix}-ssl-key`">Private Key</label>
+          <label :for="`${fieldPrefix}-ssl-key`">Private key</label>
           <textarea
             :id="`${fieldPrefix}-ssl-key`"
             v-model="form.sslCertKey"
@@ -294,7 +294,7 @@
           </span>
           <div class="site-form__section-copy">
             <h4 class="info-hint-heading">
-              <span>Choose Edges</span>
+              <span>Choose edges</span>
               <InfoHint
                 text="Pick the edge nodes that will serve and protect this site."
                 aria-label="Choose Edges help"
