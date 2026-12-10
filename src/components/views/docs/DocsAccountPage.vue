@@ -179,7 +179,7 @@
 
       <h2 id="webhooks" class="docs-subhead docs-anchor">Webhooks</h2>
       <p class="docs-lead">
-        Webhooks post events to your own channel within seconds: Slack (and Mattermost or Rocket.Chat), Discord,
+        Webhooks post events (attacks, edge outages, licenses, orders) to your own channel within seconds: Slack (and Mattermost or Rocket.Chat), Discord,
         Telegram, or signed JSON to any HTTPS URL. Add them under Account → <strong>Webhooks</strong>; every account
         can keep up to 10, and each one picks the events it wants.
       </p>
@@ -197,6 +197,11 @@
               <td><strong>Attacks</strong></td>
               <td><code class="nowrap">attack.started</code> <code class="nowrap">attack.ended</code> <code class="nowrap">attack.active</code> <code class="nowrap">attack.resolved</code></td>
               <td>An edge you manage reports an L4 or L7 flood starting or stopping, or Proxy Shield arms or ends attack mode on your site. Admins get attacks on every edge.</td>
+            </tr>
+            <tr>
+              <td><strong>Edge health</strong></td>
+              <td><code class="nowrap">edge.offline</code> <code class="nowrap">edge.online</code></td>
+              <td>An edge you manage sends no report for 5 minutes, and again when it reports. The same alarm shows in the bell. Admins get every edge.</td>
             </tr>
             <tr>
               <td><strong>Licenses</strong></td>

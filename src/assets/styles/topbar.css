@@ -309,6 +309,11 @@
   --alarm-accent: var(--dorian-danger, #e15241);
 }
 
+/* Good news and FYI (back online, attack ended, license current again). */
+.alarm-bell__item.info:not(.live) {
+  --alarm-accent: var(--dorian-viper-400, var(--app-accent));
+}
+
 .alarm-bell__item.unread {
   border-color: color-mix(in srgb, var(--alarm-accent) 35%, var(--app-border));
   background: color-mix(in srgb, var(--alarm-accent) 8%, var(--app-surface));
@@ -383,6 +388,11 @@
 .alarm-bell__layer--order {
   color: var(--dorian-viper-400, var(--app-accent));
   background: color-mix(in srgb, var(--dorian-viper-400, #3fbd85) 16%, transparent);
+}
+
+.alarm-bell__layer--edge {
+  color: #b08cf0;
+  background: color-mix(in srgb, #b08cf0 16%, transparent);
 }
 
 .alarm-bell__live-tag,
