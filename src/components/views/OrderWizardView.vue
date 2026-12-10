@@ -2,7 +2,9 @@
   <div class="dashboard-view ord-view order-wizard">
     <header class="dash-topbar">
       <div class="dash-topbar__left">
-        <p class="ord-kicker">Billing · {{ isAddon ? 'Add-on order' : editingId ? `Draft #${editingId}` : 'New order' }}</p>
+        <p class="ord-kicker">
+          <router-link :to="{ name: 'orders' }" class="ow-back">← Orders</router-link>
+        </p>
         <h2>{{ pageTitle }}</h2>
         <p>{{ pageHint }}</p>
       </div>
@@ -876,7 +878,7 @@ const isLastStep = computed(() => stepId.value === 'checkout')
 
 const pageTitle = computed(() => {
   if (isAddon.value) return 'Add to your protection'
-  if (editingId.value) return 'Edit order'
+  if (editingId.value) return `Edit draft #${editingId.value}`
   return 'Order protection'
 })
 const pageHint = computed(() =>
@@ -1667,6 +1669,15 @@ onMounted(async () => {
 </script>
 
 <style scoped>
+.ow-back {
+  color: inherit;
+  text-decoration: none;
+}
+
+.ow-back:hover {
+  color: var(--app-heading);
+}
+
 .order-wizard {
   --co-accent: var(--dorian-viper-400, var(--app-accent, #3fbd85));
   --co-accent-soft: color-mix(in srgb, var(--co-accent) 12%, transparent);

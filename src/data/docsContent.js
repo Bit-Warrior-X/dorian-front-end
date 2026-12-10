@@ -11,7 +11,7 @@ export const startSteps = [
       'Pick a package that matches the OS detected in the Version step.',
     ],
     to: { name: 'server-list' },
-    cta: 'Go to All edges → New Edge (or Order edge)',
+    cta: 'Go to Edges → New edge (or Order edge)',
   },
   {
     title: 'Choose capacity',
@@ -31,7 +31,7 @@ export const startSteps = [
       'Attach the site to every edge that should terminate its traffic.',
     ],
     to: { name: 'site-list' },
-    cta: 'Go to All sites → New Site (or Order sites)',
+    cta: 'Go to Sites → New site (or Order sites)',
   },
   {
     title: 'Set protection',
@@ -239,7 +239,7 @@ export const glossary = [
     t: 'Data plane',
     d: 'Athens (L7) and Sparta (L4) processes on the edge that handle real traffic.',
   },
-  { t: 'Edge', d: 'A deployed protection host registered in All edges.' },
+  { t: 'Edge', d: 'A deployed protection host registered under Edges.' },
   {
     t: 'Device-ID scan',
     d: 'One IP cycling through many device IDs (MAC addresses) to brute-force a set-top-box portal such as MAG / Stalker. Proxy Shield can ban it.',
@@ -293,9 +293,9 @@ export const glossary = [
 export const cheatSheet = [
   { label: 'Overview', path: '/app/dashboard', to: { name: 'dashboard' } },
   { label: 'Docs', path: '/app/docs', to: { name: 'docs-get-started' } },
-  { label: 'All edges', path: '/app/servers/list', to: { name: 'server-list' } },
+  { label: 'Edges', path: '/app/servers/list', to: { name: 'server-list' } },
   { label: 'Configure edges', path: '/app/servers/settings', to: { name: 'server-settings' } },
-  { label: 'All sites', path: '/app/sites/list', to: { name: 'site-list' } },
+  { label: 'Sites', path: '/app/sites/list', to: { name: 'site-list' } },
   { label: 'Configure sites', path: '/app/sites/settings', to: { name: 'site-settings' } },
   { label: 'WAF rules', path: '/app/waf', to: { name: 'waf-rules' } },
   { label: 'L7 Guard', path: '/app/l7-guard', to: { name: 'l7-guard' } },

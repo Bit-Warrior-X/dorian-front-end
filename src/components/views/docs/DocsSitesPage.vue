@@ -5,10 +5,10 @@
         <h1 class="docs-article__title">Sites</h1>
         <p class="docs-article__lead">Any HTTP service — websites, APIs or streaming — with its domain, origins, certificates, cache and protection.</p>
       </div>
-      <RouterLink class="docs-panel-link" :to="{ name: 'site-list' }">Open All sites</RouterLink>
+      <RouterLink class="docs-panel-link" :to="{ name: 'site-list' }">Open Sites</RouterLink>
     </div>
     <div class="docs-article__body">
-      <h2 class="docs-subhead">New Site wizard</h2>
+      <h2 class="docs-subhead">New site wizard</h2>
       <ul class="docs-bullets">
         <li><strong>Basics</strong> — hostname only (not <code>host:port</code>) and an optional WAF rule (empty = Standard profile).</li>
         <li><strong>SSL</strong> — not configured, automatic (ACME), or manual PEM.</li>
@@ -23,7 +23,7 @@
       <h2 class="docs-subhead">Configure sites</h2>
       <p class="docs-lead">
         Route:
-        <RouterLink :to="{ name: 'site-list' }">All sites</RouterLink> → <strong>Configure</strong> on a row
+        <RouterLink :to="{ name: 'site-list' }">Sites</RouterLink> → <strong>Configure</strong> on a row
         <span class="docs-path num">/app/sites/settings?siteId=…</span>
       </p>
       <div class="docs-table-wrap">

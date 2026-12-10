@@ -5,18 +5,18 @@
         <h1 class="docs-article__title">Edges</h1>
         <p class="docs-article__lead">Deploy, monitor, and configure protection nodes.</p>
       </div>
-      <RouterLink class="docs-panel-link" :to="{ name: 'server-list' }">Open All edges</RouterLink>
+      <RouterLink class="docs-panel-link" :to="{ name: 'server-list' }">Open Edges</RouterLink>
     </div>
     <div class="docs-article__body">
-      <h2 class="docs-subhead">New Edge wizard</h2>
+      <h2 class="docs-subhead">New edge wizard</h2>
       <p class="docs-lead">
-        On <RouterLink :to="{ name: 'server-list' }">All edges</RouterLink>, open
-        <strong>New Edge</strong>. The wizard walks through three stages:
+        On <RouterLink :to="{ name: 'server-list' }">Edges</RouterLink>, open
+        <strong>New edge</strong>. The wizard walks through three stages:
       </p>
       <div class="docs-callout docs-callout--info">
         <strong>Customers order edges</strong>
         <span>
-          The New Edge wizard is for Admins. Customer accounts add edges through
+          The New edge wizard is for Admins. Customer accounts add edges through
           <RouterLink :to="{ name: 'orders' }">Orders</RouterLink>; the operator runs this setup after payment.
         </span>
       </div>
