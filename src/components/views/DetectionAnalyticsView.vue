@@ -6,7 +6,6 @@
         <p>{{ detectionDetail }}</p>
       </div>
       <div class="dash-topbar__right dash-topbar__links">
-        <RouterLink class="dash-panel-link" :to="{ name: 'temp-blocks' }">Temporary blocks</RouterLink>
         <RouterLink class="dash-panel-link" :to="{ name: 'waf-rules' }">WAF rules</RouterLink>
         <AppTopbarActions />
       </div>
@@ -20,17 +19,17 @@
       <article class="dash-kpi dash-kpi--danger">
         <span class="dash-kpi__label">L4 drop rate</span>
         <span class="dash-kpi__value num">{{ formatRate(latestL4DropRate) }}</span>
-        <span class="dash-kpi__hint">latest L4 firewall sample · {{ filters.rangeLabel }}</span>
+        <span class="dash-kpi__hint">Latest firewall sample · {{ filters.rangeLabel }}</span>
       </article>
       <article class="dash-kpi dash-kpi--warn">
         <span class="dash-kpi__label">Refused HTTP</span>
         <span class="dash-kpi__value num">{{ formatNumber(l7Defense.blockRequestCounts) }}</span>
-        <span class="dash-kpi__hint">every blocked L7 request · {{ filters.rangeLabel }}</span>
+        <span class="dash-kpi__hint">Blocked L7 requests · {{ filters.rangeLabel }}</span>
       </article>
       <RouterLink class="dash-kpi" :to="{ name: 'temp-blocks' }">
-        <span class="dash-kpi__label">Active temp-blocks</span>
+        <span class="dash-kpi__label">Temporary blocks</span>
         <span class="dash-kpi__value num">{{ formatNumber(monthStats.blockedIps) }}</span>
-        <span class="dash-kpi__hint">live Temporary blocks · all edges</span>
+        <span class="dash-kpi__hint">Active now · all edges</span>
       </RouterLink>
     </section>
 
@@ -44,17 +43,9 @@
               · click a bar to open Attack Console
             </p>
           </div>
-          <div class="detect-timeline-stats" aria-label="Attack counts in range">
-            <span class="detect-timeline-stat detect-timeline-stat--l4">
-              <b class="num">{{ formatNumber(l4EventRows.length) }}</b> L4
-            </span>
-            <span class="detect-timeline-stat detect-timeline-stat--l7">
-              <b class="num">{{ formatNumber(l7EventRows.length) }}</b> L7
-            </span>
-            <span v-if="timelineLiveCount" class="detect-timeline-stat detect-timeline-stat--live">
-              <b class="num">{{ formatNumber(timelineLiveCount) }}</b> live
-            </span>
-          </div>
+          <span v-if="timelineLiveCount" class="detect-timeline-stat detect-timeline-stat--live">
+            <b class="num">{{ formatNumber(timelineLiveCount) }}</b> ongoing
+          </span>
         </div>
 
         <div class="detect-timeline" :class="{ empty: !timelineHasAttacks }">
@@ -63,14 +54,11 @@
               v-for="tick in timelineTicks"
               :key="`${tick.ms}-${tick.edge ? 'e' : ''}${tick.dayBoundary ? 'd' : ''}`"
               class="detect-timeline__tick"
-              :class="{ edge: tick.edge, day: tick.dayBoundary }"
+              :class="{ edge: tick.edge, day: tick.dayBoundary, minor: tick.minor }"
               :style="{ left: `${tick.pct}%` }"
             >
               <i></i>
-              <em>
-                <span v-if="tick.day" class="detect-timeline__tick-day">{{ tick.day }}</span>
-                <span class="detect-timeline__tick-time">{{ tick.time }}</span>
-              </em>
+              <em v-if="tick.time">{{ tick.time }}</em>
             </span>
           </div>
 
@@ -87,7 +75,7 @@
             </div>
             <div class="detect-timeline__track">
               <span
-                v-for="mark in timelineTicks"
+                v-for="mark in lane.bars.length ? timelineTicks : []"
                 :key="`${lane.id}-${mark.ms}-${mark.dayBoundary ? 'd' : 't'}`"
                 class="detect-timeline__gridline"
                 :class="{ day: mark.dayBoundary, edge: mark.edge }"
@@ -182,7 +170,8 @@
           </div>
           <RouterLink class="dash-panel-link" :to="{ name: 'ddos-analytics' }">L4 detail</RouterLink>
         </div>
-        <div class="dash-chart-wrap">
+        <p v-if="!l4HasDrops" class="dash-empty detect-chart-empty">No L4 drops{{ appliedFilters.server === 'all' ? '' : ' on this edge' }} in {{ filters.rangeLabel }}.</p>
+        <div v-else class="dash-chart-wrap">
           <div ref="l4AttackChart"></div>
         </div>
       </div>
@@ -194,7 +183,8 @@
           </div>
           <RouterLink class="dash-panel-link" :to="{ name: 'firewall-analytics' }">L7 detail</RouterLink>
         </div>
-        <div class="dash-chart-wrap">
+        <p v-if="!l7HasBlocks" class="dash-empty detect-chart-empty">No refused requests in {{ filters.rangeLabel }}.</p>
+        <div v-else class="dash-chart-wrap">
           <div ref="l7BlockChart"></div>
         </div>
       </div>
@@ -264,7 +254,7 @@
 </template>
 
 <script setup>
-import { computed, onBeforeUnmount, onMounted, reactive, ref } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref } from 'vue'
 import { RouterLink } from 'vue-router'
 import ApexCharts from 'apexcharts'
 import AnalyticsGroupNav from '@/components/AnalyticsGroupNav.vue'
@@ -283,13 +273,15 @@ import {
   getApexBaseChartOptions,
   getApexDatetimeXaxis,
   getApexProductionStrokeFill,
-  getApexSeriesColors,
   getApexThemePatch,
   getApexTimeRangeAnnotations,
   padSeriesToTimeRange,
 } from '@/utils/chartTheme'
 
 const CHART_HEIGHT = 240
+// Same hues as the attack timeline lanes, so L4 and L7 read the same everywhere on the page.
+const L4_COLOR = '#4A86C7'
+const L7_COLOR = '#A8894E'
 
 const isLoading = ref(false)
 const filters = reactive(useAnalyticsFilters(() => {
@@ -498,7 +490,7 @@ const buildLaneBars = (rows, lane, startMs, endMs) => {
 const formatTimelineAxisDay = (ms) => {
   const date = new Date(ms)
   if (Number.isNaN(date.getTime())) return ''
-  return date.toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' })
+  return date.toLocaleDateString([], { month: 'short', day: 'numeric' })
 }
 
 const formatTimelineAxisTime = (ms, withSeconds = false) => {
@@ -541,11 +533,8 @@ const timelineTicks = computed(() => {
     }
   }
 
-  const targetCount = multiDay
-    ? Math.min(10, Math.max(6, Math.ceil(span / (24 * 60 * 60 * 1000)) + 2))
-    : span <= 6 * 60 * 60 * 1000
-      ? 7
-      : 8
+  // Multi-day ranges are marked by their day boundaries only; filler times between dates read as noise.
+  const targetCount = multiDay ? 0 : span <= 6 * 60 * 60 * 1000 ? 7 : 8
   for (let i = 1; i < targetCount - 1; i += 1) {
     upsert(startMs + (span * i) / (targetCount - 1))
   }
@@ -571,19 +560,29 @@ const timelineTicks = computed(() => {
   })
 
   const withSeconds = span <= 3 * 60 * 60 * 1000
-  return kept
-    .sort((a, b) => a.ms - b.ms)
-    .map((tick) => {
-      const showDay = multiDay || tick.edge
-      return {
-        ms: tick.ms,
-        pct: pctInRange(tick.ms, startMs, endMs),
-        edge: tick.edge,
-        dayBoundary: tick.dayBoundary,
-        day: showDay ? formatTimelineAxisDay(tick.ms) : '',
-        time: formatTimelineAxisTime(tick.ms, withSeconds && !tick.dayBoundary),
-      }
-    })
+  const sorted = kept.sort((a, b) => a.ms - b.ms)
+  // The footer carries the full start and end stamps. On multi-day ranges the ends stay
+  // unlabelled, so a bare time never sits next to a date.
+  const labelled = sorted.filter((tick) => !(multiDay && tick.edge && !tick.dayBoundary))
+  const step = Math.max(1, Math.ceil(labelled.length / 8))
+  const rank = new Map(labelled.map((tick, index) => [tick, index]))
+  return sorted.map((tick) => {
+    const index = rank.get(tick)
+    const shown = index !== undefined && index % step === 0
+    return {
+      ms: tick.ms,
+      pct: pctInRange(tick.ms, startMs, endMs),
+      edge: tick.edge,
+      dayBoundary: tick.dayBoundary,
+      // Phones keep every other label.
+      minor: !shown || index % (step * 2) !== 0,
+      time: shown
+        ? multiDay && tick.dayBoundary
+          ? formatTimelineAxisDay(tick.ms)
+          : formatTimelineAxisTime(tick.ms, withSeconds)
+        : '',
+    }
+  })
 })
 
 const timelineWindowLabel = computed(() => {
@@ -650,15 +649,32 @@ const latestL4DropRate = computed(() => {
   return Number(l4Defense.value.blockedTraffic) || 0
 })
 
-const l4Hit = computed(() => Number(l4Defense.value.blockedTraffic) > 0 || l4EventRows.value.length > 0)
-const l7Hit = computed(() => Number(l7Defense.value.blockRequestCounts) > 0 || l7EventRows.value.length > 0)
+const seriesHasValue = (series) => (series[0]?.data || []).some((point) => Number(point?.y) > 0)
+const l4HasDrops = computed(() => Number(l4Defense.value.blockedTraffic) > 0 || seriesHasValue(l4BlockedSeries.value))
+const l7HasBlocks = computed(() => Number(l7Defense.value.blockRequestCounts) > 0 || seriesHasValue(l7BlockSeries.value))
 
+const plural = (count, one, many) => `${count === 1 ? one : many}`
+
+// Counts attack periods, the same thing the timeline and the period lists show. Refused
+// requests are mentioned separately: blocking one request is not an attack period.
 const detectionDetail = computed(() => {
   const windowLabel = filters.rangeLabel
-  if (l4Hit.value && l7Hit.value) return `L4 floods and L7 attacks in ${windowLabel}.`
-  if (l4Hit.value) return `L4 floods in ${windowLabel}. No L7 attacks in this window.`
-  if (l7Hit.value) return `L7 attacks in ${windowLabel}. No L4 floods in this window.`
-  return `No L4 floods or L7 attacks in ${windowLabel}.`
+  const more = attacksHasMore.value ? '+' : ''
+  const l4 = l4EventRows.value.length
+  const l7 = l7EventRows.value.length
+  let lead
+  if (l4 && l7) {
+    lead = `${formatNumber(l4)}${more} L4 ${plural(l4, 'flood', 'floods')} and ${formatNumber(l7)}${more} L7 ${plural(l7, 'attack', 'attacks')} in ${windowLabel}.`
+  } else if (l4) {
+    lead = `${formatNumber(l4)}${more} L4 ${plural(l4, 'flood', 'floods')} in ${windowLabel}. No L7 attacks.`
+  } else if (l7) {
+    lead = `${formatNumber(l7)}${more} L7 ${plural(l7, 'attack', 'attacks')} in ${windowLabel}. No L4 floods.`
+  } else {
+    lead = `No attacks in ${windowLabel}.`
+  }
+  const refused = Number(l7Defense.value.blockRequestCounts) || 0
+  if (!refused) return lead
+  return `${lead} ${formatNumber(refused)} ${plural(refused, 'request', 'requests')} refused.`
 })
 
 const formatNumber = (value) => {
@@ -737,16 +753,25 @@ const chartOptions = (color, series, yFormat, tipFormat) => {
   }
 }
 
-const renderCharts = () => {
-  const colors = getApexSeriesColors()
+const renderCharts = async () => {
+  // The chart containers only exist while there is something to draw.
+  await nextTick()
+  if (!l4AttackChart.value && l4Chart) {
+    l4Chart.destroy()
+    l4Chart = null
+  }
+  if (!l7BlockChart.value && l7Chart) {
+    l7Chart.destroy()
+    l7Chart = null
+  }
   const l4Options = chartOptions(
-    colors.danger,
+    L4_COLOR,
     l4BlockedSeries.value,
     (value) => formatRate(value),
     (value) => formatRate(value),
   )
   const l7Options = chartOptions(
-    colors.warn,
+    L7_COLOR,
     l7BlockSeries.value,
     (value) => formatNumber(Math.round(value)),
     (value) => `${formatNumber(Math.round(value))} blocked`,
@@ -881,13 +906,6 @@ onBeforeUnmount(() => {
 
 .detect-timeline-panel {
   background: var(--app-surface);
-  border-color: color-mix(in srgb, var(--dorian-viper-500, var(--app-accent)) 18%, var(--app-border));
-}
-
-.detect-timeline-stats {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
 }
 
 .detect-timeline-stat {
@@ -908,16 +926,6 @@ onBeforeUnmount(() => {
   font-size: 14px;
 }
 
-.detect-timeline-stat--l4 {
-  border-color: color-mix(in srgb, #4A86C7 35%, var(--app-border));
-  background: color-mix(in srgb, #4A86C7 12%, var(--app-surface));
-}
-
-.detect-timeline-stat--l7 {
-  border-color: color-mix(in srgb, #8B6A3D 35%, var(--app-border));
-  background: color-mix(in srgb, #A8894E 12%, var(--app-surface));
-}
-
 .detect-timeline-stat--live {
   border-color: color-mix(in srgb, #C94A3D 40%, var(--app-border));
   background: color-mix(in srgb, #C94A3D 14%, var(--app-surface));
@@ -929,6 +937,7 @@ onBeforeUnmount(() => {
   --bar-h: 28px;
   --bar-gap: 8px;
   --track-pad: 10px;
+  --lane-gap: 10px;
   display: grid;
   gap: 14px;
   padding: 4px 2px 2px;
@@ -936,8 +945,8 @@ onBeforeUnmount(() => {
 
 .detect-timeline__axis {
   position: relative;
-  height: 40px;
-  margin-left: var(--lane-label-w);
+  height: 28px;
+  margin-left: calc(var(--lane-label-w) + var(--lane-gap));
   border-bottom: 1px solid color-mix(in srgb, var(--app-border) 80%, transparent);
 }
 
@@ -956,10 +965,8 @@ onBeforeUnmount(() => {
   font-variant-numeric: tabular-nums;
 }
 
-.detect-timeline__tick.edge,
 .detect-timeline__tick.day {
   color: var(--app-text);
-  font-weight: 600;
   z-index: 2;
 }
 
@@ -979,40 +986,19 @@ onBeforeUnmount(() => {
   background: color-mix(in srgb, var(--app-text-muted) 45%, transparent);
 }
 
-.detect-timeline__tick.day i,
-.detect-timeline__tick.edge i {
-  height: 14px;
-  background: color-mix(in srgb, var(--app-text) 55%, transparent);
+.detect-timeline__tick.day i {
+  background: color-mix(in srgb, var(--app-text) 45%, transparent);
 }
 
 .detect-timeline__tick em {
-  display: grid;
-  gap: 1px;
-  justify-items: inherit;
   font-style: normal;
   line-height: 1.15;
-}
-
-.detect-timeline__tick-day {
-  font-size: 10px;
-  letter-spacing: 0.01em;
-}
-
-.detect-timeline__tick-time {
-  opacity: 0.82;
-  font-size: 10px;
-  font-variant-numeric: tabular-nums;
-}
-
-.detect-timeline__tick.edge .detect-timeline__tick-time,
-.detect-timeline__tick.day .detect-timeline__tick-time {
-  opacity: 0.95;
 }
 
 .detect-timeline__lane {
   display: grid;
   grid-template-columns: var(--lane-label-w) minmax(0, 1fr);
-  gap: 10px;
+  gap: var(--lane-gap);
   align-items: stretch;
 }
 
@@ -1049,15 +1035,7 @@ onBeforeUnmount(() => {
   min-height: calc(var(--track-pad) * 2 + var(--lane-rows) * var(--bar-h) + (var(--lane-rows) - 1) * var(--bar-gap));
   border-radius: var(--radius-lg);
   border: 1px solid color-mix(in srgb, var(--app-border) 90%, transparent);
-  background:
-    linear-gradient(
-      90deg,
-      color-mix(in srgb, var(--app-text) 3.5%, transparent),
-      transparent 8%,
-      transparent 92%,
-      color-mix(in srgb, var(--app-text) 3.5%, transparent)
-    ),
-    color-mix(in srgb, var(--app-surface-muted, var(--app-surface)) 70%, transparent);
+  background: color-mix(in srgb, var(--app-surface-muted, var(--app-surface)) 70%, transparent);
   overflow: hidden;
 }
 
@@ -1173,7 +1151,7 @@ onBeforeUnmount(() => {
   justify-content: space-between;
   gap: 12px;
   flex-wrap: wrap;
-  margin-left: var(--lane-label-w);
+  margin-left: calc(var(--lane-label-w) + var(--lane-gap));
   font-family: var(--font-num);
   font-size: 11px;
   color: var(--app-text-muted);
@@ -1349,6 +1327,30 @@ onBeforeUnmount(() => {
   .detect-timeline__footer {
     margin-left: 0;
   }
+
+  /* Every other label, so they have room on narrow screens. */
+  .detect-timeline__tick.minor:not(:first-child):not(:last-child) em {
+    display: none;
+  }
+}
+
+.detection-view .dash-panel:has(> .detect-chart-empty) {
+  display: flex;
+  flex-direction: column;
+}
+
+.detect-chart-empty {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  min-height: 96px;
+  margin-top: 12px;
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--app-surface-muted, var(--app-surface)) 70%, transparent);
+}
+
+.detection-view .dash-panel-head:has(> .dash-count-tag) {
+  align-items: baseline;
 }
 
 a.dash-kpi {

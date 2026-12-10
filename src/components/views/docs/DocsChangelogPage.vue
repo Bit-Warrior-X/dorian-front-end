@@ -32,6 +32,8 @@ const RELEASES = [
       'Rule sets read "Standard protection" and "Strict protection · example.com" instead of "Protection — Standard - example.com". Stored names and the API are unchanged.',
       'Phones: the menu button sits in the top-left corner instead of over the page, filters use the full width, and dashboard stats show two per row.',
       'The Security events list loads about three times faster.',
+      'Security events: the summary under the title counts attack periods, as the timeline does, and lists refused requests separately. The timeline ruler shows one short label per mark (dates only where the day changes), and the charts use the same L4 and L7 colours as the timeline. An empty chart says so instead of drawing a flat line.',
+      'Analytics filters: the Apply button sits level with the fields, and on phones the fields and time ranges use the full width.',
     ],
   },
   {
