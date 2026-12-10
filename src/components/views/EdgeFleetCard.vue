@@ -14,6 +14,11 @@
         <div class="efc__title-row">
           <h4 class="efc__name" :title="server.name">{{ server.name || `Edge #${server.id}` }}</h4>
           <span class="efc__tier" :class="`efc__tier--${tierKey}`">{{ server.license || 'Unlicensed' }}</span>
+          <span
+            v-if="licenseNote"
+            class="efc__tier-note"
+            :title="`Tier set by hand${licenseNote.setBy ? ` by ${licenseNote.setBy}` : ''}, no order: ${licenseNote.reason}`"
+          >Set by admin</span>
         </div>
         <p class="efc__sub">
           <span class="num">{{ server.ip || 'No IP' }}</span>
@@ -36,7 +41,7 @@
         <div v-if="menuOpen" class="efc__dropdown" role="menu">
           <button type="button" role="menuitem" @click="act('configure')">Configure</button>
           <button type="button" role="menuitem" @click="act('edit')">Edit details</button>
-          <button type="button" role="menuitem" @click="act('license')">License</button>
+          <button v-if="canChangeTier" type="button" role="menuitem" @click="act('license')">Change tier (no charge)</button>
           <button type="button" role="menuitem" @click="act('upgrade')">Upgrade software</button>
           <button type="button" role="menuitem" :disabled="refreshing" @click="act('refresh')">
             {{ refreshing ? 'Refreshing…' : 'Refresh status' }}
@@ -146,6 +151,10 @@ const props = defineProps({
   expiryTone: { type: String, default: 'none' },
   versionLabel: { type: String, default: '—' },
   osLabel: { type: String, default: '' },
+  /** Admins may change the tier by hand; customers order changes instead. */
+  canChangeTier: { type: Boolean, default: false },
+  /** By-hand tier note ({ reason, setBy, setAt }) when the tier was not set by an order. */
+  licenseNote: { type: Object, default: null },
 })
 
 const emit = defineEmits(['configure', 'edit', 'license', 'upgrade', 'refresh', 'delete'])
@@ -443,6 +452,13 @@ const services = computed(() => {
   color: var(--app-text-muted);
   background: var(--app-surface-muted);
   border: 0.5px solid var(--app-border);
+}
+
+.efc__tier-note {
+  font-size: 11px;
+  color: var(--app-text-muted);
+  white-space: nowrap;
+  cursor: help;
 }
 
 .efc__tier--unified { color: var(--dorian-viper-400, #3fbd85); border-color: color-mix(in srgb, var(--dorian-viper-400, #3fbd85) 35%, var(--app-border)); }

@@ -43,8 +43,10 @@
     <div class="paid-section">
       <div class="paid-section__head">
         <div>
-          <h3 class="paid-section__title">Paid plans</h3>
-          <p class="paid-section__desc">Billed per edge · license bound to one host</p>
+          <h3 class="paid-section__title">{{ noCharge ? 'Tier' : 'Paid plans' }}</h3>
+          <p class="paid-section__desc">
+            {{ noCharge ? 'Free of charge · Monthly or Annual sets how long the license runs' : 'Billed per edge · license bound to one host' }}
+          </p>
         </div>
         <div
           class="billing-toggle"
@@ -72,7 +74,7 @@
             @click="setBillingPeriod('annual')"
           >
             Annual
-            <span v-if="annualDiscountPercent > 0" class="billing-save">
+            <span v-if="annualDiscountPercent > 0 && !noCharge" class="billing-save">
               Save {{ annualDiscountPercent }}%
             </span>
           </button>
@@ -125,7 +127,7 @@
             </span>
           </header>
 
-          <section class="plan-section plan-section--pricing">
+          <section v-if="!noCharge" class="plan-section plan-section--pricing">
             <div class="price-block">
               <div class="price-main">
                 <span class="price-amount num">{{ displayPrice(plan) }}</span>
@@ -216,6 +218,11 @@ const props = defineProps({
     default: false,
   },
   /** Active license on the selected edge — shows a Current badge. */
+  /** Admin change without an order: hide prices and savings. */
+  noCharge: {
+    type: Boolean,
+    default: false,
+  },
   currentTier: {
     type: String,
     default: '',
@@ -919,5 +926,11 @@ const featuresForPlan = (plan) => {
 .license-selector--compact .paid-section__head {
   flex-direction: column;
   align-items: stretch;
+}
+
+@media (max-width: 560px) {
+  .license-selector--compact .tier-grid {
+    grid-template-columns: 1fr;
+  }
 }
 </style>

@@ -114,6 +114,8 @@
           :os-label="server.os ? displayServerOs(server.os) : ''"
           @configure="openServerSettings(server)"
           @edit="openEditServer(server)"
+          :can-change-tier="isAdminUser"
+          :license-note="licenseNotes[server.id] || null"
           @license="openLicenseUpgradeDialog(server)"
           @upgrade="openUpgradeDialog(server)"
           @refresh="refreshRuntimeStatus(server)"
@@ -871,7 +873,7 @@
       @click.stop
     >
       <div class="dialog-header">
-        <h3>Change license type</h3>
+        <h3>Change tier (no charge)</h3>
         <button
           class="dialog-close"
           type="button"
@@ -896,6 +898,7 @@
         <LicenseTierUpgradePanel
           v-if="licenseUpgradeTarget"
           :server="licenseUpgradeTarget"
+          :note="licenseNotes[licenseUpgradeTarget.id] || null"
           :intro="''"
           ok-label="OK"
           @pending="isLicenseUpgrading = $event"
@@ -939,6 +942,7 @@ import {
 import {
   createServer as createServerApi,
   fetchServers,
+  fetchServerLicenseNotes,
   fetchServersHostMetrics,
   fetchDeployVersions,
   probeHostVersions,
@@ -1149,6 +1153,18 @@ const selectedUpgradePackageLabel = computed(() => {
 
 const isLicenseUpgradeDialogOpen = ref(false)
 const licenseUpgradeTarget = ref(null)
+// serverId → by-hand tier note; admins only (customers never see the reasons).
+const licenseNotes = ref({})
+
+const loadLicenseNotes = async () => {
+  if (!isAdminUser.value) return
+  try {
+    const items = await fetchServerLicenseNotes()
+    licenseNotes.value = Object.fromEntries(items.map((note) => [note.serverId, note]))
+  } catch {
+    licenseNotes.value = {}
+  }
+}
 const isLicenseUpgrading = ref(false)
 const servers = ref([])
 const edgeHostMetrics = ref({})
@@ -1718,7 +1734,19 @@ onMounted(() => {
     openNewServerDialog()
   }
   document.addEventListener('click', handleClickOutsideMenu)
-  void loadServers()
+  // ?license=<id> (old Services links) opens that edge's tier dialog for admins.
+  const licenseTarget = Number(route.query.license)
+  if (route.query.license != null) {
+    const query = { ...route.query }
+    delete query.license
+    void router.replace({ query })
+  }
+  void loadServers().then(() => {
+    if (!isAdminUser.value || !Number.isFinite(licenseTarget)) return
+    const target = servers.value.find((server) => server.id === licenseTarget)
+    if (target) openLicenseUpgradeDialog(target)
+  })
+  void loadLicenseNotes()
   void loadUsers()
   void loadDeployVersionsCatalog()
   void seedEdgeNicHistory()
@@ -2063,6 +2091,7 @@ const onLicenseUpgradeSuccess = async (updated) => {
   isLicenseUpgradeDialogOpen.value = false
   licenseUpgradeTarget.value = null
   void loadServers()
+  void loadLicenseNotes()
 }
 
 const requestDeleteConfirm = (server) => {

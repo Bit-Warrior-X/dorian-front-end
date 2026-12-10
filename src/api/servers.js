@@ -174,6 +174,12 @@ export const upgradeServerLicense = async (serverId, body, extraHeaders = {}) =>
   return apiRequest(`/servers/${serverId}/upgrade-license`, opts)
 }
 
+/** Admin only: edges whose tier was set by hand (no order), with the reason given. */
+export const fetchServerLicenseNotes = async () => {
+  const data = await apiRequest('/api/v1/admin/server-license-notes')
+  return Array.isArray(data?.items) ? data.items : []
+}
+
 export const updateServer = async (serverId, payload) =>
   apiRequest(`/servers/${serverId}`, {
     method: 'PUT',

@@ -202,7 +202,7 @@ export const faq = [
   },
   {
     q: 'Can I change license without redeploying?',
-    a: 'Yes. Order the change from Licensing (+ Add-on, or Add L4 protection on an edge row); it is prorated and applied after payment with a license-only update, no reinstall. Admins can also use Edge tier override.',
+    a: 'Yes. Order the change from Licensing (+ Add-on, or Add L4 protection on an edge row); it is prorated and applied after payment with a license-only update, no reinstall. Admins can also change a tier free of charge from Edges → ⋯ → Change tier (no charge), with a required reason.',
   },
   {
     q: 'Where should DNS point?',
