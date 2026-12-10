@@ -153,7 +153,7 @@
                   <td class="num">{{ formatNumber(row.count) }}</td>
                 </tr>
                 <tr v-if="!topRequestRows.length">
-                  <td colspan="2" class="empty-row">No data</td>
+                  <td colspan="2" class="empty-row">Nothing in this range</td>
                 </tr>
               </tbody>
             </table>
@@ -180,7 +180,7 @@
                   <td class="num">{{ formatNumber(row.count) }}</td>
                 </tr>
                 <tr v-if="!topBlockRows.length">
-                  <td colspan="2" class="empty-row">No data</td>
+                  <td colspan="2" class="empty-row">Nothing in this range</td>
                 </tr>
               </tbody>
             </table>
@@ -360,7 +360,7 @@
                 <div class="url-bar-value num">{{ formatNumber(row.count) }}</div>
               </div>
             </div>
-            <p v-if="!topUrlRows.length" class="empty-row">No data</p>
+            <p v-if="!topUrlRows.length" class="empty-row">Nothing in this range</p>
           </div>
         </div>
         <div class="dash-panel c-12">
@@ -384,7 +384,7 @@
                 <div class="url-bar-value num">{{ formatNumber(row.count) }}</div>
               </div>
             </div>
-            <p v-if="!topRefererRows.length" class="empty-row">No data</p>
+            <p v-if="!topRefererRows.length" class="empty-row">Nothing in this range</p>
           </div>
         </div>
         <div class="dash-panel c-12">
@@ -408,7 +408,7 @@
                 <div class="url-bar-value num">{{ formatNumber(row.count) }}</div>
               </div>
             </div>
-            <p v-if="!topUserAgentRows.length" class="empty-row">No data</p>
+            <p v-if="!topUserAgentRows.length" class="empty-row">Nothing in this range</p>
           </div>
         </div>
       </section>

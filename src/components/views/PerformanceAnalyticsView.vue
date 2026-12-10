@@ -174,7 +174,7 @@ p50 / p95: edge response-time percentiles for that server.
                 <td class="is-num num" :class="latencyTone(row.p95Ms, 250)">{{ formatMs(row.p95Ms) }}</td>
                 <td class="is-num num" :class="errorTone(row.errorRate)">{{ formatPercent(row.errorRate, 2) }}</td>
               </tr>
-              <tr v-if="!edgeRows.length"><td colspan="5" class="empty-row">No data</td></tr>
+              <tr v-if="!edgeRows.length"><td colspan="5" class="empty-row">Nothing in this range</td></tr>
             </tbody>
           </table>
         </div>
@@ -233,7 +233,7 @@ Use this to find which domains drag edge latency — a high p95 with a rising 5x
                 <td class="is-num num" :class="errorTone(row.errorRate)">{{ formatPercent(row.errorRate, 2) }}</td>
                 <td class="is-num num">{{ formatNumber(row.timeouts) }}</td>
               </tr>
-              <tr v-if="!originRows.length"><td colspan="5" class="empty-row">No data</td></tr>
+              <tr v-if="!originRows.length"><td colspan="5" class="empty-row">Nothing in this range</td></tr>
             </tbody>
           </table>
         </div>

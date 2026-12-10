@@ -111,7 +111,7 @@
             <span class="cache-status-value num">{{ formatCompact(row.requests) }}</span>
             <span class="cache-status-share num">{{ formatPercent(ratioPercent(row.requests, statusTotal), 1) }}</span>
           </li>
-          <li v-if="!statusRows.length" class="empty-row">No data</li>
+          <li v-if="!statusRows.length" class="empty-row">Nothing in this range</li>
         </ul>
         <p class="cache-legend">
           <strong>HIT</strong> was served from cache. <strong>MISS</strong> was fetched from origin and may be cached.
@@ -148,7 +148,7 @@
                   </span>
                 </td>
               </tr>
-              <tr v-if="!contentTypeRows.length"><td colspan="4" class="empty-row">No data</td></tr>
+              <tr v-if="!contentTypeRows.length"><td colspan="4" class="empty-row">Nothing in this range</td></tr>
             </tbody>
           </table>
         </div>
@@ -178,7 +178,7 @@
                 <td class="is-num num">{{ formatCompact(row.misses) }}</td>
                 <td class="is-num num" :class="ratioTextTone(row.hitRatio)">{{ formatPercent(row.hitRatio, 1) }}</td>
               </tr>
-              <tr v-if="!topMissRows.length"><td colspan="3" class="empty-row">No data</td></tr>
+              <tr v-if="!topMissRows.length"><td colspan="3" class="empty-row">Nothing in this range</td></tr>
             </tbody>
           </table>
         </div>
@@ -220,7 +220,7 @@
                 </td>
                 <td class="is-num num">{{ formatBytes(row.savedBytes) }}</td>
               </tr>
-              <tr v-if="!siteRows.length"><td colspan="5" class="empty-row">No data</td></tr>
+              <tr v-if="!siteRows.length"><td colspan="5" class="empty-row">Nothing in this range</td></tr>
             </tbody>
           </table>
         </div>
