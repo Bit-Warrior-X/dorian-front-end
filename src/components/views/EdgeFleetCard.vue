@@ -373,7 +373,7 @@ const services = computed(() => {
 .efc--refreshing { opacity: 0.85; }
 
 .num {
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
+  font-family: var(--font-num);
   font-variant-numeric: tabular-nums;
 }
 

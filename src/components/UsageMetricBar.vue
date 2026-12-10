@@ -67,7 +67,7 @@ const levelClass = computed(() => {
 }
 
 .usage-metric-value {
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
+  font-family: var(--font-num);
   font-variant-numeric: tabular-nums;
   font-size: 13px;
   font-weight: 650;

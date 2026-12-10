@@ -7,7 +7,6 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 3v5.5c0 4.4-3.2 8.3-7.5 9.5-4.3-1.2-7.5-5.1-7.5-9.5V6L12 3z" /><path d="M13 7.5l-3 5h4l-3 5" /></svg>
           </span>
           <div>
-            <p class="cfg-head__kicker">L4 defense</p>
             <h4 class="info-hint-heading">
               <span>XDP config</span>
               <InfoHint
@@ -2005,7 +2004,7 @@ watch(
 }
 
 .num {
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
+  font-family: var(--font-num);
   font-variant-numeric: tabular-nums;
 }
 
@@ -2031,13 +2030,14 @@ watch(
   border-radius: var(--radius-xs);
   background: transparent;
   color: var(--app-text-muted);
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
+  font-family: var(--font-num);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.02em;
   line-height: 1;
   cursor: pointer;
   transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+  font-variant-numeric: tabular-nums;
 }
 
 .l4-yn__opt:hover:not(.active) {

@@ -43,12 +43,13 @@
   display: inline-grid;
   place-items: center;
   flex-shrink: 0;
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
+  font-family: var(--font-num);
   font-size: 15px;
   font-weight: 600;
   color: var(--dorian-viper-400, var(--app-accent));
   background: color-mix(in srgb, var(--dorian-viper-400, var(--app-accent)) 14%, transparent);
   border: 0.5px solid color-mix(in srgb, var(--dorian-viper-400, var(--app-accent)) 28%, var(--app-border));
+  font-variant-numeric: tabular-nums;
 }
 
 .acct-avatar--sm {

@@ -16,7 +16,7 @@
 
 .cfg-view .num,
 .edge-cfg .num {
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
+  font-family: var(--font-num);
   font-variant-numeric: tabular-nums;
 }
 
@@ -236,11 +236,12 @@
   border-radius: var(--badge-radius, 6px);
   font-size: 11px;
   font-weight: 650;
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
+  font-family: var(--font-num);
   border: 0.5px solid transparent;
   color: var(--app-text);
   background: var(--app-surface-muted);
   border-color: var(--app-border);
+  font-variant-numeric: tabular-nums;
 }
 
 .cfg-pill--muted,
@@ -377,13 +378,14 @@
 .edge-cfg__tab-group-label {
   flex-shrink: 0;
   margin-right: 2px;
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
+  font-family: var(--font-num);
   font-size: 9px;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--app-text-muted);
   white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }
 
 .edge-cfg__tab-group--l4 .edge-cfg__tab-group-label { color: var(--dorian-l4, #5b9df0); }

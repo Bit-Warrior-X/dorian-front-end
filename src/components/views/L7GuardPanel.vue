@@ -9,7 +9,6 @@
           </svg>
         </span>
         <div>
-          <p class="cfg-head__kicker">L7 defense</p>
           <h4 class="info-hint-heading">
             <span>L7 Guard</span>
             <InfoHint
@@ -750,13 +749,14 @@ onMounted(() => {
   border-radius: 999px !important;
   background: transparent;
   color: var(--app-text-muted);
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
+  font-family: var(--font-num);
   font-size: 10.5px !important;
   font-weight: 700 !important;
   letter-spacing: 0.02em;
   line-height: 1 !important;
   cursor: pointer;
   transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+  font-variant-numeric: tabular-nums;
 }
 
 .l7g-yn__opt:hover:not(.active):not(:disabled) {

@@ -30,6 +30,8 @@
   --font-sans: 'Inter', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
   --font-label: var(--font-sans);
+  /* Figures in tables and KPIs: the UI font with even-width digits, not a code font. */
+  --font-num: var(--font-sans);
   --tracking-label: 0.045em;
   --tracking-tight: -0.011em;
   --tracking-title: -0.02em;

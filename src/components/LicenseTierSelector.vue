@@ -364,10 +364,11 @@ const featuresForPlan = (plan) => {
 }
 
 .trial-banner__price {
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
+  font-family: var(--font-num);
   font-size: 22px;
   font-weight: 650;
   color: var(--app-heading);
+  font-variant-numeric: tabular-nums;
 }
 
 .trial-banner__radio {
@@ -461,7 +462,7 @@ const featuresForPlan = (plan) => {
 }
 
 .billing-save {
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
+  font-family: var(--font-num);
   font-size: var(--type-small);
   font-weight: 600;
   letter-spacing: 0.02em;
@@ -469,6 +470,7 @@ const featuresForPlan = (plan) => {
   background: rgba(201, 162, 74, 0.16);
   padding: 2px 7px;
   border-radius: var(--radius-xs);
+  font-variant-numeric: tabular-nums;
 }
 
 .billing-option.active .billing-save {
@@ -679,7 +681,7 @@ const featuresForPlan = (plan) => {
 }
 
 .price-amount {
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
+  font-family: var(--font-num);
   font-variant-numeric: tabular-nums;
   font-size: clamp(1.25rem, 1.05rem + 0.5vw, 1.55rem);
   font-weight: 600;
@@ -712,13 +714,14 @@ const featuresForPlan = (plan) => {
 }
 
 .savings-pill {
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
+  font-family: var(--font-num);
   font-size: var(--type-caption);
   font-weight: 600;
   color: var(--dorian-viper-700, #1f6e4a);
   background: rgba(46, 158, 108, 0.14);
   padding: 3px 8px;
   border-radius: var(--radius-xs);
+  font-variant-numeric: tabular-nums;
 }
 
 :global([data-theme='dark']) .savings-pill {

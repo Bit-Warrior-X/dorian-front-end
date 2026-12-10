@@ -6,7 +6,6 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3L5 13.5h6L10 21l8-10.5h-6L13 3z" /></svg>
         </span>
         <div>
-          <p class="cfg-head__kicker">Delivery</p>
           <h4>Cache, compression and ports</h4>
           <p class="cfg-head__desc">Tune cache behavior, compression, and listening ports for this hostname.</p>
         </div>

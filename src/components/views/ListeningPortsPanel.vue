@@ -6,7 +6,6 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h4l2-5 4 10 2-5h4" /></svg>
         </span>
         <div>
-          <p class="cfg-head__kicker">Traffic</p>
           <h4>Listening ports</h4>
           <p class="cfg-head__desc">Ports this edge accepts client traffic on. Ports already used by the host are listed below and can't be reused.</p>
         </div>
@@ -383,7 +382,7 @@ watch(
 }
 
 .num {
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
+  font-family: var(--font-num);
   font-variant-numeric: tabular-nums;
 }
 
@@ -535,12 +534,13 @@ watch(
 .lpp__proto {
   padding: 2px 8px;
   border-radius: var(--radius-sm);
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
+  font-family: var(--font-num);
   font-size: 10.5px;
   font-weight: 650;
   letter-spacing: 0.04em;
   color: var(--dorian-l4, #6b9fd4);
   background: color-mix(in srgb, var(--dorian-l4, #6b9fd4) 13%, transparent);
+  font-variant-numeric: tabular-nums;
 }
 
 .lpp__proto--https {

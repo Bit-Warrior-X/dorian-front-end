@@ -80,3 +80,15 @@ export function blockStyleToBehavior(style) {
   const found = BLOCK_STYLES.find((item) => item.id === style)
   return found ? found.behavior : 'Deny'
 }
+
+// Display name for a WAF rule set. Stored names keep the "Protection — X"
+// form (the API matches on them); people read "Standard protection", and a
+// site copy "Protection — Strict - a.com" as "Strict protection · a.com".
+export function displayRuleSetName(name) {
+  const raw = String(name ?? '').trim()
+  if (!raw) return ''
+  const m = /^Protection\s+—\s+(Off|Essential|Standard|Strict)(?:\s+-\s+(.+))?$/.exec(raw)
+  if (!m) return raw
+  const base = m[1] === 'Off' ? 'Protection off' : `${m[1]} protection`
+  return m[2] ? `${base} · ${m[2]}` : base
+}

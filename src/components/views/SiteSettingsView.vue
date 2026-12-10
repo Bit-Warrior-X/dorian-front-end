@@ -2,7 +2,6 @@
   <div class="cfg-view site-cfg">
     <header class="cfg-topbar">
       <div class="cfg-topbar__left">
-        <p class="cfg-kicker">Delivery</p>
         <h2 class="info-hint-heading">
           <span>Configure site</span>
           <InfoHint
@@ -70,7 +69,7 @@
             SSL {{ formatCertStatus(loadedSite.certificateStatus) }}
           </span>
           <span v-if="loadedSite.wafName" class="cfg-pill cfg-pill--muted">
-            WAF · {{ loadedSite.wafName }}
+            WAF · {{ displayRuleSetName(loadedSite.wafName) }}
           </span>
           <span class="cfg-pill cfg-pill--muted">
             {{ assignedServers.length }} {{ assignedServers.length === 1 ? 'edge' : 'edges' }}
@@ -110,10 +109,9 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5-6 5 12 2.5-6h4" /></svg>
               </span>
               <div>
-                <p class="cfg-head__kicker">Live</p>
                 <h4>Overview</h4>
                 <p class="cfg-head__desc">
-                  Live traffic plus a summary of each tab — Delivery, Protect, Proxy Shield, Origin, and Certificates. Refreshes every 15 seconds.
+                  Live traffic and a summary of every tab. Updates every 15 s.
                 </p>
               </div>
             </div>
@@ -191,7 +189,7 @@
                 <div class="cfg-detail">
                   <span class="cfg-detail__label">Pack</span>
                   <span class="cfg-detail__value">
-                    {{ loadedSite.wafName || 'Not assigned' }}
+                    {{ displayRuleSetName(loadedSite.wafName) || 'Not assigned' }}
                     <span v-if="loadedSite.wafRole" class="role-pill" :class="wafRolePillClass(loadedSite.wafRole)">
                       {{ formatWafRole(loadedSite.wafRole) }}
                     </span>
@@ -450,7 +448,7 @@ import { fetchUpstreamServers } from '@/api/upstreamServers'
 import { notifyError, notifySuccess } from '@/utils/notify'
 import { notifySiteEdgeSync } from '@/utils/siteEdgeSync'
 import { certStatusClass, certStatusDetail, formatCertExpiry, formatCertStatus, isCertIssuing } from '@/utils/certificate'
-import { PROTECTION_PROFILE_META, resolveSiteProtectionKey } from '@/utils/protectionProfiles'
+import { PROTECTION_PROFILE_META, resolveSiteProtectionKey, displayRuleSetName } from '@/utils/protectionProfiles'
 import AppTopbarActions from '@/components/AppTopbarActions.vue'
 import InfoHint from '../InfoHint.vue'
 import SiteOriginPanel from './SiteOriginPanel.vue'
@@ -685,7 +683,7 @@ const overviewSummary = computed(() => {
   if (!site) return ''
   const enabled = isSiteEnabled(site)
   const edges = assignedServers.value.length
-  const waf = site.wafName ? `protected by ${site.wafName}` : 'without an assigned WAF rule'
+  const waf = site.wafName ? `protected by ${displayRuleSetName(site.wafName)}` : 'without an assigned WAF rule'
   const edgeText =
     edges === 0
       ? 'not assigned to any edges yet'
@@ -1235,9 +1233,7 @@ onBeforeUnmount(() => {
   padding: 13px 14px;
   border-radius: var(--radius-lg);
   border: 0.5px solid var(--app-border);
-  background:
-    radial-gradient(120% 120% at 100% 0%, color-mix(in srgb, var(--metric-accent) 8%, transparent) 0%, transparent 55%),
-    var(--app-surface-muted);
+  background: var(--app-surface-muted);
   overflow: hidden;
 }
 
@@ -1258,11 +1254,7 @@ onBeforeUnmount(() => {
 }
 
 .cfg-metric__label::before {
-  content: '';
-  width: 6px;
-  height: 6px;
-  border-radius: 2px;
-  background: var(--metric-accent);
+  content: none;
 }
 
 .cfg-metric__value {

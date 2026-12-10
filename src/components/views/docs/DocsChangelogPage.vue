@@ -21,6 +21,18 @@ const RELEASES = [
   {
     date: '2026-12-10',
     label: '10 Dec 2026',
+    title: 'Quieter, easier-to-read panel',
+    items: [
+      'Numbers, times and counters use the regular panel font with even-width digits instead of a code font. IPs, request IDs, logs and code keep the code font.',
+      'Page and card headings no longer repeat the menu section above them (for example "Delivery" over Sites), and the decorative dots and tints on stat cards are gone.',
+      'Rule sets read "Standard protection" and "Strict protection · example.com" instead of "Protection — Standard - example.com". Stored names and the API are unchanged.',
+      'Phones: the menu button sits in the top-left corner instead of over the page, filters use the full width, and dashboard stats show two per row.',
+      'The Security events list loads about three times faster.',
+    ],
+  },
+  {
+    date: '2026-12-10',
+    label: '10 Dec 2026',
     title: 'Edge offline alerts',
     items: [
       'When an edge sends no report for 5 minutes, admins and the edge\'s users get an "Edge offline" alarm in the bell; it turns into "Edge back online" with the outage length when the edge reports again. Click it to open the edge.',

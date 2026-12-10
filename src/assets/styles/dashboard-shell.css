@@ -8,7 +8,7 @@
 }
 
 .num {
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
+  font-family: var(--font-num);
   font-variant-numeric: tabular-nums;
 }
 
@@ -141,7 +141,7 @@
 }
 
 .dash-range-pill {
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
+  font-family: var(--font-num);
   font-size: var(--type-small);
   padding: 5px 8px;
   border-radius: var(--radius-xs);
@@ -149,6 +149,7 @@
   border: none;
   background: transparent;
   cursor: pointer;
+  font-variant-numeric: tabular-nums;
 }
 
 .dash-range-pill.active {
@@ -169,17 +170,18 @@
 
 .dash-filter-summary {
   margin-left: auto;
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
+  font-family: var(--font-num);
   font-size: var(--type-caption);
   color: var(--app-text-muted);
   display: flex;
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
+  font-variant-numeric: tabular-nums;
 }
 
 .dash-filter-apply {
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
+  font-family: var(--font-num);
   font-size: var(--type-caption);
   font-weight: 600;
   padding: 7px 14px;
@@ -193,6 +195,7 @@
   justify-content: center;
   gap: 8px;
   min-width: 88px;
+  font-variant-numeric: tabular-nums;
 }
 
 .dash-filter-apply:hover:not(:disabled) {
@@ -252,10 +255,11 @@
 }
 
 .dash-loading-overlay__label {
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
+  font-family: var(--font-num);
   font-size: var(--type-caption);
   color: var(--app-text-secondary, #a3a3a3);
   letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
 }
 
 @keyframes dash-spin {
@@ -388,7 +392,7 @@
 .dash-kpi__value,
 .l4-kpi__value,
 .access-stat-value {
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
+  font-family: var(--font-num);
   font-variant-numeric: tabular-nums;
   font-size: 22px;
   font-weight: 650;
@@ -446,7 +450,7 @@
 }
 
 .dash-metric-value {
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
+  font-family: var(--font-num);
   font-variant-numeric: tabular-nums;
   font-size: 22px;
   font-weight: 650;
@@ -462,8 +466,9 @@
 .dash-metric-delta {
   font-size: 11px;
   margin-top: 4px;
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
+  font-family: var(--font-num);
   color: var(--app-text-muted);
+  font-variant-numeric: tabular-nums;
 }
 
 .dash-grid12 {
@@ -538,10 +543,11 @@
 }
 
 .dash-count-tag {
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
+  font-family: var(--font-num);
   font-size: var(--type-small);
   color: var(--app-text-muted);
   flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
 }
 
 .dash-chart-readouts,
@@ -598,7 +604,7 @@
 
 .dash-chart-readout__value,
 .l4-chart-readout__value {
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
+  font-family: var(--font-num);
   font-variant-numeric: tabular-nums;
   font-size: 16px;
   font-weight: 650;
@@ -628,9 +634,10 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
+  font-family: var(--font-num);
   font-size: 11px;
   color: var(--app-text-muted);
+  font-variant-numeric: tabular-nums;
 }
 
 .dash-series-legend__swatch,

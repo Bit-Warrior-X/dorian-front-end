@@ -401,10 +401,11 @@ onMounted(async () => {
   padding: 2px 8px;
   border-radius: 999px;
   border: 0.5px solid transparent;
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
+  font-family: var(--font-num);
   font-size: 10.5px;
   font-weight: 650;
   letter-spacing: 0.03em;
+  font-variant-numeric: tabular-nums;
 }
 
 .cache-status-tag--hit { color: #3fbd85; background: rgba(63, 189, 133, 0.12); border-color: rgba(63, 189, 133, 0.3); }
@@ -449,10 +450,11 @@ onMounted(async () => {
 }
 
 .cache-legend strong {
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
+  font-family: var(--font-num);
   font-size: 10.5px;
   font-weight: 650;
   color: var(--app-text);
+  font-variant-numeric: tabular-nums;
 }
 
 </style>

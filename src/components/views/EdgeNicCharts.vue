@@ -2,7 +2,6 @@
   <section class="edge-nic" aria-label="Interface traffic">
     <header class="edge-nic__head">
       <div>
-        <p class="edge-nic__kicker">Interface</p>
         <h4>Receive and send</h4>
       </div>
       <span class="edge-nic__range">{{ rangeLabel }}</span>
@@ -208,12 +207,13 @@ watch(() => props.serverId, () => {
 .edge-nic__range {
   padding: 3px 8px;
   border-radius: 999px;
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
+  font-family: var(--font-num);
   font-size: 10.5px;
   font-weight: 650;
   color: var(--app-text-muted);
   background: var(--app-surface);
   border: 0.5px solid var(--app-border);
+  font-variant-numeric: tabular-nums;
 }
 
 .edge-nic__empty {

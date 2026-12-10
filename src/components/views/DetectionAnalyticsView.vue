@@ -954,10 +954,11 @@ onBeforeUnmount(() => {
   justify-items: center;
   gap: 3px;
   color: var(--app-text-muted);
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
+  font-family: var(--font-num);
   font-size: 10px;
   white-space: nowrap;
   z-index: 1;
+  font-variant-numeric: tabular-nums;
 }
 
 .detect-timeline__tick.edge,
@@ -1034,9 +1035,10 @@ onBeforeUnmount(() => {
 }
 
 .detect-timeline__lane-label span {
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
+  font-family: var(--font-num);
   font-size: 11px;
   color: var(--app-text-muted);
+  font-variant-numeric: tabular-nums;
 }
 
 .detect-timeline__lane[data-lane='L4'] .detect-timeline__lane-label strong {
@@ -1177,9 +1179,10 @@ onBeforeUnmount(() => {
   gap: 12px;
   flex-wrap: wrap;
   margin-left: var(--lane-label-w);
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
+  font-family: var(--font-num);
   font-size: 11px;
   color: var(--app-text-muted);
+  font-variant-numeric: tabular-nums;
 }
 
 .detect-timeline-legend {

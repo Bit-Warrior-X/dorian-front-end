@@ -2,7 +2,6 @@
   <div class="dashboard-view" ref="dashboardRoot">
     <header class="dash-topbar">
       <div class="dash-topbar__left">
-        <p class="dash-kicker">Edge network</p>
         <h2>CDN Overview</h2>
         <p>{{ fleetSubtitle }}</p>
       </div>
@@ -1907,7 +1906,7 @@ watch(selectedSite, scheduleFilterReload)
 }
 
 .num {
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
+  font-family: var(--font-num);
   font-variant-numeric: tabular-nums;
 }
 
@@ -2013,9 +2012,7 @@ watch(selectedSite, scheduleFilterReload)
   padding: 14px 16px;
   border-radius: var(--radius-lg);
   border: 0.5px solid var(--app-border);
-  background:
-    radial-gradient(ellipse at 0% 0%, rgba(46, 158, 108, 0.12) 0%, transparent 55%),
-    var(--app-surface);
+  background: var(--app-surface);
 }
 
 .dash-command__health {
@@ -2236,10 +2233,11 @@ a.dash-kpi:hover {
 }
 
 .dash-threat-tile__delta {
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
+  font-family: var(--font-num);
   font-size: 10.5px;
   font-weight: 600;
   letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
 }
 
 .dash-threat-tile__delta.up { color: var(--dorian-danger, #e15241); }
@@ -2329,7 +2327,7 @@ a.dash-kpi:hover {
 }
 
 .dash-range-pill {
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
+  font-family: var(--font-num);
   font-size: var(--type-small);
   padding: 5px 8px;
   border-radius: var(--radius-xs);
@@ -2337,6 +2335,7 @@ a.dash-kpi:hover {
   border: none;
   background: transparent;
   cursor: pointer;
+  font-variant-numeric: tabular-nums;
 }
 
 .dash-range-pill.active {
@@ -2346,12 +2345,13 @@ a.dash-kpi:hover {
 
 .dash-filter-summary {
   margin-left: auto;
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
+  font-family: var(--font-num);
   font-size: var(--type-caption);
   color: var(--app-text-muted);
   display: flex;
   align-items: center;
   gap: 8px;
+  font-variant-numeric: tabular-nums;
 }
 
 .dash-icon-btn {
@@ -2502,9 +2502,10 @@ a.dash-kpi:hover {
 }
 
 .dash-count-tag {
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
+  font-family: var(--font-num);
   font-size: var(--type-small);
   color: var(--app-text-muted);
+  font-variant-numeric: tabular-nums;
 }
 
 .dash-readouts {
@@ -2515,15 +2516,17 @@ a.dash-kpi:hover {
 .dash-readout-label {
   font-size: var(--type-label);
   color: var(--app-text-muted);
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
+  font-family: var(--font-num);
   letter-spacing: 0.05em;
+  font-variant-numeric: tabular-nums;
 }
 
 .dash-readout-value {
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
+  font-family: var(--font-num);
   font-size: var(--type-metric-value);
   font-weight: 600;
   margin-top: 2px;
+  font-variant-numeric: tabular-nums;
 }
 
 .dash-readout-value.signal { color: var(--dorian-viper-400, var(--app-accent)); }
@@ -2576,8 +2579,9 @@ a.dash-kpi:hover {
 
 .dash-bar-top .pct,
 .dash-bar-top .count {
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
+  font-family: var(--font-num);
   color: var(--app-text-muted);
+  font-variant-numeric: tabular-nums;
 }
 
 .dash-bar-track {
@@ -2699,7 +2703,7 @@ a.dash-kpi:hover {
 .dash-cpu-bar-fill.danger { background: #f0555a; }
 
 .dash-health-pill {
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
+  font-family: var(--font-num);
   font-size: var(--type-small);
   font-weight: 500;
   letter-spacing: 0.02em;
@@ -2710,6 +2714,7 @@ a.dash-kpi:hover {
   white-space: nowrap;
   text-transform: lowercase;
   border: 0.5px solid transparent;
+  font-variant-numeric: tabular-nums;
 }
 
 .dash-health-pill.ok {
@@ -2731,13 +2736,14 @@ a.dash-kpi:hover {
 }
 
 .status-pill {
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
+  font-family: var(--font-num);
   font-size: var(--type-small);
   text-align: center;
   padding: 3px 8px;
   border-radius: var(--radius-xs);
   display: inline-block;
   text-transform: lowercase;
+  font-variant-numeric: tabular-nums;
 }
 
 .status-pill.ok {
@@ -3490,10 +3496,26 @@ a.dash-bar-row--link:hover {
     width: 100%;
   }
 
-  .dash-kpi-strip,
   .dash-threat-grid,
   .dash-mini-charts,
   .dash-mini-charts--row {
+    grid-template-columns: 1fr;
+  }
+
+  /* Two KPIs per row on phones: four stacked cards push the alerts off screen. */
+  .dash-kpi-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dash-filter-field,
+  .dash-filter-field select {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 360px) {
+  .dash-kpi-strip {
     grid-template-columns: 1fr;
   }
 }

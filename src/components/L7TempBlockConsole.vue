@@ -371,9 +371,10 @@ onBeforeUnmount(() => {
   border-color: var(--app-border);
   background: var(--app-surface-elevated);
   color: var(--app-text-secondary);
-  font-family: var(--font-mono, ui-monospace, monospace);
+  font-family: var(--font-num);
   letter-spacing: 0;
   text-transform: none;
+  font-variant-numeric: tabular-nums;
 }
 
 .ghost,
