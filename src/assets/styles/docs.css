@@ -467,3 +467,50 @@
     margin-top: 8px;
   }
 }
+
+/* Topic toggle: hidden on wide screens, replaces the long list on phones. */
+.docs-sidebar__toggle {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .docs-sidebar__toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 4px 2px;
+    border: none;
+    background: transparent;
+    color: var(--app-text);
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    text-align: left;
+  }
+
+  .docs-sidebar__toggle span {
+    color: var(--app-text-muted);
+  }
+
+  .docs-sidebar__toggle strong {
+    flex: 1;
+    font-weight: 600;
+    color: var(--app-heading);
+  }
+
+  .docs-sidebar__toggle svg {
+    width: 14px;
+    height: 14px;
+    transition: transform 0.15s ease;
+  }
+
+  .docs-sidebar.is-open .docs-sidebar__toggle svg {
+    transform: rotate(180deg);
+  }
+
+  .docs-sidebar:not(.is-open) .docs-sidebar__search,
+  .docs-sidebar:not(.is-open) .docs-sidebar__nav {
+    display: none;
+  }
+}

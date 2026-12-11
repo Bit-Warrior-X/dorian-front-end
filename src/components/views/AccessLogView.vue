@@ -244,11 +244,11 @@ const loadingLabel = computed(() => {
 })
 
 const timeRanges = [
-  { label: '15m', value: '15m' },
-  { label: '1h', value: '1h' },
-  { label: '6h', value: '6h' },
-  { label: '24h', value: '24h' },
-  { label: '7d', value: '7d' },
+  { label: '15M', value: '15m' },
+  { label: '1H', value: '1h' },
+  { label: '6H', value: '6h' },
+  { label: '24H', value: '24h' },
+  { label: '7D', value: '7d' },
 ]
 
 const serverOptions = computed(() => {
