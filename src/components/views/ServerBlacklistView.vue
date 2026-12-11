@@ -52,7 +52,7 @@
         </span>
       </div>
       <div class="table-wrap" :class="{ 'is-loading': isLoading }">
-        <table class="blacklist-table" :aria-busy="isLoading">
+        <table v-table-labels class="blacklist-table table-stack" :aria-busy="isLoading">
           <thead>
             <tr>
               <th class="col-index">#</th>
