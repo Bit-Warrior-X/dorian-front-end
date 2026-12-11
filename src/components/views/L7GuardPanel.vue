@@ -867,4 +867,15 @@ onMounted(() => {
     grid-template-columns: 1fr;
   }
 }
+
+@media (max-width: 640px) {
+  /* The note wrapped to five lines and covered the form; the button says enough. */
+  .l7g-applybar__copy {
+    display: none;
+  }
+
+  .l7g-applybar {
+    justify-content: flex-end;
+  }
+}
 </style>

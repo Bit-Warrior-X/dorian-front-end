@@ -171,6 +171,24 @@
   [data-theme] .site-cfg .cfg-subnav__item { width: auto; flex: 1 1 150px; }
 }
 
+@media (max-width: 640px) {
+  /* Phones: one swipeable row of section chips instead of a screen-long list. */
+  [data-theme] .site-cfg .cfg-subnav {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 6px;
+    padding: 6px !important;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  [data-theme] .site-cfg .cfg-subnav::-webkit-scrollbar { display: none; }
+  [data-theme] .site-cfg .cfg-subnav__group { flex: 0 0 auto; flex-wrap: nowrap; gap: 6px; }
+  [data-theme] .site-cfg .cfg-subnav__group-label { display: none; }
+  [data-theme] .site-cfg .cfg-subnav__item { flex: 0 0 auto; width: auto; padding: 6px 10px; }
+  [data-theme] .site-cfg .cfg-subnav__item-hint { display: none; }
+  [data-theme] .site-cfg .cfg-subnav__item-label { white-space: nowrap; }
+}
+
 /* Section headers inside sub-panels --------------------------------------- */
 
 [data-theme] .site-cfg .waf-section-card,
