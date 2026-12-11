@@ -753,7 +753,35 @@ watch(() => props.serverId, loadEntries)
 @keyframes ipl-spin { to { transform: rotate(360deg); } }
 
 @media (max-width: 720px) {
-  .ipl__stats { grid-template-columns: 1fr; }
+  .ipl__stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ipl__stats > :last-child:nth-child(odd) { grid-column: 1 / -1; }
   .ipl__search { max-width: none; }
+}
+
+/* Phones: each entry is a card — IP and remove on top, reason and age below.
+   Remove is always visible: there is no hover on touch screens. */
+@media (max-width: 640px) {
+  .ipl__table,
+  .ipl__table tbody { display: block; min-width: 0; }
+  .ipl__table thead { display: none; }
+  .ipl__table tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "ip action"
+      "reason when";
+    align-items: center;
+    gap: 6px 10px;
+    padding: 10px 14px;
+    border-bottom: 0.5px solid var(--app-border);
+  }
+  .ipl__table tbody tr:last-child { border-bottom: 0; }
+  .ipl__table td { display: block; padding: 0 !important; border: 0 !important; background: transparent !important; min-width: 0; }
+  .ipl__table td:nth-child(1) { grid-area: ip; }
+  .ipl__table td:nth-child(2) { grid-area: reason; overflow: hidden; }
+  .ipl__table td:nth-child(3) { grid-area: when; text-align: right; }
+  .ipl__table td:nth-child(4) { grid-area: action; width: auto; }
+  .ipl__reason { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: inline-block; vertical-align: middle; }
+  .ipl__remove { opacity: 1; }
 }
 </style>
