@@ -380,7 +380,7 @@
       <p v-else-if="tokensLoading && !apiTokens.length" class="acct-hint">Loading tokens…</p>
       <p v-else-if="!apiTokens.length" class="acct-empty">No API tokens yet.</p>
       <div v-else class="acct-table-wrap">
-        <table class="acct-table">
+        <table class="acct-table acct-table--tokens">
           <thead>
             <tr>
               <th scope="col">Name</th>
@@ -393,25 +393,25 @@
           </thead>
           <tbody>
             <tr v-for="item in apiTokens" :key="item.id">
-              <td>
+              <td class="tk-c-name">
                 <span class="acct-cell-main">{{ item.name }}</span>
                 <span class="acct-cell-sub num">{{ item.tokenPrefix }}…</span>
               </td>
-              <td>
+              <td class="tk-c-access">
                 <span class="token-scopes">
                   <span v-for="scope in item.scopes" :key="scope" class="acct-badge" :class="scope === '*' ? 'tone-warn' : 'tone-info'">
                     {{ scopeLabel(scope) }}
                   </span>
                 </span>
               </td>
-              <td class="nowrap num">{{ formatDateTime24(item.createdAt) }}</td>
-              <td class="nowrap muted">{{ item.lastUsedAt ? formatRelativeTime(item.lastUsedAt) : 'Never' }}</td>
-              <td class="nowrap">
+              <td class="nowrap num tk-c-created" data-label="Created">{{ formatDateTime24(item.createdAt) }}</td>
+              <td class="nowrap muted tk-c-used" data-label="Last used">{{ item.lastUsedAt ? formatRelativeTime(item.lastUsedAt) : 'Never' }}</td>
+              <td class="nowrap tk-c-expires" data-label="Expires">
                 <span v-if="!item.expiresAt" class="muted">Never</span>
                 <span v-else-if="isExpired(item.expiresAt)" class="acct-badge tone-danger">Expired</span>
                 <span v-else class="num">{{ formatDate24(item.expiresAt) }}</span>
               </td>
-              <td class="right">
+              <td class="right tk-c-action">
                 <button class="acct-btn acct-btn--sm acct-btn--danger" type="button" :disabled="tokenRevokingId === item.id" @click="revokeToken(item)">
                   {{ tokenRevokingId === item.id ? 'Revoking…' : 'Revoke' }}
                 </button>
@@ -440,7 +440,7 @@
       <p v-else-if="historyLoading && !historyEntries.length" class="acct-hint">Loading activity…</p>
       <p v-else-if="!historyEntries.length" class="acct-empty">No sign-in, security, or license activity recorded yet.</p>
       <div v-else class="acct-table-wrap activity-wrap">
-        <table class="acct-table">
+        <table class="acct-table acct-table--activity">
           <thead>
             <tr>
               <th scope="col">Time</th>
@@ -451,15 +451,15 @@
           </thead>
           <tbody>
             <tr v-for="entry in historyEntries" :key="entry.id">
-              <td class="nowrap num">{{ formatDateTime24(entry.createdAt) }}</td>
-              <td class="nowrap">
+              <td class="nowrap num ac-c-time">{{ formatDateTime24(entry.createdAt) }}</td>
+              <td class="nowrap ac-c-event">
                 <span class="audit-pill" :class="auditActionClass(entry.action)">{{ formatAuditAction(entry.action) }}</span>
               </td>
-              <td>
+              <td class="ac-c-details">
                 <span class="activity-summary">{{ historySummary(entry) }}</span>
                 <span v-if="!auditSucceeded(entry)" class="acct-badge tone-danger">{{ auditResultLabel(entry) }}</span>
               </td>
-              <td class="nowrap muted">
+              <td class="nowrap muted ac-c-source">
                 <span v-if="entry.ipAddress" class="num">{{ entry.ipAddress }}</span>
                 <span v-else>—</span>
                 <template v-if="entry.userAgent"> · {{ describeUserAgent(entry.userAgent) }}</template>
@@ -1165,5 +1165,92 @@ onMounted(async () => {
 
 .acct-list__more {
   margin-top: 10px;
+}
+
+/* Phones: tokens and activity become cards instead of tables that scroll sideways. */
+@media (max-width: 640px) {
+  .acct-table--tokens,
+  .acct-table--tokens tbody,
+  .acct-table--activity,
+  .acct-table--activity tbody {
+    display: block;
+    min-width: 0;
+  }
+
+  .acct-table--tokens thead,
+  .acct-table--activity thead {
+    display: none;
+  }
+
+  .acct-table--tokens tr,
+  .acct-table--activity tr {
+    display: grid;
+    gap: 6px 12px;
+    align-items: center;
+    padding: 10px 2px;
+    border-bottom: 0.5px solid var(--app-border);
+  }
+
+  .acct-table--tokens tr:last-child,
+  .acct-table--activity tr:last-child {
+    border-bottom: 0;
+  }
+
+  .acct-table--tokens td,
+  .acct-table--activity td {
+    display: block;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    min-width: 0;
+    text-align: left;
+  }
+
+  .acct-table--tokens tr {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-areas:
+      "name name action"
+      "access access access"
+      "created used expires";
+  }
+
+  .tk-c-name { grid-area: name; }
+  .tk-c-action { grid-area: action; justify-self: end; }
+  .tk-c-access { grid-area: access; }
+  .tk-c-created { grid-area: created; }
+  .tk-c-used { grid-area: used; }
+  .tk-c-expires { grid-area: expires; }
+
+  .tk-c-created,
+  .tk-c-used,
+  .tk-c-expires {
+    font-size: 12px;
+    white-space: normal !important;
+  }
+
+  .tk-c-created::before,
+  .tk-c-used::before,
+  .tk-c-expires::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--app-text-muted);
+  }
+
+  .acct-table--activity tr {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      "event time"
+      "details details"
+      "source source";
+  }
+
+  .ac-c-event { grid-area: event; }
+  .ac-c-time { grid-area: time; justify-self: end; font-size: 12px; color: var(--app-text-muted); }
+  .ac-c-details { grid-area: details; }
+  .ac-c-source { grid-area: source; font-size: 12px; white-space: normal !important; }
 }
 </style>
