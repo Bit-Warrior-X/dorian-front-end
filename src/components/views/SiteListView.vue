@@ -2649,4 +2649,46 @@ onBeforeUnmount(() => {
     white-space: nowrap;
   }
 }
+
+/* Phones: the new-site wizard keeps one compact step row and a one-line footer. */
+@media (max-width: 640px) {
+  .site-wizard-steps {
+    overflow: visible;
+  }
+
+  .site-wizard-step {
+    flex: 0 0 auto;
+    min-width: 0;
+  }
+
+  .site-wizard-step.is-active {
+    flex: 1 1 auto;
+  }
+
+  .site-wizard-step:not(.is-active) .site-wizard-step__label {
+    display: none;
+  }
+
+  .dialog-footer--wizard {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .dialog-footer--wizard .secondary-btn {
+    width: auto;
+  }
+
+  .dialog-footer--wizard .dialog-footer__actions {
+    flex: 1;
+    justify-content: flex-end;
+  }
+
+  .dialog-footer--wizard .dialog-footer__actions .primary-btn {
+    flex: 1;
+  }
+
+  .site-wizard-progress {
+    display: none;
+  }
+}
 </style>
