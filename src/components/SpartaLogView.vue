@@ -74,11 +74,11 @@ watch(parsed, async () => {
 
 .sparta-time {
   margin-right: 8px;
-  color: #3fbd85;
+  color: var(--dorian-viper-400, #3fbd85);
 }
 
 .sparta-line.event .sparta-body {
-  color: #3fbd85;
+  color: var(--dorian-viper-400, #3fbd85);
 }
 
 .sparta-wait,

@@ -408,7 +408,7 @@ onMounted(async () => {
   font-variant-numeric: tabular-nums;
 }
 
-.cache-status-tag--hit { color: #3fbd85; background: rgba(63, 189, 133, 0.12); border-color: rgba(63, 189, 133, 0.3); }
+.cache-status-tag--hit { color: var(--dorian-viper-400, #3fbd85); background: rgba(63, 189, 133, 0.12); border-color: rgba(63, 189, 133, 0.3); }
 .cache-status-tag--served { color: #4fa8a0; background: rgba(79, 168, 160, 0.12); border-color: rgba(79, 168, 160, 0.3); }
 .cache-status-tag--miss { color: #d4a24a; background: rgba(212, 162, 74, 0.12); border-color: rgba(212, 162, 74, 0.3); }
 .cache-status-tag--none { color: var(--app-text-muted); background: var(--app-surface-muted); border-color: var(--app-border); }

@@ -1023,11 +1023,11 @@ onBeforeUnmount(() => {
 }
 
 .detect-timeline__lane[data-lane='L4'] .detect-timeline__lane-label strong {
-  color: #4A86C7;
+  color: var(--dorian-l4, #4A86C7);
 }
 
 .detect-timeline__lane[data-lane='L7'] .detect-timeline__lane-label strong {
-  color: #A8894E;
+  color: var(--dorian-gold-500, #A8894E);
 }
 
 .detect-timeline__track {
@@ -1435,6 +1435,6 @@ a.dash-kpi {
 }
 
 .dash-log-tag.l4 { color: #6b9fd4; }
-.dash-log-tag.l7 { color: #c4a15a; }
+.dash-log-tag.l7 { color: var(--dorian-gold-500, #c4a15a); }
 .dash-log-edge { opacity: 0.75; }
 </style>

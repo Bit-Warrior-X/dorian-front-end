@@ -2053,7 +2053,7 @@ watch(
 
 .l4-yn__opt--no.active {
   background: rgba(225, 82, 65, 0.14);
-  color: #e15241;
+  color: var(--dorian-danger, #e15241);
   box-shadow: inset 0 0 0 1px rgba(225, 82, 65, 0.34);
 }
 

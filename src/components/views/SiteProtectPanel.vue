@@ -2628,7 +2628,7 @@ defineExpose({ refresh })
 }
 
 .cfg-pill.is-pending {
-  color: #e0a83f;
+  color: var(--dorian-warn, #e0a83f);
   background: rgba(224, 168, 63, 0.12);
   border-color: rgba(224, 168, 63, 0.26);
 }

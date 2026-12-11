@@ -717,7 +717,7 @@ onUnmounted(stopCertPoll)
 
 .helper-banner--error {
   border-color: rgba(225, 82, 65, 0.35);
-  color: #e15241;
+  color: var(--dorian-danger, #e15241);
   background: rgba(225, 82, 65, 0.08);
 }
 
@@ -936,7 +936,7 @@ onUnmounted(stopCertPoll)
   padding: 8px 10px;
   border-radius: var(--radius-sm);
   background: rgba(225, 82, 65, 0.08);
-  color: #e15241;
+  color: var(--dorian-danger, #e15241);
   word-break: break-word;
 }
 
@@ -980,20 +980,20 @@ onUnmounted(stopCertPoll)
 }
 
 .cert-pill.is-expiring {
-  color: #e0a83f;
+  color: var(--dorian-warn, #e0a83f);
   background: rgba(224, 168, 63, 0.12);
   border-color: rgba(224, 168, 63, 0.26);
 }
 
 .cert-pill.is-expired,
 .cert-pill.is-failed {
-  color: #e15241;
+  color: var(--dorian-danger, #e15241);
   background: rgba(225, 82, 65, 0.12);
   border-color: rgba(225, 82, 65, 0.26);
 }
 
 .cert-pill.is-pending {
-  color: #5b9df0;
+  color: var(--dorian-l4, #5b9df0);
   background: rgba(91, 157, 240, 0.12);
   border-color: rgba(91, 157, 240, 0.26);
 }

@@ -366,7 +366,7 @@
 .acct-badge.tone-warn { --badge-tone: var(--dorian-warn, #e0a83f); }
 .acct-badge.tone-danger { --badge-tone: var(--dorian-danger, #e15241); }
 .acct-badge.tone-info { --badge-tone: var(--dorian-l4, #6b9fd4); }
-.acct-badge.tone-violet { --badge-tone: #b08cf0; }
+.acct-badge.tone-violet { --badge-tone: var(--dorian-l7, #b08cf0); }
 
 .acct-badge i {
   width: 6px;

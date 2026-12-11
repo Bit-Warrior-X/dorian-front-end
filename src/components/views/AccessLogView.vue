@@ -995,7 +995,7 @@ onBeforeUnmount(() => {
 
 .status-live {
   background: rgba(63, 189, 133, 0.14);
-  color: #3fbd85;
+  color: var(--dorian-viper-400, #3fbd85);
 }
 
 .status-live .status-dot {
@@ -1004,7 +1004,7 @@ onBeforeUnmount(() => {
 
 .status-paused {
   background: rgba(224, 168, 63, 0.14);
-  color: #e0a83f;
+  color: var(--dorian-warn, #e0a83f);
 }
 
 .status-paused .status-dot {
@@ -1014,7 +1014,7 @@ onBeforeUnmount(() => {
 
 .status-connecting {
   background: rgba(91, 157, 240, 0.14);
-  color: #5b9df0;
+  color: var(--dorian-l4, #5b9df0);
 }
 
 .status-connecting .status-dot {
@@ -1138,45 +1138,45 @@ onBeforeUnmount(() => {
 .method-head,
 .method-options {
   background: rgba(91, 157, 240, 0.16);
-  color: #5b9df0;
+  color: var(--dorian-l4, #5b9df0);
 }
 
 .method-post,
 .method-put,
 .method-patch {
   background: rgba(63, 189, 133, 0.16);
-  color: #3fbd85;
+  color: var(--dorian-viper-400, #3fbd85);
 }
 
 .method-delete {
   background: rgba(225, 82, 65, 0.16);
-  color: #e15241;
+  color: var(--dorian-danger, #e15241);
 }
 
 .method-tls,
 .method-raw {
   background: rgba(176, 140, 240, 0.16);
-  color: #b08cf0;
+  color: var(--dorian-l7, #b08cf0);
 }
 
 .status-2xx {
   background: rgba(79, 189, 122, 0.16);
-  color: #4fbd7a;
+  color: var(--dorian-success, #4fbd7a);
 }
 
 .status-3xx {
   background: rgba(91, 157, 240, 0.16);
-  color: #5b9df0;
+  color: var(--dorian-l4, #5b9df0);
 }
 
 .status-4xx {
   background: rgba(224, 168, 63, 0.16);
-  color: #e0a83f;
+  color: var(--dorian-warn, #e0a83f);
 }
 
 .status-5xx {
   background: rgba(225, 82, 65, 0.16);
-  color: #e15241;
+  color: var(--dorian-danger, #e15241);
 }
 
 .dialog-overlay {

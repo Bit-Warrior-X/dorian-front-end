@@ -1343,7 +1343,7 @@ onBeforeUnmount(() => {
 .waf-name__tile--predefined {
   border-color: rgba(91, 157, 240, 0.32);
   background: rgba(91, 157, 240, 0.1);
-  color: #7fb2f5;
+  color: var(--dorian-info-text, #7fb2f5);
 }
 
 .waf-name__tile svg {
@@ -1400,7 +1400,7 @@ onBeforeUnmount(() => {
 }
 
 .role-pill--predefined {
-  color: #7fb2f5;
+  color: var(--dorian-info-text, #7fb2f5);
   background: rgba(91, 157, 240, 0.12);
   border-color: rgba(91, 157, 240, 0.32);
 }

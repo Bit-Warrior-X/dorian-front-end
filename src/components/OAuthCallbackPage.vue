@@ -193,7 +193,7 @@ onMounted(async () => {
 .oauth-bridge__error {
   margin: 0;
   text-align: center;
-  color: #e15241;
+  color: var(--dorian-danger, #e15241);
   font-size: 14px;
   line-height: 1.45;
 }

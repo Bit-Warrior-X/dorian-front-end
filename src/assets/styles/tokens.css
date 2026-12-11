@@ -23,6 +23,7 @@
   --dorian-l7: #b08cf0;
   --dorian-warn: #e0a83f;
   --dorian-danger: #e15241;
+  --dorian-info-text: #7fb2f5;
 }
 
 /* Shared layout tokens (theme-independent sizes). */
@@ -102,6 +103,9 @@
 :root,
 [data-theme='dark'] {
   color-scheme: dark;
+
+  /* Red text on dark tints read ~4.1:1; a lighter red clears AA. */
+  --dorian-danger: #ec6455;
 
   --app-bg: var(--dorian-bg);
   --app-bg-gradient: radial-gradient(1200px 420px at 70% -160px, rgba(46, 158, 108, 0.10) 0%, transparent 70%),
@@ -215,6 +219,16 @@
 }
 
 [data-theme='light'] {
+  /* Brand hues are tuned for the dark theme; on white they read at ~2:1.
+     Deeper variants keep text at WCAG AA (>= 4.5:1 on white, ~4.4 on 12% tints). */
+  --dorian-viper-400: #17734a;
+  --dorian-success: #1b7542;
+  --dorian-warn: #8f5a00;
+  --dorian-danger: #b8322a;
+  --dorian-l4: #2563b5;
+  --dorian-l7: #7346cc;
+  --dorian-gold-500: #82621a;
+  --dorian-info-text: #2563b5;
   color-scheme: light;
 
   --app-bg: #f4f6f5;
@@ -229,7 +243,7 @@
   --app-border-strong: #d6dcd9;
   --app-text: #141a17;
   --app-text-secondary: #3a433e;
-  --app-text-muted: #66706a;
+  --app-text-muted: #5c6660;
   --app-heading: #0b100d;
   --app-input-bg: #ffffff;
   --app-input-border: #d3d9d6;
@@ -239,9 +253,11 @@
   --app-shadow-lg: 0 12px 32px -8px rgba(16, 24, 20, 0.18), 0 2px 6px rgba(16, 24, 20, 0.06);
   --app-card-highlight: none;
   --app-focus-ring: 0 0 0 3px rgba(46, 158, 108, 0.22);
-  --app-label: #6b756f;
+  --app-label: #5f6963;
   --app-overlay: rgba(0, 0, 0, 0.5);
-  --app-accent: var(--dorian-viper-500);
+  /* Accent doubles as text (active pills, links): deeper than the button
+     green so it reads at AA on white and on its own soft tint. */
+  --app-accent: #18714a;
   --app-accent-hover: var(--dorian-viper-700);
   --app-accent-soft: rgba(46, 158, 108, 0.1);
   --app-accent-gradient: linear-gradient(135deg, var(--dorian-viper-500) 0%, var(--dorian-viper-700) 100%);

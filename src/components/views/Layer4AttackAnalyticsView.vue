@@ -1424,7 +1424,7 @@ onBeforeUnmount(() => {
 .attack-icmp,
 .attack-gre {
   background: rgba(63, 189, 133, 0.16);
-  color: #3fbd85;
+  color: var(--dorian-viper-400, #3fbd85);
 }
 
 .ip-blacklist-btn {
