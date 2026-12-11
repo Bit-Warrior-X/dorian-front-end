@@ -129,32 +129,32 @@
                 @click="toggleExpanded(entry.id)"
                 @keydown.enter="toggleExpanded(entry.id)"
               >
-                <td class="nowrap num">
+                <td class="nowrap num au-c-time">
                   {{ formatDateTime24(entry.createdAt, { seconds: true }) }}
                 </td>
-                <td>
+                <td class="au-c-actor">
                   <span class="acct-cell-main audit-ellipsis">{{ actorLabel(entry) }}</span>
                   <span class="acct-cell-sub audit-ellipsis">
                     <template v-if="entry.actorName && entry.actorEmail">{{ entry.actorEmail }}</template>
                     <template v-else>{{ entry.actorRole || '' }}</template>
                   </span>
                 </td>
-                <td>
+                <td class="au-c-activity">
                   <span class="audit-pill" :class="auditActionClass(entry.action)">{{ formatAuditAction(entry.action) }}</span>
                   <span class="audit-summary">{{ detailsOf(entry).summary || '—' }}</span>
                   <span v-if="detailsOf(entry).changes.length" class="audit-change-count">
                     {{ detailsOf(entry).changes.length }} {{ detailsOf(entry).changes.length === 1 ? 'change' : 'changes' }}
                   </span>
                 </td>
-                <td>
+                <td class="au-c-target">
                   <span class="acct-cell-main audit-ellipsis">{{ entry.resourceName || '—' }}</span>
                   <span class="acct-cell-sub">{{ formatAuditCategory(entry.category) }}</span>
                 </td>
-                <td>
+                <td class="au-c-source">
                   <span class="acct-cell-main num nowrap audit-ip">{{ entry.ipAddress || '—' }}</span>
                   <span v-if="entry.userAgent" class="acct-cell-sub audit-ellipsis">{{ describeUserAgent(entry.userAgent) }}</span>
                 </td>
-                <td>
+                <td class="au-c-result">
                   <span class="acct-badge" :class="auditSucceeded(entry) ? 'tone-signal' : 'tone-danger'">{{ auditResultLabel(entry) }}</span>
                 </td>
               </tr>
@@ -586,6 +586,52 @@ onMounted(() => {
 
   .audit-detail {
     grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Phones: each event is a card (time and result, actor, activity, target and source). */
+@media (max-width: 640px) {
+  .audit-table,
+  .audit-table tbody {
+    display: block;
+    min-width: 0 !important;
+  }
+
+  .audit-table thead {
+    display: none;
+  }
+
+  .audit-table tr.audit-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "time result"
+      "activity activity"
+      "actor actor"
+      "target source";
+    gap: 4px 12px;
+    padding: 12px 4px;
+    border-bottom: 0.5px solid var(--app-border);
+  }
+
+  .audit-table tr.audit-row td {
+    display: block;
+    padding: 0 !important;
+    border: none !important;
+    background: transparent !important;
+    min-width: 0;
+  }
+
+  .audit-table .au-c-time { grid-area: time; font-size: 12px; color: var(--app-text-muted); }
+  .audit-table .au-c-result { grid-area: result; justify-self: end; }
+  .audit-table .au-c-activity { grid-area: activity; display: flex !important; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+  .audit-table .au-c-actor { grid-area: actor; font-size: 12px; }
+  .audit-table .au-c-target { grid-area: target; font-size: 12px; }
+  .audit-table .au-c-source { grid-area: source; justify-self: end; text-align: right; font-size: 12px; }
+
+  .audit-table tr.audit-detail-row,
+  .audit-table tr.audit-detail-row td {
+    display: block;
   }
 }
 </style>
