@@ -3,7 +3,8 @@
   position: fixed;
   inset: 0;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 3.5fr);
+  /* Form column wide enough for the provider row; the showcase takes the rest. */
+  grid-template-columns: minmax(380px, 1fr) minmax(0, 2.6fr);
   min-height: 100vh;
   height: 100vh;
   overflow: hidden;
@@ -84,7 +85,7 @@
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: minmax(220px, 0.62fr) minmax(460px, 1.55fr);
+  grid-template-columns: minmax(280px, 0.85fr) minmax(420px, 1.4fr);
   gap: clamp(24px, 3vw, 44px);
   align-items: stretch;
   height: 100%;
@@ -1116,7 +1117,8 @@
 }
 
 .login-sso__btn {
-  flex: 1;
+  flex: 1 1 0;
+  min-width: 0;
   display: flex;
   align-items: center;
   justify-content: center;
