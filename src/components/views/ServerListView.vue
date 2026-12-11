@@ -2828,6 +2828,21 @@ const nextPage = () => {
   }
 }
 
+@media (min-width: 761px) and (max-width: 1200px) {
+  /* Five cards: three on the first row, two wider ones under them, no gap. */
+  .edges-metrics:has(> :nth-child(5):last-child) {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .edges-metrics:has(> :nth-child(5):last-child) > * {
+    grid-column: span 2;
+  }
+
+  .edges-metrics:has(> :nth-child(5):last-child) > :nth-child(n + 4) {
+    grid-column: span 3;
+  }
+}
+
 @media (max-width: 760px) {
   .edges-metrics {
     grid-template-columns: repeat(2, minmax(0, 1fr));

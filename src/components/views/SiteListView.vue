@@ -2565,9 +2565,35 @@ onBeforeUnmount(() => {
   }
 }
 
-/* Phones: each site becomes a card — domain, live and menu on top; protection,
-   certificate and edges underneath. Egress and cache hit stay on wider screens. */
-@media (max-width: 640px) {
+/* Tablets and small laptops (the sidebar takes ~240px above 1024px): drop the
+   live-rate columns before the table needs to scroll sideways, so the actions
+   menu stays in view. */
+@media (min-width: 861px) and (max-width: 1280px) {
+  .sites-table { min-width: 0; }
+
+  .sites-table th:nth-child(6),
+  .sites-table tr.sites-row td:nth-child(6) { display: none; }
+
+  .sites-cert-badge { white-space: nowrap; }
+
+  .sites-waf { max-width: 220px; }
+}
+
+@media (min-width: 861px) and (max-width: 1000px), (min-width: 1025px) and (max-width: 1240px) {
+  .sites-table th:nth-child(5),
+  .sites-table tr.sites-row td:nth-child(5) { display: none; }
+
+  .sites-waf { max-width: 150px; }
+
+  .sites-domain__avatar { display: none; }
+
+  .sites-domain__name { max-width: 190px; }
+}
+
+/* Phones and narrow tablets: each site becomes a card — domain, live and menu on
+   top; protection, certificate and edges underneath. Egress and cache hit stay
+   on wider screens. */
+@media (max-width: 860px) {
   .sites-table,
   .sites-table tbody {
     display: block;
