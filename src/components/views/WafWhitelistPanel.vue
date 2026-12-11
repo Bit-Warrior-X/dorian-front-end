@@ -25,7 +25,7 @@
       </div>
     </div>
     <div class="waf-table-wrapper">
-      <table class="waf-table">
+      <table v-table-labels class="waf-table">
         <thead>
           <tr>
             <th class="checkbox-col"></th>

@@ -905,3 +905,91 @@
   padding: 0 var(--btn-padding-x-sm, 12px);
   font-size: var(--btn-font-size-sm, 12px);
 }
+
+/* Phones: WAF rule tables (whitelist, blacklist, rate limits…) stack into
+   labelled cards — checkbox, first value and actions on top, then one
+   "LABEL value" line per column. Labels come from v-table-labels. */
+@media (max-width: 640px) {
+  [data-theme] .site-cfg .waf-table-wrapper {
+    max-height: none;
+  }
+
+  [data-theme] .site-cfg .waf-table,
+  [data-theme] .site-cfg .waf-table tbody {
+    display: block;
+    min-width: 0;
+    width: 100%;
+  }
+
+  [data-theme] .site-cfg .waf-table thead {
+    display: none;
+  }
+
+  [data-theme] .site-cfg .waf-table tbody tr {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 4px 10px;
+    padding: 10px 12px;
+    border-bottom: 0.5px solid var(--app-border);
+  }
+
+  [data-theme] .site-cfg .waf-table tbody tr:last-child {
+    border-bottom: 0;
+  }
+
+  [data-theme] .site-cfg .waf-table td {
+    grid-column: 1 / -1;
+    display: flex;
+    gap: 10px;
+    width: auto !important;
+    padding: 0 !important;
+    border: 0 !important;
+    text-align: left !important;
+    font-size: 12.5px;
+    min-width: 0;
+  }
+
+  [data-theme] .site-cfg .waf-table td::before {
+    content: attr(data-label);
+    flex: 0 0 88px;
+    font-size: 10px;
+    font-weight: 650;
+    letter-spacing: 0.05em;
+    line-height: 18px;
+    text-transform: uppercase;
+    color: var(--app-text-muted);
+  }
+
+  [data-theme] .site-cfg .waf-table td.checkbox-col {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  [data-theme] .site-cfg .waf-table td.checkbox-col + td {
+    grid-column: 2;
+    grid-row: 1;
+    font-weight: 600;
+    font-size: 13px;
+  }
+
+  [data-theme] .site-cfg .waf-table td.action-cell {
+    grid-column: 3;
+    grid-row: 1;
+    justify-content: flex-end;
+  }
+
+  [data-theme] .site-cfg .waf-table td.checkbox-col::before,
+  [data-theme] .site-cfg .waf-table td.checkbox-col + td::before,
+  [data-theme] .site-cfg .waf-table td.action-cell::before,
+  [data-theme] .site-cfg .waf-table td[colspan]::before {
+    content: none;
+  }
+
+  [data-theme] .site-cfg .waf-table td[colspan] {
+    display: block;
+    text-align: center !important;
+    padding: 14px 0 !important;
+    color: var(--app-text-muted) !important;
+  }
+}
