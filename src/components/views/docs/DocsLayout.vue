@@ -11,7 +11,17 @@
     </header>
 
     <div class="docs-shell__body">
-      <aside class="docs-sidebar dash-panel" aria-label="Documentation">
+      <aside class="docs-sidebar dash-panel" :class="{ 'is-open': navOpen }" aria-label="Documentation">
+        <button
+          type="button"
+          class="docs-sidebar__toggle"
+          :aria-expanded="navOpen"
+          @click="navOpen = !navOpen"
+        >
+          <span>Topics</span>
+          <strong>{{ currentTopicTitle }}</strong>
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg>
+        </button>
         <div class="docs-sidebar__search">
           <label class="sr-only" for="docs-nav-search">Filter docs</label>
           <input
@@ -93,6 +103,17 @@ const filteredNav = computed(() => {
     }))
     .filter((group) => group.items.length)
 })
+
+// Phones: the topic list collapses behind a "Topics" button.
+const navOpen = ref(false)
+const currentTopicTitle = computed(() => {
+  for (const group of docsNav) {
+    const hit = group.items.find((item) => item.name === route.name)
+    if (hit) return hit.title
+  }
+  return 'Overview'
+})
+watch(() => route.name, () => { navOpen.value = false })
 
 const adjacent = computed(() => docsAdjacent(route.name))
 const prev = computed(() => adjacent.value.prev)

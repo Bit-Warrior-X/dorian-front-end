@@ -231,10 +231,10 @@ const FETCH_LIMIT = 1000
 const DAY_MS = 24 * 60 * 60 * 1000
 
 const RANGE_OPTIONS = [
-  { id: '24h', label: '24h', days: 1 },
-  { id: '7d', label: '7d', days: 7 },
-  { id: '30d', label: '30d', days: 30 },
-  { id: '90d', label: '90d', days: 90 },
+  { id: '24h', label: '24H', days: 1 },
+  { id: '7d', label: '7D', days: 7 },
+  { id: '30d', label: '30D', days: 30 },
+  { id: '90d', label: '90D', days: 90 },
   { id: 'all', label: 'All' },
   { id: 'custom', label: 'Custom' },
 ]
