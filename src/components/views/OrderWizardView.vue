@@ -1967,6 +1967,11 @@ onMounted(async () => {
   background: color-mix(in srgb, var(--app-heading) 3%, transparent);
 }
 
+/* Keyboard focus: an inset ring (the option list clips outer shadows). */
+.co-option__row:focus-visible {
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--app-accent) 55%, transparent);
+}
+
 .co-option__icon {
   width: 34px;
   height: 34px;
