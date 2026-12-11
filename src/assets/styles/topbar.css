@@ -163,7 +163,7 @@
 }
 
 .app-topbar-menu-item--danger {
-  color: #f0555a;
+  color: var(--dorian-danger, #f0555a);
 }
 
 /* Alarm bell — queues important alerts (attacks) across every topbar. */

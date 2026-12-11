@@ -1532,12 +1532,12 @@ button.danger-btn.confirm-action {
 }
 
 .row-menu-item.danger {
-  color: #f87171 !important;
+  color: var(--dorian-danger, #f87171) !important;
 }
 
 .row-menu-item.danger:hover {
   background: rgba(239, 68, 68, 0.15) !important;
-  color: #fca5a5 !important;
+  color: var(--dorian-danger, #fca5a5) !important;
 }
 
 .combobox-empty {

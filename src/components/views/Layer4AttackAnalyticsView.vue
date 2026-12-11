@@ -1395,30 +1395,30 @@ onBeforeUnmount(() => {
 .attack-other,
 .attack-conn-limit {
   background: rgba(143, 163, 184, 0.16);
-  color: #8fa3b8;
+  color: var(--app-text-muted, #8fa3b8);
 }
 
 .attack-stomp {
   background: rgba(224, 122, 95, 0.16);
-  color: #e07a5f;
+  color: var(--dorian-danger, #e07a5f);
 }
 
 .attack-syn,
 .attack-ack,
 .attack-handshake {
   background: rgba(107, 159, 212, 0.16);
-  color: #6b9fd4;
+  color: var(--dorian-l4, #6b9fd4);
 }
 
 .attack-rst,
 .attack-frag {
   background: rgba(176, 120, 196, 0.16);
-  color: #b078c4;
+  color: var(--dorian-l7, #b078c4);
 }
 
 .attack-udp {
   background: rgba(212, 162, 74, 0.16);
-  color: #d4a24a;
+  color: var(--dorian-warn, #d4a24a);
 }
 
 .attack-icmp,

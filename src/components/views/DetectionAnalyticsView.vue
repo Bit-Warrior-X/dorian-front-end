@@ -1251,17 +1251,17 @@ onBeforeUnmount(() => {
 
 .detect-timeline-tip__layer {
   background: color-mix(in srgb, #4A86C7 22%, transparent);
-  color: #8eb7e4;
+  color: var(--dorian-l4, #8eb7e4);
 }
 
 .detect-timeline-tip--l7 .detect-timeline-tip__layer {
   background: color-mix(in srgb, #C4A574 24%, transparent);
-  color: #e0c28a;
+  color: var(--dorian-gold-500, #e0c28a);
 }
 
 .detect-timeline-tip__live {
   background: color-mix(in srgb, #D95B4E 24%, transparent);
-  color: #f0a39b;
+  color: var(--dorian-danger, #f0a39b);
 }
 
 .detect-timeline-tip__title {
@@ -1434,7 +1434,7 @@ a.dash-kpi {
   font-weight: 600;
 }
 
-.dash-log-tag.l4 { color: #6b9fd4; }
+.dash-log-tag.l4 { color: var(--dorian-l4, #6b9fd4); }
 .dash-log-tag.l7 { color: var(--dorian-gold-500, #c4a15a); }
 .dash-log-edge { opacity: 0.75; }
 </style>

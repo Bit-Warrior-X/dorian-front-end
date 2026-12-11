@@ -801,7 +801,7 @@ onBeforeUnmount(() => {
 
 .filter-field label {
   font-size: var(--type-caption);
-  color: #718096;
+  color: var(--app-text-muted, #718096);
   font-weight: 500;
 }
 
@@ -947,7 +947,7 @@ onBeforeUnmount(() => {
 
 .dialog-field label {
   font-size: var(--type-caption);
-  color: #718096;
+  color: var(--app-text-muted, #718096);
   font-weight: 500;
 }
 

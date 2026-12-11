@@ -83,7 +83,7 @@ watch(parsed, async () => {
 
 .sparta-wait,
 .sparta-log__error {
-  color: #8f9a95;
+  color: var(--app-text-muted, #8f9a95);
 }
 
 .sparta-wait,

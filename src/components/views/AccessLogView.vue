@@ -1033,7 +1033,7 @@ onBeforeUnmount(() => {
 
 .status-idle {
   background: rgba(139, 151, 143, 0.14);
-  color: #8b978f;
+  color: var(--app-text-muted, #8b978f);
 }
 
 .status-idle .status-dot {

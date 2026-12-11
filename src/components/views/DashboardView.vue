@@ -2542,7 +2542,7 @@ a.dash-kpi:hover {
 }
 
 .dash-readout-value.signal { color: var(--dorian-viper-400, var(--app-accent)); }
-.dash-readout-value.l4 { color: #6b9fd4; }
+.dash-readout-value.l4 { color: var(--dorian-l4, #6b9fd4); }
 
 .dash-chart-wrap {
   position: relative;
@@ -2691,8 +2691,8 @@ a.dash-kpi:hover {
 }
 
 .dash-cpu-value.ok { color: var(--app-accent); }
-.dash-cpu-value.warn { color: #f0ac3f; }
-.dash-cpu-value.danger { color: #f0555a; }
+.dash-cpu-value.warn { color: var(--dorian-warn, #f0ac3f); }
+.dash-cpu-value.danger { color: var(--dorian-danger, #f0555a); }
 .dash-cpu-value.flat { color: var(--app-text-muted); }
 
 .dash-cpu-bar {
@@ -2731,19 +2731,19 @@ a.dash-kpi:hover {
 
 .dash-health-pill.ok {
   background: rgba(34, 197, 94, 0.15);
-  color: #22c55e;
+  color: var(--dorian-success, #22c55e);
   border-color: rgba(34, 197, 94, 0.28);
 }
 
 .dash-health-pill.warn {
   background: rgba(240, 172, 63, 0.15);
-  color: #f0ac3f;
+  color: var(--dorian-warn, #f0ac3f);
   border-color: rgba(240, 172, 63, 0.25);
 }
 
 .dash-health-pill.danger {
   background: rgba(240, 85, 90, 0.15);
-  color: #f0555a;
+  color: var(--dorian-danger, #f0555a);
   border-color: rgba(240, 85, 90, 0.25);
 }
 
@@ -2765,12 +2765,12 @@ a.dash-kpi:hover {
 
 .status-pill.warn {
   background: rgba(240, 172, 63, 0.15);
-  color: #f0ac3f;
+  color: var(--dorian-warn, #f0ac3f);
 }
 
 .status-pill.danger {
   background: rgba(240, 85, 90, 0.15);
-  color: #f0555a;
+  color: var(--dorian-danger, #f0555a);
 }
 
 .dash-legend {
