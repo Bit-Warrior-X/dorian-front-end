@@ -284,3 +284,19 @@ select:not([multiple]):not([size]) {
     animation-duration: 0.01ms !important;
   }
 }
+
+/* Links styled as buttons or chips never underline. */
+a.primary-btn,
+a.secondary-btn,
+a.ghost-btn,
+a.ord-chip,
+a.ord-cta-btn {
+  text-decoration: none;
+}
+
+a.primary-btn:hover,
+a.secondary-btn:hover,
+a.ghost-btn:hover,
+a.ord-chip:hover {
+  text-decoration: none;
+}
