@@ -680,7 +680,7 @@
           <span v-if="saving" class="dash-spinner dash-spinner--btn" />
           Place order · {{ money(quote.total) }}
         </button>
-        <button v-else type="button" class="primary-btn co-cart__cta co-cart__cta--next" :disabled="!form.purpose" @click="next">
+        <button v-else type="button" class="primary-btn co-cart__cta" :disabled="!form.purpose" @click="next">
           Continue →
         </button>
 
@@ -2262,6 +2262,10 @@ onMounted(async () => {
   font-style: normal;
   font-weight: 400;
   color: var(--app-text-muted);
+  /* Labels are uppercase; keep the "optional" marker quiet and lowercase. */
+  text-transform: none;
+  letter-spacing: 0;
+  margin-left: 4px;
 }
 
 .ord-input.invalid,
@@ -2690,10 +2694,10 @@ onMounted(async () => {
     display: none;
   }
 
-  /* The order summary sits right under the step buttons on phones; a second
-     Continue there just repeats the one above it. */
-  /* !important: the global button rules set display with !important. */
-  .co-cart__cta.co-cart__cta--next {
+  /* The order summary sits right under the step buttons on phones; its
+     Continue / Place order just repeats the one above it.
+     !important: the global button rules set display with !important. */
+  .co-cart .co-cart__cta {
     display: none !important;
   }
 }
