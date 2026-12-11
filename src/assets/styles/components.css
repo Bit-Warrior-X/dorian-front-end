@@ -1659,6 +1659,8 @@ button.danger-btn.confirm-action {
 /* Dialogs stay inside the viewport. Wide workspaces opt out and scroll inside. */
 .dialog-backdrop {
   overflow: auto;
+  /* Same soft blur as the newer dialogs, so every modal feels the same. */
+  backdrop-filter: blur(4px);
 }
 
 .dialog-card {
