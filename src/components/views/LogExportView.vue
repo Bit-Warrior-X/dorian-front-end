@@ -1089,6 +1089,9 @@ onUnmounted(() => {
 .log-export-view {
   max-width: 1680px;
   margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
 
 .export-toolbar {
@@ -1096,7 +1099,6 @@ onUnmounted(() => {
   flex-wrap: wrap;
   align-items: center;
   gap: 12px 18px;
-  margin: 0 0 12px;
 }
 
 .export-segment {
@@ -1134,7 +1136,6 @@ onUnmounted(() => {
 }
 
 .export-filterbar {
-  margin-bottom: 12px;
   align-items: flex-end;
 }
 

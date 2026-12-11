@@ -571,10 +571,6 @@ onMounted(async () => {
 </script>
 
 <style scoped>
-.l4-traffic-view .dash-tabbar {
-  margin-bottom: 14px;
-}
-
 .l4-traffic-view .analytics-tab-panel {
   display: flex;
   flex-direction: column;

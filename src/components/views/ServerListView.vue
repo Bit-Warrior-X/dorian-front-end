@@ -2196,7 +2196,7 @@ const nextPage = () => {
   --edges-radius: 8px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 16px;
   max-width: 1680px;
   margin: 0 auto;
   min-height: 100%;
