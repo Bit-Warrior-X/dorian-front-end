@@ -242,7 +242,7 @@
           </div>
           <p v-if="!visibleSeenIps.length" class="dash-empty">No attacking IPs in this range.</p>
           <div v-else class="table-wrap">
-            <table class="ip-table l4-top-table">
+            <table v-table-labels class="ip-table l4-top-table table-stack">
               <thead>
                 <tr>
                   <th class="col-rank">#</th>

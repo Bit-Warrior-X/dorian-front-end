@@ -149,7 +149,7 @@
               </div>
             </div>
             <div class="table-wrap">
-              <table class="ip-table">
+              <table v-table-labels class="ip-table table-stack table-stack--plain">
                 <thead>
                   <tr>
                     <th>IP</th>
@@ -241,7 +241,7 @@
           </div>
 
           <div class="table-wrap table-wrap--tall">
-            <table class="ip-table">
+            <table v-table-labels class="ip-table table-stack table-stack--plain">
               <thead>
                 <tr>
                   <th>When</th>
@@ -358,7 +358,7 @@
               <span class="dash-count-tag">{{ formatNumber(macScans.length) }}</span>
             </div>
             <div class="table-wrap">
-              <table class="ip-table">
+              <table v-table-labels class="ip-table table-stack table-stack--plain">
                 <thead>
                   <tr>
                     <th>When</th>

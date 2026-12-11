@@ -142,7 +142,7 @@
         </div>
 
         <div v-if="filteredFiles.length" class="log-table-wrap">
-          <table class="log-table">
+          <table v-table-labels class="log-table table-stack">
             <thead>
               <tr>
                 <th>Layer</th>
