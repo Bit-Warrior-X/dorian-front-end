@@ -15,7 +15,7 @@
   overflow: hidden;
 }
 
-/* Overlay for mobile */
+/* Overlay for the drawer sidebar (phones and tablets up to 1024px). */
 .overlay {
   position: fixed;
   top: 0;
@@ -27,7 +27,7 @@
   display: none;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 1024px) {
   .overlay {
     display: block;
   }
@@ -94,7 +94,7 @@
   opacity: 0;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 1024px) {
   .left-panel {
     position: fixed;
     height: 100vh;

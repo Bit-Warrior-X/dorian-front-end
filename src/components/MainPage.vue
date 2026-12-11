@@ -275,8 +275,10 @@ const auth = useAuth()
 const route = useRoute()
 const router = useRouter()
 
+// Up to 1024px the sidebar is a drawer over the page, so tablets get the full
+// width for tables; it starts closed and closes after navigating.
 const isMobileViewport = () =>
-  typeof window !== 'undefined' && window.matchMedia?.('(max-width: 768px)').matches
+  typeof window !== 'undefined' && window.matchMedia?.('(max-width: 1024px)').matches
 const isPanelOpen = ref(!isMobileViewport())
 const isDataAnalyticsOpen = ref(false)
 const isUsersOpen = ref(false)
