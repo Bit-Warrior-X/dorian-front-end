@@ -3152,8 +3152,19 @@ const nextPage = () => {
     grid-template-columns: 1fr;
   }
 
+  /* Phones: one compact row; only the current step shows its name. */
   .edge-wizard-steps {
-    grid-template-columns: 1fr;
+    grid-template-columns: auto auto auto;
+    justify-content: start;
+    gap: 6px;
+  }
+
+  .edge-wizard-step {
+    padding: 6px 9px;
+  }
+
+  .edge-wizard-step:not(.is-active) .edge-wizard-step__label {
+    display: none;
   }
 }
 
