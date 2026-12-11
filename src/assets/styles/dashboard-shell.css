@@ -60,6 +60,20 @@
   gap: 12px;
 }
 
+/* Inline panel links ("L7 detail", "How to use tokens"): accent text, no browser
+   blue. The page-header variant below turns them into small buttons. */
+.dash-panel-link {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--dorian-viper-400, var(--app-accent));
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.dash-panel-link:hover {
+  text-decoration: underline;
+}
+
 .dash-topbar__links .dash-panel-link {
   display: inline-flex;
   align-items: center;
