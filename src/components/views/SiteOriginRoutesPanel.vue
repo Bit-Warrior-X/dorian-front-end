@@ -93,7 +93,7 @@
           No origins yet. Add a backend first, then map it to listen ports below.
         </div>
         <div v-else class="oroutes__table-wrap">
-          <table class="oroutes__table" aria-label="Origin inventory">
+          <table v-table-labels class="oroutes__table table-stack" aria-label="Origin inventory">
             <thead>
               <tr>
                 <th>Status</th>
