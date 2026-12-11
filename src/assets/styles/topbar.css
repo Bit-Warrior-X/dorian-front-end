@@ -31,6 +31,11 @@
   outline: none;
 }
 
+/* Keyboard focus gets the shared ring, not just the hover border. */
+.app-topbar-search:focus-visible {
+  box-shadow: var(--app-focus-ring);
+}
+
 .app-topbar-search svg {
   width: 15px;
   height: 15px;
