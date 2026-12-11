@@ -589,8 +589,8 @@ onMounted(() => {
   }
 }
 
-/* Phones: each event is a card (time and result, actor, activity, target and source). */
-@media (max-width: 640px) {
+/* Phones and narrow tablets: each event is a card (time and result, actor, activity, target and source). */
+@media (max-width: 860px) {
   .audit-table,
   .audit-table tbody {
     display: block;

@@ -2194,6 +2194,11 @@ onBeforeUnmount(() => {
   }
 }
 
+/* Narrow tablets: let the table shrink to the card instead of scrolling. */
+@media (min-width: 641px) and (max-width: 900px), (min-width: 1025px) and (max-width: 1120px) {
+  .waf-table { min-width: 0; }
+}
+
 /* Phones: each rule set is a card (name and actions, then role, rule count
    and sites) instead of a table that only showed the name column. */
 @media (max-width: 640px) {
