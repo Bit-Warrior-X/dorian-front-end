@@ -265,7 +265,7 @@
             </div>
           </div>
           <div class="table-wrap">
-            <table class="ip-table">
+            <table v-table-labels class="ip-table table-stack">
               <thead>
                 <tr>
                   <th>#</th>
@@ -307,7 +307,7 @@
             </div>
           </div>
           <div class="table-wrap">
-            <table class="ip-table">
+            <table v-table-labels class="ip-table table-stack table-stack--plain">
               <thead>
                 <tr>
                   <th>URI</th>
