@@ -127,7 +127,7 @@
           </div>
         </div>
         <div class="analytics-table-wrap">
-          <table class="analytics-table">
+          <table v-table-labels class="analytics-table table-stack table-stack--plain">
             <thead>
               <tr>
                 <th>Type</th>
@@ -162,7 +162,7 @@
           </div>
         </div>
         <div class="analytics-table-wrap">
-          <table class="analytics-table">
+          <table v-table-labels class="analytics-table table-stack table-stack--plain">
             <thead>
               <tr>
                 <th>URL</th>
@@ -192,7 +192,7 @@
           </div>
         </div>
         <div class="analytics-table-wrap">
-          <table class="analytics-table">
+          <table v-table-labels class="analytics-table table-stack table-stack--plain">
             <thead>
               <tr>
                 <th>Site</th>

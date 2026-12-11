@@ -136,7 +136,7 @@ p50 / p95: edge response-time percentiles for that server.
           </div>
         </div>
         <div class="analytics-table-wrap">
-          <table class="analytics-table">
+          <table v-table-labels class="analytics-table table-stack table-stack--plain">
             <thead>
               <tr>
                 <th>Edge</th>
@@ -195,7 +195,7 @@ Use this to find which domains drag edge latency — a high p95 with a rising 5x
           </div>
         </div>
         <div class="analytics-table-wrap">
-          <table class="analytics-table">
+          <table v-table-labels class="analytics-table table-stack table-stack--plain">
             <thead>
               <tr>
                 <th>Site</th>
