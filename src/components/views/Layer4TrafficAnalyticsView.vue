@@ -441,6 +441,8 @@ const formatClock = (value) => {
   if (!value) return 'latest sample'
   const parsed = new Date(value)
   if (Number.isNaN(parsed.getTime())) return String(value)
+  // The API sends Go's zero time (year 1) when the range has no samples.
+  if (parsed.getFullYear() < 2000) return 'no samples in range'
   return parsed.toLocaleString(undefined, { hour12: false })
 }
 

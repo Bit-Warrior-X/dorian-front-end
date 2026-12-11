@@ -1105,6 +1105,8 @@ const formatDateTime = (value) => {
   if (!value) return '-'
   const parsed = new Date(value)
   if (Number.isNaN(parsed.getTime())) return value
+  // Go's zero time (year 1) means no sample in the range.
+  if (parsed.getFullYear() < 2000) return '-'
   return parsed.toLocaleString()
 }
 
