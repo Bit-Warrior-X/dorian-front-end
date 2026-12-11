@@ -6,6 +6,7 @@ import { initTheme } from '@/stores/theme'
 import { auth } from '@/stores/auth'
 import { logout } from '@/api/auth'
 import { initSessionIdle, isSessionIdleExpired } from '@/stores/sessionIdle'
+import { tableLabels } from '@/directives/tableLabels'
 
 initTheme()
 auth.hydrate()
@@ -29,4 +30,5 @@ if (auth.isAuthenticated.value && isSessionIdleExpired()) {
 }
 
 const app = createApp(App)
+app.directive('table-labels', tableLabels)
 app.use(router).mount('#app')
