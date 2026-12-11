@@ -134,7 +134,7 @@
           </thead>
           <tbody>
             <tr v-for="user in filteredUsers" :key="user.id">
-              <td>
+              <td class="team-cell-member">
                 <div class="acct-user-cell">
                   <span class="acct-avatar acct-avatar--sm" aria-hidden="true">{{ initialsFor(user) }}</span>
                   <span>
@@ -152,11 +152,11 @@
               <td>
                 <span class="acct-badge" :class="statusTone(user.status)"><i />{{ statusLabel(user) }}</span>
               </td>
-              <td>
+              <td class="team-cell-mfa">
                 <span v-if="user.mfaEnabled" class="acct-badge tone-signal">On</span>
                 <span v-else class="acct-badge" :class="policyAppliesTo(user) ? 'tone-danger' : ''">{{ policyAppliesTo(user) ? 'Required' : 'Off' }}</span>
               </td>
-              <td>
+              <td class="team-cell-edges" data-label="Edges">
                 <span v-if="user.role === 'Admin'" class="muted">All edges</span>
                 <span v-else-if="user.servers?.length" class="team-edges">
                   <span v-for="server in user.servers.slice(0, 2)" :key="server" class="team-edge">{{ server }}</span>
@@ -164,11 +164,11 @@
                 </span>
                 <span v-else class="muted">None assigned</span>
               </td>
-              <td class="nowrap">
+              <td class="nowrap team-cell-seen" data-label="Last sign-in">
                 <span v-if="user.lastSignInAt" :title="formatDateTime24(user.lastSignInAt)">{{ formatRelativeTime(user.lastSignInAt) }}</span>
                 <span v-else class="muted">Never</span>
               </td>
-              <td class="right">
+              <td class="right team-cell-actions">
                 <div class="team-actions">
                   <button class="acct-btn acct-btn--sm" type="button" @click="openEditDialog(user)">Edit</button>
                   <div class="team-menu">
@@ -879,6 +879,84 @@ onBeforeUnmount(() => {
 @media (max-width: 760px) {
   .team-kpis {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Phones: each member is a card instead of a table that scrolls sideways. */
+@media (max-width: 640px) {
+  .team-table-wrap {
+    overflow: visible;
+  }
+
+  .team-table-wrap .acct-table,
+  .team-table-wrap .acct-table tbody {
+    display: block;
+  }
+
+  .team-table-wrap .acct-table thead {
+    display: none;
+  }
+
+  .team-table-wrap .acct-table tbody tr {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 8px;
+    padding: 12px 4px;
+    border-bottom: 0.5px solid var(--app-border);
+  }
+
+  .team-table-wrap .acct-table td {
+    display: block;
+    padding: 0 !important;
+    border: none !important;
+    background: transparent !important;
+  }
+
+  .team-table-wrap .acct-table tbody tr:hover {
+    background: transparent;
+  }
+
+  .team-table-wrap .acct-table td.team-cell-member {
+    margin-bottom: 2px;
+  }
+
+  .team-table-wrap .acct-table td.team-cell-member {
+    flex: 1 1 100%;
+    padding-right: 92px;
+  }
+
+  .team-table-wrap .acct-table td.team-cell-edges,
+  .team-table-wrap .acct-table td.team-cell-seen {
+    flex: 1 1 100%;
+    font-size: 12px;
+  }
+
+  .team-table-wrap .acct-table td.team-cell-edges::before,
+  .team-table-wrap .acct-table td.team-cell-seen::before {
+    content: attr(data-label);
+    display: inline-block;
+    min-width: 88px;
+    color: var(--app-text-muted);
+  }
+
+  .team-table-wrap .acct-table td.team-cell-mfa {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .team-table-wrap .acct-table td.team-cell-mfa::before {
+    content: '2FA';
+    font-size: 11px;
+    color: var(--app-text-muted);
+  }
+
+  .team-table-wrap .acct-table td.team-cell-actions {
+    position: absolute;
+    top: 12px;
+    right: 4px;
   }
 }
 </style>
