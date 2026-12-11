@@ -88,7 +88,7 @@
               <h3>Services <span class="dash-count-tag">{{ orderLicenses.length }}</span></h3>
             </div>
             <div class="ord-table-wrap">
-              <table class="ord-table">
+              <table v-table-labels class="ord-table table-stack table-stack--plain">
                 <thead>
                   <tr>
                     <th>Protected</th>
@@ -131,7 +131,7 @@
           <section v-if="order.details?.edges?.length" class="dash-panel">
             <div class="dash-panel-head"><h3>Edges <span class="dash-count-tag">{{ order.details.edges.length }}</span></h3></div>
             <div class="ord-table-wrap">
-              <table class="ord-table">
+              <table v-table-labels class="ord-table table-stack table-stack--plain">
                 <thead><tr><th>Edge</th><th>Type</th><th>Layers</th><th>Access</th><th>Result</th></tr></thead>
                 <tbody>
                   <tr v-for="(edge, index) in order.details.edges" :key="index">
@@ -188,7 +188,7 @@
           <section v-if="order.details?.sites?.length" class="dash-panel">
             <div class="dash-panel-head"><h3>Sites <span class="dash-count-tag">{{ order.details.sites.length }}</span></h3></div>
             <div class="ord-table-wrap">
-              <table class="ord-table">
+              <table v-table-labels class="ord-table table-stack table-stack--plain">
                 <thead><tr><th>Site</th><th>Type</th><th>Origins</th><th>Served by</th><th>Result</th></tr></thead>
                 <tbody>
                   <tr v-for="(site, index) in order.details.sites" :key="index">

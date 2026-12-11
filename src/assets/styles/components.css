@@ -1736,6 +1736,46 @@ button.danger-btn.confirm-action {
     content: none;
   }
 
+  /* --plain: no index column. The first cell is the card title; every other
+     cell (including the last) is a labelled line. */
+  table.table-stack--plain td:first-child {
+    grid-column: 1 / -1;
+    color: var(--app-heading);
+    font-weight: 600;
+    font-size: 13px;
+  }
+
+  table.table-stack--plain td:nth-child(2),
+  table.table-stack--plain td:last-child {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    justify-content: flex-start;
+    font-weight: 400;
+    font-size: 12.5px;
+  }
+
+  table.table-stack--plain td:nth-child(2)::before,
+  table.table-stack--plain td:last-child::before {
+    content: attr(data-label);
+  }
+
+  /* Long unbroken values (IP:port, URLs) wrap instead of running under the actions. */
+  table.table-stack td,
+  table.table-stack td :is(code, .mono, .num) {
+    overflow-wrap: anywhere;
+    white-space: normal !important;
+  }
+
+  table.table-stack--plain tbody tr {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  /* Columns without a header (actions) get no label gutter. */
+  table.table-stack td[data-label=""]::before {
+    content: none;
+  }
+
   /* Loading / empty rows: one centred message. */
   table.table-stack td[colspan] {
     grid-column: 1 / -1;
