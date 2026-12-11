@@ -103,7 +103,7 @@
               class="waf-row"
               @click="openRuleDialog(rule)"
             >
-              <td>
+              <td class="wr-c-name">
                 <div class="waf-name">
                   <span class="waf-name__tile" :class="{ 'waf-name__tile--predefined': isPredefinedRule(rule) }" aria-hidden="true">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 3v5.5c0 4.4-3.2 8.3-7.5 9.5-4.3-1.2-7.5-5.1-7.5-9.5V6L12 3z" /><path d="M9 12l2 2 4-4" /></svg>
@@ -116,13 +116,13 @@
                   </span>
                 </div>
               </td>
-              <td>
+              <td class="wr-c-role">
                 <span class="role-pill" :class="rolePillClass(rule.role)">{{ formatRole(rule.role) }}</span>
               </td>
-              <td>
+              <td class="wr-c-rules" data-label="Rules">
                 <span class="waf-stat num" :class="{ 'is-zero': !Number(rule.ruleCount) }">{{ rule.ruleCount ?? 0 }}</span>
               </td>
-              <td>
+              <td class="wr-c-sites">
                 <span class="waf-sites" :class="{ 'is-hot': Number(rule.siteCount) > 0 }">
                   <span class="num">{{ rule.siteCount ?? 0 }}</span>
                   {{ Number(rule.siteCount) === 1 ? 'site' : 'sites' }}
@@ -2177,5 +2177,49 @@ onBeforeUnmount(() => {
   .workspace-name label {
     display: none;
   }
+}
+
+/* Phones: each rule set is a card (name and actions, then role, rule count
+   and sites) instead of a table that only showed the name column. */
+@media (max-width: 640px) {
+  .waf-table,
+  .waf-table tbody {
+    display: block;
+    min-width: 0;
+  }
+
+  .waf-table thead {
+    display: none;
+  }
+
+  .waf-table tr.waf-row {
+    display: grid;
+    grid-template-columns: auto auto minmax(0, 1fr);
+    grid-template-areas:
+      "name name name"
+      "role rules sites"
+      "actions actions actions";
+    gap: 6px 10px;
+    align-items: center;
+    padding: 12px 14px;
+    border-bottom: 0.5px solid var(--app-border);
+  }
+
+  .waf-table tr.waf-row td {
+    display: block;
+    padding: 0 !important;
+    border: none !important;
+    min-width: 0;
+  }
+
+  .waf-table .wr-c-name { grid-area: name; }
+  .waf-table .wr-c-role { grid-area: role; }
+  .waf-table .wr-c-rules { grid-area: rules; font-size: 12px; color: var(--app-text-muted); }
+  .waf-table .wr-c-rules::before { content: attr(data-label) " "; }
+  .waf-table .wr-c-sites { grid-area: sites; font-size: 12px; }
+  .waf-table .waf-col-actions { grid-area: actions; }
+  .waf-table .waf-col-actions { width: auto !important; padding-top: 2px !important; }
+  .waf-table .waf-col-actions .waf-actions { justify-content: flex-start; }
+  .waf-table .wr-c-sites { white-space: nowrap; }
 }
 </style>

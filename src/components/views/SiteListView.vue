@@ -143,7 +143,7 @@
               <td>
                 <span class="sites-waf" :class="{ 'sites-waf--none': !site.wafName }" :title="site.wafName || 'No WAF rule'">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.4-3.2 8.3-7.5 9.5-4.3-1.2-7.5-5.1-7.5-9.5V6L12 3z" /></svg>
-                  {{ displayRuleSetName(site.wafName) || 'No WAF' }}
+                  <span class="sites-waf__name">{{ displayRuleSetName(site.wafName) || 'No WAF' }}</span>
                 </span>
               </td>
               <td>
@@ -1949,11 +1949,17 @@ onBeforeUnmount(() => {
 .sites-cert-badge--expired,
 .sites-cert-badge--failed { --tone: var(--dorian-danger, #e15241); }
 
+.sites-waf__name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 .sites-waf {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  max-width: 200px;
+  max-width: 280px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -2559,25 +2565,72 @@ onBeforeUnmount(() => {
   }
 }
 
-/* Phones: keep Domain, Live and Actions; the rest is one tap away in Configure site. */
+/* Phones: each site becomes a card — domain, live and menu on top; protection,
+   certificate and edges underneath. Egress and cache hit stay on wider screens. */
 @media (max-width: 640px) {
-  .sites-table {
+  .sites-table,
+  .sites-table tbody {
+    display: block;
     min-width: 0;
   }
 
-  .sites-table th:nth-child(n + 3):nth-child(-n + 7),
-  .sites-table td:nth-child(n + 3):nth-child(-n + 7) {
+  .sites-table thead {
     display: none;
   }
-  .sites-table th,
-  .sites-table td {
-    padding: 12px 10px;
+
+  .sites-table tr.sites-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--app-border);
   }
 
-  /* Domain takes the remaining width and truncates. */
-  .sites-table td:first-child {
-    width: 100%;
-    max-width: 0;
+  .sites-table tr.sites-row td {
+    display: block;
+    padding: 0 !important;
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    min-width: 0;
+  }
+
+  /* Status accent moves from the first cell to the card edge. */
+  .sites-table tr.sites-row--cert-danger { box-shadow: inset 2px 0 0 var(--dorian-danger, #e15241); }
+  .sites-table tr.sites-row--cert-warn { box-shadow: inset 2px 0 0 var(--dorian-warn, #e0a83f); }
+  .sites-table tr.sites-row:hover { background: var(--app-surface-muted); }
+
+  /* Line 1: domain + menu. Line 2: live, certificate, edges. Line 3: protection. */
+  .sites-table tr.sites-row td:nth-child(1) { order: 1; flex: 1 1 0; }
+  .sites-table tr.sites-row td:nth-child(8) { order: 2; width: auto; }
+  .sites-table tr.sites-row td:nth-child(2) { order: 4; }
+  .sites-table tr.sites-row td:nth-child(4) { order: 5; }
+  .sites-table tr.sites-row td:nth-child(7) { order: 6; }
+  .sites-table tr.sites-row td:nth-child(3) { order: 7; flex-basis: 100%; }
+  .sites-table tr.sites-row td:nth-child(5),
+  .sites-table tr.sites-row td:nth-child(6) { display: none; }
+  .sites-table tr.sites-row::after { content: ""; order: 3; flex-basis: 100%; height: 0; }
+
+  .sites-table tr:not(.sites-row) {
+    display: block;
+  }
+
+  .sites-table tr:not(.sites-row) td {
+    display: block;
+  }
+
+  .sites-waf {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .sites-cert {
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;
   }
 
   .sites-domain__copy {
