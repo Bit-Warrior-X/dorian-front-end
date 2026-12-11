@@ -130,7 +130,7 @@
   /* Applied by cfg / dash panels for a light top sheen */
   --app-card-highlight: linear-gradient(180deg, rgba(255, 255, 255, 0.022) 0%, rgba(255, 255, 255, 0) 120px);
   --app-focus-ring: 0 0 0 3px rgba(63, 189, 133, 0.28);
-  --app-label: #7f8c84;
+  --app-label: #899690;
   --app-overlay: rgba(0, 0, 0, 0.85);
   --app-accent: var(--dorian-viper-400);
   --app-accent-hover: var(--dorian-viper-500);

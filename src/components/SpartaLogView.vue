@@ -72,18 +72,20 @@ watch(parsed, async () => {
   color: #e7f0ea;
 }
 
+/* Fixed colours: the log is a dark terminal in both themes, so theme
+   tokens (deeper in light mode) would lose contrast here. */
 .sparta-time {
   margin-right: 8px;
-  color: var(--dorian-viper-400, #3fbd85);
+  color: #3fbd85;
 }
 
 .sparta-line.event .sparta-body {
-  color: var(--dorian-viper-400, #3fbd85);
+  color: #3fbd85;
 }
 
 .sparta-wait,
 .sparta-log__error {
-  color: var(--app-text-muted, #8f9a95);
+  color: #8f9a95;
 }
 
 .sparta-wait,
