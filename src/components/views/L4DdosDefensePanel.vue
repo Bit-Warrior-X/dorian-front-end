@@ -2700,4 +2700,42 @@ watch(
     justify-content: flex-end;
   }
 }
+
+/* Phones: service toggles (HTTP/3, DNS, GRE tunnels) read as full-width
+   "label … Yes/No" rows like the other switches, not centred boxes. */
+@media (max-width: 640px) {
+  .l4-panel .l4-field.l4-inline-toggle {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    max-width: none;
+  }
+
+  .l4-panel .l4-inline-toggle h5 {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  /* Attack-limit cards had a 320px minimum and ran past the screen edge. */
+  .l4-config-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Short numeric fields two-up, like on desktop. */
+  .l4-panel .l4-form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 12px;
+  }
+
+  /* Two-up labels may wrap instead of running into the next column. */
+  .l4-panel .l4-field label {
+    white-space: normal;
+    min-width: 0;
+  }
+
+  .l4-panel .l4-form-grid > .l4-inline-toggle,
+  .l4-panel .l4-form-grid > .l4-field--wide {
+    grid-column: 1 / -1;
+  }
+}
 </style>
