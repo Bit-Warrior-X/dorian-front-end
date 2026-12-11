@@ -733,7 +733,35 @@ watch(
 @keyframes lpp-spin { to { transform: rotate(360deg); } }
 
 @media (max-width: 720px) {
-  .lpp__stats { grid-template-columns: 1fr; }
+  .lpp__stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .lpp__stat { padding: 10px 12px; }
   .lpp-dialog__quick { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Phones: each port is a card — port, protocol, status and remove on one line,
+   the description underneath. Remove stays visible on touch screens. */
+@media (max-width: 640px) {
+  .lpp__table,
+  .lpp__table tbody { display: block; min-width: 0; }
+  .lpp__table thead { display: none; }
+  .lpp__table tbody tr {
+    display: grid;
+    grid-template-columns: auto auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      "port proto status action"
+      "desc desc desc desc";
+    align-items: center;
+    gap: 6px 10px;
+    padding: 10px 14px;
+    border-bottom: 0.5px solid var(--app-border);
+  }
+  .lpp__table tbody tr:last-child { border-bottom: 0; }
+  .lpp__table td { display: block; padding: 0 !important; border: 0 !important; background: transparent !important; min-width: 0; }
+  .lpp__table td:nth-child(1) { grid-area: port; }
+  .lpp__table td:nth-child(2) { grid-area: proto; }
+  .lpp__table td:nth-child(3) { grid-area: status; }
+  .lpp__table td:nth-child(4) { grid-area: desc; font-size: 12px; color: var(--app-text-muted); }
+  .lpp__table td:nth-child(5) { grid-area: action; width: auto; }
+  .lpp__remove { opacity: 1; }
 }
 </style>
