@@ -16,7 +16,7 @@
     </button>
     <AlarmBell />
     <ThemeToggleButton variant="icon-btn" />
-    <div class="app-topbar-user">
+    <div ref="userRef" class="app-topbar-user">
       <button
         class="app-topbar-avatar"
         type="button"
@@ -26,7 +26,7 @@
       >
         {{ userInitials }}
       </button>
-      <div v-if="isUserMenuOpen" class="app-topbar-menu">
+      <div v-if="isUserMenuOpen" class="app-topbar-menu" :style="userMenuStyle">
         <div class="app-topbar-menu-head">
           <span class="app-topbar-menu-name">{{ displayName }}</span>
           <span v-if="userEmail && userEmail !== displayName" class="app-topbar-menu-email">{{ userEmail }}</span>
@@ -50,6 +50,7 @@
 </template>
 
 <script setup>
+import { phonePopoverStyle } from '@/utils/phonePopover'
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { logout } from '@/api/auth'
@@ -64,6 +65,7 @@ const rootRef = ref(null)
 const palette = useCommandPalette()
 const shortcut = paletteShortcutLabel()
 const isUserMenuOpen = ref(false)
+const userRef = ref(null)
 
 const displayName = computed(() => auth.state.user?.name || auth.state.user?.email || 'User')
 const userEmail = computed(() => String(auth.state.user?.email || ''))
@@ -76,8 +78,11 @@ const userInitials = computed(() => {
   return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase()
 })
 
+const userMenuStyle = ref({})
+
 const toggleUserMenu = () => {
   isUserMenuOpen.value = !isUserMenuOpen.value
+  if (isUserMenuOpen.value) userMenuStyle.value = phonePopoverStyle(userRef.value)
 }
 
 const closeUserMenu = () => {

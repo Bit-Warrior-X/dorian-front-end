@@ -18,7 +18,7 @@
       </span>
     </button>
 
-    <div v-if="isOpen" class="alarm-bell__panel" role="dialog" aria-label="Alarms">
+    <div v-if="isOpen" class="alarm-bell__panel" :style="panelStyle" role="dialog" aria-label="Alarms">
       <div class="alarm-bell__head">
         <div>
           <h3>Alarms</h3>
@@ -102,6 +102,7 @@
 </template>
 
 <script setup>
+import { phonePopoverStyle } from '@/utils/phonePopover'
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { openAttackConsole } from '@/stores/attackAlert'
@@ -153,9 +154,14 @@ const formatWhen = (value) => {
   return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false })
 }
 
+const panelStyle = ref({})
+
 const toggle = () => {
   isOpen.value = !isOpen.value
-  if (isOpen.value) void alarms.load()
+  if (isOpen.value) {
+    panelStyle.value = phonePopoverStyle(rootRef.value)
+    void alarms.load()
+  }
 }
 
 const close = () => {
