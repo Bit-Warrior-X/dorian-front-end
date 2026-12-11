@@ -29,12 +29,20 @@
       <div v-if="isUserMenuOpen" class="app-topbar-menu">
         <div class="app-topbar-menu-head">
           <span class="app-topbar-menu-name">{{ displayName }}</span>
+          <span v-if="userEmail && userEmail !== displayName" class="app-topbar-menu-email">{{ userEmail }}</span>
         </div>
-        <button class="app-topbar-menu-item" type="button" @click="handleChangePassword">
-          Change Password
+        <button class="app-topbar-menu-item" type="button" @click="goTo({ name: 'users-information' })">
+          Profile
         </button>
+        <button class="app-topbar-menu-item" type="button" @click="goTo({ name: 'users-webhooks' })">
+          Webhooks
+        </button>
+        <button class="app-topbar-menu-item" type="button" @click="handleChangePassword">
+          Change password
+        </button>
+        <div class="app-topbar-menu-sep" role="separator"></div>
         <button class="app-topbar-menu-item app-topbar-menu-item--danger" type="button" @click="handleLogout">
-          Log out
+          Sign out
         </button>
       </div>
     </div>
@@ -58,6 +66,7 @@ const shortcut = paletteShortcutLabel()
 const isUserMenuOpen = ref(false)
 
 const displayName = computed(() => auth.state.user?.name || auth.state.user?.email || 'User')
+const userEmail = computed(() => String(auth.state.user?.email || ''))
 const userInitials = computed(() => {
   const name = displayName.value.trim()
   if (!name) return 'U'
@@ -80,6 +89,11 @@ const handleLogout = async () => {
   await logout('manual')
   auth.clearSession()
   await router.replace('/login')
+}
+
+const goTo = async (to) => {
+  closeUserMenu()
+  await router.push(to)
 }
 
 const handleChangePassword = async () => {

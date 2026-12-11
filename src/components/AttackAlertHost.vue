@@ -16,6 +16,7 @@
 </template>
 
 <script setup>
+import { l4AttackLabel } from '@/utils/l4AttackType'
 import { computed, defineAsyncComponent, onBeforeUnmount, onMounted } from 'vue'
 import { fetchSecurityEvents } from '@/api/dashboard'
 import {
@@ -44,11 +45,11 @@ const headline = computed(() => {
 
 const detail = computed(() => {
   const isL7 = layerLabel.value === 'L7'
-  const title = prompt.value?.title || (isL7 ? 'L7 attack' : 'L4 DDOS')
+  const title = friendlyTitle(prompt.value?.title, isL7 ? 'L7' : 'L4')
   const count = Number(prompt.value?.ipCount || 0)
   const sources = isL7
-    ? (count > 0 ? `${count} unique IP${count === 1 ? '' : 's'}` : 'unique IPs observed')
-    : (count > 0 ? `${count} source${count === 1 ? '' : 's'} blocked` : 'sources are being blocked')
+    ? (count > 0 ? `${count.toLocaleString()} unique IP${count === 1 ? '' : 's'}` : 'Unique IPs observed')
+    : (count > 0 ? `${count.toLocaleString()} source${count === 1 ? '' : 's'} blocked` : 'Sources are being blocked')
   const hint = isL7
     ? 'Open the attack view for blocked vs passed requests, vectors, and top clients.'
     : 'Open the attack view for NIC traffic, the L4 firewall log, and the addresses currently blocked.'
@@ -68,14 +69,25 @@ const isAttackPeriod = (period) => {
   return Boolean(period.reqId)
 }
 
+/** Raw L4 event names (EVENT_IP_FRAG_MIDDLE_BLOCK + ICMP flood) in plain words. */
+const friendlyTitle = (raw, layer) => {
+  const text = String(raw || '').trim()
+  if (!text) return layer === 'L7' ? 'L7 attack' : 'L4 attack'
+  if (layer === 'L7') return text
+  const parts = [...new Set(text.split(/\s*[+|,]\s*/).filter(Boolean).map((part) => l4AttackLabel(part)))]
+  return parts.join(' + ')
+}
+
 const sourceLabel = (period) => {
-  const count = Number(period?.activeIpCount ?? period?.ipCount ?? 0)
+  const ended = period?.status !== 'ongoing'
+  // Once an attack ends nothing is active; report how many sources it had.
+  const count = Number((ended ? period?.ipCount : period?.activeIpCount ?? period?.ipCount) ?? 0)
   if (String(period?.layer || '').toUpperCase() === 'L7') {
-    if (count > 0) return `${count} unique IP${count === 1 ? '' : 's'}`
-    return 'unique IPs observed'
+    if (count > 0) return `${count.toLocaleString()} unique IP${count === 1 ? '' : 's'}`
+    return 'Unique IPs observed'
   }
-  if (count > 0) return `${count} source${count === 1 ? '' : 's'} blocked`
-  return 'sources are being blocked'
+  if (count > 0) return `${count.toLocaleString()} source${count === 1 ? '' : 's'} blocked`
+  return ended ? 'Mitigated' : 'Sources are being blocked'
 }
 
 const queueAttackAlarm = (period, { read = false } = {}) => {
@@ -89,7 +101,7 @@ const queueAttackAlarm = (period, { read = false } = {}) => {
     kind: 'attack',
     severity: ongoing ? 'critical' : 'warning',
     title: ongoing ? `${layer} attack on ${edge}` : `${layer} attack ended on ${edge}`,
-    body: `${period.title || `${layer} attack`}. ${sourceLabel(period)}.`,
+    body: `${friendlyTitle(period.title, layer)}. ${sourceLabel(period)}.`,
     status: ongoing ? 'ongoing' : 'ended',
     at: period.endedAt || period.createdAt || period.startedAt || new Date().toISOString(),
     reqId,
