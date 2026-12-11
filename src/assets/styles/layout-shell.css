@@ -580,6 +580,25 @@
   scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
 }
 
+/* Tablets (sidebar is a drawer): a corner menu button beside the page title,
+   instead of a tab floating over the content's left edge. */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .floating-toggle-btn {
+    top: 18px;
+    left: 14px;
+    transform: none;
+    width: 38px;
+    height: 38px;
+    border-left: 0.5px solid var(--app-border);
+    border-radius: 10px;
+  }
+
+  /* Each view renders its own header first; clear the button beside its title. */
+  .floating-toggle-btn ~ .view-content > * > header:first-child {
+    padding-left: 34px;
+  }
+}
+
 /* Responsive Design */
 @media (max-width: 768px) {
   .left-panel {
