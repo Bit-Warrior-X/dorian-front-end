@@ -124,21 +124,21 @@
       <div class="dash-panel-head"><h3>Price list</h3></div>
       <p class="ord-muted ov-hint">Prices apply to new quotes. Submitted orders keep the price they were invoiced at.</p>
       <div class="ord-table-wrap">
-        <table class="ord-table">
+        <table class="ord-table ov-prices">
           <thead><tr><th>Item</th><th>Code</th><th class="num">Monthly</th><th class="num">Annual</th><th /></tr></thead>
           <tbody>
             <tr v-for="item in catalog" :key="item.code">
-              <td>
+              <td class="pr-c-item">
                 <span class="ord-strong">{{ item.title }}</span>
                 <span class="ord-sub">{{ item.tagline }}{{ item.oneTime ? ' · one-time' : '' }}</span>
               </td>
-              <td class="muted">{{ item.code }}</td>
-              <td class="num"><input v-model.number="item.draftMonthly" type="number" min="0" step="0.01" class="ord-input ord-input--sm ov-price" /></td>
-              <td class="num">
+              <td class="muted pr-c-code">{{ item.code }}</td>
+              <td class="num pr-c-monthly" data-label="Monthly"><input v-model.number="item.draftMonthly" type="number" min="0" step="0.01" class="ord-input ord-input--sm ov-price" /></td>
+              <td class="num pr-c-annual" data-label="Annual">
                 <input v-if="!item.oneTime" v-model.number="item.draftAnnual" type="number" min="0" step="0.01" class="ord-input ord-input--sm ov-price" />
                 <span v-else class="ord-muted">—</span>
               </td>
-              <td class="num">
+              <td class="num pr-c-save">
                 <button type="button" class="secondary-btn" :disabled="!priceDirty(item) || !priceValid(item) || item.saving" @click="savePrice(item)">Save</button>
               </td>
             </tr>
@@ -154,7 +154,7 @@
         Platform edges are Dorian-owned and serve “platform edge” sites for customers. Customers never see them in their edge list.
       </p>
       <div class="ord-table-wrap">
-        <table class="ord-table">
+        <table class="ord-table ov-platform">
           <thead><tr><th>Edge</th><th>IP</th><th>Ownership</th></tr></thead>
           <tbody>
             <tr v-for="server in serverKinds" :key="server.id">
@@ -486,5 +486,90 @@ onMounted(async () => {
   .ov-orders .ov-c-contents { grid-area: contents; font-size: 12px; }
   .ov-orders .ov-c-customer { grid-area: customer; font-size: 12px; }
   .ov-orders .ov-c-updated { grid-area: updated; justify-self: end; font-size: 11.5px; }
+}
+
+/* Phones: prices and platform edges become cards with full-width controls. */
+@media (max-width: 640px) {
+  .ov-prices,
+  .ov-prices tbody,
+  .ov-platform,
+  .ov-platform tbody {
+    display: block;
+    min-width: 0;
+  }
+
+  .ov-prices thead,
+  .ov-platform thead {
+    display: none;
+  }
+
+  .ov-prices tr,
+  .ov-platform tr {
+    display: grid;
+    gap: 8px 10px;
+    align-items: center;
+    padding: 12px 2px;
+    border-bottom: 0.5px solid var(--app-border);
+  }
+
+  .ov-prices tr:last-child,
+  .ov-platform tr:last-child {
+    border-bottom: 0;
+  }
+
+  .ov-prices td,
+  .ov-platform td {
+    display: block;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    min-width: 0;
+    text-align: left !important;
+  }
+
+  .ov-prices tr {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 72px;
+    grid-template-areas:
+      "item item item"
+      "code code code"
+      "monthly annual save";
+    align-items: end;
+    row-gap: 4px;
+  }
+
+  .pr-c-item { grid-area: item; }
+  .pr-c-code { grid-area: code; font-size: 11px; margin-bottom: 4px; }
+  .pr-c-save .secondary-btn { width: 100%; }
+  .pr-c-monthly { grid-area: monthly; }
+  .pr-c-annual { grid-area: annual; }
+  .pr-c-save { grid-area: save; }
+
+  .pr-c-monthly::before,
+  .pr-c-annual::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 4px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--app-text-muted);
+  }
+
+  .pr-c-monthly .ov-price,
+  .pr-c-annual .ov-price {
+    width: 100%;
+  }
+
+  .ov-platform tr {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "edge own"
+      "ip own";
+  }
+
+  .ov-platform td:nth-child(1) { grid-area: edge; }
+  .ov-platform td:nth-child(2) { grid-area: ip; font-size: 12px; }
+  .ov-platform td:nth-child(3) { grid-area: own; }
 }
 </style>

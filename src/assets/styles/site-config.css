@@ -164,7 +164,8 @@
 }
 
 @media (max-width: 900px) {
-  [data-theme] .site-cfg .cfg-subpanel__body { grid-template-columns: 1fr; }
+  /* Stacked: rows hug their content instead of sharing the 360px minimum. */
+  [data-theme] .site-cfg .cfg-subpanel__body { grid-template-columns: 1fr; align-content: start; }
   [data-theme] .site-cfg .cfg-subnav { position: static; flex-direction: row; flex-wrap: wrap; }
   [data-theme] .site-cfg .cfg-subnav__group { flex: 1 1 100%; flex-direction: row; flex-wrap: wrap; }
   [data-theme] .site-cfg .cfg-subnav__group-label { flex: 1 1 100%; }

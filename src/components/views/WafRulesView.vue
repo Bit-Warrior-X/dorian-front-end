@@ -2161,8 +2161,23 @@ onBeforeUnmount(() => {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  /* Keep the close button on the title row; long names truncate instead. */
   .dialog-header {
-    flex-wrap: wrap;
+    padding: 12px 14px;
+  }
+
+  .dialog-head {
+    flex: 1 1 auto;
+  }
+
+  .dialog-head__copy {
+    flex: 1 1 auto;
+  }
+
+  .dialog-head .dialog-title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .dialog-head__meta,
