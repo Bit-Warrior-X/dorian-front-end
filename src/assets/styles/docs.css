@@ -514,3 +514,33 @@
     display: none;
   }
 }
+
+/* Phones: title and its panel link share the first row; the lead spans the
+   full width below instead of being squeezed beside the link. */
+@media (max-width: 640px) {
+  .docs-article__head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0 12px;
+    align-items: baseline;
+  }
+
+  .docs-article__head > div {
+    display: contents;
+  }
+
+  .docs-article__head .docs-article__title {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .docs-article__head .docs-article__lead {
+    grid-column: 1 / -1;
+  }
+
+  .docs-article__head > .docs-panel-link {
+    grid-column: 2;
+    grid-row: 1;
+    white-space: nowrap;
+  }
+}
