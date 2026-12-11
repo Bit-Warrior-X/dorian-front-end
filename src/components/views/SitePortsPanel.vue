@@ -23,7 +23,7 @@
     </div>
 
     <p v-if="!siteId" class="helper-text">Select a site to configure ports.</p>
-    <p v-else-if="loading" class="helper-text">Loading port selections...</p>
+    <p v-else-if="loading" class="helper-text">Loading port selections…</p>
     <p v-else-if="loadError" class="helper-text error-text">{{ loadError }}</p>
     <div v-else-if="!servers.length" class="empty-card">
       <h5>No edges assigned</h5>
