@@ -98,7 +98,7 @@
             </div>
           </div>
           <div class="lic-section-head__meta">
-            <span v-if="group.attention" class="lic-chip tone-warn active">{{ group.attention }} attention</span>
+            <span v-if="group.attention" class="lic-chip lic-chip--nowrap tone-warn active">{{ group.attention }} attention</span>
             <span class="dash-count-tag">{{ group.rows.length }}</span>
           </div>
         </header>
@@ -161,7 +161,7 @@
                     :aria-label="`Select ${license.targetName}`"
                   />
                 </td>
-                <td>
+                <td class="lic-c-target">
                   <div class="lic-target">
                     <span class="lic-target__text">
                       <router-link :to="targetRoute(license)" class="lic-target__name" @click.stop>{{ targetLabel(license) }}</router-link>
@@ -170,10 +170,10 @@
                   </div>
                 </td>
                 <td v-if="isAdmin" class="lic-customer-cell">{{ license.userName || `User #${license.userId}` }}</td>
-                <td>
+                <td class="lic-c-plan">
                   <span class="lic-plan">{{ LICENSE_KIND_LABEL[license.kind] || license.kind }}</span>
                 </td>
-                <td>
+                <td class="lic-c-status">
                   <span class="ord-chip" :class="`tone-${statusMeta(license).tone}`">{{ statusMeta(license).label }}</span>
                   <router-link
                     v-if="license.renewalOrderId"
@@ -183,7 +183,7 @@
                   >Renewal #{{ license.renewalOrderId }} awaiting payment</router-link>
                   <span v-else-if="license.cancelAtPeriodEnd && license.status !== 'cancelled'" class="ord-sub lic-tone-warn">Won't renew</span>
                 </td>
-                <td>
+                <td class="lic-c-period">
                   <div class="lic-period">
                     <span class="lic-period__dates">
                       {{ formatDate(license.currentPeriodEnd) }}
@@ -194,7 +194,7 @@
                     </span>
                   </div>
                 </td>
-                <td class="num">
+                <td class="num lic-c-price">
                   <template v-if="renewalPrice(license)">
                     <span class="lic-price">{{ money(renewalPrice(license)) }}</span>
                     <span class="ord-sub">{{ license.period === 'month' ? 'per month' : 'per year' }}</span>
@@ -1241,5 +1241,56 @@ onBeforeUnmount(() => {
 
 .lic-table tbody tr {
   cursor: pointer;
+}
+
+/* Phones: each service row becomes a compact card so status, period, price
+   and Renew stay visible instead of scrolling off to the right. */
+@media (max-width: 640px) {
+  .lic-table,
+  .lic-table tbody {
+    display: block;
+    min-width: 0 !important;
+  }
+
+  .lic-table thead {
+    display: none;
+  }
+
+  .lic-table tbody tr {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      "check target status"
+      "check plan price"
+      "check period period"
+      "check customer actions";
+    gap: 4px 10px;
+    align-items: center;
+    padding: 12px 4px;
+    border-bottom: 0.5px solid var(--app-border);
+  }
+
+  .lic-table td {
+    display: block;
+    padding: 0 !important;
+    border: none !important;
+    background: transparent !important;
+    min-width: 0;
+    width: auto !important;
+  }
+
+  .lic-table td.lic-check-col { grid-area: check; align-self: start; padding-top: 2px !important; }
+  .lic-table td.lic-c-target { grid-area: target; }
+  .lic-table td.lic-c-status { grid-area: status; justify-self: end; text-align: right; }
+  .lic-table td.lic-c-plan { grid-area: plan; font-size: 12px; }
+  .lic-table td.lic-c-price { grid-area: price; justify-self: end; }
+  .lic-table td.lic-c-period { grid-area: period; }
+  .lic-table td.lic-customer-cell { grid-area: customer; font-size: 12px; color: var(--app-text-muted); }
+  .lic-table td.lic-actions-col { grid-area: actions; justify-self: end; }
+}
+
+.lic-chip--nowrap {
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 </style>
