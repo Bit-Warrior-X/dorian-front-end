@@ -3166,8 +3166,10 @@ const nextPage = () => {
   .new-server-step-basic {
     grid-template-columns: 1fr;
   }
+}
 
-  /* Phones: one compact row; only the current step shows its name. */
+/* Phones: one compact row; only the current step shows its name. */
+@media (max-width: 640px) {
   .edge-wizard-steps {
     grid-template-columns: auto auto auto;
     justify-content: start;
