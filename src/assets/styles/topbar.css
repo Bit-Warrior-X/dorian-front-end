@@ -219,7 +219,8 @@
   height: 16px;
   padding: 0 4px;
   border-radius: 999px;
-  background: var(--dorian-danger, #e15241);
+  /* Fixed deep red so the white count reads at AA in both themes. */
+  background: #c8372a;
   color: #fff;
   font-size: 9.5px;
   font-weight: 700;
@@ -414,7 +415,7 @@
 }
 
 .alarm-bell__layer--edge {
-  color: #b08cf0;
+  color: var(--dorian-l7, #b08cf0);
   background: color-mix(in srgb, #b08cf0 16%, transparent);
 }
 

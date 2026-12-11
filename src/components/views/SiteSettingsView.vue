@@ -1402,7 +1402,7 @@ onBeforeUnmount(() => {
 }
 
 .cfg-detail__value--error {
-  color: #e15241;
+  color: var(--dorian-danger, #e15241);
 }
 
 .cfg-muted {
@@ -1600,7 +1600,7 @@ onBeforeUnmount(() => {
 }
 
 .role-pill--predefined {
-  color: #5b9df0;
+  color: var(--dorian-l4, #5b9df0);
   background: rgba(91, 157, 240, 0.14);
   border: 1px solid rgba(91, 157, 240, 0.3);
 }

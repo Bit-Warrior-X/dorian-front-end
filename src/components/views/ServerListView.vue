@@ -2552,13 +2552,13 @@ const nextPage = () => {
 }
 
 .edges-angelos--deployed {
-  color: #5b9df0;
+  color: var(--dorian-l4, #5b9df0);
   background: rgba(91, 157, 240, 0.14);
   border-color: rgba(91, 157, 240, 0.3);
 }
 
 .edges-angelos--stopped {
-  color: #e15241;
+  color: var(--dorian-danger, #e15241);
   background: rgba(225, 82, 65, 0.14);
   border-color: rgba(225, 82, 65, 0.34);
 }
@@ -2662,7 +2662,7 @@ const nextPage = () => {
 }
 
 .edges-expiry--expired {
-  color: #e15241;
+  color: var(--dorian-danger, #e15241);
   background: rgba(225, 82, 65, 0.14);
   border-color: rgba(225, 82, 65, 0.34);
 }
@@ -2805,12 +2805,12 @@ const nextPage = () => {
 }
 
 .row-menu-item.danger {
-  color: #e15241;
+  color: var(--dorian-danger, #e15241);
 }
 
 .row-menu-item.danger:hover:not(:disabled) {
   background: rgba(225, 82, 65, 0.1);
-  color: #e15241;
+  color: var(--dorian-danger, #e15241);
 }
 
 .row-menu-item:disabled {
@@ -3337,13 +3337,13 @@ const nextPage = () => {
 }
 
 .upgrade-edge-status--deployed {
-  color: #5b9df0;
+  color: var(--dorian-l4, #5b9df0);
   border-color: color-mix(in srgb, #5b9df0 35%, var(--app-border));
   background: color-mix(in srgb, #5b9df0 12%, transparent);
 }
 
 .upgrade-edge-status--stopped {
-  color: #e15241;
+  color: var(--dorian-danger, #e15241);
   border-color: color-mix(in srgb, #e15241 35%, var(--app-border));
   background: color-mix(in srgb, #e15241 12%, transparent);
 }
@@ -3568,7 +3568,7 @@ const nextPage = () => {
 }
 
 .edge-info-expiry--expired {
-  color: #e15241;
+  color: var(--dorian-danger, #e15241);
 }
 
 .edge-info-expiry--expiring {
@@ -3630,7 +3630,7 @@ const nextPage = () => {
 }
 
 .edge-info-service__status--stopped {
-  color: #e15241;
+  color: var(--dorian-danger, #e15241);
 }
 
 .edge-info-service__status--na {

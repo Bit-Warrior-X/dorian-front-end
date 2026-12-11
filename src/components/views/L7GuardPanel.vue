@@ -548,7 +548,7 @@ onMounted(() => {
 }
 
 .l7g-empty--error {
-  color: #e15241;
+  color: var(--dorian-danger, #e15241);
 }
 
 .l7g-body {
@@ -777,7 +777,7 @@ onMounted(() => {
 
 .l7g-yn__opt--no.active {
   background: rgba(225, 82, 65, 0.14);
-  color: #e15241;
+  color: var(--dorian-danger, #e15241);
   box-shadow: inset 0 0 0 1px rgba(225, 82, 65, 0.34);
 }
 
