@@ -339,7 +339,7 @@ const featuresForPlan = (plan) => {
   font-weight: 650;
   letter-spacing: var(--tracking-label);
   text-transform: uppercase;
-  color: #6b9fd4;
+  color: var(--dorian-l4, #6b9fd4);
   background: rgba(107, 159, 212, 0.14);
   border: 0.5px solid rgba(107, 159, 212, 0.35);
   padding: 4px 8px;

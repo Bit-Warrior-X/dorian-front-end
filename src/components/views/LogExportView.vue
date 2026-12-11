@@ -1362,7 +1362,7 @@ onUnmounted(() => {
 }
 
 .layer-pill[data-layer='l4'] {
-  color: #6ea8ff;
+  color: var(--dorian-l4, #6ea8ff);
   background: color-mix(in srgb, #6ea8ff 14%, transparent);
 }
 

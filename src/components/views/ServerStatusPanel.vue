@@ -1425,7 +1425,7 @@ onBeforeUnmount(() => {
 }
 
 .host-snapshot__vital strong.is-warm {
-  color: #d97706;
+  color: var(--dorian-warn, #d97706);
 }
 
 .host-snapshot__vital strong.is-hot {
@@ -1475,7 +1475,7 @@ onBeforeUnmount(() => {
 }
 
 .host-snapshot__sheet dd.metric-value--warm {
-  color: #d97706;
+  color: var(--dorian-warn, #d97706);
 }
 
 .host-snapshot__sheet dd.metric-value--hot {

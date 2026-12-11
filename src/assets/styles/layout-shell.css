@@ -445,7 +445,7 @@
 
 .logout-button:hover {
   background: rgba(225, 82, 65, 0.12);
-  color: #fca5a5;
+  color: var(--dorian-danger, #fca5a5);
   border-color: rgba(225, 82, 65, 0.35);
   transform: none;
   box-shadow: none;

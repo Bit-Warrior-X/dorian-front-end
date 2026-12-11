@@ -84,7 +84,7 @@ a.ord-cta-btn:active,
 .ord-chip.tone-ok { --chip-tone: var(--dorian-viper-400, var(--app-accent)); }
 .ord-chip.tone-warn { --chip-tone: var(--dorian-warn, #e0a83f); }
 .ord-chip.tone-danger { --chip-tone: var(--dorian-danger, #e15241); }
-.ord-chip.tone-info { --chip-tone: #6b9fd4; }
+.ord-chip.tone-info { --chip-tone: var(--dorian-l4, #6b9fd4); }
 .ord-chip.tone-muted { --chip-tone: var(--app-text-muted); }
 
 .ord-table-wrap {

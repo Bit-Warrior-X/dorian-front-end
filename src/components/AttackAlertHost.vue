@@ -216,7 +216,7 @@ onBeforeUnmount(() => {
 
 .attack-alert__kicker {
   margin: 0 0 8px;
-  color: #e07a5f;
+  color: var(--dorian-danger, #e07a5f);
   font-size: 11px;
   letter-spacing: 0.08em;
   text-transform: uppercase;

@@ -619,7 +619,7 @@ onMounted(async () => {
 }
 
 .dash-chart-readout__value.signal {
-  color: var(--dorian-signal, #4a86c7);
+  color: var(--dorian-l4, #4a86c7);
 }
 
 .dash-chart-readout__value.warn {

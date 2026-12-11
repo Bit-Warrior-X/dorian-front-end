@@ -1522,7 +1522,7 @@ watch(
 }
 
 .bool-check.active {
-  color: #22c55e;
+  color: var(--dorian-success, #22c55e);
 }
 
 .bool-check svg {

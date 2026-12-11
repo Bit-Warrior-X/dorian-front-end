@@ -2656,7 +2656,7 @@ const nextPage = () => {
 }
 
 .edges-expiry--expiring {
-  color: #d4921f;
+  color: var(--dorian-warn, #d4921f);
   background: rgba(224, 168, 63, 0.14);
   border-color: rgba(224, 168, 63, 0.32);
 }
@@ -3507,7 +3507,7 @@ const nextPage = () => {
   border-radius: var(--radius-md);
   background: rgba(239, 68, 68, 0.12);
   border: 1px solid rgba(239, 68, 68, 0.35);
-  color: #f87171;
+  color: var(--dorian-danger, #f87171);
   font-size: var(--type-base);
 }
 
@@ -3572,7 +3572,7 @@ const nextPage = () => {
 }
 
 .edge-info-expiry--expiring {
-  color: #d97706;
+  color: var(--dorian-warn, #d97706);
 }
 
 .edge-info-body {
@@ -3991,12 +3991,12 @@ const nextPage = () => {
 }
 
 .row-menu-item.danger {
-  color: #f87171;
+  color: var(--dorian-danger, #f87171);
 }
 
 .row-menu-item.danger:hover {
   background: rgba(239, 68, 68, 0.15);
-  color: #fca5a5;
+  color: var(--dorian-danger, #fca5a5);
 }
 
 .dialog-backdrop {

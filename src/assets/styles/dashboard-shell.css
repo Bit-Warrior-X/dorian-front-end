@@ -613,7 +613,7 @@
 .l4-chart-readout__value.danger { color: var(--dorian-danger, #e15241); }
 .dash-chart-readout__value.warn,
 .l4-chart-readout__value.warn { color: var(--dorian-warn, #e0a83f); }
-.dash-chart-readout__value.info { color: #6b9fd4; }
+.dash-chart-readout__value.info { color: var(--dorian-l4, #6b9fd4); }
 
 .dash-series-legend,
 .l4-proto-legend {
