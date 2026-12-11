@@ -2691,4 +2691,11 @@ onBeforeUnmount(() => {
     display: none;
   }
 }
+
+/* Phones: the footer already shows the filtered count and the subtitle the total. */
+@media (max-width: 640px) {
+  .sites-filter-summary {
+    display: none;
+  }
+}
 </style>

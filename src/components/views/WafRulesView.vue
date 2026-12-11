@@ -2222,4 +2222,11 @@ onBeforeUnmount(() => {
   .waf-table .waf-col-actions .waf-actions { justify-content: flex-start; }
   .waf-table .wr-c-sites { white-space: nowrap; }
 }
+
+/* Phones: the footer already shows the filtered count and the subtitle the total. */
+@media (max-width: 640px) {
+  .waf-filter-summary {
+    display: none;
+  }
+}
 </style>

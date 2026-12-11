@@ -669,6 +669,11 @@
   .dash-kpi-strip {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  /* An odd last card spans the row instead of leaving a hole. */
+  .dash-kpi-strip > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
 }
 
 @media (max-width: 768px) {

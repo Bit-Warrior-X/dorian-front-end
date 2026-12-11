@@ -4360,5 +4360,16 @@ const nextPage = () => {
     padding: 20px;
   }
 }
+
+/* Phones: the footer already shows how many edges match; a lone last metric spans the row. */
+@media (max-width: 640px) {
+  .edges-filter-summary {
+    display: none;
+  }
+
+  .edges-metrics > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
 </style>
 
