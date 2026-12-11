@@ -150,7 +150,7 @@
     <div v-if="isDialogOpen" class="dialog-backdrop" @click="closeDialog">
       <div class="dialog-card cache-dialog" @click.stop>
         <div class="dialog-header">
-          <h4>{{ isEditing ? "Edit Cache" : "Add Cache" }}</h4>
+          <h4>{{ isEditing ? "Edit cache rule" : "Add cache rule" }}</h4>
           <button class="dialog-close" type="button" aria-label="Close dialog" @click="closeDialog">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <line x1="18" y1="6" x2="6" y2="18"></line>
@@ -345,7 +345,7 @@
               Cache Mode
               <span
                 class="help-icon"
-                title="Follow Origin respects origin cache headers. Force Caching caches responses regardless of origin headers."
+                title="Follow origin respects origin cache headers. Force caching caches responses regardless of origin headers."
               >
                 ?
               </span>
@@ -358,7 +358,7 @@
                   :class="{ active: newRule.cacheMode === 'origin' }"
                   @click="newRule.cacheMode = 'origin'"
                 >
-                  Follow Origin
+                  Follow origin
                 </button>
                 <button
                   type="button"
@@ -382,7 +382,7 @@
                   :class="{ active: newRule.status === 'ENABLE' }"
                   @click="newRule.status = 'ENABLE'"
                 >
-                  Enable
+                  Enabled
                 </button>
                 <button
                   type="button"
@@ -390,7 +390,7 @@
                   :class="{ active: newRule.status === 'DISABLE' }"
                   @click="newRule.status = 'DISABLE'"
                 >
-                  Disable
+                  Disabled
                 </button>
               </div>
             </div>
@@ -400,7 +400,7 @@
         <div class="dialog-actions">
           <button class="ghost-btn" type="button" @click="closeDialog">Cancel</button>
           <button class="primary-btn" type="button" :disabled="!canSaveRule" @click="saveRule">
-            {{ isEditing ? "Edit" : "Add" }}
+            {{ isEditing ? "Save rule" : "Add rule" }}
           </button>
         </div>
       </div>
@@ -419,7 +419,7 @@
         </div>
 
         <div class="cache-form">
-          <div class="cache-form-row">
+          <div class="cache-form-row cache-form-row--full">
             <label class="cache-form-label required">Match type</label>
             <div class="cache-form-control">
               <div class="segment-toggle">
@@ -429,7 +429,7 @@
                   :class="{ active: clearUrlCacheForm.matchType === 'prefix' }"
                   @click="clearUrlCacheForm.matchType = 'prefix'"
                 >
-                  Prefix Match
+                  Prefix
                 </button>
                 <button
                   type="button"
@@ -437,7 +437,7 @@
                   :class="{ active: clearUrlCacheForm.matchType === 'exact' }"
                   @click="clearUrlCacheForm.matchType = 'exact'"
                 >
-                  Exact Match
+                  Exact URL
                 </button>
                 <button
                   type="button"
@@ -445,7 +445,7 @@
                   :class="{ active: clearUrlCacheForm.matchType === 'advanced' }"
                   @click="clearUrlCacheForm.matchType = 'advanced'"
                 >
-                  Advanced Match
+                  Wildcard
                 </button>
               </div>
             </div>
@@ -462,13 +462,7 @@
                 :placeholder="clearUrlCacheMatchContentPlaceholder"
               />
               <p v-if="clearUrlCacheContentError" class="field-error">{{ clearUrlCacheContentError }}</p>
-            </div>
-          </div>
-
-          <div class="cache-form-row">
-            <label class="cache-form-label">Description</label>
-            <div class="cache-form-control">
-              <p class="field-hint url-cache-match-desc">{{ clearUrlCacheMatchDescriptionText }}</p>
+              <p v-else class="field-hint url-cache-match-desc">{{ clearUrlCacheMatchDescriptionText }}</p>
             </div>
           </div>
         </div>
@@ -513,20 +507,12 @@ import {
 } from "@/api/cacheRules";
 import { notifyError, notifySuccess } from "@/utils/notify";
 
-const CACHE_TITLE = "Cache Management";
+const CACHE_TITLE = "Cache rules";
 
 const URL_CACHE_MATCH_DESCRIPTIONS = {
-  prefix: [
-    "Format: Must start with http:// or https:// and end with /",
-    "Example : https://www.example.com/"
-  ],
-  exact: ["Format : Must start with http:// or https://"],
-  advanced: [
-    "Format: Supports multi-character wildcard matching *.",
-    "Any string is accepted (no http:// or https:// required).",
-    "Example : Specify specific domains and specific URIs containing 'api'",
-    "www.example.com/*/api/*"
-  ]
+  prefix: ["Clears every URL under this path. Start with http:// or https:// and end with /, e.g. https://www.example.com/"],
+  exact: ["Clears one URL. Start with http:// or https://."],
+  advanced: ["* matches any characters; the scheme is optional, e.g. www.example.com/*/api/*"]
 };
 
 const URL_CACHE_MATCH_PLACEHOLDERS = {

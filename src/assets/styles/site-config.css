@@ -685,6 +685,7 @@
   align-content: start;
 }
 
+[data-theme] .site-cfg .cache-form-row--full,
 [data-theme] .site-cfg .cache-form-row:has(.combobox),
 [data-theme] .site-cfg .cache-form-row:has(.cache-input:not(.cache-input--compact)),
 [data-theme] .site-cfg .cache-form-row:has(textarea) {
