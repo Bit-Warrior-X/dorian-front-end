@@ -1151,6 +1151,13 @@ button.danger-btn.confirm-action {
   color: var(--app-text) !important;
 }
 
+/* Idle hover markers sit at the plot origin with radius 0; a round line cap
+   still paints them as a dot beside the top y-axis label. Butt caps draw
+   nothing for a zero-length path and do not affect real (circular) markers. */
+.apexcharts-marker {
+  stroke-linecap: butt;
+}
+
 [data-theme='dark'] .apexcharts-text,
 [data-theme='dark'] .apexcharts-yaxis-label,
 [data-theme='dark'] .apexcharts-xaxis-label,
