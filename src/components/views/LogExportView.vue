@@ -1842,4 +1842,21 @@ onUnmounted(() => {
     gap: 10px;
   }
 }
+
+/* Phones: the range field takes the full width and its pills wrap, so
+   "Custom" no longer sticks out of the card. */
+@media (max-width: 640px) {
+  .log-export-view .dash-filter-field--grow {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+
+  .log-export-view .dash-range-pills {
+    flex-wrap: wrap;
+  }
+
+  .log-export-view .dash-range-pill {
+    flex: 1 0 auto;
+  }
+}
 </style>

@@ -1671,3 +1671,79 @@ button.danger-btn.confirm-action {
 .dialog-card.dialog-card--workspace {
   overflow: hidden;
 }
+
+/* .table-stack + v-table-labels: on phones a wide table becomes labelled cards.
+   The first cell (index/checkbox/status), the second (main value) and the last
+   (actions) share the top line; every other cell is a "LABEL value" line. */
+@media (max-width: 640px) {
+  table.table-stack,
+  table.table-stack tbody {
+    display: block;
+    width: 100%;
+    min-width: 0 !important;
+  }
+
+  table.table-stack thead {
+    display: none;
+  }
+
+  table.table-stack tbody tr {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 4px 10px;
+    padding: 10px 14px;
+    border-bottom: 0.5px solid var(--app-border);
+  }
+
+  table.table-stack tbody tr:last-child {
+    border-bottom: 0;
+  }
+
+  table.table-stack td {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: auto !important;
+    min-width: 0;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    text-align: left !important;
+    white-space: normal !important;
+    font-size: 12.5px;
+  }
+
+  table.table-stack td::before {
+    content: attr(data-label);
+    flex: 0 0 96px;
+    font-size: 10px;
+    font-weight: 650;
+    letter-spacing: 0.05em;
+    line-height: 18px;
+    text-transform: uppercase;
+    color: var(--app-text-muted);
+  }
+
+  table.table-stack td:first-child { grid-column: 1; grid-row: 1; color: var(--app-text-muted); }
+  table.table-stack td:nth-child(2) { grid-column: 2; grid-row: 1; font-weight: 600; font-size: 13px; }
+  table.table-stack td:last-child { grid-column: 3; grid-row: 1; justify-content: flex-end; }
+
+  table.table-stack td:first-child::before,
+  table.table-stack td:nth-child(2)::before,
+  table.table-stack td:last-child::before {
+    content: none;
+  }
+
+  /* Loading / empty rows: one centred message. */
+  table.table-stack td[colspan] {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    display: block;
+    text-align: center !important;
+    padding: 18px 0 !important;
+    color: var(--app-text-muted);
+    font-weight: 400;
+  }
+}
