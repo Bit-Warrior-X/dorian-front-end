@@ -2689,4 +2689,15 @@ watch(
 }
 
 .l4-applybar .confirm-btn { align-self: auto; }
+
+@media (max-width: 640px) {
+  /* The note wrapped to five lines and covered the form; the button says enough. */
+  .l4-applybar__copy {
+    display: none;
+  }
+
+  .l4-applybar {
+    justify-content: flex-end;
+  }
+}
 </style>
