@@ -2096,6 +2096,11 @@ watch(activeSection, loadSection)
   font: inherit;
   font-weight: 600;
   cursor: pointer;
+  text-decoration: none;
+}
+
+.shield-banner__action:hover,
+.shield-banner__action:focus-visible {
   text-decoration: underline;
 }
 
@@ -2142,8 +2147,13 @@ watch(activeSection, loadSection)
   font-size: 12.5px;
   font-weight: 600;
   cursor: pointer;
-  text-decoration: underline;
+  text-decoration: none;
   white-space: nowrap;
+}
+
+.shield-related__action:hover,
+.shield-related__action:focus-visible {
+  text-decoration: underline;
 }
 
 .shield-card,

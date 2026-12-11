@@ -2235,6 +2235,11 @@ footer button {
   color: var(--app-text-secondary);
   font: inherit;
   font-size: 12px;
+  text-decoration: none;
+}
+
+footer button:hover,
+footer button:focus-visible {
   text-decoration: underline;
 }
 

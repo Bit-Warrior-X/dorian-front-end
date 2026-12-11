@@ -2692,6 +2692,11 @@ defineExpose({ refresh })
   font: inherit;
   font-weight: 600;
   cursor: pointer;
+  text-decoration: none;
+}
+
+.protect-banner__action:hover,
+.protect-banner__action:focus-visible {
   text-decoration: underline;
 }
 
