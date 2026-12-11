@@ -2010,9 +2010,12 @@ onMounted(async () => {
 }
 
 .co-option__price code {
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
-  font-size: 14px;
-  font-weight: 700;
+  /* Same face as every other price in the panel, not a code font. */
+  font-family: var(--font-num, inherit);
+  font-size: 14.5px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  padding: 0;
   color: var(--app-heading);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
