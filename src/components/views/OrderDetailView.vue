@@ -983,4 +983,14 @@ onBeforeUnmount(() => clearInterval(pollTimer))
     grid-template-columns: 1fr;
   }
 }
+
+/* Tablets (and the sidebar range): long domains and origin URLs wrap instead
+   of widening the table. */
+@media (max-width: 900px), (min-width: 1025px) and (max-width: 1120px) {
+  .ord-table td.ord-strong,
+  .ord-table td.mono {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
 </style>

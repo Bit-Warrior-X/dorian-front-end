@@ -1245,7 +1245,7 @@ onBeforeUnmount(() => {
 
 /* Phones and narrow tablets: each service row becomes a compact card so status, period, price
    and Renew stay visible instead of scrolling off to the right. */
-@media (max-width: 900px), (min-width: 1025px) and (max-width: 1120px) {
+@media (max-width: 1000px), (min-width: 1025px) and (max-width: 1200px) {
   .lic-table,
   .lic-table tbody {
     display: block;
@@ -1287,6 +1287,21 @@ onBeforeUnmount(() => {
   .lic-table td.lic-c-period { grid-area: period; }
   .lic-table td.lic-customer-cell { grid-area: customer; font-size: 12px; color: var(--app-text-muted); }
   .lic-table td.lic-actions-col { grid-area: actions; justify-self: end; }
+}
+
+/* Wider cards (tablets): two rows instead of four, so the card is not mostly
+   empty space — service, plan, status and price, then customer, period, actions. */
+@media (min-width: 641px) and (max-width: 1000px), (min-width: 1025px) and (max-width: 1200px) {
+  .lic-table tbody tr {
+    grid-template-columns: auto minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr) auto;
+    grid-template-areas:
+      "check target plan status price"
+      "check customer period period actions";
+    gap: 8px 16px;
+  }
+
+  .lic-table td.lic-check-col { align-self: center; padding-top: 0 !important; }
+  .lic-table td.lic-c-status { justify-self: start; text-align: left; }
 }
 
 .lic-chip--nowrap {

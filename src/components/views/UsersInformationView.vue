@@ -1253,4 +1253,12 @@ onMounted(async () => {
   .ac-c-details { grid-area: details; }
   .ac-c-source { grid-area: source; font-size: 12px; white-space: normal !important; }
 }
+
+/* Small tablets: token dates may wrap so the table fits without scrolling. */
+@media (min-width: 641px) and (max-width: 760px) {
+  .acct-table--tokens td.tk-c-created,
+  .acct-table--tokens td.tk-c-expires {
+    white-space: normal;
+  }
+}
 </style>

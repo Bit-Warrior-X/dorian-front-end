@@ -119,7 +119,7 @@ Each point is the count of failed origin contacts in that chart interval (1 min 
         </div>
       </div>
 
-      <div class="dash-panel c-6">
+      <div class="dash-panel c-6 perf-table-panel">
         <div class="dash-panel-head">
           <div>
             <h3 class="info-hint-heading">
@@ -180,7 +180,7 @@ p50 / p95: edge response-time percentiles for that server.
         </div>
       </div>
 
-      <div class="dash-panel c-6">
+      <div class="dash-panel c-6 perf-table-panel">
         <div class="dash-panel-head">
           <div>
             <h3 class="info-hint-heading">
@@ -408,5 +408,12 @@ onMounted(async () => {
 .performance-analytics-view {
   max-width: 1680px;
   margin: 0 auto;
+}
+
+/* The two tables need more than half the grid once the sidebar is open. */
+@media (max-width: 1320px) {
+  .perf-table-panel {
+    grid-column: span 12;
+  }
 }
 </style>

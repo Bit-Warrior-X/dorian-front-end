@@ -451,6 +451,14 @@ onMounted(() => {
   min-width: 860px;
 }
 
+/* Tablets and small laptops: the fixed columns share the width rather than
+   scrolling (cards take over at 860px). */
+@media (max-width: 1200px) {
+  .audit-table {
+    min-width: 0;
+  }
+}
+
 .audit-table .col-time { width: 136px; }
 .audit-table .col-actor { width: 170px; }
 .audit-table .col-target { width: 140px; }
