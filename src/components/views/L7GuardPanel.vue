@@ -866,6 +866,12 @@ onMounted(() => {
   .l7g-toggles {
     grid-template-columns: 1fr;
   }
+
+  /* Short numeric thresholds: two per row instead of a screen-long column. */
+  .l7g-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 12px;
+  }
 }
 
 @media (max-width: 640px) {
