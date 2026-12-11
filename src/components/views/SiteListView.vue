@@ -2056,8 +2056,13 @@ onBeforeUnmount(() => {
   color: var(--dorian-viper-400, var(--app-accent));
   font-weight: 650;
   cursor: pointer;
-  text-decoration: underline;
+  text-decoration: none;
   text-underline-offset: 2px;
+}
+
+.sites-empty-link:hover,
+.sites-empty-link:focus-visible {
+  text-decoration: underline;
 }
 
 .sites-col-actions {
