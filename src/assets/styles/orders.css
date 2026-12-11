@@ -147,7 +147,10 @@ a.ord-cta-btn:active,
   background: var(--app-surface-hover, var(--app-surface-muted));
 }
 
-.ord-table .num {
+/* [data-theme] th: numeric headers line up with their right-aligned values
+   (the themed th rule above is more specific than .num alone). */
+.ord-table .num,
+[data-theme] .ord-table th.num {
   font-family: var(--font-num);
   font-variant-numeric: tabular-nums;
   text-align: right;
