@@ -1069,6 +1069,27 @@ onMounted(loadSiteList)
 }
 
 @media (max-width: 760px) {
+  /* Filters: site full width, then range, then "Last …" and Refresh on one row. */
+  .shield-analytics > .dash-filterbar .dash-filter-field,
+  .shield-analytics > .dash-filterbar .dash-select {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .shield-analytics > .dash-filterbar .dash-range-pill {
+    flex: 1 1 0;
+  }
+
+  .shield-analytics > .dash-filterbar .dash-filter-summary {
+    flex: 1 1 auto;
+    width: auto;
+    align-self: center;
+  }
+
+  .shield-analytics > .dash-filterbar .dash-filter-apply {
+    margin-left: auto;
+  }
+
   .shield-an__search input {
     width: 100%;
   }

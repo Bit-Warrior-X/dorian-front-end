@@ -103,8 +103,13 @@
 .info-hint-heading {
   display: inline-flex;
   align-items: center;
-  flex-wrap: wrap;
+  /* Long labels wrap inside their text; the hint icon stays beside them. */
+  flex-wrap: nowrap;
   gap: 0;
+  min-width: 0;
+}
+
+.info-hint-heading > :first-child {
   min-width: 0;
 }
 
