@@ -882,8 +882,8 @@ onBeforeUnmount(() => {
   }
 }
 
-/* Phones: each member is a card instead of a table that scrolls sideways. */
-@media (max-width: 640px) {
+/* Phones and narrow tablets: each member is a card instead of a table that scrolls sideways. */
+@media (max-width: 860px) {
   .team-table-wrap {
     overflow: visible;
   }

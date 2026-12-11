@@ -1243,9 +1243,9 @@ onBeforeUnmount(() => {
   cursor: pointer;
 }
 
-/* Phones: each service row becomes a compact card so status, period, price
+/* Phones and narrow tablets: each service row becomes a compact card so status, period, price
    and Renew stay visible instead of scrolling off to the right. */
-@media (max-width: 640px) {
+@media (max-width: 900px), (min-width: 1025px) and (max-width: 1120px) {
   .lic-table,
   .lic-table tbody {
     display: block;
