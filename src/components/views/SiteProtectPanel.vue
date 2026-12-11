@@ -693,7 +693,7 @@
           <template v-if="activeItem === 'shield-setup'">
             <p v-if="!shieldSettings && !shieldError" class="protect-muted">Loading Shield…</p>
             <div v-else-if="shieldSettings" class="cfg-sections">
-              <section class="cfg-section" aria-labelledby="protect-service-title">
+              <section class="cfg-section cfg-section--wide" aria-labelledby="protect-service-title">
                 <div class="cfg-section__head">
                   <div>
                     <h3 id="protect-service-title">Proxy Shield add-on</h3>
@@ -2701,6 +2701,16 @@ defineExpose({ refresh })
   display: flex;
   flex-direction: column;
   gap: 8px;
+}
+
+/* Full-width add-on card: profiles side by side instead of a narrow stack. */
+.cfg-section--wide .protect-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.cfg-section--wide .cfg-section__head p {
+  max-width: 72ch;
 }
 
 .protect-option,
