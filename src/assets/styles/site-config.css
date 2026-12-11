@@ -906,26 +906,27 @@
   font-size: var(--btn-font-size-sm, 12px);
 }
 
-/* Phones: WAF rule tables (whitelist, blacklist, rate limits…) stack into
-   labelled cards — checkbox, first value and actions on top, then one
+/* Phones: WAF rule tables (whitelist, blacklist, rate limits…) and cache rules
+   stack into labelled cards: the first cell (checkbox or status), the second
+   (the rule's main value) and the last (actions) share the top line, then one
    "LABEL value" line per column. Labels come from v-table-labels. */
 @media (max-width: 640px) {
   [data-theme] .site-cfg .waf-table-wrapper {
     max-height: none;
   }
 
-  [data-theme] .site-cfg .waf-table,
-  [data-theme] .site-cfg .waf-table tbody {
+  [data-theme] .site-cfg :is(.waf-table, .cache-table),
+  [data-theme] .site-cfg :is(.waf-table, .cache-table) tbody {
     display: block;
     min-width: 0;
     width: 100%;
   }
 
-  [data-theme] .site-cfg .waf-table thead {
+  [data-theme] .site-cfg :is(.waf-table, .cache-table) thead {
     display: none;
   }
 
-  [data-theme] .site-cfg .waf-table tbody tr {
+  [data-theme] .site-cfg :is(.waf-table, .cache-table) tbody tr {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) auto;
     align-items: center;
@@ -934,13 +935,14 @@
     border-bottom: 0.5px solid var(--app-border);
   }
 
-  [data-theme] .site-cfg .waf-table tbody tr:last-child {
+  [data-theme] .site-cfg :is(.waf-table, .cache-table) tbody tr:last-child {
     border-bottom: 0;
   }
 
-  [data-theme] .site-cfg .waf-table td {
+  [data-theme] .site-cfg :is(.waf-table, .cache-table) td {
     grid-column: 1 / -1;
     display: flex;
+    align-items: center;
     gap: 10px;
     width: auto !important;
     padding: 0 !important;
@@ -950,9 +952,9 @@
     min-width: 0;
   }
 
-  [data-theme] .site-cfg .waf-table td::before {
+  [data-theme] .site-cfg :is(.waf-table, .cache-table) td::before {
     content: attr(data-label);
-    flex: 0 0 88px;
+    flex: 0 0 96px;
     font-size: 10px;
     font-weight: 650;
     letter-spacing: 0.05em;
@@ -961,32 +963,34 @@
     color: var(--app-text-muted);
   }
 
-  [data-theme] .site-cfg .waf-table td.checkbox-col {
+  [data-theme] .site-cfg :is(.waf-table, .cache-table) td:first-child {
     grid-column: 1;
     grid-row: 1;
   }
 
-  [data-theme] .site-cfg .waf-table td.checkbox-col + td {
+  [data-theme] .site-cfg :is(.waf-table, .cache-table) td:nth-child(2) {
     grid-column: 2;
     grid-row: 1;
     font-weight: 600;
     font-size: 13px;
   }
 
-  [data-theme] .site-cfg .waf-table td.action-cell {
+  [data-theme] .site-cfg :is(.waf-table, .cache-table) td:last-child {
     grid-column: 3;
     grid-row: 1;
     justify-content: flex-end;
   }
 
-  [data-theme] .site-cfg .waf-table td.checkbox-col::before,
-  [data-theme] .site-cfg .waf-table td.checkbox-col + td::before,
-  [data-theme] .site-cfg .waf-table td.action-cell::before,
-  [data-theme] .site-cfg .waf-table td[colspan]::before {
+  [data-theme] .site-cfg :is(.waf-table, .cache-table) td:first-child::before,
+  [data-theme] .site-cfg :is(.waf-table, .cache-table) td:nth-child(2)::before,
+  [data-theme] .site-cfg :is(.waf-table, .cache-table) td:last-child::before {
     content: none;
   }
 
-  [data-theme] .site-cfg .waf-table td[colspan] {
+  /* Empty-state rows: one centred message across the card. */
+  [data-theme] .site-cfg :is(.waf-table, .cache-table) td[colspan] {
+    grid-column: 1 / -1;
+    grid-row: auto;
     display: block;
     text-align: center !important;
     padding: 14px 0 !important;
