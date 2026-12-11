@@ -1492,12 +1492,16 @@ onBeforeUnmount(() => {
 }
 
 @media (max-width: 860px) {
+  .service-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Host facts and usage bars are short: two per row keeps the card compact. */
   .server-facts,
   .server-usage,
-  .service-grid,
   .server-status-panel--embedded .server-facts,
   .server-status-panel--embedded .server-usage {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .status-card-header {

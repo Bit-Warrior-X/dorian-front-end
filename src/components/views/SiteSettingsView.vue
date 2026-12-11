@@ -1618,10 +1618,14 @@ onBeforeUnmount(() => {
 }
 
 @media (max-width: 760px) {
-  .cfg-metrics,
-  .cfg-sections,
-  .cfg-detail-grid {
+  .cfg-sections {
     grid-template-columns: 1fr;
+  }
+
+  /* Short stats and facts read fine two-up; one per row doubles the scroll. */
+  .cfg-metrics,
+  .cfg-detail-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .cfg-tab {
@@ -1632,8 +1636,9 @@ onBeforeUnmount(() => {
     grid-column: auto;
   }
 
-  .cfg-section__head {
-    flex-direction: column;
+  /* Let the section button sit beside its title instead of under it. */
+  .cfg-section__head > div:first-child {
+    flex-basis: 140px;
   }
 }
 </style>
