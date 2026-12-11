@@ -78,7 +78,7 @@
           </template>
         </div>
         <div v-else class="ord-table-wrap">
-          <table class="ord-table">
+          <table class="ord-table ov-orders">
             <thead>
               <tr>
                 <th>Order</th>
@@ -92,26 +92,26 @@
             </thead>
             <tbody>
               <tr v-for="order in visibleOrders" :key="order.id" class="is-link" @click="openOrder(order)">
-                <td>
+                <td class="ov-c-id">
                   <span class="ord-strong">#{{ order.id }}</span>
                   <span v-if="order.invoiceNo" class="ord-sub">{{ order.invoiceNo }}</span>
                   <span v-else-if="order.status === 'draft'" class="ord-sub">Not submitted</span>
                 </td>
-                <td v-if="isAdmin">
+                <td v-if="isAdmin" class="ov-c-customer">
                   {{ order.userName || `User #${order.userId}` }}
                   <span v-if="order.userEmail" class="ord-sub">{{ order.userEmail }}</span>
                 </td>
-                <td>
+                <td class="ov-c-purpose">
                   {{ purposeTitle(order.purpose) }}
                   <span class="ord-sub">{{ periodLabel(order.period) }}</span>
                 </td>
-                <td class="muted">{{ orderSummary(order) }}</td>
-                <td class="num">{{ formatMoney(order.total, order.currency) }}</td>
-                <td>
+                <td class="muted ov-c-contents">{{ orderSummary(order) }}</td>
+                <td class="num ov-c-total">{{ formatMoney(order.total, order.currency) }}</td>
+                <td class="ov-c-stage">
                   <span class="ord-chip" :class="`tone-${orderStatusMeta(order).tone}`">{{ orderStatusMeta(order).label }}</span>
                   <span v-if="orderStatusMeta(order).hint" class="ord-sub">{{ orderStatusMeta(order).hint }}</span>
                 </td>
-                <td class="muted">{{ formatDateTime(order.updatedAt) }}</td>
+                <td class="muted ov-c-updated">{{ formatDateTime(order.updatedAt) }}</td>
               </tr>
             </tbody>
           </table>
@@ -436,5 +436,55 @@ onMounted(async () => {
 .ord-empty a.ord-cta-btn {
   text-decoration: none;
   margin-top: 6px;
+}
+
+/* Phones: order rows become cards instead of a table that scrolls sideways. */
+@media (max-width: 640px) {
+  .ov-orders,
+  .ov-orders tbody {
+    display: block;
+    min-width: 0 !important;
+  }
+
+  .ov-orders thead {
+    display: none;
+  }
+
+  .ov-orders tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "id stage"
+      "purpose total"
+      "contents contents"
+      "customer updated";
+    gap: 4px 12px;
+    padding: 12px 4px;
+    border-bottom: 0.5px solid var(--app-border);
+  }
+
+  .ov-orders td {
+    display: block;
+    padding: 0 !important;
+    border: none !important;
+    background: transparent !important;
+    min-width: 0;
+  }
+
+  [data-theme] .ov-orders tbody tr:hover td {
+    background: transparent !important;
+  }
+
+  [data-theme] .ov-orders tbody tr.is-link:hover {
+    background: var(--app-surface-muted);
+  }
+
+  .ov-orders .ov-c-id { grid-area: id; }
+  .ov-orders .ov-c-stage { grid-area: stage; justify-self: end; text-align: right; }
+  .ov-orders .ov-c-purpose { grid-area: purpose; font-size: 12.5px; }
+  .ov-orders .ov-c-total { grid-area: total; justify-self: end; font-weight: 600; }
+  .ov-orders .ov-c-contents { grid-area: contents; font-size: 12px; }
+  .ov-orders .ov-c-customer { grid-area: customer; font-size: 12px; }
+  .ov-orders .ov-c-updated { grid-area: updated; justify-self: end; font-size: 11.5px; }
 }
 </style>
