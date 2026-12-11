@@ -23,7 +23,7 @@
         <button class="ghost-btn" type="button" @click="refreshRules">Refresh</button>
       </div>
       <div class="table-wrap">
-        <table class="cache-table">
+        <table v-table-labels class="cache-table">
           <thead>
             <tr>
               <th>Status</th>
