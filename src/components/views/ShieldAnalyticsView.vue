@@ -822,7 +822,8 @@ onMounted(loadSiteList)
   background: var(--app-surface-muted);
 }
 
-.empty-row {
+.empty-row,
+.ip-table td.empty-row {
   margin: 0;
   padding: 18px 0;
   text-align: center;

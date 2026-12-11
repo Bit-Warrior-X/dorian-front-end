@@ -1069,7 +1069,8 @@ onBeforeUnmount(() => {
   white-space: nowrap;
 }
 
-.table-status {
+.table-status,
+.blacklist-table td.table-status {
   padding: 28px 16px !important;
   text-align: center;
   color: var(--app-text-muted, #94a3b8);
