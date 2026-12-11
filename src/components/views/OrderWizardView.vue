@@ -680,7 +680,7 @@
           <span v-if="saving" class="dash-spinner dash-spinner--btn" />
           Place order · {{ money(quote.total) }}
         </button>
-        <button v-else type="button" class="primary-btn co-cart__cta" :disabled="!form.purpose" @click="next">
+        <button v-else type="button" class="primary-btn co-cart__cta co-cart__cta--next" :disabled="!form.purpose" @click="next">
           Continue →
         </button>
 
@@ -2667,9 +2667,42 @@ onMounted(async () => {
   flex: 1;
 }
 
+/* Phones: Back and Save draft share a row; the main action takes the full
+   width below instead of running off the screen. */
+@media (max-width: 640px) {
+  .co-nav {
+    flex-wrap: wrap;
+  }
+
+  .co-nav .primary-btn {
+    flex: 1 1 100%;
+    order: 3;
+    justify-content: center;
+  }
+
+  .co-nav .secondary-btn,
+  .co-nav .ghost-btn {
+    flex: 1 1 0;
+    justify-content: center;
+  }
+
+  .co-nav__spacer {
+    display: none;
+  }
+
+  /* The order summary sits right under the step buttons on phones; a second
+     Continue there just repeats the one above it. */
+  /* !important: the global button rules set display with !important. */
+  .co-cart__cta.co-cart__cta--next {
+    display: none !important;
+  }
+}
+
+/* Wide screens: the sticky order summary carries Place order. !important: the
+   global button rules set display with !important. */
 @media (min-width: 1281px) {
   .co-nav__place {
-    display: none;
+    display: none !important;
   }
 }
 
