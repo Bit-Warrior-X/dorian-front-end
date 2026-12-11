@@ -660,6 +660,11 @@
     max-width: 100%;
   }
 
+  /* Wrapped page links line up with the title instead of floating right. */
+  .dash-topbar__links {
+    justify-content: flex-start;
+  }
+
   /* Two KPI cards per row on phones; a single column wastes a screen. */
   .dash-kpi-strip {
     grid-template-columns: repeat(2, minmax(0, 1fr));

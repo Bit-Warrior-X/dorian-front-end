@@ -133,8 +133,16 @@ const pickerConfig = { enableTime: true, time_24hr: true, dateFormat: 'Y-m-d H:i
     width: 100%;
   }
 
+  /* Edge and site share a row; the range pills keep the full width. */
+  .afb-root :deep(.dash-filter-field:has(> select)) {
+    flex: 1 1 140px;
+    width: auto;
+    min-width: 0;
+  }
+
   .afb-root :deep(.dash-select) {
     width: 100%;
+    min-width: 0;
   }
 
   /* An even grid, so "Custom" doesn't wrap onto a row of its own. */
