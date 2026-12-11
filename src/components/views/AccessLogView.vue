@@ -168,7 +168,7 @@
                 <td class="num">{{ entry.sizeLabel }}</td>
               </tr>
               <tr v-if="!visibleLogs.length">
-                <td colspan="7" class="empty-row">No log entries yet.</td>
+                <td colspan="7" class="empty-row">{{ emptyLabel }}</td>
               </tr>
             </tbody>
           </table>
@@ -236,12 +236,30 @@ const logs = ref([])
 const wsRef = ref(null)
 const wsToken = ref(0)
 
-const isLoading = computed(() => status.value === 'Connecting' || isFilterBusy.value)
-const loadingLabel = computed(() => {
-  if (status.value === 'Connecting') return 'Connecting to log stream…'
-  if (isFilterBusy.value) return 'Applying time range…'
-  return 'Loading…'
+// Connecting no longer blocks the page: the status pill and the empty row say it.
+const isLoading = computed(() => isFilterBusy.value)
+const loadingLabel = computed(() => (isFilterBusy.value ? 'Applying time range…' : 'Loading…'))
+
+const emptyLabel = computed(() => {
+  switch (status.value) {
+    case 'Connecting': return 'Connecting to the edge log stream…'
+    case 'Live': return 'Waiting for requests…'
+    case 'Paused': return 'Stream paused. Resume to see new requests.'
+    case 'Error': return 'The log stream is not connected. Check the edge is online, then select it again.'
+    case 'Disconnected': return 'Stream disconnected. Select the edge again to reconnect.'
+    case 'No Data': return 'Select an edge to stream its access log.'
+    default: return 'No log entries yet.'
+  }
 })
+
+const CONNECT_TIMEOUT_MS = 20000
+let connectTimer = null
+const clearConnectTimer = () => {
+  if (connectTimer) {
+    clearTimeout(connectTimer)
+    connectTimer = null
+  }
+}
 
 const timeRanges = [
   { label: '15M', value: '15m' },
@@ -308,7 +326,8 @@ const statusClass = computed(() => {
   if (statusLower === 'live') return 'status-live'
   if (statusLower === 'paused') return 'status-paused'
   if (statusLower === 'connecting') return 'status-connecting'
-  if (statusLower === 'disconnected' || statusLower === 'error' || statusLower === 'no data') {
+  if (statusLower === 'error') return 'status-error'
+  if (statusLower === 'disconnected' || statusLower === 'no data') {
     return 'status-idle'
   }
   return ''
@@ -379,6 +398,7 @@ const getWsBaseUrl = async () => {
 }
 
 const disconnectStream = () => {
+  clearConnectTimer()
   if (wsRef.value) {
     wsRef.value.close()
     wsRef.value = null
@@ -397,6 +417,17 @@ const connectStream = async () => {
 
   status.value = 'Connecting'
   const token = wsToken.value
+  clearConnectTimer()
+  connectTimer = setTimeout(() => {
+    connectTimer = null
+    if (wsToken.value !== token || status.value !== 'Connecting') return
+    status.value = 'Error'
+    notifyError(ACCESS_LOG_TITLE, 'The edge did not answer within 20 seconds.')
+    if (wsRef.value) {
+      wsRef.value.close()
+      wsRef.value = null
+    }
+  }, CONNECT_TIMEOUT_MS)
   try {
     const baseUrl = await getWsBaseUrl()
     if (wsToken.value !== token) return
@@ -415,6 +446,7 @@ const connectStream = async () => {
 
     socket.onopen = () => {
       if (wsToken.value !== token) return
+      clearConnectTimer()
       status.value = isPaused.value ? 'Paused' : 'Live'
     }
 
@@ -447,6 +479,9 @@ const connectStream = async () => {
 
     socket.onerror = () => {
       if (wsToken.value !== token) return
+      clearConnectTimer()
+      // Already reported (timeout or server error frame): one toast is enough.
+      if (status.value === 'Error') return
       status.value = 'Error'
       notifyError(ACCESS_LOG_TITLE, 'The access log stream could not be connected.')
     }
@@ -986,6 +1021,16 @@ onBeforeUnmount(() => {
   background: #5b9df0;
 }
 
+.status-error {
+  background: color-mix(in srgb, var(--dorian-danger, #e15241) 14%, transparent);
+  color: var(--dorian-danger, #e15241);
+}
+
+.status-error .status-dot {
+  background: var(--dorian-danger, #e15241);
+  animation: none;
+}
+
 .status-idle {
   background: rgba(139, 151, 143, 0.14);
   color: #8b978f;
@@ -1074,7 +1119,7 @@ onBeforeUnmount(() => {
 }
 
 .empty-row {
-  text-align: center;
+  text-align: center !important;
   color: var(--app-text-muted);
   padding: 28px 12px !important;
 }
