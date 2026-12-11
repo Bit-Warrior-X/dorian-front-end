@@ -1350,7 +1350,7 @@ const canRenewCert = (site) =>
 const isRenewingCert = (site) =>
   String(renewingSiteId.value) === String(site?.id) || isCertIssuing(site?.certificateStatus)
 
-const renewCertLabel = (site) => (isRenewingCert(site) ? 'Renewing...' : 'Renew Cert')
+const renewCertLabel = (site) => (isRenewingCert(site) ? 'Renewing…' : 'Renew certificate')
 
 const renewCertHint = (site) => {
   const sslType = String(site?.sslType || '').toLowerCase()

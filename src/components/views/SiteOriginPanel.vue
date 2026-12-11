@@ -34,7 +34,7 @@
     </header>
 
     <p v-if="!siteId" class="helper-banner">Select a site to configure origin settings.</p>
-    <p v-else-if="loading" class="helper-banner">Loading origin settings...</p>
+    <p v-else-if="loading" class="helper-banner">Loading origin settings…</p>
     <p v-else-if="loadError" class="helper-banner helper-banner--error">{{ loadError }}</p>
 
     <template v-else>
@@ -86,7 +86,7 @@
             :disabled="!isDomainDirty || savingDomain || savingSsl"
             @click="saveDomain"
           >
-            {{ savingDomain ? 'Saving...' : 'Confirm domain' }}
+            {{ savingDomain ? 'Saving…' : 'Confirm domain' }}
           </button>
         </div>
       </section>
@@ -208,7 +208,7 @@
             :disabled="!isSslDirty || savingSsl || savingDomain"
             @click="saveSsl"
           >
-            {{ savingSsl ? 'Saving...' : 'Confirm SSL' }}
+            {{ savingSsl ? 'Saving…' : 'Confirm SSL' }}
           </button>
         </div>
       </section>

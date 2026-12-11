@@ -796,9 +796,9 @@ const canRenewCert = computed(() =>
 
 const renewCertLabel = computed(() => {
   if (isRenewingCert.value || isCertIssuing(loadedSite.value?.certificateStatus)) {
-    return 'Renewing...'
+    return 'Renewing…'
   }
-  return 'Renew Cert'
+  return 'Renew certificate'
 })
 
 const renewCertHint = computed(() => {

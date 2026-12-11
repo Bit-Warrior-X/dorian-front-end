@@ -75,7 +75,7 @@
         </div>
       </div>
       <p v-if="!siteId" class="helper-text load-hint">Select a site to configure compress settings.</p>
-      <p v-else-if="loading" class="helper-text load-hint">Loading compress settings...</p>
+      <p v-else-if="loading" class="helper-text load-hint">Loading compress settings…</p>
     </div>
   </div>
 </template>
