@@ -2,7 +2,7 @@
   <div class="dashboard-view detection-view">
     <header class="dash-topbar">
       <div class="dash-topbar__left">
-        <h2>Security events</h2>
+        <h1>Security events</h1>
         <p>{{ detectionDetail }}</p>
       </div>
       <div class="dash-topbar__right dash-topbar__links">

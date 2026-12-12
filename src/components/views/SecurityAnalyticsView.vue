@@ -2,7 +2,7 @@
   <div class="dashboard-view security-analytics-view" :aria-busy="isLoading">
     <header class="dash-topbar">
       <div class="dash-topbar__left">
-        <h2>Firewall (L7)</h2>
+        <h1>Firewall (L7)</h1>
         <p>HTTP requests blocked by WAF rules, rate limits, and IP/geo blocks, and where they came from.</p>
       </div>
       <div class="dash-topbar__right dash-topbar__links">

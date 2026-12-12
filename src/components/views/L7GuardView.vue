@@ -2,7 +2,7 @@
   <div class="dashboard-view l7guard-view">
     <header class="dash-topbar">
       <div class="dash-topbar__left">
-        <h2>L7 Guard</h2>
+        <h1>L7 Guard</h1>
         <p>
           Blocks client IPs that abuse HTTP on an edge, for every site it serves. Each edge has its own settings;
           changes apply within about 10 seconds, without reloading the proxy.

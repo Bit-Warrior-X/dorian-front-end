@@ -2,7 +2,7 @@
   <div class="dashboard-view acct-view">
     <header class="dash-topbar">
       <div class="dash-topbar__left">
-        <h2>Audit log</h2>
+        <h1>Audit log</h1>
         <p>Who did what, to which resource, and from where. Changes show old and new values; secrets are never recorded.</p>
       </div>
       <div class="dash-topbar__right">

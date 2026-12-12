@@ -5,7 +5,7 @@
         <p class="ord-kicker">
           <router-link :to="{ name: 'orders' }" class="ow-back">← Orders</router-link>
         </p>
-        <h2>{{ pageTitle }}</h2>
+        <h1>{{ pageTitle }}</h1>
         <p>{{ pageHint }}</p>
       </div>
       <div class="dash-topbar__right">

@@ -2,7 +2,7 @@
   <div class="servers-view">
     <header class="dash-topbar">
       <div class="dash-topbar__left">
-        <h2>Temporary blocks</h2>
+        <h1>Temporary blocks</h1>
         <p>Client IPs banned for a while by Drop+Block rules and L7 Guard. Permanent lists live in WAF rules and on each edge.</p>
       </div>
       <div class="dash-topbar__right dash-topbar__links">

@@ -2,7 +2,7 @@
   <div class="waf-view">
     <header class="waf-topbar">
       <div class="waf-topbar__left">
-        <h2>WAF rules</h2>
+        <h1>WAF rules</h1>
         <p>{{ wafSubtitle }}</p>
       </div>
       <div class="waf-topbar__right">
@@ -1136,7 +1136,7 @@ onBeforeUnmount(() => {
   justify-content: flex-end;
 }
 
-.waf-view .waf-topbar__left h2 {
+.waf-view .waf-topbar__left :is(h1, h2) {
   margin: 0 0 3px;
   font-size: 1.4rem !important;
   font-weight: 650;

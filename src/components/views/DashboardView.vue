@@ -2,7 +2,7 @@
   <div class="dashboard-view" ref="dashboardRoot">
     <header class="dash-topbar">
       <div class="dash-topbar__left">
-        <h2>CDN Overview</h2>
+        <h1>CDN Overview</h1>
         <p>{{ fleetSubtitle }}</p>
       </div>
       <div class="dash-topbar__right">
@@ -1944,7 +1944,7 @@ watch(selectedSite, scheduleFilterReload)
   color: var(--dorian-viper-400, var(--app-accent));
 }
 
-.dash-topbar__left h2 {
+.dash-topbar__left :is(h1, h2) {
   margin: 0 0 3px;
   font-size: var(--type-page-title);
   font-weight: 600;

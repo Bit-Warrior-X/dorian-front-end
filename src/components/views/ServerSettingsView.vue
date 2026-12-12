@@ -2,13 +2,13 @@
   <div class="cfg-view edge-cfg">
     <header class="edge-cfg__topbar">
       <div class="edge-cfg__topbar-left">
-        <h2 class="info-hint-heading">
+        <h1 class="info-hint-heading">
           <span>Configure edge</span>
           <InfoHint
             text="Edit basic info, monitor runtime health, listening ports, and L4 defense for the selected edge."
             aria-label="Configure edge help"
           />
-        </h2>
+        </h1>
       </div>
       <div class="edge-cfg__topbar-right">
         <div class="edge-cfg__picker">

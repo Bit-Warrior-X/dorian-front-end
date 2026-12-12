@@ -41,10 +41,10 @@
   color: var(--dorian-viper-400, var(--app-accent));
 }
 
-.cfg-topbar__left h2,
-.edge-cfg__topbar-left h2,
-.main-view .view-content .cfg-topbar__left h2,
-.main-view .view-content .edge-cfg__topbar-left h2 {
+.cfg-topbar__left :is(h1, h2),
+.edge-cfg__topbar-left :is(h1, h2),
+.main-view .view-content .cfg-topbar__left :is(h1, h2),
+.main-view .view-content .edge-cfg__topbar-left :is(h1, h2) {
   margin: 0 0 3px;
   /* Same size as every other page title (typography.css would shrink it). */
   font-size: var(--type-page-title) !important;

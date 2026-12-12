@@ -2,7 +2,7 @@
   <div class="dashboard-view analytics-page l4-traffic-view" :aria-busy="isLoading">
     <header class="dash-topbar">
       <div class="dash-topbar__left">
-        <h2>L4 Traffic</h2>
+        <h1>L4 Traffic</h1>
         <p>Everything crossing the NIC (HTTP, floods, SSH, system) — edge-wide, not per site.</p>
       </div>
       <div class="dash-topbar__right dash-topbar__links">

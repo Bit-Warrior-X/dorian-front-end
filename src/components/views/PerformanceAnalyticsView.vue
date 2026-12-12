@@ -2,7 +2,7 @@
   <div class="dashboard-view analytics-page performance-analytics-view" :aria-busy="isLoading">
     <header class="dash-topbar">
       <div class="dash-topbar__left">
-        <h2>Performance</h2>
+        <h1>Performance</h1>
         <p>How fast your edges answer, how fast origins respond behind them, and where errors and timeouts come from.</p>
       </div>
       <div class="dash-topbar__right">

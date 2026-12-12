@@ -2,7 +2,7 @@
   <div class="sites-view">
     <header class="sites-topbar">
       <div class="sites-topbar__left">
-        <h2>Sites</h2>
+        <h1>Sites</h1>
         <p>{{ sitesSubtitle }}</p>
       </div>
       <div class="sites-topbar__right">
@@ -1637,7 +1637,7 @@ onBeforeUnmount(() => {
   color: var(--dorian-viper-400, var(--app-accent));
 }
 
-.sites-view .sites-topbar__left h2 {
+.sites-view .sites-topbar__left :is(h1, h2) {
   margin: 0 0 3px;
   font-size: 1.4rem !important;
   font-weight: 650;

@@ -532,6 +532,19 @@ const router = createRouter({
   }
 })
 
+// Tab / history / screen-reader title: "Sites · Dorian", "Edges · Docs · Dorian".
+router.afterEach((to) => {
+  const title = to.meta?.title
+  if (!title) {
+    document.title = 'Dorian'
+    return
+  }
+  const id = to.params?.id ? ` #${to.params.id}` : ''
+  const inDocs = to.matched.some((record) => record.path.endsWith('/docs') || record.path === 'docs')
+  const docs = inDocs && title !== 'Docs' ? ' · Docs' : ''
+  document.title = `${title}${id}${docs} · Dorian`
+})
+
 router.beforeEach((to) => {
   auth.hydrate()
 

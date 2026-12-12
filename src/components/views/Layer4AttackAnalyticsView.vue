@@ -2,7 +2,7 @@
   <div class="dashboard-view layer4-attack-view" :aria-busy="isLoading">
     <header class="dash-topbar">
       <div class="dash-topbar__left">
-        <h2>DDoS (L4)</h2>
+        <h1>DDoS (L4)</h1>
         <p>Network-layer flood rates, allowed vs dropped traffic, protocol mix, and attacking IPs. Counters are per edge, not per site.</p>
       </div>
       <div class="dash-topbar__right dash-topbar__links">

@@ -2,7 +2,7 @@
   <div class="dashboard-view access-log-view" :aria-busy="isLoading">
     <header class="dash-topbar">
       <div class="dash-topbar__left">
-        <h2>Live access</h2>
+        <h1>Live access</h1>
         <p>Live tail of HTTP access log lines from one edge. Time range only filters already-loaded lines.</p>
       </div>
       <div class="dash-topbar__right dash-topbar__links">
