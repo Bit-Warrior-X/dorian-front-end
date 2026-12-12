@@ -5,10 +5,10 @@
         <p class="ord-kicker">
           <router-link :to="{ name: 'orders' }" class="od-back">← Orders</router-link>
         </p>
-        <h2 class="od-title">
+        <h1 class="od-title">
           Order #{{ orderId }}
           <span v-if="order" class="ord-chip" :class="`tone-${statusMeta.tone}`">{{ statusMeta.label }}</span>
-        </h2>
+        </h1>
         <p v-if="order">
           {{ purposeTitle(order.purpose) }} · {{ periodLabel(order.period) }}
           <template v-if="order.invoiceNo"> · Invoice <strong>{{ order.invoiceNo }}</strong></template>

@@ -2,7 +2,7 @@
   <div class="dashboard-view analytics-view" :aria-busy="isLoading">
     <header class="dash-topbar">
       <div class="dash-topbar__left">
-        <h2>L7 Traffic</h2>
+        <h1>L7 Traffic</h1>
         <p>Application-layer bandwidth, request counts, status codes, HTTP versions, and visitors.</p>
       </div>
       <div class="dash-topbar__right dash-topbar__links">

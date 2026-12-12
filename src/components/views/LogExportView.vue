@@ -2,7 +2,7 @@
   <div class="dashboard-view log-export-view" :aria-busy="isListing || isExporting">
     <header class="dash-topbar">
       <div class="dash-topbar__left">
-        <h2>Export &amp; history</h2>
+        <h1>Export &amp; history</h1>
         <p>Download retained edge hours or stream L7 request history.</p>
       </div>
       <div class="dash-topbar__right">

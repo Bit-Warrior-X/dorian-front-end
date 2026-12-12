@@ -2,13 +2,13 @@
   <div class="cfg-view site-cfg">
     <header class="cfg-topbar">
       <div class="cfg-topbar__left">
-        <h2 class="info-hint-heading">
+        <h1 class="info-hint-heading">
           <span>Configure site</span>
           <InfoHint
             text="Select a hostname to manage origins, SSL, WAF, and edge traffic."
             aria-label="Configure site help"
           />
-        </h2>
+        </h1>
         <p v-if="loadedSite">Configuring {{ loadedSite.domain }}</p>
       </div>
       <div class="cfg-topbar__right">

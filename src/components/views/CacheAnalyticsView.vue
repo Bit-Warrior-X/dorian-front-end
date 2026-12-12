@@ -2,7 +2,7 @@
   <div class="dashboard-view analytics-page cache-analytics-view" :aria-busy="isLoading">
     <header class="dash-topbar">
       <div class="dash-topbar__left">
-        <h2>Cache</h2>
+        <h1>Cache</h1>
         <p>How much traffic your edges serve from cache, how much reaches the origin, and what misses most.</p>
       </div>
       <div class="dash-topbar__right">

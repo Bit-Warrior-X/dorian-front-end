@@ -2,7 +2,7 @@
   <div class="edges-view">
     <header class="dash-topbar">
       <div class="dash-topbar__left">
-        <h2>Edges</h2>
+        <h1>Edges</h1>
         <p>{{ edgesSubtitle }}</p>
       </div>
       <div class="dash-topbar__right">

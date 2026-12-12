@@ -25,11 +25,14 @@
   min-width: 0;
 }
 
-.dash-topbar__left h2,
-.main-view .view-content .dash-topbar__left h2 {
+/* Page titles are h1 (one per page); older views may still use h2. */
+.dash-topbar__left :is(h1, h2),
+.main-view .view-content .dash-topbar__left :is(h1, h2) {
   margin: 0 0 3px;
   font-size: var(--type-page-title) !important;
   font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.011em;
   color: var(--app-heading);
 }
 

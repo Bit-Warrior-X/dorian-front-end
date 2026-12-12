@@ -2,7 +2,7 @@
   <div class="dashboard-view ord-view orders-view">
     <header class="dash-topbar">
       <div class="dash-topbar__left">
-        <h2>Orders</h2>
+        <h1>Orders</h1>
         <p>{{ isAdmin ? 'Checkout, invoices, payments, and setup for customer services.' : 'Buy or renew protection. Each completed order activates or extends a service.' }}</p>
       </div>
       <div class="dash-topbar__right">

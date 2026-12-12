@@ -2,7 +2,7 @@
   <div class="dashboard-view license-view">
     <header class="dash-topbar">
       <div class="dash-topbar__left">
-        <h2>Services</h2>
+        <h1>Services</h1>
         <p>Your active edge and site protection — renew, cancel, or open billing history for each service.</p>
       </div>
       <div class="dash-topbar__right">

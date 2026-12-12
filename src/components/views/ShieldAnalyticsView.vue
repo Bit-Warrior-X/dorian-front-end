@@ -2,7 +2,7 @@
   <div class="dashboard-view shield-analytics" :aria-busy="loading">
     <header class="dash-topbar">
       <div class="dash-topbar__left">
-        <h2>Proxy Shield</h2>
+        <h1>Proxy Shield</h1>
         <p>What Shield refused on the edge before it reached your origin, why, and which accounts or devices were closed.</p>
       </div>
       <div class="dash-topbar__right dash-topbar__links">

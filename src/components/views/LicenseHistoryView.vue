@@ -5,11 +5,11 @@
         <p class="ord-kicker">
           <router-link :to="{ name: 'server-license' }" class="lh-back">← Services</router-link>
         </p>
-        <h2 class="lh-title">
+        <h1 class="lh-title">
           <template v-if="license">{{ targetLabel }}</template>
           <template v-else>Service #{{ licenseId }}</template>
           <span v-if="license" class="ord-chip" :class="`tone-${statusMeta.tone}`">{{ statusMeta.label }}</span>
-        </h2>
+        </h1>
         <p v-if="license">
           {{ scopeLabel }} · {{ LICENSE_KIND_LABEL[license.kind] || license.kind }}
           · {{ periodLabel(license.period) }} billing

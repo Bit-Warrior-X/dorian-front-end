@@ -2,7 +2,7 @@
   <div class="dashboard-view acct-view">
     <header class="dash-topbar">
       <div class="dash-topbar__left">
-        <h2>Profile</h2>
+        <h1>Profile</h1>
         <p>Your identity, sign-in security, active sessions, and API tokens.</p>
       </div>
       <div class="dash-topbar__right">
