@@ -9,6 +9,7 @@ import { initSessionIdle, isSessionIdleExpired } from '@/stores/sessionIdle'
 import { tableLabels } from '@/directives/tableLabels'
 import modal from '@/directives/modal'
 import { installArrowKeys } from '@/a11y/arrowKeys'
+import { installTabScroll } from '@/a11y/tabScroll'
 
 initTheme()
 auth.hydrate()
@@ -35,4 +36,5 @@ const app = createApp(App)
 app.directive('table-labels', tableLabels)
 app.directive('modal', modal)
 installArrowKeys()
+installTabScroll(router)
 app.use(router).mount('#app')
