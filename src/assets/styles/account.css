@@ -226,6 +226,16 @@
   gap: 12px;
 }
 
+/* A segmented choice beside a select in a form row takes the select's height. */
+.acct-form-grid .acct-segment {
+  box-sizing: border-box;
+  min-height: 36px;
+}
+
+.acct-form-grid .acct-segment button {
+  align-self: stretch;
+}
+
 .acct-field {
   display: flex;
   flex-direction: column;
