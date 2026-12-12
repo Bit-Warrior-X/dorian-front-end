@@ -378,7 +378,7 @@ const save = async () => {
   resetForm()
   saving.value = false
   emit('updated', updated)
-  notifySuccess('Edge settings', 'The edge is successfully updated.')
+  notifySuccess('Edge settings', 'Edge updated.')
 }
 
 /* Users */

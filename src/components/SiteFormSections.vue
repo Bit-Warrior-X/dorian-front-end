@@ -408,7 +408,7 @@ const automaticProviders = [
 const certificateModes = [
   {
     value: 'none',
-    label: 'Not Configured',
+    label: 'Not configured',
     description: 'No certificate assigned',
   },
   {
