@@ -692,3 +692,32 @@
     display: none;
   }
 }
+
+/* Skip link: off-screen until it receives keyboard focus. */
+.skip-link {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 3000;
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: var(--app-btn-primary-bg, var(--app-accent));
+  color: var(--app-btn-primary-fg, #06110c);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: var(--app-focus-ring);
+  transform: translateY(-160%);
+  transition: transform 0.15s ease;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: translateY(0);
+  outline: none;
+}
+
+/* The main region takes programmatic focus from the skip link; no ring. */
+.main-view:focus {
+  outline: none;
+}
