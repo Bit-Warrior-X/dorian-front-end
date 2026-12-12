@@ -19,6 +19,9 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks: {
+          // Vue gets its own chunk: otherwise it lands in svg-maps (vue-svg-map
+          // depends on it) and every page preloads the 1.3 MB world map.
+          vue: ['vue', 'vue-router'],
           apexcharts: ['apexcharts'],
           'svg-maps': ['@svg-maps/world', 'vue-svg-map'],
           flatpickr: ['flatpickr', 'vue-flatpickr-component'],
