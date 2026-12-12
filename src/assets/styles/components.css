@@ -1807,3 +1807,31 @@ button.danger-btn.confirm-action {
   border-color: var(--dorian-danger, #e15241) !important;
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--dorian-danger, #e15241) 22%, transparent) !important;
 }
+
+/* Scrolling tab bars: fade whichever edge still has tabs past it. Driven by
+   a scroll timeline, so a bar that fits (no timeline) gets no fade; browsers
+   without scroll timelines simply show the plain bar. */
+@property --tabfade-l {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+@property --tabfade-r {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+@keyframes tabbar-fade {
+  0% { --tabfade-l: 0px; --tabfade-r: 28px; }
+  6% { --tabfade-l: 28px; }
+  94% { --tabfade-r: 28px; }
+  100% { --tabfade-l: 28px; --tabfade-r: 0px; }
+}
+@supports (animation-timeline: scroll()) {
+  :is(.dash-tabbar, .cfg-tabs, .edge-cfg__tabs) {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--tabfade-l), #000 calc(100% - var(--tabfade-r)), transparent);
+    mask-image: linear-gradient(to right, transparent, #000 var(--tabfade-l), #000 calc(100% - var(--tabfade-r)), transparent);
+    animation: tabbar-fade linear both;
+    animation-timeline: scroll(self inline);
+  }
+}
