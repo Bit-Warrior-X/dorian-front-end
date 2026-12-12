@@ -75,11 +75,11 @@
             </label>
           </div>
 
-          <div class="wh-events">
-            <span v-for="ev in EVENTS" :key="ev.id" class="acct-badge" :class="hook.events.includes(ev.id) ? ev.tone : 'wh-badge-off'">
-              {{ ev.label }}
-            </span>
-          </div>
+          <ul class="wh-events" aria-label="Events sent">
+            <li v-for="ev in EVENTS" :key="ev.id" class="acct-badge" :class="hook.events.includes(ev.id) ? ev.tone : 'wh-badge-off'">
+              {{ ev.label }}<span v-if="!hook.events.includes(ev.id)" class="sr-only"> (not sent)</span>
+            </li>
+          </ul>
 
           <p class="wh-status" :class="`wh-status--${statusTone(hook)}`">
             <i aria-hidden="true"></i>
@@ -751,6 +751,16 @@ onMounted(async () => {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Keep badge sizing; the view's global li rule would bump it to body size. */
+.wh-events > .acct-badge {
+  margin: 0;
+  font-size: 11px;
+  line-height: normal;
 }
 
 .acct-badge.wh-badge-off {
