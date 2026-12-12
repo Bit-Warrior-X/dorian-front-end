@@ -22,6 +22,8 @@
         type="button"
         :title="displayName"
         :aria-label="`Account menu for ${displayName}`"
+        aria-haspopup="true"
+        :aria-expanded="isUserMenuOpen ? 'true' : 'false'"
         @click="toggleUserMenu"
       >
         {{ userInitials }}
@@ -106,6 +108,13 @@ const handleChangePassword = async () => {
   await router.push({ name: 'users-information', query: { focus: 'password' } })
 }
 
+// Escape closes the menu and returns focus to the avatar button.
+const handleDocumentKeydown = (event) => {
+  if (event.key !== 'Escape' || !isUserMenuOpen.value) return
+  closeUserMenu()
+  userRef.value?.querySelector('.app-topbar-avatar')?.focus()
+}
+
 const handleDocumentClick = (event) => {
   if (!rootRef.value?.contains(event.target)) {
     closeUserMenu()
@@ -114,10 +123,12 @@ const handleDocumentClick = (event) => {
 
 onMounted(() => {
   document.addEventListener('click', handleDocumentClick)
+  document.addEventListener('keydown', handleDocumentKeydown)
 })
 
 onBeforeUnmount(() => {
   document.removeEventListener('click', handleDocumentClick)
+  document.removeEventListener('keydown', handleDocumentKeydown)
 })
 </script>
 
