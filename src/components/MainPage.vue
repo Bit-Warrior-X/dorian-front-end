@@ -1,5 +1,7 @@
 <template>
   <div class="main-page">
+    <!-- Keyboard users: jump past the sidebar straight to the page. -->
+    <a class="skip-link" href="#main-content" @click.prevent="focusMainContent">Skip to content</a>
     <!-- Overlay for mobile -->
     <div v-if="isPanelOpen" class="overlay" @click="togglePanel"></div>
     
@@ -214,7 +216,7 @@
     </aside>
 
     <!-- Right Main View -->
-    <main :class="['main-view', { 'main-view-expanded': !isPanelOpen }]">
+    <main id="main-content" ref="mainContentRef" tabindex="-1" :class="['main-view', { 'main-view-expanded': !isPanelOpen }]">
       <!-- Floating toggle button when panel is hidden -->
       <button 
         v-if="!isPanelOpen" 
@@ -311,6 +313,11 @@ const hideShellTopbar = computed(
     shellTopbarHiddenRouteNames.includes(route.name) ||
     isDocsRoute.value
 )
+
+const mainContentRef = ref(null)
+const focusMainContent = () => {
+  mainContentRef.value?.focus({ preventScroll: true })
+}
 
 const currentViewTitle = computed(() => route.meta?.title || 'Overview')
 const currentViewDescription = computed(() => String(route.meta?.description || '').trim())
