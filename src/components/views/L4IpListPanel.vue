@@ -3,8 +3,8 @@
     <header class="cfg-head">
       <div class="cfg-head__copy">
         <span class="cfg-head__icon" aria-hidden="true">
-          <svg v-if="mode === 'block'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5" /><path d="M6 6l12 12" /></svg>
-          <svg v-else viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 3v5.5c0 4.4-3.2 8.3-7.5 9.5-4.3-1.2-7.5-5.1-7.5-9.5V6L12 3z" /><path d="M8.5 12l2.5 2.5 4.5-5" /></svg>
+          <svg aria-hidden="true" focusable="false" v-if="mode === 'block'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5" /><path d="M6 6l12 12" /></svg>
+          <svg aria-hidden="true" focusable="false" v-else viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 3v5.5c0 4.4-3.2 8.3-7.5 9.5-4.3-1.2-7.5-5.1-7.5-9.5V6L12 3z" /><path d="M8.5 12l2.5 2.5 4.5-5" /></svg>
         </span>
         <div>
           <h4>{{ copy.title }}</h4>
@@ -83,7 +83,7 @@
 
       <div v-else class="ipl__empty">
         <span class="ipl__empty-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="14" rx="2.5" /><path d="M8 10h8M8 14h5" /></svg>
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="14" rx="2.5" /><path d="M8 10h8M8 14h5" /></svg>
         </span>
         <strong>{{ query ? 'No matching entries' : copy.emptyTitle }}</strong>
         <p>{{ query ? 'Try a different IP or reason.' : copy.emptyText }}</p>
@@ -98,7 +98,7 @@
         <form class="ipl-dialog__card" role="dialog" aria-modal="true" :aria-label="copy.dialogTitle" @submit.prevent="createEntry">
           <header class="ipl-dialog__head">
             <span class="cfg-head__icon" :class="`cfg-head__icon--${mode}`" aria-hidden="true">
-              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 3v10M3 8h10" /></svg>
+              <svg aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 3v10M3 8h10" /></svg>
             </span>
             <div>
               <h4>{{ copy.dialogTitle }}</h4>

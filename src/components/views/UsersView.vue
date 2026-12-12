@@ -7,7 +7,7 @@
       </div>
       <div class="dash-topbar__right">
         <button class="acct-btn acct-btn--primary" type="button" @click="openAddDialog">
-          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 3v10M3 8h10" /></svg>
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 3v10M3 8h10" /></svg>
           Add member
         </button>
         <AppTopbarActions />
@@ -41,7 +41,7 @@
       <div class="dash-panel-head">
         <h3 class="acct-panel-title">
           <span class="acct-panel-icon" aria-hidden="true">
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.5l5 2v4c0 3.3-2.2 5.8-5 6.9-2.8-1.1-5-3.6-5-6.9v-4l5-2z" /></svg>
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.5l5 2v4c0 3.3-2.2 5.8-5 6.9-2.8-1.1-5-3.6-5-6.9v-4l5-2z" /></svg>
           </span>
           Sign-in policy
           <span class="acct-panel-hint">applies to everyone in this console</span>
@@ -100,7 +100,7 @@
       <div class="dash-panel-head">
         <h3 class="acct-panel-title">
           <span class="acct-panel-icon tone-info" aria-hidden="true">
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="5.5" r="2.3" /><path d="M1.8 13.5c.6-2.2 2.2-3.3 4.2-3.3s3.6 1.1 4.2 3.3" /><path d="M10.5 3.5a2.2 2.2 0 0 1 0 4.2M12 10.4c1.1.4 1.9 1.4 2.2 3.1" /></svg>
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="5.5" r="2.3" /><path d="M1.8 13.5c.6-2.2 2.2-3.3 4.2-3.3s3.6 1.1 4.2 3.3" /><path d="M10.5 3.5a2.2 2.2 0 0 1 0 4.2M12 10.4c1.1.4 1.9 1.4 2.2 3.1" /></svg>
           </span>
           Members
           <span class="acct-panel-hint">{{ filteredUsers.length }} of {{ users.length }}</span>
@@ -179,7 +179,7 @@
                       :aria-expanded="menuFor === user.id"
                       @click.stop="toggleMenu(user.id)"
                     >
-                      <svg viewBox="0 0 16 16" fill="currentColor"><circle cx="3.5" cy="8" r="1.3" /><circle cx="8" cy="8" r="1.3" /><circle cx="12.5" cy="8" r="1.3" /></svg>
+                      <svg aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="currentColor"><circle cx="3.5" cy="8" r="1.3" /><circle cx="8" cy="8" r="1.3" /><circle cx="12.5" cy="8" r="1.3" /></svg>
                     </button>
                     <div v-if="menuFor === user.id" class="team-menu__list" role="menu" @click.stop>
                       <button v-if="canInvite(user)" role="menuitem" type="button" @click="runLink(user, 'invite')">
@@ -215,7 +215,7 @@
               <p>{{ isEditMode ? 'Changes to role or status take effect on their next request.' : 'They get access as soon as they set a password.' }}</p>
             </div>
             <button class="acct-icon-btn" type="button" aria-label="Close" @click="closeAddDialog">
-              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8" /></svg>
+              <svg aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8" /></svg>
             </button>
           </div>
 
@@ -305,7 +305,7 @@
               <p>For {{ linkResult.email }} · works once · expires {{ formatDateTime24(linkResult.expiresAt) }}</p>
             </div>
             <button class="acct-icon-btn" type="button" aria-label="Close" @click="linkResult = null">
-              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8" /></svg>
+              <svg aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8" /></svg>
             </button>
           </div>
           <div class="acct-modal__body">

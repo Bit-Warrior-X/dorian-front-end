@@ -43,7 +43,7 @@
                 {{ formatVersionUpdated(item.updated) }}
               </span>
               <span class="version-row__check" aria-hidden="true">
-                <svg
+                <svg aria-hidden="true" focusable="false"
                   v-if="isInstalled(item) || modelValue === item.uuid"
                   viewBox="0 0 16 16"
                   fill="none"

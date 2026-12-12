@@ -43,7 +43,7 @@
           <div class="dash-panel-head">
             <h3>
               <span class="dash-panel-icon signal" aria-hidden="true">
-                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <svg aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M1.5 9h3l2-5 3 9 2-4h3" />
                 </svg>
               </span>
@@ -78,7 +78,7 @@
           <div class="dash-panel-head">
             <h3>
               <span class="dash-panel-icon l7" aria-hidden="true">
-                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+                <svg aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
                   <circle cx="8" cy="8" r="6" />
                   <path d="M2 8h12M8 2c2 2 2 10 0 12M8 2c-2 2-2 10 0 12" />
                 </svg>
@@ -119,7 +119,7 @@
           <div class="dash-panel-head">
             <h3>
               <span class="dash-panel-icon signal" aria-hidden="true">
-                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <svg aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M1.5 9h3l2-5 3 9 2-4h3" />
                 </svg>
               </span>

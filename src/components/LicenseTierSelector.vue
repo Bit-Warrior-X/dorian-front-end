@@ -27,7 +27,7 @@
       <div class="trial-banner__meta">
         <span class="trial-banner__price num">{{ formatPlanPrice(trialPlan.monthlyPrice) }}</span>
         <span class="trial-banner__radio" :class="{ checked: modelValue === 'Trial' }" aria-hidden="true">
-          <svg v-if="modelValue === 'Trial'" viewBox="0 0 16 16" fill="none">
+          <svg aria-hidden="true" focusable="false" v-if="modelValue === 'Trial'" viewBox="0 0 16 16" fill="none">
             <path
               d="M3.5 8.5L6.5 11.5L12.5 4.5"
               stroke="currentColor"
@@ -115,7 +115,7 @@
               <span class="tier-tagline">{{ plan.tagline }}</span>
             </div>
             <span class="tier-radio" :class="{ checked: modelValue === plan.id }" aria-hidden="true">
-              <svg v-if="modelValue === plan.id" viewBox="0 0 16 16" fill="none">
+              <svg aria-hidden="true" focusable="false" v-if="modelValue === plan.id" viewBox="0 0 16 16" fill="none">
                 <path
                   d="M3.5 8.5L6.5 11.5L12.5 4.5"
                   stroke="currentColor"

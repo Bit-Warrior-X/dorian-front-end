@@ -13,7 +13,7 @@
             Temporary blocks
           </RouterLink>
           <button class="icon" type="button" aria-label="Close" @click="emit('close')">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M6 6l12 12M18 6L6 18"></path>
             </svg>
           </button>

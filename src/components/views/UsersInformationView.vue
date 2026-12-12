@@ -59,7 +59,7 @@
           <div class="dash-panel-head">
             <h3 class="acct-panel-title">
               <span class="acct-panel-icon" aria-hidden="true">
-                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="5.5" r="2.5" /><path d="M3 13.5c.8-2.4 2.7-3.5 5-3.5s4.2 1.1 5 3.5" /></svg>
+                <svg aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="5.5" r="2.5" /><path d="M3 13.5c.8-2.4 2.7-3.5 5-3.5s4.2 1.1 5 3.5" /></svg>
               </span>
               Details
               <span class="acct-panel-hint">shown across the console</span>
@@ -121,7 +121,7 @@
           <div class="dash-panel-head">
             <h3 class="acct-panel-title">
               <span class="acct-panel-icon" aria-hidden="true">
-                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="10" height="7" rx="1.5" /><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" /></svg>
+                <svg aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="10" height="7" rx="1.5" /><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" /></svg>
               </span>
               Password
               <span class="acct-panel-hint">{{ profile.hasPassword ? 'changing it signs out your other sessions' : 'not set yet' }}</span>
@@ -179,7 +179,7 @@
           <div class="dash-panel-head">
             <h3 class="acct-panel-title">
               <span class="acct-panel-icon" :class="{ 'tone-warn': !mfaStatus.enabled }" aria-hidden="true">
-                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.5l5 2v4c0 3.3-2.2 5.8-5 6.9-2.8-1.1-5-3.6-5-6.9v-4l5-2z" /><path d="M6 8l1.5 1.5L10.5 6.5" /></svg>
+                <svg aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.5l5 2v4c0 3.3-2.2 5.8-5 6.9-2.8-1.1-5-3.6-5-6.9v-4l5-2z" /><path d="M6 8l1.5 1.5L10.5 6.5" /></svg>
               </span>
               Two-factor authentication
             </h3>
@@ -255,7 +255,7 @@
           <div class="dash-panel-head">
             <h3 class="acct-panel-title">
               <span class="acct-panel-icon tone-info" aria-hidden="true">
-                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="1.5" y="3" width="13" height="8.5" rx="1.2" /><path d="M5.5 14h5" /></svg>
+                <svg aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="1.5" y="3" width="13" height="8.5" rx="1.2" /><path d="M5.5 14h5" /></svg>
               </span>
               Active sessions
               <span class="acct-panel-hint">devices signed in to your account</span>
@@ -277,7 +277,7 @@
           <ul v-else class="acct-list">
             <li v-for="item in visibleSessions" :key="item.id" class="acct-list__item">
               <span class="acct-list__icon" aria-hidden="true">
-                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="1.5" y="3" width="13" height="8.5" rx="1.2" /><path d="M5.5 14h5" /></svg>
+                <svg aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="1.5" y="3" width="13" height="8.5" rx="1.2" /><path d="M5.5 14h5" /></svg>
               </span>
               <div class="acct-list__main">
                 <span class="acct-cell-main">
@@ -317,7 +317,7 @@
       <div class="dash-panel-head">
         <h3 class="acct-panel-title">
           <span class="acct-panel-icon" aria-hidden="true">
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="8" r="2.5" /><path d="M7.5 8H14M11.5 8v2.5M13.5 8v1.5" /></svg>
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="8" r="2.5" /><path d="M7.5 8H14M11.5 8v2.5M13.5 8v1.5" /></svg>
           </span>
           API tokens
           <span class="acct-panel-hint">personal access tokens for scripts and CI · secrets are shown once</span>
@@ -426,7 +426,7 @@
       <div class="dash-panel-head">
         <h3 class="acct-panel-title">
           <span class="acct-panel-icon tone-info" aria-hidden="true">
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6" /><path d="M8 4.5V8l2.5 1.5" /></svg>
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6" /><path d="M8 4.5V8l2.5 1.5" /></svg>
           </span>
           Recent activity
           <span class="acct-panel-hint">sign-ins, password, 2FA, tokens, and license changes</span>
