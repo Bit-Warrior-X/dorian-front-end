@@ -597,6 +597,36 @@ onMounted(() => {
   }
 }
 
+/* Phones: filters on a 2-column grid. Range, dates and search take the full
+   row; category/action and result/refresh pair up at equal widths. */
+@media (max-width: 640px) {
+  .audit-filters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: end;
+  }
+
+  .audit-filters > .dash-filter-field:first-child,
+  .audit-filters__search {
+    grid-column: 1 / -1;
+  }
+
+  .audit-filters > .dash-filter-field {
+    min-width: 0;
+  }
+
+  .audit-filters .dash-select {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .audit-filters__refresh {
+    margin-left: 0;
+    width: 100%;
+    justify-content: center;
+  }
+}
+
 /* Phones and narrow tablets: each event is a card (time and result, actor, activity, target and source). */
 @media (max-width: 860px) {
   .audit-table,
