@@ -115,7 +115,7 @@
                 @blur="touched.ipRange = true"
               />
               <p class="field-help">{{ WAF_IPREP_RANGE_BLURB }}</p>
-              <p v-if="showIpRangeRequired" class="field-error">This field is required</p>
+              <p v-if="showIpRangeRequired" class="field-error" role="alert">This field is required</p>
             </div>
           </div>
           <div class="form-field">
@@ -134,7 +134,7 @@
                 @blur="touched.riskScore = true"
               />
               <p class="field-help">{{ WAF_IPREP_SCORE_BLURB }}</p>
-              <p v-if="showRiskRequired" class="field-error">This field is required</p>
+              <p v-if="showRiskRequired" class="field-error" role="alert">This field is required</p>
             </div>
           </div>
           <div class="form-field">

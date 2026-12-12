@@ -387,7 +387,7 @@
           </div>
         </div>
 
-        <p v-if="readerError" class="log-viewer__error">{{ readerError }}</p>
+        <p v-if="readerError" class="log-viewer__error" role="alert">{{ readerError }}</p>
 
         <div ref="readerEl" class="log-viewer__body" @scroll="onReaderScroll">
           <p v-if="!readerLines.length && readerLoading" class="log-viewer__empty">Loading log…</p>

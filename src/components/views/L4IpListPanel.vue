@@ -116,7 +116,7 @@
             <span>Reason <small>optional</small></span>
             <input v-model="formState.reason" type="text" :placeholder="copy.reasonPlaceholder" />
           </label>
-          <p v-if="validationError" class="ipl-dialog__error">{{ validationError }}</p>
+          <p v-if="validationError" class="ipl-dialog__error" role="alert">{{ validationError }}</p>
           <footer class="ipl-dialog__foot">
             <button type="button" class="secondary-btn" @click="closeDialog">Cancel</button>
             <button type="submit" class="primary-btn" :disabled="!canInteract || busy">{{ busy ? 'Saving…' : copy.submitLabel }}</button>

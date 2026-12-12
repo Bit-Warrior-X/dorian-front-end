@@ -1,6 +1,6 @@
 <template>
   <div ref="logEl" class="sparta-log">
-    <p v-if="error" class="sparta-log__error">{{ error }}</p>
+    <p v-if="error" class="sparta-log__error" role="alert">{{ error }}</p>
     <p v-else-if="!parsed.length" class="sparta-wait">Waiting for {{ waitingLabel }}…</p>
     <div
       v-for="(line, index) in parsed"

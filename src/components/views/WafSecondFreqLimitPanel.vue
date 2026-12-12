@@ -114,7 +114,7 @@
                 @blur="touched.url = true"
               />
               <p class="field-help">{{ WAF_URL_BLURB }}</p>
-              <p v-if="showUrlRequired" class="field-error">This field is required</p>
+              <p v-if="showUrlRequired" class="field-error" role="alert">This field is required</p>
             </div>
           </div>
           <div class="form-field">
@@ -132,7 +132,7 @@
                 @blur="touched.count = true"
               />
               <p class="field-help">{{ WAF_SECOND_COUNT_BLURB }}</p>
-              <p v-if="showCountRequired" class="field-error">This field is required</p>
+              <p v-if="showCountRequired" class="field-error" role="alert">This field is required</p>
             </div>
           </div>
           <div class="form-field">
@@ -150,7 +150,7 @@
                 @blur="touched.burst = true"
               />
               <p class="field-help">{{ WAF_SECOND_BURST_BLURB }}</p>
-              <p v-if="showBurstRequired" class="field-error">This field is required</p>
+              <p v-if="showBurstRequired" class="field-error" role="alert">This field is required</p>
             </div>
           </div>
           <div class="form-field">

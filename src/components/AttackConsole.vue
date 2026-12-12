@@ -62,7 +62,7 @@
         </div>
       </header>
 
-      <p v-if="error" class="attack-console__error">{{ error }}</p>
+      <p v-if="error" class="attack-console__error" role="alert">{{ error }}</p>
 
       <div class="attack-console__body">
         <nav class="dash-tabbar attack-console__tabs" aria-label="Attack sections" role="tablist">
@@ -292,7 +292,7 @@
               </button>
             </div>
           </header>
-          <p v-if="fullLogError" class="full-log__error">{{ fullLogError }}</p>
+          <p v-if="fullLogError" class="full-log__error" role="alert">{{ fullLogError }}</p>
           <p v-else-if="fullLogNotice" class="full-log__notice">{{ fullLogNotice }}</p>
           <div
             ref="fullLogEl"

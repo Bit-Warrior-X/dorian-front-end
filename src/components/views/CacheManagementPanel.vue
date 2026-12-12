@@ -194,7 +194,7 @@
                 type="text"
                 placeholder="cache_1"
               />
-              <p v-if="nameConflictMessage" class="field-error">{{ nameConflictMessage }}</p>
+              <p v-if="nameConflictMessage" class="field-error" role="alert">{{ nameConflictMessage }}</p>
             </div>
           </div>
 
@@ -461,7 +461,7 @@
                 type="text"
                 :placeholder="clearUrlCacheMatchContentPlaceholder"
               />
-              <p v-if="clearUrlCacheContentError" class="field-error">{{ clearUrlCacheContentError }}</p>
+              <p v-if="clearUrlCacheContentError" class="field-error" role="alert">{{ clearUrlCacheContentError }}</p>
               <p v-else class="field-hint url-cache-match-desc">{{ clearUrlCacheMatchDescriptionText }}</p>
             </div>
           </div>

@@ -43,7 +43,7 @@
       </dl>
     </div>
 
-    <p v-if="metricsError" class="status-error">{{ metricsError }}</p>
+    <p v-if="metricsError" class="status-error" role="alert">{{ metricsError }}</p>
   </div>
 
   <div v-else class="server-status-panel" :class="{ 'server-status-panel--embedded': embedded }">
@@ -181,7 +181,7 @@
             :loading="metricsLoading && !metrics"
           />
         </div>
-        <p v-if="metricsError" class="status-error">{{ metricsError }}</p>
+        <p v-if="metricsError" class="status-error" role="alert">{{ metricsError }}</p>
       </div>
     </section>
 

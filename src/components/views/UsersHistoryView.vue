@@ -97,7 +97,7 @@
     </section>
 
     <section class="dash-panel" aria-label="Events">
-      <p v-if="loadError" class="acct-error">{{ loadError }}</p>
+      <p v-if="loadError" class="acct-error" role="alert">{{ loadError }}</p>
       <p v-else-if="isLoading && !entries.length" class="acct-hint">Loading audit log…</p>
       <p v-else-if="!entries.length" class="acct-empty">No events match these filters.</p>
       <div v-else class="audit-table-wrap">
