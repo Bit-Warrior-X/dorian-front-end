@@ -1858,12 +1858,24 @@ onUnmounted(() => {
     min-width: 0;
   }
 
+  /* Even 4-column grid: 1H 6H 24H Today / Yesterday 7D Custom(×2),
+     instead of Custom wrapping alone behind a divider. */
   .log-export-view .dash-range-pills {
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
   .log-export-view .dash-range-pill {
-    flex: 1 0 auto;
+    padding: 6px 4px;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .log-export-view .dash-range-pill--custom {
+    grid-column: span 2;
+    margin-left: 0;
+    border-left: 0;
+    padding-left: 4px;
   }
 }
 </style>
