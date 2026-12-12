@@ -1,6 +1,7 @@
 <template>
   <Teleport to="body">
     <div
+      v-modal="() => emit('close')"
       v-if="event"
       class="notice-dialog"
       @click="emit('close')"
