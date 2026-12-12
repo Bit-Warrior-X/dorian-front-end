@@ -22,28 +22,28 @@
         type="button"
         :title="displayName"
         :aria-label="`Account menu for ${displayName}`"
-        aria-haspopup="true"
+        aria-haspopup="menu"
         :aria-expanded="isUserMenuOpen ? 'true' : 'false'"
         @click="toggleUserMenu"
       >
         {{ userInitials }}
       </button>
-      <div v-if="isUserMenuOpen" class="app-topbar-menu" :style="userMenuStyle">
-        <div class="app-topbar-menu-head">
+      <div v-if="isUserMenuOpen" class="app-topbar-menu" :style="userMenuStyle" role="menu" aria-label="Account">
+        <div class="app-topbar-menu-head" role="none">
           <span class="app-topbar-menu-name">{{ displayName }}</span>
           <span v-if="userEmail && userEmail !== displayName" class="app-topbar-menu-email">{{ userEmail }}</span>
         </div>
-        <button class="app-topbar-menu-item" type="button" @click="goTo({ name: 'users-information' })">
+        <button role="menuitem" class="app-topbar-menu-item" type="button" @click="goTo({ name: 'users-information' })">
           Profile
         </button>
-        <button class="app-topbar-menu-item" type="button" @click="goTo({ name: 'users-webhooks' })">
+        <button role="menuitem" class="app-topbar-menu-item" type="button" @click="goTo({ name: 'users-webhooks' })">
           Webhooks
         </button>
-        <button class="app-topbar-menu-item" type="button" @click="handleChangePassword">
+        <button role="menuitem" class="app-topbar-menu-item" type="button" @click="handleChangePassword">
           Change password
         </button>
         <div class="app-topbar-menu-sep" role="separator"></div>
-        <button class="app-topbar-menu-item app-topbar-menu-item--danger" type="button" @click="handleLogout">
+        <button role="menuitem" class="app-topbar-menu-item app-topbar-menu-item--danger" type="button" @click="handleLogout">
           Sign out
         </button>
       </div>
