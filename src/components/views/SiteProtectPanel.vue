@@ -332,6 +332,7 @@
 
           <Teleport to="body">
             <div
+              v-modal="closeTestResult"
               v-if="testResultOpen && testResult"
               class="protect-test-overlay"
               @click.self="closeTestResult"
