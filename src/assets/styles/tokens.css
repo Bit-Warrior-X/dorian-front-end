@@ -119,7 +119,7 @@
   --app-border-strong: rgba(255, 255, 255, 0.12);
   --app-text: var(--dorian-text);
   --app-text-secondary: #d4ddd7;
-  --app-text-muted: var(--dorian-text-dim);
+  --app-text-muted: #96a29a; /* a touch above --dorian-text-dim so hints on tinted panels clear AA */
   --app-heading: var(--dorian-text);
   --app-input-bg: #0e1311;
   --app-input-border: rgba(255, 255, 255, 0.11);
