@@ -716,6 +716,19 @@
   }
 }
 
+/* One control height across filter bars: selects, inputs and the bar's
+   buttons line up on the same row (some views padded them 33-37px). */
+.dash-filterbar :is(select.dash-select, input.dash-select, .dash-input, .ord-input, .dash-filter-apply, .secondary-btn, .ghost-btn, .acct-btn) {
+  box-sizing: border-box;
+  height: 35px;
+}
+
+/* Pill groups match it too (min-height, so phone grids can still wrap). */
+.dash-filterbar .dash-range-pills {
+  box-sizing: border-box;
+  min-height: 35px;
+}
+
 /* Phones: filter selects and inputs span the bar like the search box,
    instead of sitting at its 170px desktop minimum. */
 @media (max-width: 640px) {
