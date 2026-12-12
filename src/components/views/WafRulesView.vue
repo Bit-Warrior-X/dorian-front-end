@@ -28,10 +28,10 @@
             placeholder="Search rule sets…"
           />
         </div>
-        <div class="list-status-pills" role="group" aria-label="Role">
-          <button type="button" :class="{ 'is-active': filters.role === '' }" @click="filters.role = ''">All</button>
-          <button type="button" :class="{ 'is-active': filters.role === 'predefined' }" @click="filters.role = 'predefined'">Predefined</button>
-          <button type="button" :class="{ 'is-active': filters.role === 'custom' }" @click="filters.role = 'custom'">Custom</button>
+        <div class="list-status-pills" role="radiogroup" aria-label="Role">
+          <button type="button" role="radio" :aria-checked="filters.role === ''" :class="{ 'is-active': filters.role === '' }" @click="filters.role = ''">All</button>
+          <button type="button" role="radio" :aria-checked="filters.role === 'predefined'" :class="{ 'is-active': filters.role === 'predefined' }" @click="filters.role = 'predefined'">Predefined</button>
+          <button type="button" role="radio" :aria-checked="filters.role === 'custom'" :class="{ 'is-active': filters.role === 'custom' }" @click="filters.role = 'custom'">Custom</button>
         </div>
         <div ref="wafFilterMenu" class="list-filter">
           <button

@@ -723,6 +723,11 @@
   height: 35px;
 }
 
+.dash-filterbar .dash-icon-btn.dash-icon-btn {
+  width: 35px;
+  height: 35px;
+}
+
 /* Pill groups match it too (min-height, so phone grids can still wrap). */
 .dash-filterbar .dash-range-pills {
   box-sizing: border-box;

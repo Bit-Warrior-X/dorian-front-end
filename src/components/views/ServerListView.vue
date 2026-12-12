@@ -39,10 +39,10 @@
           placeholder="Search name or IP…"
         />
       </div>
-      <div class="list-status-pills" role="group" aria-label="Health">
-        <button type="button" :class="{ 'is-active': filters.angelos === '' }" @click="filters.angelos = ''">All</button>
-        <button type="button" :class="{ 'is-active': filters.angelos === 'running' }" @click="filters.angelos = 'running'">Running</button>
-        <button type="button" :class="{ 'is-active': filters.angelos === 'stopped' }" @click="filters.angelos = 'stopped'">Stopped</button>
+      <div class="list-status-pills" role="radiogroup" aria-label="Health">
+        <button type="button" role="radio" :aria-checked="filters.angelos === ''" :class="{ 'is-active': filters.angelos === '' }" @click="filters.angelos = ''">All</button>
+        <button type="button" role="radio" :aria-checked="filters.angelos === 'running'" :class="{ 'is-active': filters.angelos === 'running' }" @click="filters.angelos = 'running'">Running</button>
+        <button type="button" role="radio" :aria-checked="filters.angelos === 'stopped'" :class="{ 'is-active': filters.angelos === 'stopped' }" @click="filters.angelos = 'stopped'">Stopped</button>
       </div>
       <div ref="edgeFilterMenu" class="list-filter">
         <button
@@ -2318,6 +2318,9 @@ const nextPage = () => {
 
 .edges-filter-field input,
 .edges-filter-field select {
+  /* 34px, like the health pills and Filters toggle beside it. */
+  box-sizing: border-box;
+  height: 34px;
   border: 1px solid var(--app-input-border);
   border-radius: var(--radius-sm);
   padding: 8px 11px;
