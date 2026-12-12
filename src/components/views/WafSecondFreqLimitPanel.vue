@@ -106,6 +106,7 @@
             </label>
             <div class="field-control">
               <input
+                :aria-invalid="showUrlRequired || undefined"
                 id="second-url"
                 v-model="formState.url"
                 type="text"
@@ -124,6 +125,7 @@
             </label>
             <div class="field-control">
               <input
+                :aria-invalid="showCountRequired || undefined"
                 id="second-count"
                 v-model="formState.count"
                 type="number"
@@ -142,6 +144,7 @@
             </label>
             <div class="field-control">
               <input
+                :aria-invalid="showBurstRequired || undefined"
                 id="second-burst"
                 v-model="formState.burst"
                 type="number"

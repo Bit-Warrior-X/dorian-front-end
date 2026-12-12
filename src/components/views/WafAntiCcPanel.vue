@@ -110,6 +110,7 @@
             </label>
             <div class="field-control">
               <input
+                :aria-invalid="showUrlRequired || undefined"
                 id="anti-cc-url"
                 v-model="formState.url"
                 type="text"
@@ -129,7 +130,7 @@
             <div class="field-control">
               <div class="checkbox-grid">
                 <label v-for="method in methodOptions" :key="method" class="checkbox-item">
-                  <input type="checkbox" :value="method" v-model="formState.methods" />
+                  <input :aria-invalid="showMethodRequired || undefined" type="checkbox" :value="method" v-model="formState.methods" />
                   <span>{{ method }}</span>
                 </label>
               </div>
@@ -144,6 +145,7 @@
             </label>
             <div class="field-control">
               <input
+                :aria-invalid="showThresholdRequired || undefined"
                 id="anti-cc-threshold"
                 v-model="formState.threshold"
                 type="number"

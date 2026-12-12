@@ -106,6 +106,7 @@
             </label>
             <div class="field-control">
               <input
+                :aria-invalid="showUrlRequired || undefined"
                 id="interval-url"
                 v-model="formState.url"
                 type="text"
@@ -124,6 +125,7 @@
             </label>
             <div class="field-control">
               <input
+                :aria-invalid="showTimeRequired || undefined"
                 id="interval-time"
                 v-model="formState.time"
                 type="number"
@@ -142,6 +144,7 @@
             </label>
             <div class="field-control">
               <input
+                :aria-invalid="showCountRequired || undefined"
                 id="interval-count"
                 v-model="formState.count"
                 type="number"

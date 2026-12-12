@@ -133,6 +133,7 @@
             </label>
             <div class="field-control">
               <input
+                :aria-invalid="showUrlRequired || undefined"
                 id="geo-url"
                 v-model="formState.url"
                 type="text"
