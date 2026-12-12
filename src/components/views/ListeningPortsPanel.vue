@@ -422,6 +422,12 @@ watch(
 .lpp__primary { display: inline-flex; align-items: center; gap: 6px; }
 .lpp__primary svg { width: 12px; height: 12px; }
 
+/* In the header actions, match the 36px primary button beside it. */
+.cfg-head__actions .lpp__icon-btn {
+  width: 36px;
+  height: 36px;
+}
+
 .lpp__icon-btn {
   width: 32px;
   height: 32px;
