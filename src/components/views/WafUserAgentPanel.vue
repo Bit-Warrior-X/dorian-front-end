@@ -90,7 +90,7 @@
         </tbody>
       </table>
     </div>
-    <div v-if="isDialogOpen" class="dialog-overlay" @click.self="closeDialog">
+    <div v-modal="closeDialog" v-if="isDialogOpen" class="dialog-overlay" @click.self="closeDialog">
       <div class="dialog-card" role="dialog" aria-modal="true" aria-label="Add user agent rule">
         <div class="dialog-header">
           <h4>{{ isEditing ? 'Edit user agent rule' : 'Add user agent rule' }}</h4>
@@ -242,7 +242,7 @@
         </div>
       </div>
     </div>
-    <div v-if="deleteTarget" class="dialog-overlay" @click.self="closeDeleteDialog">
+    <div v-modal="closeDeleteDialog" v-if="deleteTarget" class="dialog-overlay" @click.self="closeDeleteDialog">
       <div class="dialog-card dialog-confirm" role="dialog" aria-modal="true" aria-label="Delete user agent rule">
         <div class="dialog-header">
           <h4>Delete rule</h4>
@@ -265,7 +265,7 @@
         </div>
       </div>
     </div>
-    <div v-if="isBatchConfirmOpen" class="dialog-overlay" @click.self="closeBatchConfirm">
+    <div v-modal="closeBatchConfirm" v-if="isBatchConfirmOpen" class="dialog-overlay" @click.self="closeBatchConfirm">
       <div class="dialog-card dialog-confirm" role="dialog" aria-modal="true" aria-label="Batch delete user agent rules">
         <div class="dialog-header">
           <h4>Delete selected rules</h4>

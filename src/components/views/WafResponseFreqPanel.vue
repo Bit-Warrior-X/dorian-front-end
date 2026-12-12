@@ -92,7 +92,7 @@
         </tbody>
       </table>
     </div>
-    <div v-if="isDialogOpen" class="dialog-overlay" @click.self="closeDialog">
+    <div v-modal="closeDialog" v-if="isDialogOpen" class="dialog-overlay" @click.self="closeDialog">
       <div class="dialog-card" role="dialog" aria-modal="true" aria-label="Add response freq rule">
         <div class="dialog-header">
           <h4>{{ isEditing ? 'Edit response freq rule' : 'Add response freq rule' }}</h4>
@@ -247,7 +247,7 @@
         </div>
       </div>
     </div>
-    <div v-if="deleteTarget" class="dialog-overlay" @click.self="closeDeleteDialog">
+    <div v-modal="closeDeleteDialog" v-if="deleteTarget" class="dialog-overlay" @click.self="closeDeleteDialog">
       <div class="dialog-card dialog-confirm" role="dialog" aria-modal="true" aria-label="Delete response rule">
         <div class="dialog-header">
           <h4>Delete rule</h4>
@@ -270,7 +270,7 @@
         </div>
       </div>
     </div>
-    <div v-if="isBatchConfirmOpen" class="dialog-overlay" @click.self="closeBatchConfirm">
+    <div v-modal="closeBatchConfirm" v-if="isBatchConfirmOpen" class="dialog-overlay" @click.self="closeBatchConfirm">
       <div class="dialog-card dialog-confirm" role="dialog" aria-modal="true" aria-label="Batch delete response rules">
         <div class="dialog-header">
           <h4>Delete selected rules</h4>

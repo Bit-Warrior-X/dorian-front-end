@@ -360,7 +360,7 @@
             @click="submitNewSite"
           >
             <span v-if="isSaving" class="btn-spinner" aria-hidden="true"></span>
-            {{ isSaving ? 'Creating…' : 'Create Site' }}
+            {{ isSaving ? 'Creating…' : 'Create site' }}
           </button>
         </div>
       </div>
@@ -484,7 +484,7 @@ import { notifyError, notifySuccess } from '@/utils/notify'
 import { certStatusDetail, formatCertStatus, isCertIssuing } from '@/utils/certificate'
 import { notifySiteEdgeSync } from '@/utils/siteEdgeSync'
 
-const SITES_TITLE = 'Site Management'
+const SITES_TITLE = 'Sites'
 
 const notifySitesChanged = () => {
   window.dispatchEvent(new CustomEvent('cdnproxy-sites-changed'))
@@ -532,7 +532,7 @@ const newSiteSteps = [
     description:
       'SSL certificates encrypt visitor traffic. Pick how certificates should be issued for this domain.',
     tips: [
-      'Not Configured — skip HTTPS for now (you can add it later).',
+      'Not configured — skip HTTPS for now (you can add it later).',
       'Automatic — Dorian requests a free certificate (Let’s Encrypt and others). DNS must point correctly first.',
       'Manual — paste your own certificate and private key if you already manage SSL elsewhere.',
     ],
@@ -1437,7 +1437,7 @@ const performCreateSite = async () => {
     notifySiteEdgeSync(SITES_TITLE, created?.edgeSync, {
       fallbackSuccess: String(newSite.sslType || '').toLowerCase() === 'letsencrypt'
         ? "Site created. Let's Encrypt certificate is being issued in the background."
-        : 'The site is successfully created.',
+        : 'Site created.',
     })
     currentPage.value = 1
     isNewSiteDialogOpen.value = false
@@ -1513,7 +1513,7 @@ const applyEditSite = async () => {
     }
 
     notifySiteEdgeSync(SITES_TITLE, updated?.edgeSync, {
-      fallbackSuccess: 'The site is successfully updated.',
+      fallbackSuccess: 'Site updated.',
     })
     closeEditSiteDialog()
     await loadSites({ silent: true })
@@ -1538,7 +1538,7 @@ const handleDeleteSite = async () => {
     }
     clearDeleteConfirm()
     notifySiteEdgeSync(SITES_TITLE, result?.edgeSync, {
-      fallbackSuccess: 'The site is successfully deleted.',
+      fallbackSuccess: 'Site deleted.',
     })
     notifySitesChanged()
     await loadSites({ silent: true })

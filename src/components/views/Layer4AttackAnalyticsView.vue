@@ -308,11 +308,11 @@
       </section>
     </div>
 
-    <div v-if="showBlacklistDialog" class="dialog-overlay" @click.self="closeBlacklistDialog">
+    <div v-modal="closeBlacklistDialog" v-if="showBlacklistDialog" class="dialog-overlay" @click.self="closeBlacklistDialog">
       <div class="dialog-content">
         <div class="dialog-header">
-          <h3>Add to blacklist</h3>
-          <button type="button" class="dialog-close" @click="closeBlacklistDialog">
+          <h3>Block IP on edge</h3>
+          <button type="button" class="dialog-close" aria-label="Close" @click="closeBlacklistDialog">
             <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
               <line x1="18" y1="6" x2="6" y2="18"></line>
               <line x1="6" y1="6" x2="18" y2="18"></line>
@@ -374,7 +374,7 @@ import {
   padSeriesToTimeRange,
 } from '@/utils/chartTheme'
 
-const L4_DDOS_TITLE = 'L4 DDoS Defense'
+const L4_DDOS_TITLE = 'DDoS (L4)'
 
 const chartColors = () => getApexSeriesColors()
 const themeChartColors = () => getApexChartColors()
@@ -593,13 +593,13 @@ const submitBlacklist = async () => {
   const selectedId = blacklistForm.value.serverId || filters.selectedServer
   const serverId = Number(selectedId)
   if (!serverId) {
-    notifyError(L4_DDOS_TITLE, 'Please select an edge first.')
+    notifyError(L4_DDOS_TITLE, 'Select an edge first.')
     return
   }
 
   const ipAddress = String(blacklistForm.value.ip || '').trim()
   if (!ipAddress) {
-    notifyError(L4_DDOS_TITLE, 'The IP address is missing.')
+    notifyError(L4_DDOS_TITLE, 'No IP address to block.')
     return
   }
 
@@ -607,12 +607,12 @@ const submitBlacklist = async () => {
 
   try {
     await createL4BlacklistEntry(serverId, { ipAddress, reason })
-    notifySuccess(L4_DDOS_TITLE, 'The IP address is successfully added to the L4 DDoS blacklist.')
+    notifySuccess(L4_DDOS_TITLE, 'IP added to the L4 blocklist.')
     closeBlacklistDialog()
   } catch (error) {
     notifyError(
       L4_DDOS_TITLE,
-      error?.message || 'The IP address could not be added to the L4 DDoS blacklist.',
+      error?.message || 'Could not add the IP to the L4 blocklist.',
     )
   }
 }

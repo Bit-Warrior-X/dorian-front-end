@@ -176,11 +176,11 @@
       </div>
     </section>
 
-    <div v-if="showCustomDialog" class="dialog-overlay" @click.self="showCustomDialog = false">
+    <div v-modal="() => { showCustomDialog = false }" v-if="showCustomDialog" class="dialog-overlay" @click.self="showCustomDialog = false">
       <div class="dialog-content">
         <div class="dialog-header">
           <h3>Custom time range</h3>
-          <button type="button" class="dialog-close" @click="showCustomDialog = false">
+          <button type="button" class="dialog-close" aria-label="Close" @click="showCustomDialog = false">
             <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
               <line x1="18" y1="6" x2="6" y2="18"></line>
               <line x1="6" y1="6" x2="18" y2="18"></line>
@@ -216,13 +216,13 @@ import { resolveApiBaseUrl } from '@/api/client'
 import { auth } from '@/stores/auth'
 import { notifyError } from '@/utils/notify'
 
-const ACCESS_LOG_TITLE = 'Access Log'
+const ACCESS_LOG_TITLE = 'Live access'
 const searchQuery = ref('')
 const selectedTimeRange = ref('1h')
 const statusFilter = ref('')
 const linesLimit = ref('100')
 const isPaused = ref(false)
-const status = ref('No Data')
+const status = ref('No data')
 const showCustomDialog = ref(false)
 const isCustomRange = ref(false)
 const customStartDate = ref('')
@@ -247,7 +247,7 @@ const emptyLabel = computed(() => {
     case 'Paused': return 'Stream paused. Resume to see new requests.'
     case 'Error': return 'The log stream is not connected. Check the edge is online, then select it again.'
     case 'Disconnected': return 'Stream disconnected. Select the edge again to reconnect.'
-    case 'No Data': return 'Select an edge to stream its access log.'
+    case 'No data': return 'Select an edge to stream its access log.'
     default: return 'No log entries yet.'
   }
 })
@@ -295,7 +295,7 @@ const siteOptions = computed(() => {
     )
   }
   return [
-    { label: 'All Sites', value: 'all' },
+    { label: 'All sites', value: 'all' },
     ...list.map((site) => ({
       label: site.domain || `Site ${site.id}`,
       value: String(site.id),
@@ -411,7 +411,7 @@ const connectStream = async () => {
   logs.value = []
   const serverId = Number(selectedServer.value)
   if (!serverId) {
-    status.value = 'No Data'
+    status.value = 'No data'
     return
   }
 

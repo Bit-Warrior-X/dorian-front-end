@@ -456,7 +456,7 @@ import SiteProtectPanel from './SiteProtectPanel.vue'
 import TrafficPanel from './TrafficPanel.vue'
 import '@/assets/styles/site-config.css'
 
-const SETTINGS_TITLE = 'Site Settings'
+const SETTINGS_TITLE = 'Site settings'
 const EDGES_TITLE = 'Assigned edges'
 
 const route = useRoute()
@@ -770,11 +770,11 @@ const formatLiveBandwidth = (kbps) => {
 
 const formatSslType = (value) => {
   const map = {
-    none: 'Not Configured',
+    none: 'Not configured',
     letsencrypt: "Let's Encrypt",
     zerossl: 'ZeroSSL',
     googletrust: 'Google Trust',
-    custom: 'Manual Configuration',
+    custom: 'Manual',
     managed: 'Managed',
   }
   return map[String(value || 'none').toLowerCase()] || String(value || '—')

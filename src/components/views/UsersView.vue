@@ -402,7 +402,7 @@ const policyLabel = computed(() => {
 const policyHint = computed(() => {
   const affected = users.value.filter((u) => policyAppliesTo(u, policyDraft.value) && !u.mfaEnabled && u.status === 'Active')
   if (policyDraft.value === 'off') return 'Members choose whether to turn on 2FA from their Profile.'
-  const scope = policyDraft.value === 'all' ? 'Every member' : 'Every Admin'
+  const scope = policyDraft.value === 'all' ? 'Every member' : 'Every admin'
   const tail = affected.length
     ? ` ${affected.length} active ${affected.length === 1 ? 'member has' : 'members have'} not set it up yet and will be sent to their Profile until they do.`
     : ' Everyone it applies to already uses 2FA.'

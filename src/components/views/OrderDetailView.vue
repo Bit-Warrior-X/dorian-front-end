@@ -195,7 +195,7 @@
                     <td class="ord-strong">{{ site.domain || `Site ${index + 1}` }}</td>
                     <td>
                       <span class="ord-chip" :class="isRegisteredSite(site) ? 'tone-info' : 'tone-muted'">
-                        {{ isRegisteredSite(site) ? 'From Sites' : 'New site' }}
+                        {{ isRegisteredSite(site) ? 'Existing site' : 'New site' }}
                       </span>
                     </td>
                     <td class="mono">

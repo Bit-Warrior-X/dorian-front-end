@@ -531,7 +531,7 @@ import WafPanel from './WafPanel.vue'
 import { useAuth } from '@/stores/auth'
 import '@/assets/styles/site-config.css'
 
-const PAGE_TITLE = 'WAF Rule Set'
+const PAGE_TITLE = 'WAF rules'
 
 const route = useRoute()
 const auth = useAuth()

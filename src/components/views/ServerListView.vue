@@ -1829,7 +1829,7 @@ const onUseExistingLicenseChange = () => {
   }
 }
 
-const enqueueNotification = (message, type = 'success', title = 'Edge Management', details = null) => {
+const enqueueNotification = (message, type = 'success', title = 'Edges', details = null) => {
   if (type === 'error') notifyError(title, message, undefined, details)
   else notifySuccess(title, message)
 }
@@ -1924,7 +1924,7 @@ const createServer = async () => {
       createSubmitErrorDetails.value = extractApiErrorDetails(error?.payload, {
         status: error?.status,
       })
-      enqueueNotification(msg, 'error', 'Edge Management', createSubmitErrorDetails.value)
+      enqueueNotification(msg, 'error', 'Edges', createSubmitErrorDetails.value)
       // Keep the wizard open so the customer can change host/credentials and retry.
       isCreatingServer.value = false
       newServerStep.value = 1
@@ -2072,7 +2072,7 @@ const submitUpgradeVersionChoice = async () => {
     upgradeSubmitErrorDetails.value = extractApiErrorDetails(error?.payload, {
       status: error?.status,
     })
-    enqueueNotification(msg, 'error', 'Edge Management', upgradeSubmitErrorDetails.value)
+    enqueueNotification(msg, 'error', 'Edges', upgradeSubmitErrorDetails.value)
   } finally {
     isUpgradingServer.value = false
   }
@@ -2148,7 +2148,7 @@ const applyEditServer = async () => {
     sshPort: editServer.value.sshPort
   }
 
-  enqueueNotification('The edge is successfully updated.', 'success')
+  enqueueNotification('Edge updated.', 'success')
   closeEditServerDialog()
 }
 
@@ -2172,7 +2172,7 @@ const handleDeleteServer = async () => {
   try {
     await deleteServer(confirmTarget.value.id)
     await loadServers()
-    enqueueNotification('The edge is successfully deleted.', 'success')
+    enqueueNotification('Edge deleted.', 'success')
     if (currentPage.value > totalPages.value) {
       currentPage.value = totalPages.value
     }

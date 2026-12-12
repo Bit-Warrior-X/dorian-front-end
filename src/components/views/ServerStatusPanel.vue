@@ -321,7 +321,7 @@ const props = defineProps({
 
 const emit = defineEmits(['updated'])
 
-const statusTitle = computed(() => (props.variant === 'snapshot' ? 'Edge details' : 'Monitor Status'))
+const statusTitle = computed(() => (props.variant === 'snapshot' ? 'Edge details' : 'Monitor status'))
 // Services of a layer the edge's license leaves out are not shown at all.
 const spartaIncluded = computed(() => isLayerIncluded(localServer.value, 'l4'))
 const athensIncluded = computed(() => isLayerIncluded(localServer.value, 'l7'))
@@ -876,7 +876,7 @@ const refreshServiceStatuses = async (options) => {
     const updated = await refreshServerRuntimeStatus(props.serverId)
     mergeServerUpdate(updated)
     markServiceChecked()
-    if (announce) notifySuccess(statusTitle.value, 'The service statuses are successfully refreshed.')
+    if (announce) notifySuccess(statusTitle.value, 'Service statuses refreshed.')
   } catch (error) {
     notifyError(statusTitle.value, error?.message || 'The service statuses could not be refreshed.')
   } finally {
@@ -930,7 +930,7 @@ const runHostPowerAction = async (action) => {
     }
     notifySuccess(
       statusTitle.value,
-      action === 'poweroff' ? 'The power off command is successfully sent.' : 'The restart command is successfully sent.'
+      action === 'poweroff' ? 'Power-off command sent.' : 'Restart command sent.'
     )
   } catch (error) {
     notifyError(statusTitle.value, error?.message || 'The host power action could not be completed.')
