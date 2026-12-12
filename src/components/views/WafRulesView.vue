@@ -37,6 +37,7 @@
           <button
             type="button"
             class="list-filter__toggle"
+            aria-haspopup="true"
             :class="{ 'is-active': wafFiltersOpen || wafExtraFilterCount }"
             :aria-expanded="wafFiltersOpen"
             @click="wafFiltersOpen = !wafFiltersOpen"

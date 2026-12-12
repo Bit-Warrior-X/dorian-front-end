@@ -33,7 +33,7 @@
       </span>
 
       <div ref="menuEl" class="efc__menu">
-        <button class="efc__icon-btn" type="button" aria-label="Edge actions" :aria-expanded="menuOpen" @click.stop="menuOpen = !menuOpen">
+        <button class="efc__icon-btn" type="button" aria-label="Edge actions" aria-haspopup="menu" :aria-expanded="menuOpen" @click.stop="menuOpen = !menuOpen">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <circle cx="5" cy="12" r="1.7" /><circle cx="12" cy="12" r="1.7" /><circle cx="19" cy="12" r="1.7" />
           </svg>

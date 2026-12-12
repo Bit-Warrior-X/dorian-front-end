@@ -37,6 +37,7 @@
           <button
             type="button"
             class="list-filter__toggle"
+            aria-haspopup="true"
             :class="{ 'is-active': siteFiltersOpen || siteExtraFilterCount }"
             :aria-expanded="siteFiltersOpen"
             @click="siteFiltersOpen = !siteFiltersOpen"
@@ -196,6 +197,9 @@
                   <button
                     class="sites-icon-btn"
                     title="Site actions"
+                    aria-label="Site actions"
+                    aria-haspopup="menu"
+                    :aria-expanded="activeRowMenu === site.id"
                     type="button"
                     @click.stop="toggleRowMenu(site.id)"
                   >

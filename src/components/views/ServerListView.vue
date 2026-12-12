@@ -48,6 +48,7 @@
         <button
           type="button"
           class="list-filter__toggle"
+          aria-haspopup="true"
           :class="{ 'is-active': edgeFiltersOpen || edgeExtraFilterCount }"
           :aria-expanded="edgeFiltersOpen"
           @click="edgeFiltersOpen = !edgeFiltersOpen"
