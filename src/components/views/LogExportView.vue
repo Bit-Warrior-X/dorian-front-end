@@ -1277,6 +1277,20 @@ onUnmounted(() => {
   background: var(--app-surface);
 }
 
+/* Inside the filter bar, match the shared 35px control height. */
+.export-filterbar .layer-segmented {
+  box-sizing: border-box;
+  height: 35px;
+}
+
+.export-filterbar .layer-segmented__btn {
+  height: 100%;
+}
+
+.export-filterbar .export-toggle {
+  height: 35px;
+}
+
 .layer-segmented__btn {
   height: 30px;
   padding: 0 11px;
