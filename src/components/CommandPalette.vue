@@ -342,10 +342,25 @@ const loadData = async () => {
   loading.value = false
 }
 
+let returnFocusTo = null
+
 watch(
   () => palette.state.open,
   (open) => {
-    if (!open) return
+    if (!open) {
+      // Give focus back to what opened the palette (search button, a link...)
+      // unless something else has already taken it, e.g. after navigating.
+      const target = returnFocusTo
+      returnFocusTo = null
+      nextTick(() => {
+        const active = document.activeElement
+        // The overlay may still be leaving (transition), so focus inside it counts as lost.
+        const lost = !active || active === document.body || !active.isConnected || Boolean(active.closest('.cmdk-overlay'))
+        if (lost && target?.isConnected) target.focus({ preventScroll: true })
+      })
+      return
+    }
+    returnFocusTo = document.activeElement instanceof HTMLElement ? document.activeElement : null
     query.value = ''
     active.value = 0
     void loadData()
