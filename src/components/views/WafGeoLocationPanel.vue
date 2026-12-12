@@ -141,7 +141,7 @@
                 @blur="touched.url = true"
               />
               <p class="field-help">{{ WAF_URL_BLURB }}</p>
-              <p v-if="showUrlRequired" class="field-error">This field is required</p>
+              <p v-if="showUrlRequired" class="field-error" role="alert">This field is required</p>
             </div>
           </div>
           <div class="form-field">
@@ -195,7 +195,7 @@
                 </div>
               </div>
               <p class="field-help">{{ WAF_GEO_COUNTRY_BLURB }}</p>
-              <p v-if="showCountriesRequired" class="field-error">This field is required</p>
+              <p v-if="showCountriesRequired" class="field-error" role="alert">This field is required</p>
             </div>
           </div>
           <div class="form-field">

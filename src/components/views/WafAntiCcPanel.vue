@@ -118,7 +118,7 @@
                 @blur="touched.url = true"
               />
               <p class="field-help">{{ WAF_URL_BLURB }}</p>
-              <p v-if="showUrlRequired" class="field-error">This field is required</p>
+              <p v-if="showUrlRequired" class="field-error" role="alert">This field is required</p>
             </div>
           </div>
           <div class="form-field">
@@ -134,7 +134,7 @@
                 </label>
               </div>
               <p class="field-help">{{ WAF_METHOD_BLURB }}</p>
-              <p v-if="showMethodRequired" class="field-error">Select at least one method</p>
+              <p v-if="showMethodRequired" class="field-error" role="alert">Select at least one method</p>
             </div>
           </div>
           <div class="form-field">
@@ -152,7 +152,7 @@
                 @blur="touched.threshold = true"
               />
               <p class="field-help">{{ WAF_ANTI_CC_THRESHOLD_BLURB }}</p>
-              <p v-if="showThresholdRequired" class="field-error">This field is required</p>
+              <p v-if="showThresholdRequired" class="field-error" role="alert">This field is required</p>
             </div>
           </div>
           <div class="form-field">

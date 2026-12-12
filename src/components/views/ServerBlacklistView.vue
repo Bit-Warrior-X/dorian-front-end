@@ -204,7 +204,7 @@
             </div>
           </div>
         </div>
-        <p v-if="validationError" class="validation-error">{{ validationError }}</p>
+        <p v-if="validationError" class="validation-error" role="alert">{{ validationError }}</p>
         <div class="dialog-actions">
           <button class="danger-btn" type="button" @click="closeBlockDialog">Cancel</button>
           <button class="primary-btn" type="button" @click="createBlock">Block IP</button>

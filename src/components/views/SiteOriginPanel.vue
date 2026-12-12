@@ -120,7 +120,7 @@
               <span class="ssl-status-bar__value">{{ formatSslType(initial.sslType) }}</span>
             </div>
             <p class="ssl-status-bar__detail">{{ certStatusDetail(snapshot.certificateStatus) }}</p>
-            <p v-if="snapshot.certificateError" class="ssl-status-bar__error">{{ snapshot.certificateError }}</p>
+            <p v-if="snapshot.certificateError" class="ssl-status-bar__error" role="alert">{{ snapshot.certificateError }}</p>
           </div>
 
           <div class="mode-block">

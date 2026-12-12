@@ -33,7 +33,7 @@
       </div>
     </div>
 
-    <p v-if="loadError" class="acct-error">{{ loadError }}</p>
+    <p v-if="loadError" class="acct-error" role="alert">{{ loadError }}</p>
     <div v-else-if="loading && !hooks.length" class="dash-panel wh-loading">Loading webhooks…</div>
 
     <section v-else-if="!hooks.length" class="dash-panel wh-empty" aria-label="Add your first webhook">
@@ -203,7 +203,7 @@
             <span>Enabled<small>Turn off to pause this webhook without deleting it.</small></span>
           </label>
 
-          <p v-if="form.error" class="acct-error">{{ form.error }}</p>
+          <p v-if="form.error" class="acct-error" role="alert">{{ form.error }}</p>
           </div>
 
           <div class="acct-form-actions acct-modal__foot">

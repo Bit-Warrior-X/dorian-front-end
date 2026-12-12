@@ -116,7 +116,7 @@
         </div>
       </div>
 
-      <p v-if="loadError" class="acct-error">{{ loadError }}</p>
+      <p v-if="loadError" class="acct-error" role="alert">{{ loadError }}</p>
       <p v-else-if="isLoading && !users.length" class="acct-hint">Loading members…</p>
       <p v-else-if="!filteredUsers.length" class="acct-empty">No members match.</p>
       <div v-else class="acct-table-wrap team-table-wrap">
@@ -286,7 +286,7 @@
             </div>
           </div>
 
-          <p v-if="dialogError" class="acct-error">{{ dialogError }}</p>
+          <p v-if="dialogError" class="acct-error" role="alert">{{ dialogError }}</p>
           </div>
           <div class="acct-form-actions acct-modal__foot">
             <button class="acct-btn" type="button" @click="closeAddDialog">Cancel</button>

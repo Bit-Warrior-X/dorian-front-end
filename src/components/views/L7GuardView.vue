@@ -38,7 +38,7 @@
       </RouterLink>
     </div>
 
-    <p v-if="loadError" class="dash-panel l7guard-view__note l7guard-view__note--error">{{ loadError }}</p>
+    <p v-if="loadError" class="dash-panel l7guard-view__note l7guard-view__note--error" role="alert">{{ loadError }}</p>
     <p v-else-if="loaded && !edges.length" class="dash-panel l7guard-view__note">
       None of your edges has an L7 license. L7 Guard runs in the edge's HTTP proxy, so it needs L7 or Unified.
     </p>

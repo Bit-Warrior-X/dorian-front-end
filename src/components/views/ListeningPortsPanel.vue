@@ -125,7 +125,7 @@
               <input v-model="newDescription" type="text" placeholder="Public HTTPS entry" />
             </label>
           </div>
-          <p v-if="portConflictMessage" class="lpp-dialog__error">{{ portConflictMessage }}</p>
+          <p v-if="portConflictMessage" class="lpp-dialog__error" role="alert">{{ portConflictMessage }}</p>
           <footer class="lpp-dialog__foot">
             <button class="secondary-btn" type="button" @click="closeAddDialog">Cancel</button>
             <button class="primary-btn" type="submit" :disabled="Boolean(portConflictMessage)">Add port</button>

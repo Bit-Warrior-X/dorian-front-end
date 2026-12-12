@@ -116,7 +116,7 @@
                 @blur="touched.url = true"
               />
               <p class="field-help">{{ WAF_URL_BLURB }}</p>
-              <p v-if="showUrlRequired" class="field-error">This field is required</p>
+              <p v-if="showUrlRequired" class="field-error" role="alert">This field is required</p>
             </div>
           </div>
           <div class="form-field">
@@ -146,7 +146,7 @@
                 />
               </div>
               <p class="field-help">{{ WAF_HEADER_NAME_BLURB }}</p>
-              <p v-if="showCustomHeaderRequired" class="field-error">This field is required</p>
+              <p v-if="showCustomHeaderRequired" class="field-error" role="alert">This field is required</p>
             </div>
           </div>
           <div class="form-field">
@@ -164,7 +164,7 @@
                 @blur="touched.value = true"
               />
               <p class="field-help">{{ WAF_HEADER_VALUE_BLURB }}</p>
-              <p v-if="showValueRequired" class="field-error">This field is required</p>
+              <p v-if="showValueRequired" class="field-error" role="alert">This field is required</p>
             </div>
           </div>
           <div class="form-field">

@@ -143,7 +143,7 @@
                   autocomplete="current-password"
                   :disabled="saving"
                 />
-                <p v-if="currentPasswordRejected" class="acct-hint acct-hint--error">Current password is incorrect.</p>
+                <p v-if="currentPasswordRejected" class="acct-hint acct-hint--error" role="alert">Current password is incorrect.</p>
               </div>
               <div class="acct-field">
                 <label for="info-password">New password</label>
@@ -186,7 +186,7 @@
             <span class="acct-badge" :class="mfaStatus.enabled ? 'tone-signal' : 'tone-warn'"><i />{{ mfaStatus.enabled ? 'On' : 'Off' }}</span>
           </div>
 
-          <p v-if="mfaError" class="acct-error">{{ mfaError }}</p>
+          <p v-if="mfaError" class="acct-error" role="alert">{{ mfaError }}</p>
           <p v-else-if="mfaLoading" class="acct-hint">Loading two-factor status…</p>
 
           <template v-else-if="recoveryCodes.length">
@@ -271,7 +271,7 @@
             </button>
           </div>
 
-          <p v-if="sessionsError" class="acct-error">{{ sessionsError }}</p>
+          <p v-if="sessionsError" class="acct-error" role="alert">{{ sessionsError }}</p>
           <p v-else-if="sessionsLoading && !sessions.length" class="acct-hint">Loading sessions…</p>
           <p v-else-if="!sessions.length" class="acct-empty">No active sessions found.</p>
           <ul v-else class="acct-list">
@@ -376,7 +376,7 @@
         </div>
       </div>
 
-      <p v-if="tokensError" class="acct-error">{{ tokensError }}</p>
+      <p v-if="tokensError" class="acct-error" role="alert">{{ tokensError }}</p>
       <p v-else-if="tokensLoading && !apiTokens.length" class="acct-hint">Loading tokens…</p>
       <p v-else-if="!apiTokens.length" class="acct-empty">No API tokens yet.</p>
       <div v-else class="acct-table-wrap">
@@ -436,7 +436,7 @@
         </button>
       </div>
 
-      <p v-if="historyError" class="acct-error">{{ historyError }}</p>
+      <p v-if="historyError" class="acct-error" role="alert">{{ historyError }}</p>
       <p v-else-if="historyLoading && !historyEntries.length" class="acct-hint">Loading activity…</p>
       <p v-else-if="!historyEntries.length" class="acct-empty">No sign-in, security, or license activity recorded yet.</p>
       <div v-else class="acct-table-wrap activity-wrap">

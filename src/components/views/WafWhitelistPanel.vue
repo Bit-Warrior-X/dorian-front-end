@@ -108,7 +108,7 @@
                 @blur="touched.ipList = true"
               ></textarea>
               <p class="field-help">{{ WAF_WHITELIST_IPS_BLURB }}</p>
-              <p v-if="showIpRequired" class="field-error">This field is required</p>
+              <p v-if="showIpRequired" class="field-error" role="alert">This field is required</p>
               <p v-else-if="invalidIps.length" class="field-error">
                 Not a valid IP or CIDR: {{ invalidIps.slice(0, 3).join(', ') }}{{ invalidIps.length > 3 ? ` (+${invalidIps.length - 3} more)` : '' }}
               </p>
@@ -129,7 +129,7 @@
                 @blur="touched.url = true"
               />
               <p class="field-help">{{ WAF_URL_BLURB }}</p>
-              <p v-if="showUrlRequired" class="field-error">This field is required</p>
+              <p v-if="showUrlRequired" class="field-error" role="alert">This field is required</p>
             </div>
           </div>
           <div class="form-field">
@@ -145,7 +145,7 @@
                 </label>
               </div>
               <p class="field-help">{{ WAF_METHOD_BLURB }}</p>
-              <p v-if="showMethodRequired" class="field-error">Select at least one method</p>
+              <p v-if="showMethodRequired" class="field-error" role="alert">Select at least one method</p>
             </div>
           </div>
           <div class="form-field">
