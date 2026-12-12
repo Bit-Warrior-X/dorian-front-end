@@ -8,7 +8,7 @@
     <div class="toast__accent" aria-hidden="true"></div>
     <div class="toast__body">
       <div class="toast__icon" aria-hidden="true">
-        <svg
+        <svg aria-hidden="true" focusable="false"
           v-if="note.type === 'success'"
           xmlns="http://www.w3.org/2000/svg"
           viewBox="0 0 24 24"
@@ -21,7 +21,7 @@
           <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
           <polyline points="22 4 12 14.01 9 11.01" />
         </svg>
-        <svg
+        <svg aria-hidden="true" focusable="false"
           v-else-if="note.type === 'error'"
           xmlns="http://www.w3.org/2000/svg"
           viewBox="0 0 24 24"
@@ -35,7 +35,7 @@
           <line x1="15" y1="9" x2="9" y2="15" />
           <line x1="9" y1="9" x2="15" y2="15" />
         </svg>
-        <svg
+        <svg aria-hidden="true" focusable="false"
           v-else-if="note.type === 'warning'"
           xmlns="http://www.w3.org/2000/svg"
           viewBox="0 0 24 24"
@@ -49,7 +49,7 @@
           <line x1="12" y1="9" x2="12" y2="13" />
           <line x1="12" y1="17" x2="12.01" y2="17" />
         </svg>
-        <svg
+        <svg aria-hidden="true" focusable="false"
           v-else
           xmlns="http://www.w3.org/2000/svg"
           viewBox="0 0 24 24"

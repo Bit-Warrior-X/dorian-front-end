@@ -24,7 +24,7 @@
     <header v-if="!embedded" class="cfg-subpanel__intro cfg-head">
       <div class="cfg-head__copy">
         <span class="cfg-head__icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 3v5.5c0 4.4-3.2 8.3-7.5 9.5-4.3-1.2-7.5-5.1-7.5-9.5V6L12 3z" /><path d="M9 12l2 2 4-4" /></svg>
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 3v5.5c0 4.4-3.2 8.3-7.5 9.5-4.3-1.2-7.5-5.1-7.5-9.5V6L12 3z" /><path d="M9 12l2 2 4-4" /></svg>
         </span>
         <div>
           <h4>WAF protection</h4>
@@ -46,7 +46,7 @@
             @click="activeWafItem = item.id"
           >
             <span class="cfg-subnav__item-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                 <template v-if="item.id === 'whitelist'"><path d="M12 3l7.5 3v5.5c0 4.4-3.2 8.3-7.5 9.5-4.3-1.2-7.5-5.1-7.5-9.5V6L12 3z" /><path d="M9 12l2 2 4-4" /></template>
                 <template v-else-if="item.id === 'blacklist'"><circle cx="12" cy="12" r="8" /><path d="M8.5 8.5l7 7M15.5 8.5l-7 7" /></template>
                 <template v-else-if="item.id === 'ip-repulation'"><circle cx="12" cy="12" r="8" /><path d="M12 8v4l2.5 1.5" /></template>

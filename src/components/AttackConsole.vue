@@ -12,7 +12,7 @@
           <button class="ghost" type="button" @click="exportReport">Export report</button>
           <button class="ghost" type="button" @click="openFullLog">Full log</button>
           <button class="icon" type="button" aria-label="Close attack view" @click="emit('close')">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M6 6l12 12M18 6L6 18"></path>
             </svg>
           </button>
@@ -286,7 +286,7 @@
                 {{ fullLogDownloading ? 'Downloading…' : fullLogDownloadLabel }}
               </button>
               <button class="icon" type="button" aria-label="Close full log" @click="closeFullLog">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <path d="M6 6l12 12M18 6L6 18"></path>
                 </svg>
               </button>

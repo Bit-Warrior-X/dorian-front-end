@@ -42,7 +42,7 @@
               :disabled="loading || saving || !siteId"
             />
             <span class="checkbox-mark" aria-hidden="true">
-              <svg
+              <svg aria-hidden="true" focusable="false"
                 v-if="form[option.key]"
                 xmlns="http://www.w3.org/2000/svg"
                 viewBox="0 0 24 24"

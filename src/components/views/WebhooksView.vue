@@ -39,7 +39,7 @@
     <section v-else-if="!hooks.length" class="dash-panel wh-empty" aria-label="Add your first webhook">
       <div class="wh-empty__copy">
         <span class="wh-empty__icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 16.98h-5.99c-1.1 0-1.95.94-2.48 1.9A4 4 0 0 1 2 17c.01-.7.2-1.4.57-2" /><path d="m6 17 3.13-5.78c.53-.97.1-2.18-.5-3.1a4 4 0 1 1 6.89-4.06" /><path d="m12 6 3.13 5.73C15.66 12.7 16.9 13 18 13a4 4 0 0 1 0 8" /></svg>
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 16.98h-5.99c-1.1 0-1.95.94-2.48 1.9A4 4 0 0 1 2 17c.01-.7.2-1.4.57-2" /><path d="m6 17 3.13-5.78c.53-.97.1-2.18-.5-3.1a4 4 0 1 1 6.89-4.06" /><path d="m12 6 3.13 5.73C15.66 12.7 16.9 13 18 13a4 4 0 0 1 0 8" /></svg>
         </span>
         <h3>Get alerts where your team already is</h3>
         <p>An attack starts, an edge goes quiet, a license falls past due: Dorian posts it to your channel within seconds. Pick where to send it.</p>
@@ -131,7 +131,7 @@
               <p>{{ kindMeta(form.kind).help }}</p>
             </div>
             <button class="acct-icon-btn" type="button" aria-label="Close" @click="closeForm">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
+              <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
             </button>
           </div>
 
@@ -255,7 +255,7 @@ const KINDS = [
     help: 'Paste a Slack incoming-webhook URL. Mattermost and Rocket.Chat accept the same format.',
     urlPlaceholder: 'https://hooks.slack.com/services/…',
     namePlaceholder: 'e.g. #noc alerts',
-    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14.5 10c-.83 0-1.5-.67-1.5-1.5v-5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5v5c0 .83-.67 1.5-1.5 1.5z"/><path d="M20.5 10H19V8.5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/><path d="M9.5 14c.83 0 1.5.67 1.5 1.5v5c0 .83-.67 1.5-1.5 1.5S8 21.33 8 20.5v-5c0-.83.67-1.5 1.5-1.5z"/><path d="M3.5 14H5v1.5c0 .83-.67 1.5-1.5 1.5S2 16.33 2 15.5 2.67 14 3.5 14z"/><path d="M14 14.5c0-.83.67-1.5 1.5-1.5h5c.83 0 1.5.67 1.5 1.5s-.67 1.5-1.5 1.5h-5c-.83 0-1.5-.67-1.5-1.5z"/><path d="M15.5 19H14v1.5c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5-.67-1.5-1.5-1.5z"/><path d="M10 9.5C10 8.67 9.33 8 8.5 8h-5C2.67 8 2 8.67 2 9.5S2.67 11 3.5 11h5c.83 0 1.5-.67 1.5-1.5z"/><path d="M8.5 5H10V3.5C10 2.67 9.33 2 8.5 2S7 2.67 7 3.5 7.67 5 8.5 5z"/></svg>',
+    icon: '<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14.5 10c-.83 0-1.5-.67-1.5-1.5v-5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5v5c0 .83-.67 1.5-1.5 1.5z"/><path d="M20.5 10H19V8.5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/><path d="M9.5 14c.83 0 1.5.67 1.5 1.5v5c0 .83-.67 1.5-1.5 1.5S8 21.33 8 20.5v-5c0-.83.67-1.5 1.5-1.5z"/><path d="M3.5 14H5v1.5c0 .83-.67 1.5-1.5 1.5S2 16.33 2 15.5 2.67 14 3.5 14z"/><path d="M14 14.5c0-.83.67-1.5 1.5-1.5h5c.83 0 1.5.67 1.5 1.5s-.67 1.5-1.5 1.5h-5c-.83 0-1.5-.67-1.5-1.5z"/><path d="M15.5 19H14v1.5c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5-.67-1.5-1.5-1.5z"/><path d="M10 9.5C10 8.67 9.33 8 8.5 8h-5C2.67 8 2 8.67 2 9.5S2.67 11 3.5 11h5c.83 0 1.5-.67 1.5-1.5z"/><path d="M8.5 5H10V3.5C10 2.67 9.33 2 8.5 2S7 2.67 7 3.5 7.67 5 8.5 5z"/></svg>',
   },
   {
     id: 'discord',
@@ -264,7 +264,7 @@ const KINDS = [
     help: 'In Discord: Server settings → Integrations → Webhooks → New webhook → Copy webhook URL.',
     urlPlaceholder: 'https://discord.com/api/webhooks/…',
     namePlaceholder: 'e.g. #alerts',
-    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 17c-1.5 1-3 1.5-4.5 1.5C3 14 3.5 9.5 6 6c1.5-.8 3-1.2 4.5-1.4l.5 1.2a14 14 0 0 1 2 0l.5-1.2c1.5.2 3 .6 4.5 1.4 2.5 3.5 3 8 2 12.5-1.5 0-3-.5-4.5-1.5"/><path d="M7.5 15.5c3 1.4 6 1.4 9 0"/><circle cx="9" cy="11.5" r="1"/><circle cx="15" cy="11.5" r="1"/></svg>',
+    icon: '<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 17c-1.5 1-3 1.5-4.5 1.5C3 14 3.5 9.5 6 6c1.5-.8 3-1.2 4.5-1.4l.5 1.2a14 14 0 0 1 2 0l.5-1.2c1.5.2 3 .6 4.5 1.4 2.5 3.5 3 8 2 12.5-1.5 0-3-.5-4.5-1.5"/><path d="M7.5 15.5c3 1.4 6 1.4 9 0"/><circle cx="9" cy="11.5" r="1"/><circle cx="15" cy="11.5" r="1"/></svg>',
   },
   {
     id: 'telegram',
@@ -272,7 +272,7 @@ const KINDS = [
     short: 'Bot message',
     help: 'Create a bot with @BotFather, add it to your group or channel, then enter its token and the chat ID.',
     namePlaceholder: 'e.g. NOC group',
-    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 4.5 2.5 11.8c-.8.3-.8 1.4 0 1.7l4.6 1.6 1.8 5.4c.2.6 1 .8 1.5.3l2.6-2.5 4.7 3.5c.6.4 1.4.1 1.6-.6L22.8 5.8c.2-.9-.6-1.6-1.3-1.3z"/><path d="m7.1 15.1 9.4-6.6-6.9 7.5"/></svg>',
+    icon: '<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 4.5 2.5 11.8c-.8.3-.8 1.4 0 1.7l4.6 1.6 1.8 5.4c.2.6 1 .8 1.5.3l2.6-2.5 4.7 3.5c.6.4 1.4.1 1.6-.6L22.8 5.8c.2-.9-.6-1.6-1.3-1.3z"/><path d="m7.1 15.1 9.4-6.6-6.9 7.5"/></svg>',
   },
   {
     id: 'generic',
@@ -281,7 +281,7 @@ const KINDS = [
     help: 'Dorian POSTs JSON to your HTTPS URL, signed with HMAC-SHA256. Use it for PagerDuty, Opsgenie, n8n, Zapier or your own service.',
     urlPlaceholder: 'https://hooks.example.com/dorian',
     namePlaceholder: 'e.g. Incident pipeline',
-    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1"/><path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"/></svg>',
+    icon: '<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1"/><path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"/></svg>',
   },
 ]
 

@@ -56,7 +56,7 @@
           <div class="afb-dialog__head">
             <h3>Custom time range</h3>
             <button type="button" class="afb-dialog__close" aria-label="Close" @click="filters.showCustomDialog = false">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12" /></svg>
+              <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12" /></svg>
             </button>
           </div>
           <div class="afb-dialog__body">

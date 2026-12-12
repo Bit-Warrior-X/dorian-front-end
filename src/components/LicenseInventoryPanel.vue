@@ -72,7 +72,7 @@
     <div v-else-if="loadError" class="dash-panel ord-error">{{ loadError }}</div>
     <div v-else-if="!licenses.length" class="dash-panel lic-empty">
       <span class="lic-empty__icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8.5-8 9-4.5-.5-8-4-8-9V7l8-4z" /></svg>
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8.5-8 9-4.5-.5-8-4-8-9V7l8-4z" /></svg>
       </span>
       <h3>No services yet</h3>
       <p>Services start when an order is paid and set up — one service per edge or site.</p>
@@ -89,8 +89,8 @@
         <header class="lic-section-head">
           <div class="lic-section-head__title">
             <span :class="['lic-section-icon', group.id === 'site' ? 'is-site' : 'is-edge']" aria-hidden="true">
-              <svg v-if="group.id === 'site'" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="6" /><path d="M2 8h12M8 2a9 9 0 0 1 0 12M8 2a9 9 0 0 0 0 12" /></svg>
-              <svg v-else viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="2" y="2.5" width="12" height="4.5" rx="1.2" /><rect x="2" y="9" width="12" height="4.5" rx="1.2" /><path d="M4.5 4.75h.01M4.5 11.25h.01" /></svg>
+              <svg aria-hidden="true" focusable="false" v-if="group.id === 'site'" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="6" /><path d="M2 8h12M8 2a9 9 0 0 1 0 12M8 2a9 9 0 0 0 0 12" /></svg>
+              <svg aria-hidden="true" focusable="false" v-else viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="2" y="2.5" width="12" height="4.5" rx="1.2" /><rect x="2" y="9" width="12" height="4.5" rx="1.2" /><path d="M4.5 4.75h.01M4.5 11.25h.01" /></svg>
             </span>
             <div>
               <h3>{{ group.title }}</h3>
@@ -224,7 +224,7 @@
                         :aria-label="`More actions for ${targetLabel(license)}`"
                         @click.stop="toggleMenu(license.id, $event)"
                       >
-                        <svg viewBox="0 0 16 16" fill="currentColor"><circle cx="3.5" cy="8" r="1.3" /><circle cx="8" cy="8" r="1.3" /><circle cx="12.5" cy="8" r="1.3" /></svg>
+                        <svg aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="currentColor"><circle cx="3.5" cy="8" r="1.3" /><circle cx="8" cy="8" r="1.3" /><circle cx="12.5" cy="8" r="1.3" /></svg>
                       </button>
                       <div v-if="menuFor === license.id" class="lic-menu__pop" role="menu" :style="menuStyle" @click.stop>
                         <router-link role="menuitem" :to="targetRoute(license)">Open {{ isSiteScope(license.scope) ? 'site' : 'edge' }} settings</router-link>

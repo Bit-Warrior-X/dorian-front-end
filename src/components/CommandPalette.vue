@@ -42,7 +42,7 @@
                 @click="run(item)"
               >
                 <span class="cmdk-item__icon" :class="`tone-${item.tone || 'neutral'}`" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
                     <path v-for="(d, i) in ICONS[item.icon] || ICONS.page" :key="i" :d="d" />
                   </svg>
                 </span>

@@ -356,7 +356,7 @@
           <ul class="showcase-features">
             <li v-for="feature in showcaseFeatures" :key="feature.label">
               <div class="showcase-features__icon" :class="feature.tone" aria-hidden="true">
-                <svg
+                <svg aria-hidden="true" focusable="false"
                   v-if="feature.tone === 'tone-edge'"
                   viewBox="0 0 24 24"
                   fill="none"
@@ -368,7 +368,7 @@
                   <rect x="2" y="4" width="20" height="14" rx="2" />
                   <path d="M8 20h8M12 18v2" />
                 </svg>
-                <svg
+                <svg aria-hidden="true" focusable="false"
                   v-else-if="feature.tone === 'tone-shield'"
                   viewBox="0 0 24 24"
                   fill="none"
@@ -379,7 +379,7 @@
                 >
                   <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
                 </svg>
-                <svg
+                <svg aria-hidden="true" focusable="false"
                   v-else-if="feature.tone === 'tone-analytics'"
                   viewBox="0 0 24 24"
                   fill="none"
@@ -391,7 +391,7 @@
                   <path d="M3 3v18h18" />
                   <path d="M7 16v-5M12 16V8M17 16v-8" />
                 </svg>
-                <svg
+                <svg aria-hidden="true" focusable="false"
                   v-else
                   viewBox="0 0 24 24"
                   fill="none"
@@ -783,9 +783,9 @@ const meshPaths = [
 ]
 
 const consoleNav = [
-  { label: 'Dashboard', active: true, icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>' },
-  { label: 'WAF rules', active: false, icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>' },
-  { label: 'Edge fleet', active: false, icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 20h8M12 18v2"/></svg>' },
+  { label: 'Dashboard', active: true, icon: '<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>' },
+  { label: 'WAF rules', active: false, icon: '<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>' },
+  { label: 'Edge fleet', active: false, icon: '<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 20h8M12 18v2"/></svg>' },
 ]
 
 const consoleKpis = ref([
