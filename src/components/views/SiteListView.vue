@@ -212,24 +212,27 @@
                   <div
                     v-if="activeRowMenu === site.id"
                     class="row-menu"
+                    role="menu"
+                    :aria-label="`Actions for ${site.domain || 'site'}`"
                     :class="{ 'row-menu--up': paginatedSites.length > 3 && rowIndex >= paginatedSites.length - 2 }"
                   >
-                    <button class="row-menu-item" type="button" @click="openEditSite(site)">
+                    <button class="row-menu-item" type="button" role="menuitem" @click="openEditSite(site)">
                       Edit
                     </button>
-                    <button class="row-menu-item" type="button" @click="openSiteSettings(site)">
+                    <button class="row-menu-item" type="button" role="menuitem" @click="openSiteSettings(site)">
                       Configure
                     </button>
                     <button
                       class="row-menu-item"
                       type="button"
+                      role="menuitem"
                       :disabled="!canRenewCert(site) || isRenewingCert(site)"
                       :title="renewCertHint(site)"
                       @click.stop="renewCert(site)"
                     >
                       {{ renewCertLabel(site) }}
                     </button>
-                    <button class="row-menu-item danger" type="button" @click.stop="requestDeleteConfirm(site)">
+                    <button class="row-menu-item danger" type="button" role="menuitem" @click.stop="requestDeleteConfirm(site)">
                       Delete
                     </button>
                   </div>
