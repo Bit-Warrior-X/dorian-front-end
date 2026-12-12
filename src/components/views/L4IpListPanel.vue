@@ -545,6 +545,12 @@ watch(() => props.serverId, loadEntries)
   color: var(--app-text-muted);
 }
 
+/* In the toolbar, match the 35px search input beside it. */
+.ipl__toolbar .ipl__icon-btn {
+  width: 35px;
+  height: 35px;
+}
+
 .ipl__icon-btn {
   width: 30px;
   height: 30px;
