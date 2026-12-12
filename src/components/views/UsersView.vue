@@ -176,6 +176,7 @@
                       class="acct-icon-btn"
                       type="button"
                       :aria-label="`More actions for ${user.name || user.email}`"
+                      aria-haspopup="menu"
                       :aria-expanded="menuFor === user.id"
                       @click.stop="toggleMenu(user.id)"
                     >
