@@ -747,6 +747,12 @@ onBeforeUnmount(() => {
   flex-wrap: wrap;
 }
 
+/* Save matches the 35px segmented control beside it. */
+.policy-row > .acct-btn {
+  height: 35px;
+  padding: 0 14px;
+}
+
 .policy-facts {
   margin: 0;
   display: flex;

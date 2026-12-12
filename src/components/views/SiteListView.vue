@@ -28,10 +28,10 @@
             placeholder="Search domains…"
           />
         </div>
-        <div class="list-status-pills" role="group" aria-label="Status">
-          <button type="button" :class="{ 'is-active': filters.status === '' }" @click="filters.status = ''">All</button>
-          <button type="button" :class="{ 'is-active': filters.status === 'ENABLE' }" @click="filters.status = 'ENABLE'">Enabled</button>
-          <button type="button" :class="{ 'is-active': filters.status === 'DISABLE' }" @click="filters.status = 'DISABLE'">Disabled</button>
+        <div class="list-status-pills" role="radiogroup" aria-label="Status">
+          <button type="button" role="radio" :aria-checked="filters.status === ''" :class="{ 'is-active': filters.status === '' }" @click="filters.status = ''">All</button>
+          <button type="button" role="radio" :aria-checked="filters.status === 'ENABLE'" :class="{ 'is-active': filters.status === 'ENABLE' }" @click="filters.status = 'ENABLE'">Enabled</button>
+          <button type="button" role="radio" :aria-checked="filters.status === 'DISABLE'" :class="{ 'is-active': filters.status === 'DISABLE' }" @click="filters.status = 'DISABLE'">Disabled</button>
         </div>
         <div ref="siteFilterMenu" class="list-filter">
           <button

@@ -1107,6 +1107,16 @@ onMounted(async () => {
   color: var(--app-heading);
 }
 
+/* Name, scope, expiry and Create share one 36px control height. */
+.token-form__row :is(.acct-input, .acct-select, .acct-btn, .acct-segment) {
+  box-sizing: border-box;
+  height: 36px;
+}
+
+.token-form__row .acct-segment button {
+  height: 100%;
+}
+
 .token-form__row {
   display: flex;
   align-items: flex-end;
