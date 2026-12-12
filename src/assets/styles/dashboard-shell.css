@@ -715,3 +715,18 @@
     justify-content: flex-start;
   }
 }
+
+/* Phones: filter selects and inputs span the bar like the search box,
+   instead of sitting at its 170px desktop minimum. */
+@media (max-width: 640px) {
+  .dash-filterbar > .dash-filter-field:has(> :is(.dash-select, .dash-input)) {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+
+  .dash-filterbar > .dash-filter-field > :is(.dash-select, .dash-input) {
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+  }
+}
