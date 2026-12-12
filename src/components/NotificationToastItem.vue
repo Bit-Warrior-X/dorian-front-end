@@ -2,8 +2,7 @@
   <article
     class="toast"
     :class="`toast--${note.type}`"
-    role="status"
-    aria-live="polite"
+    :role="note.type === 'error' ? 'alert' : undefined"
   >
     <div class="toast__accent" aria-hidden="true"></div>
     <div class="toast__body">

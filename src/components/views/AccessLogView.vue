@@ -6,7 +6,7 @@
         <p>Live tail of HTTP access log lines from one edge. Time range only filters already-loaded lines.</p>
       </div>
       <div class="dash-topbar__right dash-topbar__links">
-        <div class="status-indicator" :class="statusClass">
+        <div class="status-indicator" :class="statusClass" role="status">
           <span class="status-dot" aria-hidden="true"></span>
           <span>{{ status }}</span>
         </div>
