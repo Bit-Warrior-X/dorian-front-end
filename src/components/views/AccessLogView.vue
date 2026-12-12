@@ -938,7 +938,8 @@ onBeforeUnmount(() => {
 .dash-input {
   border: 1px solid var(--app-input-border);
   border-radius: var(--radius-md);
-  padding: 8px 10px;
+  /* 7px matches .dash-select, so inputs and selects share one height. */
+  padding: 7px 10px;
   font-size: var(--type-base);
   background: var(--app-input-bg);
   color: var(--app-text);
@@ -961,6 +962,14 @@ onBeforeUnmount(() => {
   align-items: center;
   gap: 8px;
   margin-left: auto;
+}
+
+/* The range readout sits beside the pills (centred on them), not adrift
+   halfway to the actions. */
+.access-log-view .dash-filter-summary {
+  margin-left: 0;
+  align-self: flex-end;
+  min-height: 34px;
 }
 
 .dash-filter-apply--ghost {
