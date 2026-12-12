@@ -316,7 +316,7 @@
     </template>
 
     <!-- Record payment -->
-    <div v-if="paymentOpen" class="ord-dialog-backdrop" @click.self="paymentOpen = false">
+    <div v-modal="() => (paymentOpen = false)" v-if="paymentOpen" class="ord-dialog-backdrop" @click.self="paymentOpen = false">
       <form class="ord-dialog" @submit.prevent="doRecordPayment">
         <h3>Record payment</h3>
         <p>Once payments cover {{ formatMoney(order.total, order.currency) }}, the order moves to setup{{ order.kind === 'renewal' ? ' and the services are extended' : '' }}.</p>
@@ -333,7 +333,7 @@
     </div>
 
     <!-- Approve -->
-    <div v-if="approveOpen" class="ord-dialog-backdrop" @click.self="approveOpen = false">
+    <div v-modal="() => (approveOpen = false)" v-if="approveOpen" class="ord-dialog-backdrop" @click.self="approveOpen = false">
       <form class="ord-dialog" @submit.prevent="doApprove">
         <h3>{{ order.error ? 'Retry setup' : 'Approve & set up' }}</h3>
         <p>
@@ -367,7 +367,7 @@
     </div>
 
     <!-- Reject -->
-    <div v-if="rejectOpen" class="ord-dialog-backdrop" @click.self="rejectOpen = false">
+    <div v-modal="() => (rejectOpen = false)" v-if="rejectOpen" class="ord-dialog-backdrop" @click.self="rejectOpen = false">
       <form class="ord-dialog" @submit.prevent="doReject">
         <h3>Reject order #{{ order.id }}</h3>
         <p>The order is cancelled and the customer is notified with your reason.</p>

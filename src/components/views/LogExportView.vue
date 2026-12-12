@@ -307,7 +307,7 @@
       </section>
     </template>
 
-    <div
+    <div v-modal="closeReader"
       v-if="openFile"
       class="log-viewer-backdrop"
       @click.self="closeReader"

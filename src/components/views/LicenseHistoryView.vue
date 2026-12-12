@@ -191,7 +191,7 @@
       </div>
     </template>
 
-    <div v-if="cancelOpen" class="ord-dialog-backdrop" @click.self="cancelOpen = false">
+    <div v-modal="() => (cancelOpen = false)" v-if="cancelOpen" class="ord-dialog-backdrop" @click.self="cancelOpen = false">
       <div class="ord-dialog" role="dialog" aria-modal="true">
         <h3>Cancel service for {{ targetLabel }}?</h3>
         <p>

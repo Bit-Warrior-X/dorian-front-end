@@ -207,7 +207,7 @@
     </section>
 
     <Teleport to="body">
-      <div v-if="isAddDialogOpen" class="acct-modal-backdrop" @click.self="closeAddDialog" @keydown.esc="closeAddDialog">
+      <div v-modal="closeAddDialog" v-if="isAddDialogOpen" class="acct-modal-backdrop" @click.self="closeAddDialog" @keydown.esc="closeAddDialog">
         <form class="acct-modal" role="dialog" aria-modal="true" @submit.prevent="submitUser">
           <div class="acct-modal__head">
             <div>
@@ -297,7 +297,7 @@
         </form>
       </div>
 
-      <div v-if="linkResult" class="acct-modal-backdrop" @click.self="linkResult = null" @keydown.esc="linkResult = null">
+      <div v-modal="() => (linkResult = null)" v-if="linkResult" class="acct-modal-backdrop" @click.self="linkResult = null" @keydown.esc="linkResult = null">
         <div class="acct-modal" role="dialog" aria-modal="true">
           <div class="acct-modal__head">
             <div>

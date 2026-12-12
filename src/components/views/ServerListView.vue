@@ -150,7 +150,7 @@
     </section>
   </div>
 
-  <div
+  <div v-modal="() => !isCreatingServer && !isLoadingCreateVersions && closeNewServerDialog()"
     v-if="isNewServerDialogOpen"
     class="dialog-backdrop"
     @click="!isCreatingServer && !isLoadingCreateVersions && closeNewServerDialog()"
@@ -501,7 +501,7 @@
     </div>
   </div>
 
-  <div
+  <div v-modal="closeEditServerDialog"
     v-if="isEditServerDialogOpen"
     class="dialog-backdrop"
     @click="closeEditServerDialog"
@@ -695,7 +695,7 @@
     @cancel="clearConfirmDialog"
   />
 
-  <div
+  <div v-modal="() => !isLoadingUpgradeVersions && !isUpgradingServer && closeUpgradeDialog()"
     v-if="isUpgradeDialogOpen"
     class="dialog-backdrop"
     @click="!isLoadingUpgradeVersions && !isUpgradingServer && closeUpgradeDialog()"
@@ -862,7 +862,7 @@
     </div>
   </div>
 
-  <div
+  <div v-modal="() => !isLicenseUpgrading && closeLicenseUpgradeDialog()"
     v-if="isLicenseUpgradeDialogOpen"
     class="dialog-backdrop"
     @click="!isLicenseUpgrading && closeLicenseUpgradeDialog()"

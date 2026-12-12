@@ -7,6 +7,7 @@ import { auth } from '@/stores/auth'
 import { logout } from '@/api/auth'
 import { initSessionIdle, isSessionIdleExpired } from '@/stores/sessionIdle'
 import { tableLabels } from '@/directives/tableLabels'
+import modal from '@/directives/modal'
 
 initTheme()
 auth.hydrate()
@@ -31,4 +32,5 @@ if (auth.isAuthenticated.value && isSessionIdleExpired()) {
 
 const app = createApp(App)
 app.directive('table-labels', tableLabels)
+app.directive('modal', modal)
 app.use(router).mount('#app')

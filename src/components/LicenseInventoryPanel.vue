@@ -276,7 +276,7 @@
       </transition>
     </template>
 
-    <div v-if="cancelOpen" class="ord-dialog-backdrop" @click.self="cancelOpen = null">
+    <div v-modal="() => (cancelOpen = null)" v-if="cancelOpen" class="ord-dialog-backdrop" @click.self="cancelOpen = null">
       <div class="ord-dialog" role="dialog" aria-modal="true">
         <h3>Cancel service for {{ targetLabel(cancelOpen) }}?</h3>
         <p>

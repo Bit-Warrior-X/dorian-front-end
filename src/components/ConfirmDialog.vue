@@ -1,6 +1,6 @@
 <template>
   <Teleport to="body">
-    <div v-if="modelValue" class="confirm-backdrop" @click.self="handleCancel">
+    <div v-modal="handleCancel" v-if="modelValue" class="confirm-backdrop" @click.self="handleCancel">
       <div class="confirm-card" role="alertdialog" aria-modal="true" :aria-labelledby="titleId" @click.stop>
         <div class="confirm-header">
           <h3 :id="titleId">{{ title }}</h3>
@@ -12,7 +12,7 @@
         </div>
         <p class="confirm-message">{{ message }}</p>
         <div class="confirm-actions">
-          <button class="secondary-btn" type="button" @click="handleCancel">
+          <button ref="cancelBtn" class="secondary-btn" type="button" @click="handleCancel">
             {{ cancelText }}
           </button>
           <button
@@ -64,6 +64,7 @@ const emit = defineEmits(['update:modelValue', 'confirm', 'cancel'])
 
 const titleId = `confirm-title-${Math.random().toString(36).slice(2, 9)}`
 const confirmBtn = ref(null)
+const cancelBtn = ref(null)
 
 // Destructive verbs get the red button even when a caller forgot `danger`
 // (several callers pass a computed label such as "Delete" or "Flush").
@@ -90,7 +91,8 @@ watch(
     if (open) {
       window.addEventListener('keydown', onKey)
       await nextTick()
-      confirmBtn.value?.focus()
+      // Destructive confirms start on Cancel so a stray Enter does no harm.
+      ;(isDanger.value ? cancelBtn.value : confirmBtn.value)?.focus()
     } else {
       window.removeEventListener('keydown', onKey)
     }
