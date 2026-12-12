@@ -108,6 +108,7 @@
             </label>
             <div class="field-control">
               <input
+                :aria-invalid="showUrlRequired || undefined"
                 id="anti-header-url"
                 v-model="formState.url"
                 type="text"
@@ -138,6 +139,7 @@
                 <input
                   v-if="formState.headerMode === 'Customize'"
                   id="anti-header-custom"
+                  :aria-invalid="showCustomHeaderRequired || undefined"
                   v-model="formState.customHeader"
                   type="text"
                   class="form-input"
@@ -156,6 +158,7 @@
             </label>
             <div class="field-control">
               <input
+                :aria-invalid="showValueRequired || undefined"
                 id="anti-header-value"
                 v-model="formState.value"
                 type="text"

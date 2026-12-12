@@ -100,6 +100,7 @@
             </label>
             <div class="field-control">
               <textarea
+                :aria-invalid="showIpRequired || undefined"
                 id="whitelist-ips"
                 v-model="formState.ipList"
                 class="form-input"
@@ -121,6 +122,7 @@
             </label>
             <div class="field-control">
               <input
+                :aria-invalid="showUrlRequired || undefined"
                 id="whitelist-url"
                 v-model="formState.url"
                 type="text"
@@ -140,7 +142,7 @@
             <div class="field-control">
               <div class="checkbox-grid">
                 <label v-for="method in methodOptions" :key="method" class="checkbox-item">
-                  <input type="checkbox" :value="method" v-model="formState.methods" />
+                  <input :aria-invalid="showMethodRequired || undefined" type="checkbox" :value="method" v-model="formState.methods" />
                   <span>{{ method }}</span>
                 </label>
               </div>

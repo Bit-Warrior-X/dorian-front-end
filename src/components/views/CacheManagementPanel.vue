@@ -188,6 +188,7 @@
             <label class="cache-form-label required" for="cache-rule-name">Rule name</label>
             <div class="cache-form-control">
               <input
+                :aria-invalid="nameConflictMessage || undefined"
                 id="cache-rule-name"
                 v-model="newRule.ruleName"
                 class="cache-input"
@@ -456,6 +457,7 @@
             <div class="cache-form-control">
               <input
                 id="clear-url-match-content"
+                :aria-invalid="!!clearUrlCacheContentError || undefined"
                 v-model="clearUrlCacheForm.matchContent"
                 class="cache-input"
                 type="text"

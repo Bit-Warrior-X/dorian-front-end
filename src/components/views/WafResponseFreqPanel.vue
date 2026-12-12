@@ -108,6 +108,7 @@
             </label>
             <div class="field-control">
               <input
+                :aria-invalid="showUrlRequired || undefined"
                 id="response-url"
                 v-model="formState.url"
                 type="text"
@@ -126,6 +127,7 @@
             </label>
             <div class="field-control">
               <input
+                :aria-invalid="showResponseCodeRequired || undefined"
                 id="response-code"
                 v-model="formState.responseCode"
                 type="text"
@@ -144,6 +146,7 @@
             </label>
             <div class="field-control">
               <input
+                :aria-invalid="showTimeRequired || undefined"
                 id="response-time"
                 v-model="formState.time"
                 type="number"
@@ -162,6 +165,7 @@
             </label>
             <div class="field-control">
               <input
+                :aria-invalid="showCountRequired || undefined"
                 id="response-count"
                 v-model="formState.count"
                 type="number"

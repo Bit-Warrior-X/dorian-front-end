@@ -106,6 +106,7 @@
             </label>
             <div class="field-control">
               <input
+                :aria-invalid="showUrlRequired || undefined"
                 id="ua-url"
                 v-model="formState.url"
                 type="text"
@@ -124,6 +125,7 @@
             </label>
             <div class="field-control">
               <input
+                :aria-invalid="showAgentRequired || undefined"
                 id="ua-agent"
                 v-model="formState.userAgent"
                 type="text"

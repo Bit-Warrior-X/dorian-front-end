@@ -1796,3 +1796,14 @@ button.danger-btn.confirm-action {
     font-weight: 400;
   }
 }
+
+/* Fields flagged by inline validation (aria-invalid) get a danger border.
+   Theme input rules use !important, so these do too, with enough
+   specificity to beat the global :focus ring rule in refresh.css. */
+[data-theme] :is(input, textarea, select):is(.form-input, .cache-input)[aria-invalid='true']:not([aria-invalid='false']) {
+  border-color: color-mix(in srgb, var(--dorian-danger, #e15241) 75%, transparent) !important;
+}
+[data-theme] :is(input, textarea, select):is(.form-input, .cache-input)[aria-invalid='true'][aria-invalid]:not([aria-invalid='false']):focus {
+  border-color: var(--dorian-danger, #e15241) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--dorian-danger, #e15241) 22%, transparent) !important;
+}

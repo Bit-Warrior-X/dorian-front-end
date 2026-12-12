@@ -107,6 +107,7 @@
             </label>
             <div class="field-control">
               <input
+                :aria-invalid="showIpRangeRequired || undefined"
                 id="iprep-range"
                 v-model="formState.ipRange"
                 type="text"
@@ -125,6 +126,7 @@
             </label>
             <div class="field-control">
               <input
+                :aria-invalid="showRiskRequired || undefined"
                 id="iprep-score"
                 v-model="formState.riskScore"
                 type="number"
