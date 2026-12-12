@@ -282,6 +282,10 @@ select:not([multiple]):not([size]) {
   *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+    /* Without this, infinite animations (spinners, pulsing dots) restart
+       every 0.01ms and strobe instead of stopping. */
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
   }
 }
 
