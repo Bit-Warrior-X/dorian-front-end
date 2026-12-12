@@ -122,23 +122,23 @@
                     @change="toggleGroup(group)"
                   />
                 </th>
-                <th>
+                <th :aria-sort="ariaSort('name')">
                   <button type="button" class="lic-sort" @click="sortBy('name')">
                     {{ group.id === 'site' ? 'Site' : 'Edge' }}
-                    <span>{{ sortMark('name') }}</span>
+                    <span aria-hidden="true">{{ sortMark('name') }}</span>
                   </button>
                 </th>
                 <th v-if="isAdmin">Customer</th>
                 <th>Plan</th>
                 <th>Status</th>
-                <th>
+                <th :aria-sort="ariaSort('end')">
                   <button type="button" class="lic-sort" @click="sortBy('end')">
-                    Period ends <span>{{ sortMark('end') }}</span>
+                    Period ends <span aria-hidden="true">{{ sortMark('end') }}</span>
                   </button>
                 </th>
-                <th class="num">
+                <th :aria-sort="ariaSort('price')" class="num">
                   <button type="button" class="lic-sort" @click="sortBy('price')">
-                    Renews at <span>{{ sortMark('price') }}</span>
+                    Renews at <span aria-hidden="true">{{ sortMark('price') }}</span>
                   </button>
                 </th>
                 <th class="lic-actions-col"><span class="sr-only">Actions</span></th>
@@ -543,6 +543,7 @@ const sortBy = (key) => {
   }
 }
 const sortMark = (key) => (sortKey.value === key ? (sortDir.value > 0 ? '↑' : '↓') : '')
+const ariaSort = (key) => (sortKey.value === key ? (sortDir.value > 0 ? 'ascending' : 'descending') : 'none')
 
 const resetFilters = () => {
   statusFilter.value = ''
