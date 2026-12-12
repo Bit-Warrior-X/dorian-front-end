@@ -1302,14 +1302,33 @@ onBeforeUnmount(() => {
     max-width: 220px;
   }
 
+  /* Five tiles: 3 + 2 on a 6-column grid instead of 2-2-1. */
   .dash-kpi-strip {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .dash-kpi-strip > * {
+    grid-column: span 2;
+  }
+
+  .dash-kpi-strip > :nth-child(n + 4) {
+    grid-column: span 3;
   }
 }
 
-@media (max-width: 520px) {
+/* Phones: 2 + 2, with the last tile across the row. */
+@media (max-width: 640px) {
   .dash-kpi-strip {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dash-kpi-strip > *,
+  .dash-kpi-strip > :nth-child(n + 4) {
+    grid-column: auto;
+  }
+
+  .dash-kpi-strip > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
   }
 }
 </style>
