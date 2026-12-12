@@ -64,8 +64,10 @@
               v-for="option in layerOptions"
               :key="option.value"
               type="button"
+              role="radio"
               class="layer-segmented__btn"
               :class="{ active: browseLayer === option.value }"
+              :aria-checked="browseLayer === option.value"
               :disabled="isListing"
               @click="browseLayer = option.value"
             >
@@ -236,8 +238,10 @@
               v-for="option in formatOptions"
               :key="option.value"
               type="button"
+              role="radio"
               class="layer-segmented__btn"
               :class="{ active: format === option.value }"
+              :aria-checked="format === option.value"
               :disabled="isExporting"
               @click="format = option.value"
             >
@@ -372,8 +376,10 @@
               v-for="option in severityOptions"
               :key="option.value"
               type="button"
+              role="radio"
               class="layer-segmented__btn"
               :class="{ active: viewerSeverity === option.value }"
+              :aria-checked="viewerSeverity === option.value"
               @click="viewerSeverity = option.value"
             >
               {{ option.label }}

@@ -8,6 +8,7 @@ import { logout } from '@/api/auth'
 import { initSessionIdle, isSessionIdleExpired } from '@/stores/sessionIdle'
 import { tableLabels } from '@/directives/tableLabels'
 import modal from '@/directives/modal'
+import { installArrowKeys } from '@/a11y/arrowKeys'
 
 initTheme()
 auth.hydrate()
@@ -33,4 +34,5 @@ if (auth.isAuthenticated.value && isSessionIdleExpired()) {
 const app = createApp(App)
 app.directive('table-labels', tableLabels)
 app.directive('modal', modal)
+installArrowKeys()
 app.use(router).mount('#app')
