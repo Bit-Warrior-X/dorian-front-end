@@ -147,7 +147,7 @@
       </div>
     </div>
 
-    <div v-if="isDialogOpen" class="dialog-backdrop" @click="closeDialog">
+    <div v-modal="closeDialog" v-if="isDialogOpen" class="dialog-backdrop" @click="closeDialog">
       <div class="dialog-card cache-dialog" @click.stop>
         <div class="dialog-header">
           <h4>{{ isEditing ? "Edit cache rule" : "Add cache rule" }}</h4>
@@ -406,7 +406,7 @@
       </div>
     </div>
 
-    <div v-if="isClearUrlCacheDialogOpen" class="dialog-backdrop" @click="closeClearUrlCacheDialog">
+    <div v-modal="closeClearUrlCacheDialog" v-if="isClearUrlCacheDialogOpen" class="dialog-backdrop" @click="closeClearUrlCacheDialog">
       <div class="dialog-card cache-dialog" @click.stop>
         <div class="dialog-header">
           <h4>Clear URL cache</h4>

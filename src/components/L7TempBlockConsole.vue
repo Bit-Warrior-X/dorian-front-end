@@ -1,5 +1,5 @@
 <template>
-  <div class="l7-console-backdrop" @click.self="emit('close')">
+  <div v-modal="() => emit('close')" class="l7-console-backdrop" @click.self="emit('close')">
     <section class="l7-console" role="dialog" aria-modal="true" aria-labelledby="l7-console-title">
       <header class="l7-console__header">
         <div class="l7-console__chips">

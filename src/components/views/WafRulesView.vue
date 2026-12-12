@@ -185,7 +185,7 @@
       </div>
     </section>
 
-    <div
+    <div v-modal="closeRuleDialog"
       v-if="isRuleDialogOpen && loadedRule"
       class="dialog-backdrop"
       @click="closeRuleDialog"
@@ -271,7 +271,7 @@
       </div>
     </div>
 
-    <div
+    <div v-modal="closeConfigureDialog"
       v-if="isConfigureDialogOpen && loadedRule"
       class="dialog-backdrop dialog-backdrop--configure"
       @click="closeConfigureDialog"
@@ -321,7 +321,7 @@
       </div>
     </div>
 
-    <div
+    <div v-modal="() => !isDuplicating && closeDuplicateDialog()"
       v-if="isDuplicateDialogOpen && duplicateSourceRule"
       class="dialog-backdrop"
       @click="!isDuplicating && closeDuplicateDialog()"
@@ -384,7 +384,7 @@
       </div>
     </div>
 
-    <div v-if="isCreateDialogOpen" class="dialog-backdrop">
+    <div v-modal="() => createStep === 1 && cancelCreateDialog()" v-if="isCreateDialogOpen" class="dialog-backdrop">
       <div
         class="dialog-card"
         :class="{ 'dialog-card--workspace': createStep === 2 }"

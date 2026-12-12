@@ -1,6 +1,6 @@
 <template>
   <Teleport to="body">
-    <div v-if="prompt" class="attack-alert-backdrop">
+    <div v-modal="() => prompt && dismissAttack(prompt.reqId)" v-if="prompt" class="attack-alert-backdrop">
       <section class="attack-alert" role="alertdialog" aria-modal="true" aria-labelledby="attack-alert-title">
         <p class="attack-alert__kicker">{{ layerLabel }} attack</p>
         <h2 id="attack-alert-title">{{ headline }}</h2>

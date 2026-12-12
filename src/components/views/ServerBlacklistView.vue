@@ -122,7 +122,7 @@
       </div>
     </div>
 
-    <div v-if="isBlockDialogOpen" class="dialog-backdrop" @click="closeBlockDialog">
+    <div v-modal="closeBlockDialog" v-if="isBlockDialogOpen" class="dialog-backdrop" @click="closeBlockDialog">
       <div class="dialog-card" @click.stop>
         <div class="dialog-header">
           <h4>Block IP</h4>

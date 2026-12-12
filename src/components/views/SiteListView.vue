@@ -253,7 +253,7 @@
     </section>
   </div>
 
-  <div
+  <div v-modal="() => newSiteStepIndex === 0 && closeNewSiteDialog()"
     v-if="isNewSiteDialogOpen"
     class="dialog-backdrop"
   >
@@ -367,7 +367,7 @@
     </div>
   </div>
 
-  <div
+  <div v-modal="closeEditSiteDialog"
     v-if="isEditSiteDialogOpen"
     class="dialog-backdrop"
   >

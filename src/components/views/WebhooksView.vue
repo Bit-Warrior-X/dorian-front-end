@@ -123,7 +123,7 @@
     </template>
 
     <Teleport to="body">
-      <div v-if="form.open" class="acct-modal-backdrop" @click.self="closeForm" @keydown.esc="closeForm">
+      <div v-modal="closeForm" v-if="form.open" class="acct-modal-backdrop" @click.self="closeForm" @keydown.esc="closeForm">
         <form class="acct-modal wh-modal" role="dialog" aria-modal="true" :aria-label="form.id ? 'Edit webhook' : 'Add webhook'" @submit.prevent="saveForm">
           <div class="acct-modal__head">
             <div>

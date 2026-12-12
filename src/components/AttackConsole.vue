@@ -1,5 +1,5 @@
 <template>
-  <div class="attack-console-backdrop" @click.self="emit('close')">
+  <div v-modal="() => emit('close')" class="attack-console-backdrop" @click.self="emit('close')">
     <section class="attack-console" role="dialog" aria-modal="true" aria-labelledby="attack-console-title">
       <header class="attack-console__header">
         <div class="attack-console__chips">
@@ -252,7 +252,7 @@
         </div>
       </div>
 
-      <div
+      <div v-modal="closeFullLog"
         v-if="fullLogOpen"
         class="full-log-backdrop"
         @click.self="closeFullLog"
