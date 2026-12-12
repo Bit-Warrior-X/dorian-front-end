@@ -140,6 +140,18 @@
   text-overflow: ellipsis;
 }
 
+/* Two-up KPI tiles on phones are ~150px wide: let hints wrap, not clip. */
+@media (max-width: 640px) {
+  .acct-kpi {
+    justify-content: flex-start;
+  }
+
+  .acct-kpi__hint {
+    white-space: normal;
+    line-height: 1.35;
+  }
+}
+
 /* Layout */
 .acct-grid {
   display: grid;
